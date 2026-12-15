@@ -58,5 +58,5 @@
 ## Art batches (this session)
 - Drew 88 new illustrations by hand-written SVG in `packages/art/scripts/draw/` (`batch1.py` to `batch4.py`, helpers in `lib.py`): common objects, animals, food, vehicles, family and helper portraits (mixed skin tones, hair and glasses).
 - `plurals.py` builds plural pictures (cars, balloons, apples ...) as three small copies of the singular with thicker outlines.
-- Art-map status: 172 drawn; 347 single illustrations and the 148 concept cards remain. The most-used missing pictures were done first. Look at the contact sheets (`pnpm --filter @tinytrails/art gallery`) before release; the giraffe and elephant are weaker than the rest.
+- Art-map status after batches 5 and aliases: see `pnpm --filter @tinytrails/content art-map` (feelings faces, more animals, helpers, objects, and reused or combined pictures such as family_members). The 148 concept cards still need a proper design.
 - A pre-existing `ui/star` is used for "star" (the `nature/star` I drew was removed because slugs must be unique).
