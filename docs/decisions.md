@@ -54,3 +54,9 @@
 
 ## Build fix
 - EAS build fb37b227 failed on a manifest merge: expo-notifications and react-native-firebase/messaging both set `default_notification_color`. `app.config.ts` now adds `tools:replace="android:resource"` to it.
+
+## Art batches (this session)
+- Drew 88 new illustrations by hand-written SVG in `packages/art/scripts/draw/` (`batch1.py` to `batch4.py`, helpers in `lib.py`): common objects, animals, food, vehicles, family and helper portraits (mixed skin tones, hair and glasses).
+- `plurals.py` builds plural pictures (cars, balloons, apples ...) as three small copies of the singular with thicker outlines.
+- Art-map status: 172 drawn; 347 single illustrations and the 148 concept cards remain. The most-used missing pictures were done first. Look at the contact sheets (`pnpm --filter @tinytrails/art gallery`) before release; the giraffe and elephant are weaker than the rest.
+- A pre-existing `ui/star` is used for "star" (the `nature/star` I drew was removed because slugs must be unique).

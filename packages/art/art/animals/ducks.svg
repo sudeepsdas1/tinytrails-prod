@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<path d="M70 300 C70 220 150 200 200 230 L250 200 C250 130 300 90 350 110 C400 130 400 200 360 230 C420 240 450 300 430 360 C410 420 330 440 250 440 C150 440 70 400 70 300 Z" fill="#FFC93C"/>
+<path d="M120 380 Q250 440 400 380 Q380 430 330 440 L250 440 Q160 440 120 380 Z" fill="#E6A800" stroke="none"/>
+<path d="M350 150 L430 160 Q440 180 410 190 L350 190 Z" fill="#FF9F1C"/>
+<circle cx="330" cy="150" r="11" fill="#2B2D42" stroke="none"/><circle cx="335" cy="145" r="5" fill="#FFFFFF" stroke="none"/>
+<path d="M180 290 Q250 250 310 320 Q260 350 180 290 Z" fill="#E6A800"/>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<path d="M70 300 C70 220 150 200 200 230 L250 200 C250 130 300 90 350 110 C400 130 400 200 360 230 C420 240 450 300 430 360 C410 420 330 440 250 440 C150 440 70 400 70 300 Z" fill="#FFC93C"/>
+<path d="M120 380 Q250 440 400 380 Q380 430 330 440 L250 440 Q160 440 120 380 Z" fill="#E6A800" stroke="none"/>
+<path d="M350 150 L430 160 Q440 180 410 190 L350 190 Z" fill="#FF9F1C"/>
+<circle cx="330" cy="150" r="11" fill="#2B2D42" stroke="none"/><circle cx="335" cy="145" r="5" fill="#FFFFFF" stroke="none"/>
+<path d="M180 290 Q250 250 310 320 Q260 350 180 290 Z" fill="#E6A800"/>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<path d="M70 300 C70 220 150 200 200 230 L250 200 C250 130 300 90 350 110 C400 130 400 200 360 230 C420 240 450 300 430 360 C410 420 330 440 250 440 C150 440 70 400 70 300 Z" fill="#FFC93C"/>
+<path d="M120 380 Q250 440 400 380 Q380 430 330 440 L250 440 Q160 440 120 380 Z" fill="#E6A800" stroke="none"/>
+<path d="M350 150 L430 160 Q440 180 410 190 L350 190 Z" fill="#FF9F1C"/>
+<circle cx="330" cy="150" r="11" fill="#2B2D42" stroke="none"/><circle cx="335" cy="145" r="5" fill="#FFFFFF" stroke="none"/>
+<path d="M180 290 Q250 250 310 320 Q260 350 180 290 Z" fill="#E6A800"/>
+</g>
+</g>
+</svg>

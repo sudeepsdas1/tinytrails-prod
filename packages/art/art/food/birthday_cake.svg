@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<rect x="70" y="260" width="372" height="170" rx="30" fill="#F6D3B3"/>
+<path d="M70 290 Q110 340 150 290 Q190 340 230 290 Q270 340 310 290 Q350 340 390 290 Q420 330 442 290 L442 260 Q442 220 400 220 L112 220 Q70 220 70 260 Z" fill="#F15BB5"/>
+<path d="M70 400 L442 400 L442 430 L70 430 Z" fill="#E0A982" stroke="none"/>
+<path d="M170 220 L170 150 M256 220 L256 140 M342 220 L342 150" fill="none" stroke="#5BC0EB" stroke-width="22"/>
+<path d="M170 140 Q150 100 170 80 Q190 100 170 140 Z M256 130 Q236 90 256 70 Q276 90 256 130 Z M342 140 Q322 100 342 80 Q362 100 342 140 Z" fill="#FFC93C"/>
+<circle cx="140" cy="370" r="14" fill="#FF6B6B"/><circle cx="256" cy="370" r="14" fill="#FF6B6B"/><circle cx="372" cy="370" r="14" fill="#FF6B6B"/>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<rect x="70" y="260" width="372" height="170" rx="30" fill="#F6D3B3"/>
+<path d="M70 290 Q110 340 150 290 Q190 340 230 290 Q270 340 310 290 Q350 340 390 290 Q420 330 442 290 L442 260 Q442 220 400 220 L112 220 Q70 220 70 260 Z" fill="#F15BB5"/>
+<path d="M70 400 L442 400 L442 430 L70 430 Z" fill="#E0A982" stroke="none"/>
+<path d="M170 220 L170 150 M256 220 L256 140 M342 220 L342 150" fill="none" stroke="#5BC0EB" stroke-width="22"/>
+<path d="M170 140 Q150 100 170 80 Q190 100 170 140 Z M256 130 Q236 90 256 70 Q276 90 256 130 Z M342 140 Q322 100 342 80 Q362 100 342 140 Z" fill="#FFC93C"/>
+<circle cx="140" cy="370" r="14" fill="#FF6B6B"/><circle cx="256" cy="370" r="14" fill="#FF6B6B"/><circle cx="372" cy="370" r="14" fill="#FF6B6B"/>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<rect x="70" y="260" width="372" height="170" rx="30" fill="#F6D3B3"/>
+<path d="M70 290 Q110 340 150 290 Q190 340 230 290 Q270 340 310 290 Q350 340 390 290 Q420 330 442 290 L442 260 Q442 220 400 220 L112 220 Q70 220 70 260 Z" fill="#F15BB5"/>
+<path d="M70 400 L442 400 L442 430 L70 430 Z" fill="#E0A982" stroke="none"/>
+<path d="M170 220 L170 150 M256 220 L256 140 M342 220 L342 150" fill="none" stroke="#5BC0EB" stroke-width="22"/>
+<path d="M170 140 Q150 100 170 80 Q190 100 170 140 Z M256 130 Q236 90 256 70 Q276 90 256 130 Z M342 140 Q322 100 342 80 Q362 100 342 140 Z" fill="#FFC93C"/>
+<circle cx="140" cy="370" r="14" fill="#FF6B6B"/><circle cx="256" cy="370" r="14" fill="#FF6B6B"/><circle cx="372" cy="370" r="14" fill="#FF6B6B"/>
+</g>
+</g>
+</svg>

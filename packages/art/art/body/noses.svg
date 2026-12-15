@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<g transform="translate(-128 -115) scale(1.5)">
+<path d="M256 116 C232 206 188 252 188 312 C188 378 324 378 324 312 C324 252 280 206 256 116 Z" fill="#8A5232"/>
+<ellipse cx="226" cy="334" rx="14" ry="20" fill="#2B2D42" stroke="none"/><ellipse cx="286" cy="334" rx="14" ry="20" fill="#2B2D42" stroke="none"/>
+<path d="M228 170 Q216 206 230 238" fill="none" stroke="#6B3E22" stroke-width="6"/></g>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<g transform="translate(-128 -115) scale(1.5)">
+<path d="M256 116 C232 206 188 252 188 312 C188 378 324 378 324 312 C324 252 280 206 256 116 Z" fill="#8A5232"/>
+<ellipse cx="226" cy="334" rx="14" ry="20" fill="#2B2D42" stroke="none"/><ellipse cx="286" cy="334" rx="14" ry="20" fill="#2B2D42" stroke="none"/>
+<path d="M228 170 Q216 206 230 238" fill="none" stroke="#6B3E22" stroke-width="6"/></g>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<g transform="translate(-128 -115) scale(1.5)">
+<path d="M256 116 C232 206 188 252 188 312 C188 378 324 378 324 312 C324 252 280 206 256 116 Z" fill="#8A5232"/>
+<ellipse cx="226" cy="334" rx="14" ry="20" fill="#2B2D42" stroke="none"/><ellipse cx="286" cy="334" rx="14" ry="20" fill="#2B2D42" stroke="none"/>
+<path d="M228 170 Q216 206 230 238" fill="none" stroke="#6B3E22" stroke-width="6"/></g>
+</g>
+</g>
+</svg>

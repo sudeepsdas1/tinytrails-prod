@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<path d="M70 300 L90 230 Q100 200 140 200 L190 200 Q210 140 260 140 L330 140 Q370 140 390 200 L420 210 Q450 220 450 260 L450 330 L70 330 Z" fill="#FF6B6B"/>
+<path d="M70 290 L450 290 L450 330 L70 330 Z" fill="#D94F4F" stroke="none"/>
+<path d="M215 205 Q228 164 262 164 L322 164 Q348 164 360 205 Z" fill="#FFF8E7"/>
+<path d="M290 164 L290 205" fill="none" stroke-width="5"/>
+<circle cx="440" cy="270" r="16" fill="#FFC93C"/>
+<circle cx="150" cy="350" r="52" fill="#2B2D42"/><circle cx="150" cy="350" r="22" fill="#9AA0A6"/>
+<circle cx="370" cy="350" r="52" fill="#2B2D42"/><circle cx="370" cy="350" r="22" fill="#9AA0A6"/>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<path d="M70 300 L90 230 Q100 200 140 200 L190 200 Q210 140 260 140 L330 140 Q370 140 390 200 L420 210 Q450 220 450 260 L450 330 L70 330 Z" fill="#FF6B6B"/>
+<path d="M70 290 L450 290 L450 330 L70 330 Z" fill="#D94F4F" stroke="none"/>
+<path d="M215 205 Q228 164 262 164 L322 164 Q348 164 360 205 Z" fill="#FFF8E7"/>
+<path d="M290 164 L290 205" fill="none" stroke-width="5"/>
+<circle cx="440" cy="270" r="16" fill="#FFC93C"/>
+<circle cx="150" cy="350" r="52" fill="#2B2D42"/><circle cx="150" cy="350" r="22" fill="#9AA0A6"/>
+<circle cx="370" cy="350" r="52" fill="#2B2D42"/><circle cx="370" cy="350" r="22" fill="#9AA0A6"/>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<path d="M70 300 L90 230 Q100 200 140 200 L190 200 Q210 140 260 140 L330 140 Q370 140 390 200 L420 210 Q450 220 450 260 L450 330 L70 330 Z" fill="#FF6B6B"/>
+<path d="M70 290 L450 290 L450 330 L70 330 Z" fill="#D94F4F" stroke="none"/>
+<path d="M215 205 Q228 164 262 164 L322 164 Q348 164 360 205 Z" fill="#FFF8E7"/>
+<path d="M290 164 L290 205" fill="none" stroke-width="5"/>
+<circle cx="440" cy="270" r="16" fill="#FFC93C"/>
+<circle cx="150" cy="350" r="52" fill="#2B2D42"/><circle cx="150" cy="350" r="22" fill="#9AA0A6"/>
+<circle cx="370" cy="350" r="52" fill="#2B2D42"/><circle cx="370" cy="350" r="22" fill="#9AA0A6"/>
+</g>
+</g>
+</svg>

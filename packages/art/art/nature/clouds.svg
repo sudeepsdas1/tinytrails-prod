@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<path d="M130 380 C50 380 40 280 120 270 C110 170 220 130 270 190 C310 130 420 160 410 250 C480 260 480 380 400 380 Z" fill="#FFF8E7"/>
+<path d="M130 380 L400 380 C440 380 460 350 456 320 C420 350 300 350 130 380 Z" fill="#EBDFC0" stroke="none"/>
+<circle cx="206" cy="276" r="12" fill="#2B2D42" stroke="none"/><circle cx="211" cy="271" r="5" fill="#FFFFFF" stroke="none"/><circle cx="310" cy="276" r="12" fill="#2B2D42" stroke="none"/><circle cx="315" cy="271" r="5" fill="#FFFFFF" stroke="none"/>
+<path d="M236 314 Q258 336 280 314" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<path d="M130 380 C50 380 40 280 120 270 C110 170 220 130 270 190 C310 130 420 160 410 250 C480 260 480 380 400 380 Z" fill="#FFF8E7"/>
+<path d="M130 380 L400 380 C440 380 460 350 456 320 C420 350 300 350 130 380 Z" fill="#EBDFC0" stroke="none"/>
+<circle cx="206" cy="276" r="12" fill="#2B2D42" stroke="none"/><circle cx="211" cy="271" r="5" fill="#FFFFFF" stroke="none"/><circle cx="310" cy="276" r="12" fill="#2B2D42" stroke="none"/><circle cx="315" cy="271" r="5" fill="#FFFFFF" stroke="none"/>
+<path d="M236 314 Q258 336 280 314" fill="none" stroke-width="5"/>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<path d="M130 380 C50 380 40 280 120 270 C110 170 220 130 270 190 C310 130 420 160 410 250 C480 260 480 380 400 380 Z" fill="#FFF8E7"/>
+<path d="M130 380 L400 380 C440 380 460 350 456 320 C420 350 300 350 130 380 Z" fill="#EBDFC0" stroke="none"/>
+<circle cx="206" cy="276" r="12" fill="#2B2D42" stroke="none"/><circle cx="211" cy="271" r="5" fill="#FFFFFF" stroke="none"/><circle cx="310" cy="276" r="12" fill="#2B2D42" stroke="none"/><circle cx="315" cy="271" r="5" fill="#FFFFFF" stroke="none"/>
+<path d="M236 314 Q258 336 280 314" fill="none" stroke-width="5"/>
+</g>
+</g>
+</svg>

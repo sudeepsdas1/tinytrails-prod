@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<path d="M130 260 C50 260 40 160 120 150 C110 60 220 20 270 80 C310 20 420 50 410 140 C480 150 480 260 400 260 Z" fill="#9AA0A6"/>
+<path d="M130 260 L400 260 C440 260 460 230 456 200 C420 230 300 230 130 260 Z" fill="#7B8087" stroke="none"/>
+<path d="M140 310 L120 370 M220 310 L200 370 M300 310 L280 370 M380 310 L360 370 M180 390 L160 450 M260 390 L240 450 M340 390 L320 450" fill="none" stroke="#5BC0EB" stroke-width="16"/>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<path d="M130 260 C50 260 40 160 120 150 C110 60 220 20 270 80 C310 20 420 50 410 140 C480 150 480 260 400 260 Z" fill="#9AA0A6"/>
+<path d="M130 260 L400 260 C440 260 460 230 456 200 C420 230 300 230 130 260 Z" fill="#7B8087" stroke="none"/>
+<path d="M140 310 L120 370 M220 310 L200 370 M300 310 L280 370 M380 310 L360 370 M180 390 L160 450 M260 390 L240 450 M340 390 L320 450" fill="none" stroke="#5BC0EB" stroke-width="16"/>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<path d="M130 260 C50 260 40 160 120 150 C110 60 220 20 270 80 C310 20 420 50 410 140 C480 150 480 260 400 260 Z" fill="#9AA0A6"/>
+<path d="M130 260 L400 260 C440 260 460 230 456 200 C420 230 300 230 130 260 Z" fill="#7B8087" stroke="none"/>
+<path d="M140 310 L120 370 M220 310 L200 370 M300 310 L280 370 M380 310 L360 370 M180 390 L160 450 M260 390 L240 450 M340 390 L320 450" fill="none" stroke="#5BC0EB" stroke-width="16"/>
+</g>
+</g>
+</svg>

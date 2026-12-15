@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<circle cx="256" cy="256" r="196" fill="#FF6B6B"/>
+<path d="M66 206 Q256 292 446 206 L452 304 Q256 400 60 304 Z" fill="#FFC93C"/>
+<path d="M310 92 C410 130 470 240 440 350 C470 260 420 150 310 92 Z" fill="#D94F4F" stroke="none"/>
+<path d="M120 170 Q140 126 190 100" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+<circle cx="256" cy="256" r="30" fill="#5BC0EB"/>
+</g>
+<g transform="translate(256 30) scale(0.5)" stroke-width="12">
+<circle cx="256" cy="256" r="196" fill="#FF6B6B"/>
+<path d="M66 206 Q256 292 446 206 L452 304 Q256 400 60 304 Z" fill="#FFC93C"/>
+<path d="M310 92 C410 130 470 240 440 350 C470 260 420 150 310 92 Z" fill="#D94F4F" stroke="none"/>
+<path d="M120 170 Q140 126 190 100" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+<circle cx="256" cy="256" r="30" fill="#5BC0EB"/>
+</g>
+<g transform="translate(128 240) scale(0.5)" stroke-width="12">
+<circle cx="256" cy="256" r="196" fill="#FF6B6B"/>
+<path d="M66 206 Q256 292 446 206 L452 304 Q256 400 60 304 Z" fill="#FFC93C"/>
+<path d="M310 92 C410 130 470 240 440 350 C470 260 420 150 310 92 Z" fill="#D94F4F" stroke="none"/>
+<path d="M120 170 Q140 126 190 100" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+<circle cx="256" cy="256" r="30" fill="#5BC0EB"/>
+</g>
+</g>
+</svg>

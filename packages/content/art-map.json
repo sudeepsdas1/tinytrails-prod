@@ -212,7 +212,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "apples",
-  "status": "missing",
+  "status": "drawn",
   "uses": 37
  },
  "img/apples_from_trees.jpg": {
@@ -236,7 +236,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "astronaut",
-  "status": "missing",
+  "status": "drawn",
   "uses": 31
  },
  "img/at_cat.jpg": {
@@ -292,7 +292,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "baby",
-  "status": "missing",
+  "status": "drawn",
   "uses": 62
  },
  "img/back.jpg": {
@@ -340,7 +340,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "balloon",
-  "status": "missing",
+  "status": "drawn",
   "uses": 83
  },
  "img/balloons.jpg": {
@@ -348,7 +348,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "balloons",
-  "status": "missing",
+  "status": "drawn",
   "uses": 35
  },
  "img/balls.jpg": {
@@ -356,7 +356,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "balls",
-  "status": "missing",
+  "status": "drawn",
   "uses": 38
  },
  "img/banana.jpg": {
@@ -364,7 +364,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "banana",
-  "status": "missing",
+  "status": "drawn",
   "uses": 72
  },
  "img/bananas.jpg": {
@@ -372,7 +372,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "bananas",
-  "status": "missing",
+  "status": "drawn",
   "uses": 23
  },
  "img/basket.jpg": {
@@ -380,7 +380,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "basket",
-  "status": "missing",
+  "status": "drawn",
   "uses": 42
  },
  "img/bat.jpg": {
@@ -460,7 +460,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "bee",
-  "status": "missing",
+  "status": "drawn",
   "uses": 43
  },
  "img/bee_and_hive.jpg": {
@@ -468,7 +468,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "bee and hive",
-  "status": "missing",
+  "status": "drawn",
   "uses": 17
  },
  "img/bee_tree.jpg": {
@@ -484,7 +484,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "bees",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/behind.jpg": {
@@ -500,7 +500,7 @@
   "category": "music",
   "kind": "illustration",
   "label": "bell",
-  "status": "missing",
+  "status": "drawn",
   "uses": 53
  },
  "img/bells.jpg": {
@@ -508,7 +508,7 @@
   "category": "music",
   "kind": "illustration",
   "label": "bells",
-  "status": "missing",
+  "status": "drawn",
   "uses": 17
  },
  "img/between.jpg": {
@@ -524,7 +524,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "bicycle",
-  "status": "missing",
+  "status": "drawn",
   "uses": 78
  },
  "img/bicycle_bell.jpg": {
@@ -580,7 +580,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "bird",
-  "status": "missing",
+  "status": "drawn",
   "uses": 27
  },
  "img/bird_and_nest.jpg": {
@@ -596,7 +596,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "birds",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/birthday_cake.jpg": {
@@ -604,7 +604,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "birthday cake",
-  "status": "missing",
+  "status": "drawn",
   "uses": 33
  },
  "img/birthdays.jpg": {
@@ -628,7 +628,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "block",
-  "status": "missing",
+  "status": "drawn",
   "uses": 36
  },
  "img/blocks.jpg": {
@@ -636,7 +636,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "blocks",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/blue_car.jpg": {
@@ -676,7 +676,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "boat",
-  "status": "missing",
+  "status": "drawn",
   "uses": 165
  },
  "img/boats.jpg": {
@@ -684,7 +684,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "boats",
-  "status": "missing",
+  "status": "drawn",
   "uses": 36
  },
  "img/bonjour.jpg": {
@@ -700,7 +700,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "book",
-  "status": "missing",
+  "status": "drawn",
   "uses": 142
  },
  "img/books.jpg": {
@@ -708,7 +708,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "books",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/boots.jpg": {
@@ -732,7 +732,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "box",
-  "status": "missing",
+  "status": "drawn",
   "uses": 44
  },
  "img/boxes.jpg": {
@@ -740,7 +740,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "boxes",
-  "status": "missing",
+  "status": "drawn",
   "uses": 24
  },
  "img/bread.jpg": {
@@ -748,7 +748,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "bread",
-  "status": "missing",
+  "status": "drawn",
   "uses": 78
  },
  "img/bread_from_wheat.jpg": {
@@ -780,7 +780,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "brother",
-  "status": "missing",
+  "status": "drawn",
   "uses": 33
  },
  "img/brush.jpg": {
@@ -812,7 +812,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "bus",
-  "status": "missing",
+  "status": "drawn",
   "uses": 91
  },
  "img/buses.jpg": {
@@ -820,7 +820,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "buses",
-  "status": "missing",
+  "status": "drawn",
   "uses": 22
  },
  "img/buttons.jpg": {
@@ -876,7 +876,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "cake",
-  "status": "missing",
+  "status": "drawn",
   "uses": 49
  },
  "img/camel.jpg": {
@@ -892,7 +892,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "candles",
-  "status": "missing",
+  "status": "drawn",
   "uses": 49
  },
  "img/capital_letter_hunt.jpg": {
@@ -908,7 +908,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "car",
-  "status": "missing",
+  "status": "drawn",
   "uses": 130
  },
  "img/car_horn.jpg": {
@@ -924,7 +924,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "carrot",
-  "status": "missing",
+  "status": "drawn",
   "uses": 62
  },
  "img/carrots.jpg": {
@@ -932,7 +932,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "carrots",
-  "status": "missing",
+  "status": "drawn",
   "uses": 19
  },
  "img/cars.jpg": {
@@ -940,7 +940,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "cars",
-  "status": "missing",
+  "status": "drawn",
   "uses": 36
  },
  "img/cat.jpg": {
@@ -948,7 +948,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "cat",
-  "status": "missing",
+  "status": "drawn",
   "uses": 27
  },
  "img/cat_and_kitten.jpg": {
@@ -980,7 +980,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "chairs",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/chocolate.jpg": {
@@ -1044,7 +1044,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "cloud",
-  "status": "missing",
+  "status": "drawn",
   "uses": 80
  },
  "img/clouds.jpg": {
@@ -1052,7 +1052,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "clouds",
-  "status": "missing",
+  "status": "drawn",
   "uses": 35
  },
  "img/cloudy.jpg": {
@@ -1124,7 +1124,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "corn cobs",
-  "status": "missing",
+  "status": "drawn",
   "uses": 19
  },
  "img/counting_actions.jpg": {
@@ -1252,7 +1252,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "cousin",
-  "status": "missing",
+  "status": "drawn",
   "uses": 26
  },
  "img/cow.jpg": {
@@ -1260,7 +1260,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "cow",
-  "status": "missing",
+  "status": "drawn",
   "uses": 119
  },
  "img/cow_and_calf.jpg": {
@@ -1284,7 +1284,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "cows",
-  "status": "missing",
+  "status": "drawn",
   "uses": 34
  },
  "img/crab.jpg": {
@@ -1292,7 +1292,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "crab",
-  "status": "missing",
+  "status": "drawn",
   "uses": 47
  },
  "img/crayon.jpg": {
@@ -1300,7 +1300,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "crayon",
-  "status": "missing",
+  "status": "drawn",
   "uses": 35
  },
  "img/crayons.jpg": {
@@ -1308,7 +1308,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "crayons",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/cricket.jpg": {
@@ -1324,7 +1324,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "cup",
-  "status": "missing",
+  "status": "drawn",
   "uses": 46
  },
  "img/cup_and_spoon.jpg": {
@@ -1356,7 +1356,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "cups",
-  "status": "missing",
+  "status": "drawn",
   "uses": 29
  },
  "img/d_d_dog.jpg": {
@@ -1428,7 +1428,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "doctor",
-  "status": "missing",
+  "status": "drawn",
   "uses": 55
  },
  "img/doctor_helps.jpg": {
@@ -1444,7 +1444,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "doctors' bags",
-  "status": "missing",
+  "status": "drawn",
   "uses": 19
  },
  "img/dog.jpg": {
@@ -1452,7 +1452,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "dog",
-  "status": "missing",
+  "status": "drawn",
   "uses": 36
  },
  "img/dog_and_kennel.jpg": {
@@ -1468,7 +1468,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "dog and puppy",
-  "status": "missing",
+  "status": "drawn",
   "uses": 19
  },
  "img/dog_frog.jpg": {
@@ -1500,7 +1500,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "doll",
-  "status": "missing",
+  "status": "drawn",
   "uses": 52
  },
  "img/door.jpg": {
@@ -1524,7 +1524,7 @@
   "category": "music",
   "kind": "illustration",
   "label": "drum",
-  "status": "missing",
+  "status": "drawn",
   "uses": 109
  },
  "img/drums.jpg": {
@@ -1532,7 +1532,7 @@
   "category": "music",
   "kind": "illustration",
   "label": "drums",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/duck.jpg": {
@@ -1540,7 +1540,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "duck",
-  "status": "missing",
+  "status": "drawn",
   "uses": 69
  },
  "img/duckling.jpg": {
@@ -1556,7 +1556,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "ducks",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/e_for_egg.jpg": {
@@ -1596,7 +1596,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "egg",
-  "status": "missing",
+  "status": "drawn",
   "uses": 63
  },
  "img/egg_eggs.jpg": {
@@ -1612,7 +1612,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "eggs",
-  "status": "missing",
+  "status": "drawn",
   "uses": 41
  },
  "img/eggs_from_hens.jpg": {
@@ -1636,7 +1636,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "elephant",
-  "status": "missing",
+  "status": "drawn",
   "uses": 32
  },
  "img/exercise.jpg": {
@@ -1724,7 +1724,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "father",
-  "status": "missing",
+  "status": "drawn",
   "uses": 43
  },
  "img/feet.jpg": {
@@ -1804,7 +1804,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "fire engines",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/firefighter.jpg": {
@@ -1812,7 +1812,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "firefighter",
-  "status": "missing",
+  "status": "drawn",
   "uses": 55
  },
  "img/firefighter_sprays.jpg": {
@@ -1884,7 +1884,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "fish",
-  "status": "missing",
+  "status": "drawn",
   "uses": 249
  },
  "img/fish_and_pond.jpg": {
@@ -1892,7 +1892,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "fish and pond",
-  "status": "missing",
+  "status": "drawn",
   "uses": 17
  },
  "img/flower.jpg": {
@@ -1900,7 +1900,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "flower",
-  "status": "missing",
+  "status": "drawn",
   "uses": 185
  },
  "img/flowers.jpg": {
@@ -1908,7 +1908,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "flowers",
-  "status": "missing",
+  "status": "drawn",
   "uses": 39
  },
  "img/football.jpg": {
@@ -1924,7 +1924,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "friend",
-  "status": "missing",
+  "status": "drawn",
   "uses": 48
  },
  "img/friends.jpg": {
@@ -1996,7 +1996,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "gift",
-  "status": "missing",
+  "status": "drawn",
   "uses": 50
  },
  "img/gifts.jpg": {
@@ -2004,7 +2004,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "gifts",
-  "status": "missing",
+  "status": "drawn",
   "uses": 44
  },
  "img/giraffe.jpg": {
@@ -2012,7 +2012,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "giraffe",
-  "status": "missing",
+  "status": "drawn",
   "uses": 22
  },
  "img/give_me_4_counting_out.jpg": {
@@ -2052,7 +2052,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "grandma",
-  "status": "missing",
+  "status": "drawn",
   "uses": 23
  },
  "img/grandpa.jpg": {
@@ -2076,7 +2076,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "grapes",
-  "status": "missing",
+  "status": "drawn",
   "uses": 39
  },
  "img/grass.jpg": {
@@ -2204,7 +2204,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "heart",
-  "status": "missing",
+  "status": "drawn",
   "uses": 28
  },
  "img/heavy_and_light.jpg": {
@@ -2516,7 +2516,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "kite",
-  "status": "missing",
+  "status": "drawn",
   "uses": 51
  },
  "img/kitten.jpg": {
@@ -2524,7 +2524,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "kitten",
-  "status": "missing",
+  "status": "drawn",
   "uses": 39
  },
  "img/knee.jpg": {
@@ -2556,7 +2556,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "lantern",
-  "status": "missing",
+  "status": "drawn",
   "uses": 51
  },
  "img/lanterns.jpg": {
@@ -2564,7 +2564,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "lanterns",
-  "status": "missing",
+  "status": "drawn",
   "uses": 47
  },
  "img/leaf.jpg": {
@@ -2572,7 +2572,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "leaf",
-  "status": "missing",
+  "status": "drawn",
   "uses": 117
  },
  "img/leaves.jpg": {
@@ -2580,7 +2580,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "leaves",
-  "status": "missing",
+  "status": "drawn",
   "uses": 40
  },
  "img/left_and_right_meet_them.jpg": {
@@ -2740,7 +2740,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "lion",
-  "status": "missing",
+  "status": "drawn",
   "uses": 77
  },
  "img/lions.jpg": {
@@ -2748,7 +2748,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "lions",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/little_bear.jpg": {
@@ -2764,7 +2764,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "loaves",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/log.jpg": {
@@ -2988,7 +2988,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "milk",
-  "status": "missing",
+  "status": "drawn",
   "uses": 39
  },
  "img/milk_from_cows.jpg": {
@@ -3020,7 +3020,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "mirror",
-  "status": "missing",
+  "status": "drawn",
   "uses": 56
  },
  "img/monkey.jpg": {
@@ -3028,7 +3028,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "monkey",
-  "status": "missing",
+  "status": "drawn",
   "uses": 74
  },
  "img/monkeys.jpg": {
@@ -3036,7 +3036,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "monkeys",
-  "status": "missing",
+  "status": "drawn",
   "uses": 22
  },
  "img/moo.jpg": {
@@ -3052,7 +3052,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "moon",
-  "status": "missing",
+  "status": "drawn",
   "uses": 86
  },
  "img/more.jpg": {
@@ -3108,7 +3108,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "mother",
-  "status": "missing",
+  "status": "drawn",
   "uses": 44
  },
  "img/mouse.jpg": {
@@ -3180,7 +3180,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "nest",
-  "status": "missing",
+  "status": "drawn",
   "uses": 71
  },
  "img/new_year.jpg": {
@@ -3236,7 +3236,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "noses",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/number_hunt_1_to_10_at_home.jpg": {
@@ -3300,7 +3300,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "octopus",
-  "status": "missing",
+  "status": "drawn",
   "uses": 43
  },
  "img/og_dog.jpg": {
@@ -3412,7 +3412,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "orange",
-  "status": "missing",
+  "status": "drawn",
   "uses": 58
  },
  "img/oval.jpg": {
@@ -3428,7 +3428,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "owl",
-  "status": "missing",
+  "status": "drawn",
   "uses": 76
  },
  "img/owls.jpg": {
@@ -3436,7 +3436,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "owls",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/p.jpg": {
@@ -3516,7 +3516,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "penguin",
-  "status": "missing",
+  "status": "drawn",
   "uses": 54
  },
  "img/penguins.jpg": {
@@ -3524,7 +3524,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "penguins",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/petals.jpg": {
@@ -3588,7 +3588,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "plane",
-  "status": "missing",
+  "status": "drawn",
   "uses": 107
  },
  "img/planes.jpg": {
@@ -3596,7 +3596,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "planes",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/planet_earth.jpg": {
@@ -3620,7 +3620,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "plate",
-  "status": "missing",
+  "status": "drawn",
   "uses": 53
  },
  "img/plates.jpg": {
@@ -3628,7 +3628,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "plates",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/plum.jpg": {
@@ -3660,7 +3660,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "police officer",
-  "status": "missing",
+  "status": "drawn",
   "uses": 57
  },
  "img/postal_worker.jpg": {
@@ -3708,7 +3708,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "puppies",
-  "status": "missing",
+  "status": "drawn",
   "uses": 24
  },
  "img/puppy.jpg": {
@@ -3716,7 +3716,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "puppy",
-  "status": "missing",
+  "status": "drawn",
   "uses": 41
  },
  "img/push.jpg": {
@@ -3788,7 +3788,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "rabbit",
-  "status": "missing",
+  "status": "drawn",
   "uses": 46
  },
  "img/rabbit_and_burrow.jpg": {
@@ -3804,7 +3804,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "rabbits",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/rain.jpg": {
@@ -3812,7 +3812,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "rain",
-  "status": "missing",
+  "status": "drawn",
   "uses": 56
  },
  "img/rain_bow.jpg": {
@@ -3836,7 +3836,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "rainbow",
-  "status": "missing",
+  "status": "drawn",
   "uses": 24
  },
  "img/rainbow_colours.jpg": {
@@ -3860,7 +3860,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "raindrops",
-  "status": "missing",
+  "status": "drawn",
   "uses": 38
  },
  "img/rainy.jpg": {
@@ -3948,7 +3948,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "rocket",
-  "status": "missing",
+  "status": "drawn",
   "uses": 78
  },
  "img/rockets.jpg": {
@@ -3956,7 +3956,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "rockets",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/rolling_pin.jpg": {
@@ -4124,7 +4124,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "seed",
-  "status": "missing",
+  "status": "drawn",
   "uses": 72
  },
  "img/seeds.jpg": {
@@ -4132,7 +4132,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "seeds",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/seeing_1.jpg": {
@@ -4196,7 +4196,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "sheep",
-  "status": "missing",
+  "status": "drawn",
   "uses": 22
  },
  "img/shell.jpg": {
@@ -4204,7 +4204,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "shell",
-  "status": "missing",
+  "status": "drawn",
   "uses": 64
  },
  "img/shells.jpg": {
@@ -4212,7 +4212,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "shells",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/ship.jpg": {
@@ -4236,7 +4236,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "shoe",
-  "status": "missing",
+  "status": "drawn",
   "uses": 36
  },
  "img/shoes.jpg": {
@@ -4284,7 +4284,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "sister",
-  "status": "missing",
+  "status": "drawn",
   "uses": 39
  },
  "img/skin.jpg": {
@@ -4348,7 +4348,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "snow",
-  "status": "missing",
+  "status": "drawn",
   "uses": 24
  },
  "img/snowflakes.jpg": {
@@ -4388,7 +4388,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "socks",
-  "status": "missing",
+  "status": "drawn",
   "uses": 37
  },
  "img/soft.jpg": {
@@ -4452,7 +4452,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "spoon",
-  "status": "missing",
+  "status": "drawn",
   "uses": 54
  },
  "img/spoon_for_eating.jpg": {
@@ -4532,7 +4532,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "starfish",
-  "status": "missing",
+  "status": "drawn",
   "uses": 93
  },
  "img/stars.jpg": {
@@ -4540,7 +4540,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "stars",
-  "status": "missing",
+  "status": "drawn",
   "uses": 69
  },
  "img/stem.jpg": {
@@ -4628,7 +4628,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "sun",
-  "status": "missing",
+  "status": "drawn",
   "uses": 201
  },
  "img/sun_bun.jpg": {
@@ -4756,7 +4756,7 @@
   "category": "people",
   "kind": "illustration",
   "label": "teacher",
-  "status": "missing",
+  "status": "drawn",
   "uses": 54
  },
  "img/teddies.jpg": {
@@ -4764,7 +4764,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "teddies",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/teddy.jpg": {
@@ -4780,7 +4780,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "teeth",
-  "status": "missing",
+  "status": "drawn",
   "uses": 50
  },
  "img/the_first_letter_of_my_name.jpg": {
@@ -4884,7 +4884,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "toothbrush",
-  "status": "missing",
+  "status": "drawn",
   "uses": 88
  },
  "img/toothbrush_and_toothpaste.jpg": {
@@ -4900,7 +4900,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "toothbrushes",
-  "status": "missing",
+  "status": "drawn",
   "uses": 22
  },
  "img/tortilla.jpg": {
@@ -4932,7 +4932,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "train",
-  "status": "missing",
+  "status": "drawn",
   "uses": 143
  },
  "img/train_carriages.jpg": {
@@ -4940,7 +4940,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "train carriages",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/tree.jpg": {
@@ -4948,7 +4948,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "tree",
-  "status": "missing",
+  "status": "drawn",
   "uses": 39
  },
  "img/truck.jpg": {
@@ -4980,7 +4980,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "turtle",
-  "status": "missing",
+  "status": "drawn",
   "uses": 41
  },
  "img/twinkle_twinkle.jpg": {
@@ -5028,7 +5028,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "umbrella",
-  "status": "missing",
+  "status": "drawn",
   "uses": 111
  },
  "img/umbrellas.jpg": {
@@ -5036,7 +5036,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "umbrellas",
-  "status": "missing",
+  "status": "drawn",
   "uses": 19
  },
  "img/under_the_chair.jpg": {
@@ -5132,7 +5132,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "water bottle",
-  "status": "missing",
+  "status": "drawn",
   "uses": 44
  },
  "img/watering_can.jpg": {
@@ -5156,7 +5156,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "whale",
-  "status": "missing",
+  "status": "drawn",
   "uses": 58
  },
  "img/wheat.jpg": {
@@ -5180,7 +5180,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "wheels",
-  "status": "missing",
+  "status": "drawn",
   "uses": 36
  },
  "img/wheels_on_the_bus.jpg": {
@@ -5308,7 +5308,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "yellow sun",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/yesterday.jpg": {
