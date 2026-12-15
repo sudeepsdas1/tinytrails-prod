@@ -160,11 +160,18 @@ export default function GrownUps() {
         />
       </Card>
       {isDevMenuEnabled ? (
-        <Button
-          label="Testing tools"
-          variant="ghost"
-          onPress={() => router.push('/grownups/testing')}
-        />
+        <>
+          <Button
+            label="Testing tools"
+            variant="ghost"
+            onPress={() => router.push('/grownups/testing')}
+          />
+          <Button
+            label="Activity preview"
+            variant="ghost"
+            onPress={() => router.push('/grownups/activities')}
+          />
+        </>
       ) : null}
     </Screen>
   );

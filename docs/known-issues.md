@@ -21,3 +21,16 @@ Updated 2026-12-16 (end of Phase 5).
 ## Technical notes
 - ESLint is pinned to v9 (v10 breaks the React lint plugin).
 - Node 22.12 is below Expo's required 22.13 (human-intervention item 9).
+
+## Activities (Phase 7): gaps that need content or a decision
+| Gap | Effect now | What would fix it |
+| --- | --- | --- |
+| No recorded sound effects (`sfx/*.mp3`) or instrument sounds, no audio library | `audio_choice` speaks the sound name; instrument pads buzz and flash | Produce the sfx files in `assets_manifest.csv`; approve adding `expo-audio` |
+| No microphone / speech recognition | `voice_answer` relies on a grown-up tapping "I said it!"; the voice models the word after the listening time | Approve a recording or speech library (plan Q2); privacy review for kids' policies |
+| Story text is not written (BUILD_SPEC known gap) | `story` shows page turns and tells the grown-up to narrate | Write the ~101 story scripts (plan Q4); plug into `storyLines()` |
+| `drag_sort` has no rule for which item goes in which basket | Any placement is accepted | Add a `groups` mapping to the curriculum data |
+| `paint` / `free_draw` pictures are not saved to the gallery | The drawing stays on the screen only | Local file saving (expo-file-system) plus the opt-in backup flow |
+| Mazes, riddles, spot-the-difference, simon-says, planning in `brain_game` | Fall back to "odd one out" | Hand-built puzzle data |
+| `pretend_scene` has no scene scripts (plan Q6) | Generic prop taps | Scene scripts |
+| `quick_recall` revision is built into the player, not scored | Always succeeds, as specified | none |
+| 635 of 667 pictures are not drawn | Placeholders and label cards | Continue the art batches |

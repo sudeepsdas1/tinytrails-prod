@@ -3,6 +3,8 @@ import type { Day, Topic } from '@tinytrails/content';
 export interface ActivityResult {
   /** Item labels the child found hard; they come back in next week's revision. */
   missedItems?: string[];
+  /** Set by the parent_card component: how the grown-up finished the card. */
+  parentCard?: 'done' | 'later';
 }
 
 export interface ActivityProps {

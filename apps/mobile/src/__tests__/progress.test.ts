@@ -97,14 +97,19 @@ describe('day steps', () => {
     day.topics.forEach((t, i) => {
       const at = steps.findIndex((s) => s.kind === 'revision' && s.topic === i);
       expect(steps[at + 1]).toEqual({ kind: 'activity', topic: i });
-      expect(steps[at + 2]?.kind === 'parentCard').toBe(Boolean(t.parentCard));
+      expect(steps[at + 2]?.kind === 'parentCard').toBe(
+        Boolean(t.parentCard) && t.component !== 'parent_card',
+      );
     });
   });
   it('every day of both levels builds a valid sequence', () => {
     for (const level of [1, 2] as const) {
       for (const d of getLevel(level).days) {
         const steps = buildSteps(d);
-        const perTopic = d.topics.reduce((n, t) => n + 2 + (t.parentCard ? 1 : 0), 0);
+        const perTopic = d.topics.reduce(
+          (n, t) => n + 2 + (t.parentCard && t.component !== 'parent_card' ? 1 : 0),
+          0,
+        );
         expect(steps).toHaveLength(perTopic + 2);
       }
     }

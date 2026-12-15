@@ -14,7 +14,9 @@ export function buildSteps(day: Day): PlayerStep[] {
   day.topics.forEach((topic, i) => {
     steps.push({ kind: 'revision', topic: i });
     steps.push({ kind: 'activity', topic: i });
-    if (topic.parentCard) steps.push({ kind: 'parentCard', topic: i });
+    // For a parent_card topic the activity screen already is the card.
+    if (topic.parentCard && topic.component !== 'parent_card')
+      steps.push({ kind: 'parentCard', topic: i });
   });
   steps.push({ kind: 'outro' });
   return steps;

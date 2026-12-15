@@ -130,7 +130,11 @@ export function DayPlayer({
         say={say}
         line={line}
         onDone={(res?: ActivityResult) => {
-          patchTopic(topic.id, { activityDone: true, missedItems: res?.missedItems ?? [] });
+          patchTopic(topic.id, {
+            activityDone: true,
+            missedItems: res?.missedItems ?? [],
+            ...(res?.parentCard ? { parentCard: res.parentCard } : {}),
+          });
           next();
         }}
       />
