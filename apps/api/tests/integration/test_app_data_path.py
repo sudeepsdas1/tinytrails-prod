@@ -204,3 +204,61 @@ def test_clients_cannot_cheat(parent):
     # the board and deletion log are not readable for ordinary users beyond their rules
     assert rest("GET", "account_deletions", h).status_code in (401, 403)
     assert rest("GET", "explorers_view", h).json() == []
+
+
+def test_progress_sync_is_idempotent(parent):
+    """The mobile app upserts finished days and topics; repeating a sync must not duplicate rows."""
+    uid, h = parent
+    cid = rest(
+        "POST",
+        "child_profiles",
+        h,
+        json={
+            "parent_id": uid,
+            "first_name": "Mia",
+            "birth_month": 6,
+            "birth_year": 2024,
+            "buddy": "lion",
+            "level": 1,
+        },
+    ).json()[0]["id"]
+    upsert = {**h, "Prefer": "resolution=merge-duplicates,return=representation"}
+    topics = [
+        {
+            "profile_id": cid,
+            "topic_id": "a2-d001-t1",
+            "revision_done": True,
+            "activity_done": True,
+            "parent_card_status": "later",
+            "missed_items": ["eyes"],
+            "client_updated_at": "2027-01-01T10:00:00Z",
+        }
+    ]
+    day = [
+        {
+            "profile_id": cid,
+            "level": 1,
+            "day": 1,
+            "completed_at": "2027-01-01T10:05:00Z",
+            "stars": 3,
+            "client_updated_at": "2027-01-01T10:05:00Z",
+        }
+    ]
+    for _ in range(2):  # same payload twice, like a retry after a dropped connection
+        r = rest("POST", "topic_results?on_conflict=profile_id,topic_id", upsert, json=topics)
+        assert r.status_code in (200, 201), r.text
+        r = rest("POST", "day_progress?on_conflict=profile_id,level,day", upsert, json=day)
+        assert r.status_code in (200, 201), r.text
+    assert len(rest("GET", f"day_progress?profile_id=eq.{cid}", h).json()) == 1
+    assert len(rest("GET", f"topic_results?profile_id=eq.{cid}", h).json()) == 1
+
+    # a later sync of the same topic updates it rather than failing
+    topics[0]["parent_card_status"] = "done"
+    r = rest("POST", "topic_results?on_conflict=profile_id,topic_id", upsert, json=topics)
+    assert r.status_code in (200, 201), r.text
+    assert r.json()[0]["parent_card_status"] == "done"
+
+    # and a client cannot record progress for a child that is not theirs
+    other = [{**day[0], "profile_id": str(uuid.uuid4())}]
+    r = rest("POST", "day_progress?on_conflict=profile_id,level,day", upsert, json=other)
+    assert r.status_code in (401, 403), r.text

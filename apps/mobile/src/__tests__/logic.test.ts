@@ -1,9 +1,5 @@
 import { ageInMonths, birthYearOptions, checkAge, describeAge } from '@/features/onboarding/age';
-import {
-  formatTime,
-  shiftTime,
-  validateChildName,
-} from '@/features/onboarding/validation';
+import { formatTime, shiftTime, validateChildName } from '@/features/onboarding/validation';
 import { createChallenge, isCorrect } from '@/features/gate/gate';
 import { accentFromRegion } from '@/features/voice/speak';
 

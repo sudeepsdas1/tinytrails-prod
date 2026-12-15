@@ -1,0 +1,21 @@
+import type { Day } from '@tinytrails/content';
+
+export type PlayerStep =
+  | { kind: 'intro' }
+  | { kind: 'revision'; topic: number }
+  | { kind: 'activity'; topic: number }
+  | { kind: 'parentCard'; topic: number }
+  | { kind: 'outro' };
+
+/** The order a day runs in (BUILD_SPEC.md): intro, then per topic revision, activity, parent card, then outro. */
+export function buildSteps(day: Day): PlayerStep[] {
+  const steps: PlayerStep[] = [{ kind: 'intro' }];
+  // Topics are stored in `order` already (the validator checks this); indexes refer to day.topics.
+  day.topics.forEach((topic, i) => {
+    steps.push({ kind: 'revision', topic: i });
+    steps.push({ kind: 'activity', topic: i });
+    if (topic.parentCard) steps.push({ kind: 'parentCard', topic: i });
+  });
+  steps.push({ kind: 'outro' });
+  return steps;
+}

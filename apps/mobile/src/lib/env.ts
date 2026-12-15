@@ -5,6 +5,8 @@ export const env = {
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
   googleIosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? '',
   apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? '',
+  /** "true" in test builds: shows Testing tools under Grown-ups. Leave unset for store releases. */
+  devMenu: process.env.EXPO_PUBLIC_DEV_MENU ?? '',
 };
 
 const PLACEHOLDER = /^YOUR_/;
@@ -12,3 +14,5 @@ const isSet = (v: string) => v.length > 0 && !PLACEHOLDER.test(v);
 
 export const isSupabaseConfigured = isSet(env.supabaseUrl) && isSet(env.supabasePublishableKey);
 export const isGoogleConfigured = isSet(env.googleWebClientId);
+
+export const isDevMenuEnabled = __DEV__ || env.devMenu === 'true';

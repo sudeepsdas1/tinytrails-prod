@@ -12,6 +12,7 @@ import {
   useSetLevel,
 } from '@/features/profiles/hooks';
 import { ACCENTS, speak } from '@/features/voice/speak';
+import { isDevMenuEnabled } from '@/lib/env';
 import { friendlyError } from '@/lib/supabase';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -158,6 +159,13 @@ export default function GrownUps() {
           }}
         />
       </Card>
+      {isDevMenuEnabled ? (
+        <Button
+          label="Testing tools"
+          variant="ghost"
+          onPress={() => router.push('/grownups/testing')}
+        />
+      ) : null}
     </Screen>
   );
 }
