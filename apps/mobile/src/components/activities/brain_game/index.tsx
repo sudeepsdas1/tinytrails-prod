@@ -12,14 +12,18 @@ import { Tile } from '../kit/Tile';
 import { MemoryPairs } from '../memory_pairs';
 import { PatternNext } from '../pattern';
 import type { ActivityProps } from '../types';
+import { MazeGame, RiddleGame, SpotDifferences } from './puzzles';
 
 /**
- * Picks the short game that fits `miniGame`. Games that need hand-made puzzles (mazes, riddles,
- * spot-the-difference) fall back to the nearest simple game; see docs/known-issues.md.
+ * Picks the short game that fits `miniGame`. Mazes, riddles and spot-the-difference are in
+ * puzzles.tsx; the games with no special build fall back to odd-one-out.
  */
 export function BrainGame(props: ActivityProps) {
   const mini = str(props.topic.params, 'miniGame').toLowerCase();
   const digits = (mini.match(/\d+/g) ?? []).map(Number);
+  if (mini.includes('maze')) return <MazeGame {...props} />;
+  if (mini.includes('riddle')) return <RiddleGame {...props} />;
+  if (mini.includes('differen')) return <SpotDifferences {...props} differences={digits[0] ?? 2} />;
   if (mini.includes('memory')) return <MemoryPairs {...props} pairs={digits[0] ?? 4} />;
   if (mini.includes('sorting')) return <DragSort {...props} />;
   if (mini.includes('shadow') || mini.includes('matching'))

@@ -60,3 +60,7 @@
 - `plurals.py` builds plural pictures (cars, balloons, apples ...) as three small copies of the singular with thicker outlines.
 - Art-map status after batches 5 and aliases: see `pnpm --filter @tinytrails/content art-map` (feelings faces, more animals, helpers, objects, and reused or combined pictures such as family_members). The 148 concept cards still need a proper design.
 - A pre-existing `ui/star` is used for "star" (the `nature/star` I drew was removed because slugs must be unique).
+
+## Brain-game puzzles
+- Mazes (3x3, 4x4, 5x5, carved from a seed so the same topic always gives the same maze; every maze is solvable, tested), spot-the-difference (changes 2 or 3 of 4 pictures) and "I'm thinking of the ..." riddles are in `components/activities/brain_game/puzzles.tsx`. No curriculum content is invented: pictures come from the topic's items; riddles use the item's name only, not written clues.
+- Still falling back to simpler games: Simon says, "what will happen if", planning, sorting by 2 rules (needs sorting rule data, see questions to the user).
