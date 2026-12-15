@@ -1,0 +1,1 @@
+Earlier HTML prototype of Tiny Trails. UX reference only (onboarding steps, trail map with weekly unlock, chapter player, streaks, parent gate, Explorers board). Do not reuse its emoji visuals or its built-in content engine; the curriculum now lives in reference/curriculum.

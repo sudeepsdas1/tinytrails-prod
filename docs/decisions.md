@@ -1,0 +1,25 @@
+# Decisions log
+
+- 2026-12-15: pnpm workspace uses `node-linker=hoisted` (`.npmrc`) because Expo/Metro expects a flat node_modules.
+- 2026-12-15: ESLint pinned to v9 in `apps/mobile`; ESLint 10 crashes `eslint-plugin-react` (via `eslint-config-expo`).
+- 2026-12-15: App slug `udeedas`, display name "Tiny Trails", URL scheme `udeedas`.
+- 2026-12-15: Env vars use the `EXPO_PUBLIC_` prefix (not `NEXT_PUBLIC_`), since the app is Expo.
+- 2026-12-15: Expo template starter screens and components removed; replaced by a placeholder home screen.
+- 2026-12-16: Phase 2 content package validates in scripts and tests, not at runtime (loader casts). 148 "concept" image keys are flagged for code-rendered cards instead of illustrations (pending approval).
+- 2026-12-16: `tsx` and `@types/node` and `typescript` added as dev dependencies of `packages/content` for the validate script and tests; `zod` for the schema.
+- 2026-12-16: Illustrations are rendered from SVG source strings with `SvgXml` (react-native-svg). `scripts/build.ts` bundles `art/**/*.svg` into `src/generated/sources.ts`; silhouette mode is a colour replacement, so no second set of files is needed.
+- 2026-12-16: `@resvg/resvg-js` is a dev dependency of `packages/art` only, used to render PNG contact sheets for review. Not in the app bundle.
+- 2026-12-16: Body-part illustrations are drawn without a skin-tone background patch so the silhouette reads as the body part, not a blob. Skin tones rotate across body, people and UI art.
+- 2026-12-16: Trail pieces are in `scenes/` (paths, signpost) and `nature/` (tree, hill, bush, flowers, pond) with a `trail_` prefix; buddies are `animals/buddy_<animal>`; UI icons are in `ui/`. The 8 buddies follow the prototype's animals (lion, bunny, panda, fox, owl, elephant, koala, tiger).
+- 2026-12-16: Migrations applied to the Supabase project with the Supabase CLI (`db push --db-url`), which tracks history in `supabase_migrations`. First migration set left `authenticated` and `service_role` without table privileges (this project no longer auto-grants) and gave them TRUNCATE; RLS integration tests caught it and `20261216000400_grants.sql` fixed it. New tables get no automatic access.
+- 2026-12-16: `explorers_view` runs with the owner's rights on purpose (aggregates across families), exposes only nickname, buddy and counts, and is granted to signed-in users only.
+- 2026-12-16: Added `psycopg` (dev) to `apps/api` for the RLS integration tests, and `httpx`/`psycopg` use in the seed script. The password in `DATABASE_URL` is percent-encoded because it contained an `@`.
+- 2026-12-16: Seed script exists (`apps/api/scripts/seed_test_parent.py`) but has not been run; it creates a test user in the live project and needs `--confirm`.
+- 2026-12-16: Phase 5 design system lives in `apps/mobile/src/theme/tokens.ts` and `src/components/ui`. Font: Nunito (`@expo-google-fonts/nunito`). Dark text on orange buttons for contrast.
+- 2026-12-16: Sessions are stored in the OS keystore (expo-secure-store), split into chunks to fit its 2 KB limit.
+- 2026-12-16: Email sign-in uses a 6-digit code typed in the app (no deep-link handling). Google uses `@react-native-google-signin` with `signInWithIdToken`; Apple is iOS-only. Both load native modules on demand and show a clear message in Expo Go.
+- 2026-12-16: Level rule (assumption, plan Q9 unanswered): under 36 months starts Level 1, 36 to 59 months starts Level 2; under 18 months or over 59 months is not accepted. Parents can change a child's level in the grown-ups area.
+- 2026-12-16: We do not collect the parent's name (data minimisation). Role (mum, dad, etc.) only.
+- 2026-12-16: The parental gate is a multiplication question with a 30 second lockout after 3 wrong answers; every route under `/grownups` is behind it, including deep links. The onboarding "about you" step moved to `/about-you` and the parent area to `/grownups` to avoid a route clash.
+- 2026-12-16: Expo Router typed routes are switched off because they only generate while the dev server runs, which breaks plain `tsc`.
+- 2026-12-16: TypeScript 6 no longer auto-loads `@types/*`; `types: ["jest", "node"]` is set in the mobile tsconfig.

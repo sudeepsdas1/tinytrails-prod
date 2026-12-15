@@ -1,0 +1,4 @@
+node_modules
+reference
+apps/api/.venv
+.expo

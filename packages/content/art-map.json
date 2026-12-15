@@ -1,0 +1,5338 @@
+{
+ "img/1_beat_or_2_beats.jpg": {
+  "svg": "art/scenes/1_beat_or_2_beats.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "1 beat or 2 beats?",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/2.jpg": {
+  "svg": "art/numbers/2.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "2",
+  "status": "drawn",
+  "uses": 23
+ },
+ "img/2_and_3_beats.jpg": {
+  "svg": "art/scenes/2_and_3_beats.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "2 and 3 beats",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/2_or_3_at_a_glance.jpg": {
+  "svg": "art/numbers/2_or_3_at_a_glance.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "2 or 3 at a glance",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/2_stomps.jpg": {
+  "svg": "art/numbers/2_stomps.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "2 stomps",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/3.jpg": {
+  "svg": "art/numbers/3.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "3",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/3_jumps.jpg": {
+  "svg": "art/numbers/3_jumps.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "3 jumps",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/4_claps.jpg": {
+  "svg": "art/scenes/4_claps.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "4 claps",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/9_and_10.jpg": {
+  "svg": "art/scenes/9_and_10.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "9 and 10",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/a_for_apple.jpg": {
+  "svg": "art/letters/a_for_apple.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "A for apple",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/aab_patterns.jpg": {
+  "svg": "art/shapes/aab_patterns.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "AAB patterns",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/ab_colour_patterns.jpg": {
+  "svg": "art/shapes/ab_colour_patterns.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "AB colour patterns",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/abb_patterns.jpg": {
+  "svg": "art/shapes/abb_patterns.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "ABB patterns",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/afternoon.jpg": {
+  "svg": "art/scenes/afternoon.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "afternoon",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/afternoon_and_night_order.jpg": {
+  "svg": "art/scenes/afternoon_and_night_order.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "afternoon and night order",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/air.jpg": {
+  "svg": "art/nature/air.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "air",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/alphabet_song_with_letters.jpg": {
+  "svg": "art/letters/alphabet_song_with_letters.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Alphabet song with letters",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/ambulance.jpg": {
+  "svg": "art/vehicles/ambulance.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "ambulance",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/angry.jpg": {
+  "svg": "art/feelings/angry.svg",
+  "category": "feelings",
+  "kind": "illustration",
+  "label": "angry",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/animal_colours.jpg": {
+  "svg": "art/scenes/animal_colours.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Animal colours",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/ankle.jpg": {
+  "svg": "art/body/ankle.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "ankle",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/answering_how_many_up_to_3.jpg": {
+  "svg": "art/numbers/answering_how_many_up_to_3.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Answering 'How many?' up to 3",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/ant.jpg": {
+  "svg": "art/animals/ant.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "ant",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/ap_ple.jpg": {
+  "svg": "art/letters/ap_ple.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "ap-ple",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/apple.jpg": {
+  "svg": "art/food/apple.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "apple",
+  "status": "drawn",
+  "uses": 213
+ },
+ "img/apple_apples.jpg": {
+  "svg": "art/food/apple_apples.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "apple/apples",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/apples.jpg": {
+  "svg": "art/food/apples.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "apples",
+  "status": "missing",
+  "uses": 37
+ },
+ "img/apples_from_trees.jpg": {
+  "svg": "art/nature/apples_from_trees.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "apples from trees",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/are_both_groups_the_same.jpg": {
+  "svg": "art/numbers/are_both_groups_the_same.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Are both groups the same?",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/astronaut.jpg": {
+  "svg": "art/people/astronaut.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "astronaut",
+  "status": "missing",
+  "uses": 31
+ },
+ "img/at_cat.jpg": {
+  "svg": "art/animals/at_cat.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "-at: cat",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/aubergine.jpg": {
+  "svg": "art/food/aubergine.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "aubergine",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/autumn.jpg": {
+  "svg": "art/nature/autumn.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "autumn",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/b_for_boat.jpg": {
+  "svg": "art/letters/b_for_boat.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "B for boat",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/ba_na_na.jpg": {
+  "svg": "art/letters/ba_na_na.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "ba-na-na",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/baa_baa_black_sheep.jpg": {
+  "svg": "art/animals/baa_baa_black_sheep.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "Baa Baa Black Sheep",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/baby.jpg": {
+  "svg": "art/people/baby.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "baby",
+  "status": "missing",
+  "uses": 62
+ },
+ "img/back.jpg": {
+  "svg": "art/scenes/back.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "back",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/baker.jpg": {
+  "svg": "art/people/baker.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "baker",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/baker_bakes.jpg": {
+  "svg": "art/people/baker_bakes.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "baker bakes",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/ball.jpg": {
+  "svg": "art/home/ball.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "ball",
+  "status": "drawn",
+  "uses": 298
+ },
+ "img/ball_and_box_shapes_sphere_and_cube.jpg": {
+  "svg": "art/shapes/ball_and_box_shapes_sphere_and_cube.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Ball and box shapes (sphere and cube)",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/balloon.jpg": {
+  "svg": "art/home/balloon.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "balloon",
+  "status": "missing",
+  "uses": 83
+ },
+ "img/balloons.jpg": {
+  "svg": "art/home/balloons.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "balloons",
+  "status": "missing",
+  "uses": 35
+ },
+ "img/balls.jpg": {
+  "svg": "art/home/balls.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "balls",
+  "status": "missing",
+  "uses": 38
+ },
+ "img/banana.jpg": {
+  "svg": "art/food/banana.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "banana",
+  "status": "missing",
+  "uses": 72
+ },
+ "img/bananas.jpg": {
+  "svg": "art/food/bananas.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "bananas",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/basket.jpg": {
+  "svg": "art/home/basket.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "basket",
+  "status": "missing",
+  "uses": 42
+ },
+ "img/bat.jpg": {
+  "svg": "art/animals/bat.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "bat",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/bath.jpg": {
+  "svg": "art/home/bath.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "bath",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/bathroom.jpg": {
+  "svg": "art/home/bathroom.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "bathroom",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/bear.jpg": {
+  "svg": "art/animals/bear.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "bear",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/bear_and_cave.jpg": {
+  "svg": "art/animals/bear_and_cave.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "bear and cave",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/bed.jpg": {
+  "svg": "art/home/bed.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "bed",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/bed_for_sleeping.jpg": {
+  "svg": "art/home/bed_for_sleeping.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "bed for sleeping",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/bedroom.jpg": {
+  "svg": "art/home/bedroom.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "bedroom",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/bedtime.jpg": {
+  "svg": "art/scenes/bedtime.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "bedtime",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/bee.jpg": {
+  "svg": "art/animals/bee.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "bee",
+  "status": "missing",
+  "uses": 43
+ },
+ "img/bee_and_hive.jpg": {
+  "svg": "art/home/bee_and_hive.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "bee and hive",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/bee_tree.jpg": {
+  "svg": "art/nature/bee_tree.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "bee - tree",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/bees.jpg": {
+  "svg": "art/animals/bees.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "bees",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/behind.jpg": {
+  "svg": "art/scenes/behind.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "behind",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/bell.jpg": {
+  "svg": "art/music/bell.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "bell",
+  "status": "missing",
+  "uses": 53
+ },
+ "img/bells.jpg": {
+  "svg": "art/music/bells.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "bells",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/between.jpg": {
+  "svg": "art/scenes/between.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "between",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/bicycle.jpg": {
+  "svg": "art/vehicles/bicycle.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "bicycle",
+  "status": "missing",
+  "uses": 78
+ },
+ "img/bicycle_bell.jpg": {
+  "svg": "art/music/bicycle_bell.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "bicycle bell",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/big.jpg": {
+  "svg": "art/scenes/big.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "Big",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/big_ball.jpg": {
+  "svg": "art/home/big_ball.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "big ball",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/big_bear.jpg": {
+  "svg": "art/animals/big_bear.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "big bear",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/big_dog.jpg": {
+  "svg": "art/animals/big_dog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "big dog",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/big_red_car.jpg": {
+  "svg": "art/vehicles/big_red_car.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "big red car",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/bird.jpg": {
+  "svg": "art/animals/bird.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "bird",
+  "status": "missing",
+  "uses": 27
+ },
+ "img/bird_and_nest.jpg": {
+  "svg": "art/nature/bird_and_nest.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "bird and nest",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/birds.jpg": {
+  "svg": "art/animals/birds.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "birds",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/birthday_cake.jpg": {
+  "svg": "art/food/birthday_cake.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "birthday cake",
+  "status": "missing",
+  "uses": 33
+ },
+ "img/birthdays.jpg": {
+  "svg": "art/scenes/birthdays.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "birthdays",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/blending_3_sounds_by_ear_a_stretch.jpg": {
+  "svg": "art/letters/blending_3_sounds_by_ear_a_stretch.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Blending 3 sounds by ear (a stretch)",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/block.jpg": {
+  "svg": "art/home/block.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "block",
+  "status": "missing",
+  "uses": 36
+ },
+ "img/blocks.jpg": {
+  "svg": "art/home/blocks.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "blocks",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/blue_car.jpg": {
+  "svg": "art/vehicles/blue_car.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "blue car",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/blue_shirt.jpg": {
+  "svg": "art/home/blue_shirt.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "blue shirt",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/blue_sky.jpg": {
+  "svg": "art/nature/blue_sky.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "blue sky",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/blueberries.jpg": {
+  "svg": "art/food/blueberries.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "blueberries",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/boat.jpg": {
+  "svg": "art/vehicles/boat.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "boat",
+  "status": "missing",
+  "uses": 165
+ },
+ "img/boats.jpg": {
+  "svg": "art/vehicles/boats.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "boats",
+  "status": "missing",
+  "uses": 36
+ },
+ "img/bonjour.jpg": {
+  "svg": "art/scenes/bonjour.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "bonjour",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/book.jpg": {
+  "svg": "art/home/book.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "book",
+  "status": "missing",
+  "uses": 142
+ },
+ "img/books.jpg": {
+  "svg": "art/home/books.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "books",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/boots.jpg": {
+  "svg": "art/home/boots.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "boots",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/both_sides_the_same_symmetry.jpg": {
+  "svg": "art/shapes/both_sides_the_same_symmetry.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Both sides the same (symmetry)",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/box.jpg": {
+  "svg": "art/home/box.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "box",
+  "status": "missing",
+  "uses": 44
+ },
+ "img/boxes.jpg": {
+  "svg": "art/home/boxes.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "boxes",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/bread.jpg": {
+  "svg": "art/food/bread.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "bread",
+  "status": "missing",
+  "uses": 78
+ },
+ "img/bread_from_wheat.jpg": {
+  "svg": "art/food/bread_from_wheat.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "bread from wheat",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/breakfast.jpg": {
+  "svg": "art/food/breakfast.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "breakfast",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/bright.jpg": {
+  "svg": "art/scenes/bright.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "bright",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/brother.jpg": {
+  "svg": "art/people/brother.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "brother",
+  "status": "missing",
+  "uses": 33
+ },
+ "img/brush.jpg": {
+  "svg": "art/home/brush.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "brush",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/bumpy.jpg": {
+  "svg": "art/scenes/bumpy.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "bumpy",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/burrow.jpg": {
+  "svg": "art/home/burrow.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "burrow",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/bus.jpg": {
+  "svg": "art/vehicles/bus.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "bus",
+  "status": "missing",
+  "uses": 91
+ },
+ "img/buses.jpg": {
+  "svg": "art/vehicles/buses.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "buses",
+  "status": "missing",
+  "uses": 22
+ },
+ "img/buttons.jpg": {
+  "svg": "art/home/buttons.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "buttons",
+  "status": "drawn",
+  "uses": 41
+ },
+ "img/bye_car.jpg": {
+  "svg": "art/vehicles/bye_car.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "bye car",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/c_a_t.jpg": {
+  "svg": "art/letters/c_a_t.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "c-a-t",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/c_c_cow.jpg": {
+  "svg": "art/animals/c_c_cow.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "c-c-cow",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/c_for_cat.jpg": {
+  "svg": "art/letters/c_for_cat.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "C for cat",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/ca_t.jpg": {
+  "svg": "art/letters/ca_t.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "ca-t",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/cake.jpg": {
+  "svg": "art/food/cake.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "cake",
+  "status": "missing",
+  "uses": 49
+ },
+ "img/camel.jpg": {
+  "svg": "art/animals/camel.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "camel",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/candles.jpg": {
+  "svg": "art/home/candles.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "candles",
+  "status": "missing",
+  "uses": 49
+ },
+ "img/capital_letter_hunt.jpg": {
+  "svg": "art/letters/capital_letter_hunt.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Capital letter hunt",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/car.jpg": {
+  "svg": "art/vehicles/car.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "car",
+  "status": "missing",
+  "uses": 130
+ },
+ "img/car_horn.jpg": {
+  "svg": "art/vehicles/car_horn.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "car horn",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/carrot.jpg": {
+  "svg": "art/food/carrot.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "carrot",
+  "status": "missing",
+  "uses": 62
+ },
+ "img/carrots.jpg": {
+  "svg": "art/food/carrots.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "carrots",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/cars.jpg": {
+  "svg": "art/vehicles/cars.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "cars",
+  "status": "missing",
+  "uses": 36
+ },
+ "img/cat.jpg": {
+  "svg": "art/animals/cat.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "cat",
+  "status": "missing",
+  "uses": 27
+ },
+ "img/cat_and_kitten.jpg": {
+  "svg": "art/animals/cat_and_kitten.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "cat and kitten",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/cat_hat.jpg": {
+  "svg": "art/home/cat_hat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "cat - hat",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/chair.jpg": {
+  "svg": "art/home/chair.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "chair",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/chairs.jpg": {
+  "svg": "art/home/chairs.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "chairs",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/chocolate.jpg": {
+  "svg": "art/food/chocolate.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "chocolate",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/circle.jpg": {
+  "svg": "art/shapes/circle.svg",
+  "category": "shapes",
+  "kind": "illustration",
+  "label": "Circle",
+  "status": "drawn",
+  "uses": 12
+ },
+ "img/clap.jpg": {
+  "svg": "art/scenes/clap.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "clap",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/clap_clap.jpg": {
+  "svg": "art/scenes/clap_clap.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "clap-clap",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/clap_with_me.jpg": {
+  "svg": "art/people/clap_with_me.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "clap with me",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/claps.jpg": {
+  "svg": "art/scenes/claps.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "claps",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/clock.jpg": {
+  "svg": "art/home/clock.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "clock",
+  "status": "drawn",
+  "uses": 21
+ },
+ "img/cloud.jpg": {
+  "svg": "art/nature/cloud.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "cloud",
+  "status": "missing",
+  "uses": 80
+ },
+ "img/clouds.jpg": {
+  "svg": "art/nature/clouds.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "clouds",
+  "status": "missing",
+  "uses": 35
+ },
+ "img/cloudy.jpg": {
+  "svg": "art/nature/cloudy.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "cloudy",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/coat.jpg": {
+  "svg": "art/home/coat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "coat",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/colour_i_spy.jpg": {
+  "svg": "art/scenes/colour_i_spy.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Colour I spy",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/colour_review_which_one_is_red.jpg": {
+  "svg": "art/numbers/colour_review_which_one_is_red.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Colour review: 'Which one is red?'",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/colours_of_food.jpg": {
+  "svg": "art/scenes/colours_of_food.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Colours of food",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/colours_outside.jpg": {
+  "svg": "art/scenes/colours_outside.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Colours outside",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/cone_and_cylinder_meet_them.jpg": {
+  "svg": "art/numbers/cone_and_cylinder_meet_them.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Cone and cylinder (meet them)",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/corn.jpg": {
+  "svg": "art/food/corn.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "corn",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/corn_cobs.jpg": {
+  "svg": "art/food/corn_cobs.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "corn cobs",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/counting_actions.jpg": {
+  "svg": "art/numbers/counting_actions.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting actions",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/counting_down_from_5_rocket_blast_off.jpg": {
+  "svg": "art/numbers/counting_down_from_5_rocket_blast_off.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting down from 5 (rocket blast-off)",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/counting_review_to_10.jpg": {
+  "svg": "art/numbers/counting_review_to_10.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting review to 10",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/counting_song_to_10.jpg": {
+  "svg": "art/numbers/counting_song_to_10.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting song to 10",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/counting_songs_to_3.jpg": {
+  "svg": "art/numbers/counting_songs_to_3.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting songs to 3",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/counting_things_to_10.jpg": {
+  "svg": "art/numbers/counting_things_to_10.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting things to 10",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/counting_things_to_3.jpg": {
+  "svg": "art/numbers/counting_things_to_3.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting things to 3",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/counting_things_to_5.jpg": {
+  "svg": "art/numbers/counting_things_to_5.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting things to 5",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/counting_to_3.jpg": {
+  "svg": "art/numbers/counting_to_3.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 3",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/counting_to_3_by_touching.jpg": {
+  "svg": "art/numbers/counting_to_3_by_touching.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 3 by touching",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/counting_to_4.jpg": {
+  "svg": "art/numbers/counting_to_4.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 4",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/counting_to_5_by_touching.jpg": {
+  "svg": "art/numbers/counting_to_5_by_touching.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 5 by touching",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/counting_to_5_by_touching_with_help.jpg": {
+  "svg": "art/numbers/counting_to_5_by_touching_with_help.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 5 by touching (with help)",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/counting_to_5_review.jpg": {
+  "svg": "art/numbers/counting_to_5_review.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 5 review",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/counting_to_7.jpg": {
+  "svg": "art/numbers/counting_to_7.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Counting to 7",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/cousin.jpg": {
+  "svg": "art/people/cousin.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "cousin",
+  "status": "missing",
+  "uses": 26
+ },
+ "img/cow.jpg": {
+  "svg": "art/animals/cow.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "cow",
+  "status": "missing",
+  "uses": 119
+ },
+ "img/cow_and_calf.jpg": {
+  "svg": "art/animals/cow_and_calf.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "cow and calf",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/cow_cows.jpg": {
+  "svg": "art/animals/cow_cows.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "cow/cows",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/cows.jpg": {
+  "svg": "art/animals/cows.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "cows",
+  "status": "missing",
+  "uses": 34
+ },
+ "img/crab.jpg": {
+  "svg": "art/animals/crab.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "crab",
+  "status": "missing",
+  "uses": 47
+ },
+ "img/crayon.jpg": {
+  "svg": "art/home/crayon.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "crayon",
+  "status": "missing",
+  "uses": 35
+ },
+ "img/crayons.jpg": {
+  "svg": "art/home/crayons.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "crayons",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/cricket.jpg": {
+  "svg": "art/scenes/cricket.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "cricket",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/cup.jpg": {
+  "svg": "art/home/cup.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "cup",
+  "status": "missing",
+  "uses": 46
+ },
+ "img/cup_and_spoon.jpg": {
+  "svg": "art/home/cup_and_spoon.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "cup and spoon",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/cup_for_drinking.jpg": {
+  "svg": "art/home/cup_for_drinking.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "cup for drinking",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/cup_hat.jpg": {
+  "svg": "art/home/cup_hat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "cup/hat",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/cups.jpg": {
+  "svg": "art/home/cups.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "cups",
+  "status": "missing",
+  "uses": 29
+ },
+ "img/d_d_dog.jpg": {
+  "svg": "art/animals/d_d_dog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "d-d-dog",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/d_for_dog.jpg": {
+  "svg": "art/letters/d_for_dog.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "D for dog",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/d_o_g.jpg": {
+  "svg": "art/letters/d_o_g.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "d-o-g",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/daddy.jpg": {
+  "svg": "art/people/daddy.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "daddy",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/dancing.jpg": {
+  "svg": "art/scenes/dancing.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "dancing",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/den.jpg": {
+  "svg": "art/home/den.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "den",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/diamond.jpg": {
+  "svg": "art/shapes/diamond.svg",
+  "category": "shapes",
+  "kind": "illustration",
+  "label": "Diamond",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/do_g.jpg": {
+  "svg": "art/letters/do_g.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "do-g",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/doctor.jpg": {
+  "svg": "art/people/doctor.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "doctor",
+  "status": "missing",
+  "uses": 55
+ },
+ "img/doctor_helps.jpg": {
+  "svg": "art/people/doctor_helps.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "doctor helps",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/doctors_bags.jpg": {
+  "svg": "art/home/doctors_bags.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "doctors' bags",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/dog.jpg": {
+  "svg": "art/animals/dog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "dog",
+  "status": "missing",
+  "uses": 36
+ },
+ "img/dog_and_kennel.jpg": {
+  "svg": "art/home/dog_and_kennel.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "dog and kennel",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/dog_and_puppy.jpg": {
+  "svg": "art/animals/dog_and_puppy.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "dog and puppy",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/dog_frog.jpg": {
+  "svg": "art/animals/dog_frog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "dog - frog",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/dog_is_running.jpg": {
+  "svg": "art/animals/dog_is_running.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "dog is running",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/dog_log.jpg": {
+  "svg": "art/nature/dog_log.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "dog/log",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/doll.jpg": {
+  "svg": "art/home/doll.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "doll",
+  "status": "missing",
+  "uses": 52
+ },
+ "img/door.jpg": {
+  "svg": "art/home/door.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "door",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/doorbell.jpg": {
+  "svg": "art/home/doorbell.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "doorbell",
+  "status": "drawn",
+  "uses": 7
+ },
+ "img/drum.jpg": {
+  "svg": "art/music/drum.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "drum",
+  "status": "missing",
+  "uses": 109
+ },
+ "img/drums.jpg": {
+  "svg": "art/music/drums.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "drums",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/duck.jpg": {
+  "svg": "art/animals/duck.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "duck",
+  "status": "missing",
+  "uses": 69
+ },
+ "img/duckling.jpg": {
+  "svg": "art/animals/duckling.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "duckling",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/ducks.jpg": {
+  "svg": "art/animals/ducks.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "ducks",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/e_for_egg.jpg": {
+  "svg": "art/letters/e_for_egg.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "E for egg",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/ears.jpg": {
+  "svg": "art/body/ears.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "ears",
+  "status": "drawn",
+  "uses": 71
+ },
+ "img/ears_hear.jpg": {
+  "svg": "art/body/ears_hear.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "ears hear",
+  "status": "drawn",
+  "uses": 16
+ },
+ "img/eat.jpg": {
+  "svg": "art/scenes/eat.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "eat",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/egg.jpg": {
+  "svg": "art/food/egg.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "egg",
+  "status": "missing",
+  "uses": 63
+ },
+ "img/egg_eggs.jpg": {
+  "svg": "art/food/egg_eggs.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "egg/eggs",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/eggs.jpg": {
+  "svg": "art/food/eggs.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "eggs",
+  "status": "missing",
+  "uses": 41
+ },
+ "img/eggs_from_hens.jpg": {
+  "svg": "art/animals/eggs_from_hens.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "eggs from hens",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/elbow.jpg": {
+  "svg": "art/body/elbow.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "elbow",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/elephant.jpg": {
+  "svg": "art/animals/elephant.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "elephant",
+  "status": "missing",
+  "uses": 32
+ },
+ "img/exercise.jpg": {
+  "svg": "art/scenes/exercise.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "exercise",
+  "status": "missing",
+  "uses": 27
+ },
+ "img/exit.jpg": {
+  "svg": "art/scenes/exit.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "EXIT",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/eyes.jpg": {
+  "svg": "art/body/eyes.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "eyes",
+  "status": "drawn",
+  "uses": 72
+ },
+ "img/eyes_see.jpg": {
+  "svg": "art/body/eyes_see.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "eyes see",
+  "status": "drawn",
+  "uses": 17
+ },
+ "img/f.jpg": {
+  "svg": "art/letters/f.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "/f/",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/f_for_fish.jpg": {
+  "svg": "art/letters/f_for_fish.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "F for fish",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/family_members.jpg": {
+  "svg": "art/people/family_members.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "family members",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/family_photo.jpg": {
+  "svg": "art/home/family_photo.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "family photo",
+  "status": "missing",
+  "uses": 42
+ },
+ "img/farmer.jpg": {
+  "svg": "art/people/farmer.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "farmer",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/fast.jpg": {
+  "svg": "art/scenes/fast.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "fast",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/father.jpg": {
+  "svg": "art/people/father.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "father",
+  "status": "missing",
+  "uses": 43
+ },
+ "img/feet.jpg": {
+  "svg": "art/body/feet.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "feet",
+  "status": "drawn",
+  "uses": 12
+ },
+ "img/feet_walk.jpg": {
+  "svg": "art/body/feet_walk.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "feet walk",
+  "status": "drawn",
+  "uses": 9
+ },
+ "img/festivals_of_light.jpg": {
+  "svg": "art/scenes/festivals_of_light.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "festivals of light",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/finding_round_things.jpg": {
+  "svg": "art/shapes/finding_round_things.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Finding round things",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/finger_numbers_1_to_3.jpg": {
+  "svg": "art/numbers/finger_numbers_1_to_3.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Finger numbers 1 to 3",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/finger_numbers_to_5.jpg": {
+  "svg": "art/numbers/finger_numbers_to_5.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Finger numbers to 5",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/fingers.jpg": {
+  "svg": "art/body/fingers.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "fingers",
+  "status": "drawn",
+  "uses": 45
+ },
+ "img/finish_the_rhyme.jpg": {
+  "svg": "art/letters/finish_the_rhyme.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Finish the rhyme",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/fire_engine.jpg": {
+  "svg": "art/vehicles/fire_engine.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "fire engine",
+  "status": "drawn",
+  "uses": 56
+ },
+ "img/fire_engines.jpg": {
+  "svg": "art/vehicles/fire_engines.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "fire engines",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/firefighter.jpg": {
+  "svg": "art/people/firefighter.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "firefighter",
+  "status": "missing",
+  "uses": 55
+ },
+ "img/firefighter_sprays.jpg": {
+  "svg": "art/people/firefighter_sprays.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "firefighter sprays",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/first.jpg": {
+  "svg": "art/numbers/first.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "First",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/first_and_last.jpg": {
+  "svg": "art/numbers/first_and_last.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "First and last",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/first_sounds_a.jpg": {
+  "svg": "art/letters/first_sounds_a.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "First sounds: /a/",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/first_sounds_h_and_b.jpg": {
+  "svg": "art/letters/first_sounds_h_and_b.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "First sounds: /h/ and /b/",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/first_sounds_i_and_n.jpg": {
+  "svg": "art/letters/first_sounds_i_and_n.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "First sounds: /i/ and /n/",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/first_sounds_k_and_d.jpg": {
+  "svg": "art/letters/first_sounds_k_and_d.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "First sounds: /k/ and /d/",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/first_sounds_r.jpg": {
+  "svg": "art/letters/first_sounds_r.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "First sounds: /r/",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/fish.jpg": {
+  "svg": "art/animals/fish.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "fish",
+  "status": "missing",
+  "uses": 249
+ },
+ "img/fish_and_pond.jpg": {
+  "svg": "art/animals/fish_and_pond.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "fish and pond",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/flower.jpg": {
+  "svg": "art/nature/flower.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "flower",
+  "status": "missing",
+  "uses": 185
+ },
+ "img/flowers.jpg": {
+  "svg": "art/nature/flowers.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "flowers",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/football.jpg": {
+  "svg": "art/scenes/football.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "football",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/friend.jpg": {
+  "svg": "art/people/friend.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "friend",
+  "status": "missing",
+  "uses": 48
+ },
+ "img/friends.jpg": {
+  "svg": "art/people/friends.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "friends",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/frog.jpg": {
+  "svg": "art/animals/frog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "frog",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/frog_and_tadpole.jpg": {
+  "svg": "art/animals/frog_and_tadpole.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "frog and tadpole",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/fruit.jpg": {
+  "svg": "art/food/fruit.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "fruit",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/full.jpg": {
+  "svg": "art/scenes/full.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Full",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/full_and_empty.jpg": {
+  "svg": "art/scenes/full_and_empty.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Full and empty",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/g_for_goat.jpg": {
+  "svg": "art/letters/g_for_goat.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "G for goat",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/garden.jpg": {
+  "svg": "art/nature/garden.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "garden",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/gift.jpg": {
+  "svg": "art/home/gift.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "gift",
+  "status": "missing",
+  "uses": 50
+ },
+ "img/gifts.jpg": {
+  "svg": "art/home/gifts.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "gifts",
+  "status": "missing",
+  "uses": 44
+ },
+ "img/giraffe.jpg": {
+  "svg": "art/animals/giraffe.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "giraffe",
+  "status": "missing",
+  "uses": 22
+ },
+ "img/give_me_4_counting_out.jpg": {
+  "svg": "art/numbers/give_me_4_counting_out.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Give me 4: counting out",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/glasses_of_water.jpg": {
+  "svg": "art/home/glasses_of_water.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "glasses of water",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/go.jpg": {
+  "svg": "art/scenes/go.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "go",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/goat.jpg": {
+  "svg": "art/animals/goat.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "goat",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/grandma.jpg": {
+  "svg": "art/people/grandma.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "grandma",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/grandpa.jpg": {
+  "svg": "art/people/grandpa.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "grandpa",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/grandparents.jpg": {
+  "svg": "art/people/grandparents.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "grandparents",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/grapes.jpg": {
+  "svg": "art/food/grapes.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "grapes",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/grass.jpg": {
+  "svg": "art/nature/grass.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "grass",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/green_go.jpg": {
+  "svg": "art/scenes/green_go.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "green = go",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/green_grass.jpg": {
+  "svg": "art/nature/green_grass.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "green grass",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/green_leaf.jpg": {
+  "svg": "art/nature/green_leaf.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "green leaf",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/guitar.jpg": {
+  "svg": "art/music/guitar.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "guitar",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/h_e_n.jpg": {
+  "svg": "art/letters/h_e_n.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "h-e-n",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/h_for_hat.jpg": {
+  "svg": "art/letters/h_for_hat.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "H for hat",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/hair.jpg": {
+  "svg": "art/body/hair.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "hair",
+  "status": "drawn",
+  "uses": 5
+ },
+ "img/half_and_empty.jpg": {
+  "svg": "art/scenes/half_and_empty.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "half and empty",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/hands.jpg": {
+  "svg": "art/body/hands.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "hands",
+  "status": "drawn",
+  "uses": 44
+ },
+ "img/hands_clap.jpg": {
+  "svg": "art/body/hands_clap.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "hands clap",
+  "status": "drawn",
+  "uses": 9
+ },
+ "img/happy.jpg": {
+  "svg": "art/feelings/happy.svg",
+  "category": "feelings",
+  "kind": "illustration",
+  "label": "happy",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/harvest_festivals.jpg": {
+  "svg": "art/scenes/harvest_festivals.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "harvest festivals",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/hat.jpg": {
+  "svg": "art/home/hat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "hat",
+  "status": "drawn",
+  "uses": 91
+ },
+ "img/hats.jpg": {
+  "svg": "art/home/hats.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "hats",
+  "status": "drawn",
+  "uses": 20
+ },
+ "img/heart.jpg": {
+  "svg": "art/body/heart.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "heart",
+  "status": "missing",
+  "uses": 28
+ },
+ "img/heavy_and_light.jpg": {
+  "svg": "art/scenes/heavy_and_light.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Heavy and light",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/hedgehog.jpg": {
+  "svg": "art/animals/hedgehog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "hedgehog",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/helicopter.jpg": {
+  "svg": "art/vehicles/helicopter.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "helicopter",
+  "status": "missing",
+  "uses": 27
+ },
+ "img/hen.jpg": {
+  "svg": "art/animals/hen.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "hen",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/hen_and_chick.jpg": {
+  "svg": "art/animals/hen_and_chick.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "hen and chick",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/hive.jpg": {
+  "svg": "art/home/hive.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "hive",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/hola.jpg": {
+  "svg": "art/scenes/hola.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "hola",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/hop_like_a_bunny.jpg": {
+  "svg": "art/scenes/hop_like_a_bunny.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "hop like a bunny",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/horse.jpg": {
+  "svg": "art/animals/horse.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "horse",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/hose.jpg": {
+  "svg": "art/home/hose.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "hose",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/hospital.jpg": {
+  "svg": "art/scenes/hospital.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "hospital",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/hot_cold.jpg": {
+  "svg": "art/scenes/hot_cold.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "hot/cold",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/house.jpg": {
+  "svg": "art/home/house.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "house",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/house_square_triangle.jpg": {
+  "svg": "art/home/house_square_triangle.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "house = square + triangle",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/how_books_work_front.jpg": {
+  "svg": "art/scenes/how_books_work_front.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "How books work: front",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/hugs.jpg": {
+  "svg": "art/scenes/hugs.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "hugs",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/humpty_dumpty.jpg": {
+  "svg": "art/scenes/humpty_dumpty.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "Humpty Dumpty",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/i_ate.jpg": {
+  "svg": "art/scenes/i_ate.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "I ate",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/i_for_insect.jpg": {
+  "svg": "art/letters/i_for_insect.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "I for insect",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/i_played.jpg": {
+  "svg": "art/scenes/i_played.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "I played",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/i_saw.jpg": {
+  "svg": "art/scenes/i_saw.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "I saw",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/i_want_milk.jpg": {
+  "svg": "art/food/i_want_milk.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "I want milk",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/ice.jpg": {
+  "svg": "art/nature/ice.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "ice",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/ice_cream.jpg": {
+  "svg": "art/food/ice_cream.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "ice cream",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/in.jpg": {
+  "svg": "art/scenes/in.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "In",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/in_front_of.jpg": {
+  "svg": "art/scenes/in_front_of.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "in front of",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/in_the_box.jpg": {
+  "svg": "art/home/in_the_box.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "in the box",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/incy_wincy_spider.jpg": {
+  "svg": "art/scenes/incy_wincy_spider.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "Incy Wincy Spider",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/insect.jpg": {
+  "svg": "art/animals/insect.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "insect",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/inside_and_outside.jpg": {
+  "svg": "art/scenes/inside_and_outside.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Inside and outside",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/j_for_jam.jpg": {
+  "svg": "art/letters/j_for_jam.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "J for jam",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/joining_word_parts.jpg": {
+  "svg": "art/letters/joining_word_parts.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Joining word parts",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/jump.jpg": {
+  "svg": "art/scenes/jump.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "jump",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/jumping_on_a_number_line.jpg": {
+  "svg": "art/numbers/jumping_on_a_number_line.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Jumping on a number line",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/jumps.jpg": {
+  "svg": "art/scenes/jumps.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "jumps",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/k_for_kite.jpg": {
+  "svg": "art/letters/k_for_kite.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "K for kite",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/kennel.jpg": {
+  "svg": "art/home/kennel.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "kennel",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/kitchen.jpg": {
+  "svg": "art/home/kitchen.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "kitchen",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/kite.jpg": {
+  "svg": "art/home/kite.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "kite",
+  "status": "missing",
+  "uses": 51
+ },
+ "img/kitten.jpg": {
+  "svg": "art/animals/kitten.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "kitten",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/knee.jpg": {
+  "svg": "art/body/knee.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "knee",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/l.jpg": {
+  "svg": "art/letters/l.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "/l/",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/l_for_lion.jpg": {
+  "svg": "art/letters/l_for_lion.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "L for lion",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/lantern.jpg": {
+  "svg": "art/home/lantern.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "lantern",
+  "status": "missing",
+  "uses": 51
+ },
+ "img/lanterns.jpg": {
+  "svg": "art/home/lanterns.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "lanterns",
+  "status": "missing",
+  "uses": 47
+ },
+ "img/leaf.jpg": {
+  "svg": "art/nature/leaf.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "leaf",
+  "status": "missing",
+  "uses": 117
+ },
+ "img/leaves.jpg": {
+  "svg": "art/nature/leaves.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "leaves",
+  "status": "missing",
+  "uses": 40
+ },
+ "img/left_and_right_meet_them.jpg": {
+  "svg": "art/scenes/left_and_right_meet_them.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Left and right (meet them)",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/less_and_the_same.jpg": {
+  "svg": "art/numbers/less_and_the_same.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "less and the same",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/letter_bag.jpg": {
+  "svg": "art/home/letter_bag.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "letter bag",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/letters.jpg": {
+  "svg": "art/letters/letters.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "letters",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/letters_a_and_t.jpg": {
+  "svg": "art/letters/letters_a_and_t.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters A and T",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/letters_d_and_k.jpg": {
+  "svg": "art/letters/letters_d_and_k.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters D and K",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/letters_f_and_e.jpg": {
+  "svg": "art/letters/letters_f_and_e.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters F and E",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/letters_h_and_b.jpg": {
+  "svg": "art/letters/letters_h_and_b.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters H and B",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/letters_in_my_name.jpg": {
+  "svg": "art/letters/letters_in_my_name.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters in my name",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/letters_j.jpg": {
+  "svg": "art/letters/letters_j.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters J",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/letters_n_and_c.jpg": {
+  "svg": "art/letters/letters_n_and_c.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters N and C",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/letters_o_and_g.jpg": {
+  "svg": "art/letters/letters_o_and_g.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters O and G",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/letters_p_and_i.jpg": {
+  "svg": "art/letters/letters_p_and_i.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters P and I",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/letters_q.jpg": {
+  "svg": "art/letters/letters_q.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters Q",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/letters_r_and_l.jpg": {
+  "svg": "art/letters/letters_r_and_l.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters R and L",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/letters_s_and_m.jpg": {
+  "svg": "art/letters/letters_s_and_m.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters S and M",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/letters_u_and_w.jpg": {
+  "svg": "art/letters/letters_u_and_w.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Letters U and W",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/library.jpg": {
+  "svg": "art/scenes/library.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "library",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/light_and_dark.jpg": {
+  "svg": "art/scenes/light_and_dark.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Light and dark",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/lion.jpg": {
+  "svg": "art/animals/lion.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "lion",
+  "status": "missing",
+  "uses": 77
+ },
+ "img/lions.jpg": {
+  "svg": "art/animals/lions.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "lions",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/little_bear.jpg": {
+  "svg": "art/animals/little_bear.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "little bear",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/loaves.jpg": {
+  "svg": "art/food/loaves.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "loaves",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/log.jpg": {
+  "svg": "art/nature/log.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "log",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/long_and_short.jpg": {
+  "svg": "art/scenes/long_and_short.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Long and short",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/long_and_short_measuring_with_hands.jpg": {
+  "svg": "art/scenes/long_and_short_measuring_with_hands.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Long and short: measuring with hands",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/looking_at_numbers_1.jpg": {
+  "svg": "art/numbers/looking_at_numbers_1.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Looking at numbers 1",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/lotus.jpg": {
+  "svg": "art/nature/lotus.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "lotus",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/loud.jpg": {
+  "svg": "art/scenes/loud.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "loud",
+  "status": "missing",
+  "uses": 28
+ },
+ "img/lungs.jpg": {
+  "svg": "art/body/lungs.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "lungs",
+  "status": "missing",
+  "uses": 29
+ },
+ "img/m.jpg": {
+  "svg": "art/letters/m.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "m",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/m_a_p.jpg": {
+  "svg": "art/letters/m_a_p.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "m-a-p",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/m_for_moon.jpg": {
+  "svg": "art/letters/m_for_moon.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "M for moon",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/m_m_monkey.jpg": {
+  "svg": "art/animals/m_m_monkey.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "m-m-monkey",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/making_pictures_from_shapes.jpg": {
+  "svg": "art/shapes/making_pictures_from_shapes.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Making pictures from shapes",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/mango.jpg": {
+  "svg": "art/food/mango.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "mango",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/map_moon.jpg": {
+  "svg": "art/nature/map_moon.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "map/moon",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/mat.jpg": {
+  "svg": "art/home/mat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "mat",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/matching_1_to_3_dots_to_numbers.jpg": {
+  "svg": "art/numbers/matching_1_to_3_dots_to_numbers.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Matching 1 to 3 dots to numbers",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/matching_capital_letters_a_to_z.jpg": {
+  "svg": "art/letters/matching_capital_letters_a_to_z.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Matching capital letters A to Z",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/matching_circles.jpg": {
+  "svg": "art/shapes/matching_circles.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Matching circles",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/matching_numbers_to_amounts_1_to_3.jpg": {
+  "svg": "art/numbers/matching_numbers_to_amounts_1_to_3.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Matching numbers to amounts 1 to 3",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/matching_the_same_letters.jpg": {
+  "svg": "art/letters/matching_the_same_letters.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Matching the same letters",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/me.jpg": {
+  "svg": "art/people/me.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "me",
+  "status": "drawn",
+  "uses": 19
+ },
+ "img/medium_and_small.jpg": {
+  "svg": "art/scenes/medium_and_small.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "medium and small",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/meet_blue.jpg": {
+  "svg": "art/scenes/meet_blue.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Meet blue",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/meet_purple.jpg": {
+  "svg": "art/scenes/meet_purple.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Meet purple",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/meet_red.jpg": {
+  "svg": "art/scenes/meet_red.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Meet red",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/meeting_small_letters_a.jpg": {
+  "svg": "art/letters/meeting_small_letters_a.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Meeting small letters a",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/meow.jpg": {
+  "svg": "art/scenes/meow.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "meow",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/milk.jpg": {
+  "svg": "art/food/milk.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "milk",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/milk_from_cows.jpg": {
+  "svg": "art/animals/milk_from_cows.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "milk from cows",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/milk_please.jpg": {
+  "svg": "art/food/milk_please.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "milk please",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/mine.jpg": {
+  "svg": "art/scenes/mine.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "mine",
+  "status": "drawn",
+  "uses": 15
+ },
+ "img/mirror.jpg": {
+  "svg": "art/home/mirror.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "mirror",
+  "status": "missing",
+  "uses": 56
+ },
+ "img/monkey.jpg": {
+  "svg": "art/animals/monkey.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "monkey",
+  "status": "missing",
+  "uses": 74
+ },
+ "img/monkeys.jpg": {
+  "svg": "art/animals/monkeys.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "monkeys",
+  "status": "missing",
+  "uses": 22
+ },
+ "img/moo.jpg": {
+  "svg": "art/scenes/moo.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "moo",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/moon.jpg": {
+  "svg": "art/nature/moon.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "moon",
+  "status": "missing",
+  "uses": 86
+ },
+ "img/more.jpg": {
+  "svg": "art/numbers/more.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "More",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/more_and_fewer.jpg": {
+  "svg": "art/numbers/more_and_fewer.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "More and fewer",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/more_and_less.jpg": {
+  "svg": "art/numbers/more_and_less.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "More and less",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/more_milk.jpg": {
+  "svg": "art/food/more_milk.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "more milk",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/more_please.jpg": {
+  "svg": "art/scenes/more_please.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "more please",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/morning.jpg": {
+  "svg": "art/scenes/morning.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "morning",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/mother.jpg": {
+  "svg": "art/people/mother.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "mother",
+  "status": "missing",
+  "uses": 44
+ },
+ "img/mouse.jpg": {
+  "svg": "art/animals/mouse.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "mouse",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/mouth.jpg": {
+  "svg": "art/body/mouth.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "mouth",
+  "status": "drawn",
+  "uses": 18
+ },
+ "img/mummy.jpg": {
+  "svg": "art/people/mummy.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "mummy",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/music.jpg": {
+  "svg": "art/music/music.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "music",
+  "status": "missing",
+  "uses": 25
+ },
+ "img/my_name.jpg": {
+  "svg": "art/scenes/my_name.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "my name",
+  "status": "drawn",
+  "uses": 15
+ },
+ "img/my_shoe.jpg": {
+  "svg": "art/home/my_shoe.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "my shoe",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/n_for_nest.jpg": {
+  "svg": "art/letters/n_for_nest.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "N for nest",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/namaste.jpg": {
+  "svg": "art/scenes/namaste.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "namaste",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/nest.jpg": {
+  "svg": "art/nature/nest.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "nest",
+  "status": "missing",
+  "uses": 71
+ },
+ "img/new_year.jpg": {
+  "svg": "art/scenes/new_year.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "new year",
+  "status": "missing",
+  "uses": 32
+ },
+ "img/next_to.jpg": {
+  "svg": "art/scenes/next_to.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "next to",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/ni_hao.jpg": {
+  "svg": "art/scenes/ni_hao.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "ni hao",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/night.jpg": {
+  "svg": "art/scenes/night.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "night",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/noodles.jpg": {
+  "svg": "art/food/noodles.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "noodles",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/nose.jpg": {
+  "svg": "art/body/nose.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "nose",
+  "status": "drawn",
+  "uses": 72
+ },
+ "img/noses.jpg": {
+  "svg": "art/body/noses.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "noses",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/number_hunt_1_to_10_at_home.jpg": {
+  "svg": "art/numbers/number_hunt_1_to_10_at_home.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Number hunt 1 to 10 at home",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/numbers_1.jpg": {
+  "svg": "art/numbers/numbers_1.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Numbers 1",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/numbers_4_and_5.jpg": {
+  "svg": "art/numbers/numbers_4_and_5.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Numbers 4 and 5",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/numbers_6_and_7.jpg": {
+  "svg": "art/numbers/numbers_6_and_7.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Numbers 6 and 7",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/numbers_8.jpg": {
+  "svg": "art/numbers/numbers_8.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Numbers 8",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/nurse.jpg": {
+  "svg": "art/people/nurse.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "nurse",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/o_for_octopus.jpg": {
+  "svg": "art/letters/o_for_octopus.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "O for octopus",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/octopus.jpg": {
+  "svg": "art/animals/octopus.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "octopus",
+  "status": "missing",
+  "uses": 43
+ },
+ "img/og_dog.jpg": {
+  "svg": "art/animals/og_dog.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "-og: dog",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/old_macdonald.jpg": {
+  "svg": "art/scenes/old_macdonald.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "Old MacDonald",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/on_and_under.jpg": {
+  "svg": "art/scenes/on_and_under.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "on and under",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/on_the_bed.jpg": {
+  "svg": "art/home/on_the_bed.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "on the bed",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/one.jpg": {
+  "svg": "art/numbers/one.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "One",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/one_and_many.jpg": {
+  "svg": "art/numbers/one_and_many.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "One and many",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/one_and_two.jpg": {
+  "svg": "art/numbers/one_and_two.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "One and two",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/one_for_me.jpg": {
+  "svg": "art/numbers/one_for_me.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "one for me",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/one_for_you.jpg": {
+  "svg": "art/numbers/one_for_you.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "One for you",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/one_less.jpg": {
+  "svg": "art/numbers/one_less.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "One less",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/one_more.jpg": {
+  "svg": "art/numbers/one_more.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "One more",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/open.jpg": {
+  "svg": "art/scenes/open.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "open",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/open_closed.jpg": {
+  "svg": "art/scenes/open_closed.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "open/closed",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/orange.jpg": {
+  "svg": "art/food/orange.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "orange",
+  "status": "missing",
+  "uses": 58
+ },
+ "img/oval.jpg": {
+  "svg": "art/shapes/oval.svg",
+  "category": "shapes",
+  "kind": "illustration",
+  "label": "Oval",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/owl.jpg": {
+  "svg": "art/animals/owl.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "owl",
+  "status": "missing",
+  "uses": 76
+ },
+ "img/owls.jpg": {
+  "svg": "art/animals/owls.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "owls",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/p.jpg": {
+  "svg": "art/letters/p.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "/p/",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/p_for_pig.jpg": {
+  "svg": "art/letters/p_for_pig.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "P for pig",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/p_i_g.jpg": {
+  "svg": "art/letters/p_i_g.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "p-i-g",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/pages.jpg": {
+  "svg": "art/letters/pages.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "pages",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/park.jpg": {
+  "svg": "art/scenes/park.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "park",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/pasta.jpg": {
+  "svg": "art/food/pasta.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "pasta",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/patterns_with_sounds_and_moves.jpg": {
+  "svg": "art/letters/patterns_with_sounds_and_moves.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Patterns with sounds and moves",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/peas.jpg": {
+  "svg": "art/food/peas.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "peas",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/pen_hen.jpg": {
+  "svg": "art/animals/pen_hen.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "pen/hen",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/penguin.jpg": {
+  "svg": "art/animals/penguin.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "penguin",
+  "status": "missing",
+  "uses": 54
+ },
+ "img/penguins.jpg": {
+  "svg": "art/animals/penguins.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "penguins",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/petals.jpg": {
+  "svg": "art/nature/petals.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "petals",
+  "status": "missing",
+  "uses": 21
+ },
+ "img/phone.jpg": {
+  "svg": "art/home/phone.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "phone",
+  "status": "drawn",
+  "uses": 7
+ },
+ "img/piano.jpg": {
+  "svg": "art/music/piano.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "piano",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/pick_up_the_ball.jpg": {
+  "svg": "art/home/pick_up_the_ball.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "pick up the ball",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/pictures_made_of_shapes.jpg": {
+  "svg": "art/shapes/pictures_made_of_shapes.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Pictures made of shapes",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/pig.jpg": {
+  "svg": "art/animals/pig.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "pig",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/pig_pen.jpg": {
+  "svg": "art/animals/pig_pen.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "pig/pen",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/plane.jpg": {
+  "svg": "art/vehicles/plane.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "plane",
+  "status": "missing",
+  "uses": 107
+ },
+ "img/planes.jpg": {
+  "svg": "art/vehicles/planes.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "planes",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/planet_earth.jpg": {
+  "svg": "art/nature/planet_earth.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "planet Earth",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/planets.jpg": {
+  "svg": "art/nature/planets.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "planets",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/plate.jpg": {
+  "svg": "art/home/plate.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "plate",
+  "status": "missing",
+  "uses": 53
+ },
+ "img/plates.jpg": {
+  "svg": "art/home/plates.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "plates",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/plum.jpg": {
+  "svg": "art/food/plum.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "plum",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/polar_bear.jpg": {
+  "svg": "art/animals/polar_bear.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "polar bear",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/police_car.jpg": {
+  "svg": "art/vehicles/police_car.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "police car",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/police_officer.jpg": {
+  "svg": "art/people/police_officer.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "police officer",
+  "status": "missing",
+  "uses": 57
+ },
+ "img/postal_worker.jpg": {
+  "svg": "art/people/postal_worker.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "postal worker",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/potato.jpg": {
+  "svg": "art/food/potato.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "potato",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/puddle.jpg": {
+  "svg": "art/nature/puddle.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "puddle",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/pull.jpg": {
+  "svg": "art/scenes/pull.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "pull",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/pumpkin.jpg": {
+  "svg": "art/food/pumpkin.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "pumpkin",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/puppies.jpg": {
+  "svg": "art/animals/puppies.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "puppies",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/puppy.jpg": {
+  "svg": "art/animals/puppy.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "puppy",
+  "status": "missing",
+  "uses": 41
+ },
+ "img/push.jpg": {
+  "svg": "art/scenes/push.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "push",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/putting_1_to_10_in_order.jpg": {
+  "svg": "art/scenes/putting_1_to_10_in_order.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Putting 1 to 10 in order",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/putting_2_groups_together_to_5.jpg": {
+  "svg": "art/numbers/putting_2_groups_together_to_5.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Putting 2 groups together (to 5)",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/pyjamas.jpg": {
+  "svg": "art/home/pyjamas.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "pyjamas",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/q_for_queen.jpg": {
+  "svg": "art/letters/q_for_queen.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "Q for queen",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/quack.jpg": {
+  "svg": "art/scenes/quack.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "quack",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/quiet.jpg": {
+  "svg": "art/scenes/quiet.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "quiet",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/r_for_rocket.jpg": {
+  "svg": "art/letters/r_for_rocket.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "R for rocket",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/rabbit.jpg": {
+  "svg": "art/animals/rabbit.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "rabbit",
+  "status": "missing",
+  "uses": 46
+ },
+ "img/rabbit_and_burrow.jpg": {
+  "svg": "art/home/rabbit_and_burrow.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "rabbit and burrow",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/rabbits.jpg": {
+  "svg": "art/animals/rabbits.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "rabbits",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/rain.jpg": {
+  "svg": "art/nature/rain.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "rain",
+  "status": "missing",
+  "uses": 56
+ },
+ "img/rain_bow.jpg": {
+  "svg": "art/nature/rain_bow.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "rain + bow",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/rain_rain_go_away.jpg": {
+  "svg": "art/nature/rain_rain_go_away.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "Rain Rain Go Away",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/rainbow.jpg": {
+  "svg": "art/nature/rainbow.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "rainbow",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/rainbow_colours.jpg": {
+  "svg": "art/scenes/rainbow_colours.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Rainbow colours",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/raincoat.jpg": {
+  "svg": "art/home/raincoat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "raincoat",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/raindrops.jpg": {
+  "svg": "art/nature/raindrops.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "raindrops",
+  "status": "missing",
+  "uses": 38
+ },
+ "img/rainy.jpg": {
+  "svg": "art/nature/rainy.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "rainy",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/rainy_season.jpg": {
+  "svg": "art/nature/rainy_season.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "rainy season",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/rectangle.jpg": {
+  "svg": "art/shapes/rectangle.svg",
+  "category": "shapes",
+  "kind": "illustration",
+  "label": "Rectangle",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/red_apple.jpg": {
+  "svg": "art/food/red_apple.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "red apple",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/red_ball.jpg": {
+  "svg": "art/home/red_ball.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "red ball",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/red_or_yellow.jpg": {
+  "svg": "art/scenes/red_or_yellow.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Red or yellow?",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/red_socks.jpg": {
+  "svg": "art/home/red_socks.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "red socks",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/red_stop.jpg": {
+  "svg": "art/scenes/red_stop.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "red = stop",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/rhyming_words.jpg": {
+  "svg": "art/letters/rhyming_words.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Rhyming words",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/rice.jpg": {
+  "svg": "art/food/rice.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "rice",
+  "status": "missing",
+  "uses": 27
+ },
+ "img/rocket.jpg": {
+  "svg": "art/vehicles/rocket.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "rocket",
+  "status": "missing",
+  "uses": 78
+ },
+ "img/rockets.jpg": {
+  "svg": "art/vehicles/rockets.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "rockets",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/rolling_pin.jpg": {
+  "svg": "art/home/rolling_pin.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "rolling pin",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/root.jpg": {
+  "svg": "art/nature/root.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "root",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/rose.jpg": {
+  "svg": "art/nature/rose.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "rose",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/rough.jpg": {
+  "svg": "art/scenes/rough.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "rough",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/row_row_row_your_boat.jpg": {
+  "svg": "art/vehicles/row_row_row_your_boat.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "Row Row Row Your Boat",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/run.jpg": {
+  "svg": "art/scenes/run.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "run",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/running.jpg": {
+  "svg": "art/scenes/running.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "running",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/s.jpg": {
+  "svg": "art/letters/s.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "s",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/s_for_sun.jpg": {
+  "svg": "art/letters/s_for_sun.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "S for sun",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/s_u_n.jpg": {
+  "svg": "art/letters/s_u_n.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "s-u-n",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/sad.jpg": {
+  "svg": "art/feelings/sad.svg",
+  "category": "feelings",
+  "kind": "illustration",
+  "label": "sad",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/saying_1.jpg": {
+  "svg": "art/numbers/saying_1.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Saying 1",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/saying_numbers_to_10.jpg": {
+  "svg": "art/numbers/saying_numbers_to_10.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Saying numbers to 10",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/saying_numbers_to_5.jpg": {
+  "svg": "art/numbers/saying_numbers_to_5.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Saying numbers to 5",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/scared.jpg": {
+  "svg": "art/feelings/scared.svg",
+  "category": "feelings",
+  "kind": "illustration",
+  "label": "scared",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/scarf.jpg": {
+  "svg": "art/home/scarf.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "scarf",
+  "status": "missing",
+  "uses": 23
+ },
+ "img/school_bag.jpg": {
+  "svg": "art/home/school_bag.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "school bag",
+  "status": "missing",
+  "uses": 37
+ },
+ "img/scooter.jpg": {
+  "svg": "art/vehicles/scooter.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "scooter",
+  "status": "missing",
+  "uses": 26
+ },
+ "img/seal.jpg": {
+  "svg": "art/animals/seal.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "seal",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/second.jpg": {
+  "svg": "art/numbers/second.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "second",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/seed.jpg": {
+  "svg": "art/nature/seed.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "seed",
+  "status": "missing",
+  "uses": 72
+ },
+ "img/seeds.jpg": {
+  "svg": "art/nature/seeds.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "seeds",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/seeing_1.jpg": {
+  "svg": "art/numbers/seeing_1.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Seeing 1",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/seeing_1_to_3_at_a_glance.jpg": {
+  "svg": "art/numbers/seeing_1_to_3_at_a_glance.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Seeing 1 to 3 at a glance",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/shaker.jpg": {
+  "svg": "art/music/shaker.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "shaker",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/shape_and_pattern_review.jpg": {
+  "svg": "art/shapes/shape_and_pattern_review.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Shape and pattern review",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/shape_review.jpg": {
+  "svg": "art/shapes/shape_review.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Shape review",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/shapes_in_my_house.jpg": {
+  "svg": "art/shapes/shapes_in_my_house.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Shapes in my house",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/shapes_in_real_things.jpg": {
+  "svg": "art/shapes/shapes_in_real_things.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Shapes in real things",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/sheep.jpg": {
+  "svg": "art/animals/sheep.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "sheep",
+  "status": "missing",
+  "uses": 22
+ },
+ "img/shell.jpg": {
+  "svg": "art/nature/shell.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "shell",
+  "status": "missing",
+  "uses": 64
+ },
+ "img/shells.jpg": {
+  "svg": "art/nature/shells.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "shells",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/ship.jpg": {
+  "svg": "art/vehicles/ship.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "ship",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/shirt.jpg": {
+  "svg": "art/home/shirt.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "shirt",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/shoe.jpg": {
+  "svg": "art/home/shoe.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "shoe",
+  "status": "missing",
+  "uses": 36
+ },
+ "img/shoes.jpg": {
+  "svg": "art/home/shoes.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "shoes",
+  "status": "missing",
+  "uses": 51
+ },
+ "img/shop.jpg": {
+  "svg": "art/scenes/shop.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "shop",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/shop_names.jpg": {
+  "svg": "art/scenes/shop_names.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "shop names",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/shoulder.jpg": {
+  "svg": "art/body/shoulder.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "shoulder",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/signs_around_us.jpg": {
+  "svg": "art/shapes/signs_around_us.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Signs around us",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/sister.jpg": {
+  "svg": "art/people/sister.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "sister",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/skin.jpg": {
+  "svg": "art/body/skin.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "skin",
+  "status": "missing",
+  "uses": 31
+ },
+ "img/sky.jpg": {
+  "svg": "art/nature/sky.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "sky",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/sleep.jpg": {
+  "svg": "art/scenes/sleep.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "sleep",
+  "status": "missing",
+  "uses": 31
+ },
+ "img/slow.jpg": {
+  "svg": "art/scenes/slow.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "slow",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/small_ball.jpg": {
+  "svg": "art/home/small_ball.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "small ball",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/smelly.jpg": {
+  "svg": "art/scenes/smelly.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "smelly",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/smooth.jpg": {
+  "svg": "art/scenes/smooth.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "smooth",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/snow.jpg": {
+  "svg": "art/nature/snow.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "snow",
+  "status": "missing",
+  "uses": 24
+ },
+ "img/snowflakes.jpg": {
+  "svg": "art/nature/snowflakes.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "snowflakes",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/soap.jpg": {
+  "svg": "art/home/soap.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "soap",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/sock.jpg": {
+  "svg": "art/home/sock.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "sock",
+  "status": "drawn",
+  "uses": 46
+ },
+ "img/sock_and_shoe.jpg": {
+  "svg": "art/home/sock_and_shoe.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "sock and shoe",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/socks.jpg": {
+  "svg": "art/home/socks.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "socks",
+  "status": "missing",
+  "uses": 37
+ },
+ "img/soft.jpg": {
+  "svg": "art/scenes/soft.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "soft",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/soil.jpg": {
+  "svg": "art/nature/soil.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "soil",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/sorting_4_colours.jpg": {
+  "svg": "art/scenes/sorting_4_colours.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Sorting 4 colours",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/sorting_by_2_things_red_and_round.jpg": {
+  "svg": "art/shapes/sorting_by_2_things_red_and_round.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "Sorting by 2 things: red and round",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/sound_review_game.jpg": {
+  "svg": "art/letters/sound_review_game.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Sound review game",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/soup.jpg": {
+  "svg": "art/food/soup.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "soup",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/spelling_my_name_in_order.jpg": {
+  "svg": "art/letters/spelling_my_name_in_order.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Spelling my name in order",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/spoon.jpg": {
+  "svg": "art/home/spoon.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "spoon",
+  "status": "missing",
+  "uses": 54
+ },
+ "img/spoon_for_eating.jpg": {
+  "svg": "art/home/spoon_for_eating.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "spoon for eating",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/spoons.jpg": {
+  "svg": "art/home/spoons.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "spoons",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/spring.jpg": {
+  "svg": "art/nature/spring.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "spring",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/square.jpg": {
+  "svg": "art/shapes/square.svg",
+  "category": "shapes",
+  "kind": "illustration",
+  "label": "Square",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/square_and_triangle.jpg": {
+  "svg": "art/shapes/square_and_triangle.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "square and triangle",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/squares_and_triangles.jpg": {
+  "svg": "art/shapes/squares_and_triangles.svg",
+  "category": "shapes",
+  "kind": "concept",
+  "label": "squares and triangles",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/star.jpg": {
+  "svg": "art/nature/star.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "star",
+  "status": "missing",
+  "uses": 32
+ },
+ "img/star_and_heart.jpg": {
+  "svg": "art/scenes/star_and_heart.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Star and heart",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/star_fish.jpg": {
+  "svg": "art/animals/star_fish.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "star + fish",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/starfish.jpg": {
+  "svg": "art/animals/starfish.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "starfish",
+  "status": "missing",
+  "uses": 93
+ },
+ "img/stars.jpg": {
+  "svg": "art/nature/stars.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "stars",
+  "status": "missing",
+  "uses": 69
+ },
+ "img/stem.jpg": {
+  "svg": "art/nature/stem.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "stem",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/stethoscope.jpg": {
+  "svg": "art/home/stethoscope.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "stethoscope",
+  "status": "missing",
+  "uses": 48
+ },
+ "img/stomp_like_an_elephant.jpg": {
+  "svg": "art/animals/stomp_like_an_elephant.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "stomp like an elephant",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/stomps.jpg": {
+  "svg": "art/scenes/stomps.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "stomps",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/stop.jpg": {
+  "svg": "art/scenes/stop.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "stop",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/straight_and_curvy_letters.jpg": {
+  "svg": "art/letters/straight_and_curvy_letters.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Straight and curvy letters",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/strawberries.jpg": {
+  "svg": "art/food/strawberries.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "strawberries",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/strawberry.jpg": {
+  "svg": "art/food/strawberry.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "strawberry",
+  "status": "drawn",
+  "uses": 10
+ },
+ "img/su_n.jpg": {
+  "svg": "art/letters/su_n.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "su-n",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/summer.jpg": {
+  "svg": "art/nature/summer.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "summer",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/sun.jpg": {
+  "svg": "art/nature/sun.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "sun",
+  "status": "missing",
+  "uses": 201
+ },
+ "img/sun_bun.jpg": {
+  "svg": "art/nature/sun_bun.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "sun - bun",
+  "status": "missing",
+  "uses": 14
+ },
+ "img/sun_circle.jpg": {
+  "svg": "art/shapes/sun_circle.svg",
+  "category": "shapes",
+  "kind": "illustration",
+  "label": "sun = circle",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/sun_flower.jpg": {
+  "svg": "art/nature/sun_flower.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "sun + flower",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/sun_hat.jpg": {
+  "svg": "art/home/sun_hat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "sun hat",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/sun_sock.jpg": {
+  "svg": "art/home/sun_sock.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "sun/sock",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/sunflower.jpg": {
+  "svg": "art/nature/sunflower.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "sunflower",
+  "status": "missing",
+  "uses": 31
+ },
+ "img/sunglasses.jpg": {
+  "svg": "art/home/sunglasses.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "sunglasses",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/sunny.jpg": {
+  "svg": "art/nature/sunny.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "sunny",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/sweet.jpg": {
+  "svg": "art/scenes/sweet.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "sweet",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/swimming.jpg": {
+  "svg": "art/scenes/swimming.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "swimming",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/t.jpg": {
+  "svg": "art/letters/t.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "/t/",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/t_for_tiger.jpg": {
+  "svg": "art/letters/t_for_tiger.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "T for tiger",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/tall.jpg": {
+  "svg": "art/scenes/tall.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "tall",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/tall_and_short.jpg": {
+  "svg": "art/scenes/tall_and_short.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Tall and short",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/tap_water.jpg": {
+  "svg": "art/home/tap_water.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "tap water",
+  "status": "drawn",
+  "uses": 8
+ },
+ "img/teacher.jpg": {
+  "svg": "art/people/teacher.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "teacher",
+  "status": "missing",
+  "uses": 54
+ },
+ "img/teddies.jpg": {
+  "svg": "art/home/teddies.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "teddies",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/teddy.jpg": {
+  "svg": "art/home/teddy.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "teddy",
+  "status": "drawn",
+  "uses": 237
+ },
+ "img/teeth.jpg": {
+  "svg": "art/body/teeth.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "teeth",
+  "status": "missing",
+  "uses": 50
+ },
+ "img/the_first_letter_of_my_name.jpg": {
+  "svg": "art/letters/the_first_letter_of_my_name.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "The first letter of my name",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/the_last_number_tells_how_many.jpg": {
+  "svg": "art/numbers/the_last_number_tells_how_many.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "The last number tells how many",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/then_clap.jpg": {
+  "svg": "art/scenes/then_clap.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "then clap",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/then_give_it_to_me.jpg": {
+  "svg": "art/people/then_give_it_to_me.svg",
+  "category": "people",
+  "kind": "illustration",
+  "label": "then give it to me",
+  "status": "missing",
+  "uses": 17
+ },
+ "img/third.jpg": {
+  "svg": "art/numbers/third.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "third",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/three.jpg": {
+  "svg": "art/numbers/three.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "three",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/tiger.jpg": {
+  "svg": "art/animals/tiger.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "tiger",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/tiny.jpg": {
+  "svg": "art/scenes/tiny.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "tiny",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/toes.jpg": {
+  "svg": "art/body/toes.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "toes",
+  "status": "drawn",
+  "uses": 45
+ },
+ "img/tomato.jpg": {
+  "svg": "art/food/tomato.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "tomato",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/tomorrow.jpg": {
+  "svg": "art/scenes/tomorrow.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "tomorrow",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/tongue.jpg": {
+  "svg": "art/body/tongue.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "tongue",
+  "status": "missing",
+  "uses": 42
+ },
+ "img/toothbrush.jpg": {
+  "svg": "art/home/toothbrush.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "toothbrush",
+  "status": "missing",
+  "uses": 88
+ },
+ "img/toothbrush_and_toothpaste.jpg": {
+  "svg": "art/home/toothbrush_and_toothpaste.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "toothbrush and toothpaste",
+  "status": "missing",
+  "uses": 4
+ },
+ "img/toothbrushes.jpg": {
+  "svg": "art/home/toothbrushes.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "toothbrushes",
+  "status": "missing",
+  "uses": 22
+ },
+ "img/tortilla.jpg": {
+  "svg": "art/food/tortilla.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "tortilla",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/touch_your_nose.jpg": {
+  "svg": "art/body/touch_your_nose.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "touch your nose",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/towel.jpg": {
+  "svg": "art/home/towel.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "towel",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/train.jpg": {
+  "svg": "art/vehicles/train.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "train",
+  "status": "missing",
+  "uses": 143
+ },
+ "img/train_carriages.jpg": {
+  "svg": "art/vehicles/train_carriages.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "train carriages",
+  "status": "missing",
+  "uses": 18
+ },
+ "img/tree.jpg": {
+  "svg": "art/nature/tree.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "tree",
+  "status": "missing",
+  "uses": 39
+ },
+ "img/truck.jpg": {
+  "svg": "art/vehicles/truck.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "truck",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/tulip.jpg": {
+  "svg": "art/nature/tulip.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "tulip",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/tummy.jpg": {
+  "svg": "art/body/tummy.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "tummy",
+  "status": "drawn",
+  "uses": 5
+ },
+ "img/turtle.jpg": {
+  "svg": "art/animals/turtle.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "turtle",
+  "status": "missing",
+  "uses": 41
+ },
+ "img/twinkle_twinkle.jpg": {
+  "svg": "art/scenes/twinkle_twinkle.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "Twinkle Twinkle",
+  "status": "missing",
+  "uses": 15
+ },
+ "img/two.jpg": {
+  "svg": "art/numbers/two.svg",
+  "category": "numbers",
+  "kind": "illustration",
+  "label": "two",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/two_sizes_big_and_bigger.jpg": {
+  "svg": "art/numbers/two_sizes_big_and_bigger.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Two sizes: big and bigger",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/tyre.jpg": {
+  "svg": "art/vehicles/tyre.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "tyre",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/u_for_umbrella.jpg": {
+  "svg": "art/letters/u_for_umbrella.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "U for umbrella",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/umbrella.jpg": {
+  "svg": "art/home/umbrella.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "umbrella",
+  "status": "missing",
+  "uses": 111
+ },
+ "img/umbrellas.jpg": {
+  "svg": "art/home/umbrellas.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "umbrellas",
+  "status": "missing",
+  "uses": 19
+ },
+ "img/under_the_chair.jpg": {
+  "svg": "art/home/under_the_chair.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "under the chair",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/up_down.jpg": {
+  "svg": "art/scenes/up_down.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "up/down",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/up_please.jpg": {
+  "svg": "art/scenes/up_please.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "up please",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/v_and_y.jpg": {
+  "svg": "art/scenes/v_and_y.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "V and Y",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/v_for_van.jpg": {
+  "svg": "art/letters/v_for_van.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "V for van",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/vegetables.jpg": {
+  "svg": "art/food/vegetables.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "vegetables",
+  "status": "missing",
+  "uses": 48
+ },
+ "img/w_for_water.jpg": {
+  "svg": "art/letters/w_for_water.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "W for water",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/waddle_like_a_duck.jpg": {
+  "svg": "art/animals/waddle_like_a_duck.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "waddle like a duck",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/wake_up.jpg": {
+  "svg": "art/scenes/wake_up.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "wake up",
+  "status": "missing",
+  "uses": 12
+ },
+ "img/wash.jpg": {
+  "svg": "art/scenes/wash.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "wash",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/water.jpg": {
+  "svg": "art/nature/water.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "water",
+  "status": "missing",
+  "uses": 34
+ },
+ "img/water_bottle.jpg": {
+  "svg": "art/home/water_bottle.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "water bottle",
+  "status": "missing",
+  "uses": 44
+ },
+ "img/watering_can.jpg": {
+  "svg": "art/home/watering_can.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "watering can",
+  "status": "missing",
+  "uses": 48
+ },
+ "img/wet_dry.jpg": {
+  "svg": "art/scenes/wet_dry.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "wet/dry",
+  "status": "missing",
+  "uses": 13
+ },
+ "img/whale.jpg": {
+  "svg": "art/animals/whale.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "whale",
+  "status": "missing",
+  "uses": 58
+ },
+ "img/wheat.jpg": {
+  "svg": "art/food/wheat.svg",
+  "category": "food",
+  "kind": "illustration",
+  "label": "wheat",
+  "status": "missing",
+  "uses": 16
+ },
+ "img/wheel.jpg": {
+  "svg": "art/vehicles/wheel.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "wheel",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/wheels.jpg": {
+  "svg": "art/vehicles/wheels.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "wheels",
+  "status": "missing",
+  "uses": 36
+ },
+ "img/wheels_on_the_bus.jpg": {
+  "svg": "art/vehicles/wheels_on_the_bus.svg",
+  "category": "vehicles",
+  "kind": "illustration",
+  "label": "Wheels on the Bus",
+  "status": "missing",
+  "uses": 22
+ },
+ "img/which_group_has_more.jpg": {
+  "svg": "art/numbers/which_group_has_more.svg",
+  "category": "numbers",
+  "kind": "concept",
+  "label": "Which group has more?",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/which_is_longer_measuring_with_blocks.jpg": {
+  "svg": "art/scenes/which_is_longer_measuring_with_blocks.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "Which is longer? Measuring with blocks",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/whistle.jpg": {
+  "svg": "art/music/whistle.svg",
+  "category": "music",
+  "kind": "illustration",
+  "label": "whistle",
+  "status": "missing",
+  "uses": 33
+ },
+ "img/wind.jpg": {
+  "svg": "art/nature/wind.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "wind",
+  "status": "missing",
+  "uses": 33
+ },
+ "img/windy.jpg": {
+  "svg": "art/nature/windy.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "windy",
+  "status": "missing",
+  "uses": 7
+ },
+ "img/winter.jpg": {
+  "svg": "art/nature/winter.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "winter",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/woof.jpg": {
+  "svg": "art/scenes/woof.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "woof",
+  "status": "missing",
+  "uses": 5
+ },
+ "img/words_go_left_to_right.jpg": {
+  "svg": "art/letters/words_go_left_to_right.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Words go left to right",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/words_with_1.jpg": {
+  "svg": "art/letters/words_with_1.svg",
+  "category": "letters",
+  "kind": "concept",
+  "label": "Words with 1",
+  "status": "missing",
+  "uses": 10
+ },
+ "img/wrist.jpg": {
+  "svg": "art/body/wrist.svg",
+  "category": "body",
+  "kind": "illustration",
+  "label": "wrist",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/x_and_z_meet_them.jpg": {
+  "svg": "art/scenes/x_and_z_meet_them.svg",
+  "category": "scenes",
+  "kind": "concept",
+  "label": "X and Z (meet them)",
+  "status": "missing",
+  "uses": 9
+ },
+ "img/x_in_box.jpg": {
+  "svg": "art/home/x_in_box.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "X in box",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/y_for_yo_yo.jpg": {
+  "svg": "art/letters/y_for_yo_yo.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "Y for yo-yo",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/yellow_hat.jpg": {
+  "svg": "art/home/yellow_hat.svg",
+  "category": "home",
+  "kind": "illustration",
+  "label": "yellow hat",
+  "status": "missing",
+  "uses": 8
+ },
+ "img/yellow_sun.jpg": {
+  "svg": "art/nature/yellow_sun.svg",
+  "category": "nature",
+  "kind": "illustration",
+  "label": "yellow sun",
+  "status": "missing",
+  "uses": 20
+ },
+ "img/yesterday.jpg": {
+  "svg": "art/scenes/yesterday.svg",
+  "category": "scenes",
+  "kind": "illustration",
+  "label": "yesterday",
+  "status": "missing",
+  "uses": 11
+ },
+ "img/z_for_zebra.jpg": {
+  "svg": "art/letters/z_for_zebra.svg",
+  "category": "letters",
+  "kind": "illustration",
+  "label": "Z for zebra",
+  "status": "missing",
+  "uses": 6
+ },
+ "img/zebra_stripes.jpg": {
+  "svg": "art/animals/zebra_stripes.svg",
+  "category": "animals",
+  "kind": "illustration",
+  "label": "zebra stripes",
+  "status": "missing",
+  "uses": 6
+ }
+}

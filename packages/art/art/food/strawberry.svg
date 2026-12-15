@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M256 452 C150 392 80 290 100 214 C120 148 216 138 256 172 C296 138 392 148 412 214 C432 290 362 392 256 452 Z" fill="#FF6B6B"/>
+<path d="M362 200 C410 240 396 350 316 420 C372 350 384 270 346 214 Z" fill="#D94F4F" stroke="none"/>
+<ellipse cx="190" cy="230" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="256" cy="250" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="322" cy="230" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="160" cy="300" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="226" cy="330" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="290" cy="330" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="352" cy="300" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="256" cy="390" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/><ellipse cx="200" cy="390" rx="9" ry="14" fill="#FFC93C" stroke-width="4"/>
+<path d="M256 176 L190 118 L228 140 L238 90 L256 130 L274 90 L284 140 L322 118 Z" fill="#7BD389"/>
+</g>
+</svg>
