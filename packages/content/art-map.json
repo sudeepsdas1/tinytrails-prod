@@ -164,7 +164,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "ankle",
-  "status": "missing",
+  "status": "drawn",
   "uses": 10
  },
  "img/answering_how_many_up_to_3.jpg": {
@@ -180,7 +180,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "ant",
-  "status": "missing",
+  "status": "drawn",
   "uses": 10
  },
  "img/ap_ple.jpg": {
@@ -252,7 +252,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "aubergine",
-  "status": "missing",
+  "status": "drawn",
   "uses": 10
  },
  "img/autumn.jpg": {
@@ -388,7 +388,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "bat",
-  "status": "missing",
+  "status": "drawn",
   "uses": 16
  },
  "img/bath.jpg": {
@@ -764,7 +764,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "breakfast",
-  "status": "missing",
+  "status": "drawn",
   "uses": 15
  },
  "img/bright.jpg": {
@@ -884,7 +884,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "camel",
-  "status": "missing",
+  "status": "drawn",
   "uses": 11
  },
  "img/candles.jpg": {
@@ -916,7 +916,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "car horn",
-  "status": "missing",
+  "status": "drawn",
   "uses": 18
  },
  "img/carrot.jpg": {
@@ -1116,7 +1116,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "corn",
-  "status": "missing",
+  "status": "drawn",
   "uses": 20
  },
  "img/corn_cobs.jpg": {
@@ -1628,7 +1628,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "elbow",
-  "status": "missing",
+  "status": "drawn",
   "uses": 11
  },
  "img/elephant.jpg": {
@@ -1956,7 +1956,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "fruit",
-  "status": "missing",
+  "status": "drawn",
   "uses": 17
  },
  "img/full.jpg": {
@@ -2044,7 +2044,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "goat",
-  "status": "missing",
+  "status": "drawn",
   "uses": 12
  },
  "img/grandma.jpg": {
@@ -2116,7 +2116,7 @@
   "category": "music",
   "kind": "illustration",
   "label": "guitar",
-  "status": "missing",
+  "status": "drawn",
   "uses": 13
  },
  "img/h_e_n.jpg": {
@@ -2252,7 +2252,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "hive",
-  "status": "missing",
+  "status": "drawn",
   "uses": 12
  },
  "img/hola.jpg": {
@@ -2284,7 +2284,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "hose",
-  "status": "missing",
+  "status": "drawn",
   "uses": 12
  },
  "img/hospital.jpg": {
@@ -2532,7 +2532,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "knee",
-  "status": "missing",
+  "status": "drawn",
   "uses": 17
  },
  "img/l.jpg": {
@@ -2804,7 +2804,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "lotus",
-  "status": "missing",
+  "status": "drawn",
   "uses": 12
  },
  "img/loud.jpg": {
@@ -2820,7 +2820,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "lungs",
-  "status": "missing",
+  "status": "drawn",
   "uses": 29
  },
  "img/m.jpg": {
@@ -3500,7 +3500,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "peas",
-  "status": "missing",
+  "status": "drawn",
   "uses": 13
  },
  "img/pen_hen.jpg": {
@@ -3532,7 +3532,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "petals",
-  "status": "missing",
+  "status": "drawn",
   "uses": 21
  },
  "img/phone.jpg": {
@@ -3604,7 +3604,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "planet Earth",
-  "status": "missing",
+  "status": "drawn",
   "uses": 24
  },
  "img/planets.jpg": {
@@ -3612,7 +3612,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "planets",
-  "status": "missing",
+  "status": "drawn",
   "uses": 17
  },
  "img/plate.jpg": {
@@ -3940,7 +3940,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "rice",
-  "status": "missing",
+  "status": "drawn",
   "uses": 27
  },
  "img/rocket.jpg": {
@@ -3964,7 +3964,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "rolling pin",
-  "status": "missing",
+  "status": "drawn",
   "uses": 13
  },
  "img/root.jpg": {
@@ -3972,7 +3972,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "root",
-  "status": "missing",
+  "status": "drawn",
   "uses": 24
  },
  "img/rose.jpg": {
@@ -4268,7 +4268,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "shoulder",
-  "status": "missing",
+  "status": "drawn",
   "uses": 13
  },
  "img/signs_around_us.jpg": {
@@ -4292,7 +4292,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "skin",
-  "status": "missing",
+  "status": "drawn",
   "uses": 31
  },
  "img/sky.jpg": {
@@ -4300,7 +4300,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "sky",
-  "status": "missing",
+  "status": "drawn",
   "uses": 12
  },
  "img/sleep.jpg": {
@@ -4356,7 +4356,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "snowflakes",
-  "status": "missing",
+  "status": "drawn",
   "uses": 16
  },
  "img/soap.jpg": {
@@ -4404,7 +4404,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "soil",
-  "status": "missing",
+  "status": "drawn",
   "uses": 11
  },
  "img/sorting_4_colours.jpg": {
@@ -4548,7 +4548,7 @@
   "category": "nature",
   "kind": "illustration",
   "label": "stem",
-  "status": "missing",
+  "status": "drawn",
   "uses": 19
  },
  "img/stethoscope.jpg": {
@@ -4876,7 +4876,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "tongue",
-  "status": "missing",
+  "status": "drawn",
   "uses": 42
  },
  "img/toothbrush.jpg": {
@@ -5084,7 +5084,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "vegetables",
-  "status": "missing",
+  "status": "drawn",
   "uses": 48
  },
  "img/w_for_water.jpg": {
@@ -5164,7 +5164,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "wheat",
-  "status": "missing",
+  "status": "drawn",
   "uses": 16
  },
  "img/wheel.jpg": {
@@ -5268,7 +5268,7 @@
   "category": "body",
   "kind": "illustration",
   "label": "wrist",
-  "status": "missing",
+  "status": "drawn",
   "uses": 11
  },
  "img/x_and_z_meet_them.jpg": {

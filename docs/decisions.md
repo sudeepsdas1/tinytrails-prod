@@ -64,3 +64,5 @@
 ## Brain-game puzzles
 - Mazes (3x3, 4x4, 5x5, carved from a seed so the same topic always gives the same maze; every maze is solvable, tested), spot-the-difference (changes 2 or 3 of 4 pictures) and "I'm thinking of the ..." riddles are in `components/activities/brain_game/puzzles.tsx`. No curriculum content is invented: pictures come from the topic's items; riddles use the item's name only, not written clues.
 - Still falling back to simpler games: Simon says, "what will happen if", planning, sorting by 2 rules (needs sorting rule data, see questions to the user).
+- Batch 6 added the four feelings faces, body parts (knee, elbow, wrist, ankle, shoulder, lungs, tongue, skin), plants and space, grains and vegetables, and a few more animals and objects. The body-part pictures are simple and should get a design review.
+- Not drawn: numerals and letters (the art rules forbid `<text>`, so they need hand-drawn glyph paths), room scenes, action scenes (jump, run, push ...) and the 148 concept cards.
