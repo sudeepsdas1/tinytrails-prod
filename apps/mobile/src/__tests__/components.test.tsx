@@ -3,19 +3,20 @@ import { Button, Chip, TextField } from '@/components/ui';
 import { AuthPanel } from '@/features/auth/AuthPanel';
 import { ChildForm, isChildValid } from '@/features/onboarding/ChildForm';
 import { ParentGate } from '@/features/gate/ParentGate';
-import { requestEmailCode, verifyEmailCode } from '@/features/auth/auth';
+import { signInWithGoogle } from '@/features/auth/auth';
 
 jest.mock('@/features/auth/auth', () => ({
   ...jest.requireActual('@/features/auth/auth'),
-  requestEmailCode: jest.fn().mockResolvedValue(undefined),
-  verifyEmailCode: jest.fn().mockResolvedValue(undefined),
-  signInWithGoogle: jest.fn(),
+  signInWithGoogle: jest.fn().mockResolvedValue(undefined),
   signInWithApple: jest.fn(),
   isAppleAvailable: jest.fn().mockResolvedValue(false),
 }));
+let mockGoogleConfigured = true;
 jest.mock('@/lib/env', () => ({
   env: {},
-  isGoogleConfigured: false,
+  get isGoogleConfigured() {
+    return mockGoogleConfigured;
+  },
   isSupabaseConfigured: true,
 }));
 
@@ -136,42 +137,35 @@ describe('ChildForm', () => {
   });
 });
 
-describe('AuthPanel email flow', () => {
-  beforeEach(() => jest.clearAllMocks());
-
-  it('rejects a bad email without calling the server', async () => {
-    await render(<AuthPanel onSignedIn={() => {}} />);
-    await user().type(screen.getByLabelText('Your email address'), 'not-an-email');
-    await user().press(screen.getByRole('button', { name: 'Email me a code' }));
-    expect(screen.getByText('That does not look like an email address.')).toBeTruthy();
-    expect(requestEmailCode).not.toHaveBeenCalled();
+describe('AuthPanel', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockGoogleConfigured = true;
   });
 
-  it('sends a code, then signs in with the code', async () => {
+  it('offers no email or code sign-in', async () => {
+    await render(<AuthPanel onSignedIn={() => {}} />);
+    expect(screen.queryByLabelText('Your email address')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Email me a code' })).toBeNull();
+  });
+
+  it('signs in with Google, then continues', async () => {
     const onSignedIn = jest.fn();
     await render(<AuthPanel onSignedIn={onSignedIn} />);
-    const u = user();
-    await u.type(screen.getByLabelText('Your email address'), 'parent@example.com');
-    await u.press(screen.getByRole('button', { name: 'Email me a code' }));
-    expect(requestEmailCode).toHaveBeenCalledWith('parent@example.com');
-    expect(await screen.findByLabelText('Code from the email')).toBeTruthy();
-
-    await u.type(screen.getByLabelText('Code from the email'), '123456');
-    await u.press(screen.getByRole('button', { name: 'Check code' }));
-    expect(verifyEmailCode).toHaveBeenCalledWith('parent@example.com', '123456');
+    await user().press(screen.getByRole('button', { name: 'Continue with Google' }));
+    expect(signInWithGoogle).toHaveBeenCalledTimes(1);
     expect(onSignedIn).toHaveBeenCalledTimes(1);
   });
 
   it('shows a friendly message when the network fails', async () => {
-    (requestEmailCode as jest.Mock).mockRejectedValueOnce(new Error('Network request failed'));
+    (signInWithGoogle as jest.Mock).mockRejectedValueOnce(new Error('Network request failed'));
     await render(<AuthPanel onSignedIn={() => {}} />);
-    const u = user();
-    await u.type(screen.getByLabelText('Your email address'), 'parent@example.com');
-    await u.press(screen.getByRole('button', { name: 'Email me a code' }));
+    await user().press(screen.getByRole('button', { name: 'Continue with Google' }));
     expect(await screen.findByText(/could not reach the internet/)).toBeTruthy();
   });
 
   it('hides the Google button when Google is not configured', async () => {
+    mockGoogleConfigured = false;
     await render(<AuthPanel onSignedIn={() => {}} />);
     expect(screen.queryByRole('button', { name: 'Continue with Google' })).toBeNull();
   });

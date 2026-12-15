@@ -23,3 +23,5 @@
 - 2026-12-16: The parental gate is a multiplication question with a 30 second lockout after 3 wrong answers; every route under `/grownups` is behind it, including deep links. The onboarding "about you" step moved to `/about-you` and the parent area to `/grownups` to avoid a route clash.
 - 2026-12-16: Expo Router typed routes are switched off because they only generate while the dev server runs, which breaks plain `tsc`.
 - 2026-12-16: TypeScript 6 no longer auto-loads `@types/*`; `types: ["jest", "node"]` is set in the mobile tsconfig.
+- 2026-12-16: Email one-time-code sign-in removed at the owner's request. Parents sign in with Google (Android) and Apple (iOS, later). Supabase email provider can stay enabled; the app no longer uses it.
+- 2026-12-16: Android test builds use the EAS `preview` profile (APK, internal distribution). Public `EXPO_PUBLIC_*` values live in the EAS `preview` environment. Firebase config files were removed from app.json until Phase 9.

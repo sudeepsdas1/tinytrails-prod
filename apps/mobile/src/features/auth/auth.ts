@@ -11,24 +11,6 @@ export class AuthCancelled extends Error {
 
 export class AuthUnavailable extends Error {}
 
-/** Emails a one-time code. Creates the parent account the first time. */
-export async function requestEmailCode(email: string): Promise<void> {
-  const { error } = await getSupabase().auth.signInWithOtp({
-    email: email.trim().toLowerCase(),
-    options: { shouldCreateUser: true },
-  });
-  if (error) throw error;
-}
-
-export async function verifyEmailCode(email: string, code: string): Promise<void> {
-  const { error } = await getSupabase().auth.verifyOtp({
-    email: email.trim().toLowerCase(),
-    token: code.trim(),
-    type: 'email',
-  });
-  if (error) throw error;
-}
-
 export async function signInWithGoogle(): Promise<void> {
   if (!isGoogleConfigured) throw new AuthUnavailable('Google sign-in is not set up yet.');
   let module: typeof import('@react-native-google-signin/google-signin');

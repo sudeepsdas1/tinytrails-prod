@@ -9,20 +9,6 @@ export function validateChildName(raw: string): string | null {
   return null;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-export function validateEmail(raw: string): string | null {
-  const email = raw.trim();
-  if (!email) return 'Please type your email address.';
-  if (email.length > 254 || !EMAIL_PATTERN.test(email))
-    return 'That does not look like an email address.';
-  return null;
-}
-
-export function validateOtp(raw: string): string | null {
-  return /^\d{6,8}$/.test(raw.trim()) ? null : 'Type the code from the email (numbers only).';
-}
-
 /** "18:30" -> "6:30 PM" */
 export function formatTime(value: string): string {
   const [h = 0, m = 0] = value.split(':').map(Number);

@@ -3,8 +3,6 @@ import {
   formatTime,
   shiftTime,
   validateChildName,
-  validateEmail,
-  validateOtp,
 } from '@/features/onboarding/validation';
 import { createChallenge, isCorrect } from '@/features/gate/gate';
 import { accentFromRegion } from '@/features/voice/speak';
@@ -57,13 +55,6 @@ describe('validation', () => {
     expect(validateChildName('a'.repeat(31))).not.toBeNull();
     expect(validateChildName('mia@example.com')).not.toBeNull();
     expect(validateChildName('<script>')).not.toBeNull();
-  });
-  it('validates email and code', () => {
-    expect(validateEmail('parent@example.com')).toBeNull();
-    for (const e of ['', 'nope', 'a@b', 'a b@c.com']) expect(validateEmail(e)).not.toBeNull();
-    expect(validateOtp('123456')).toBeNull();
-    expect(validateOtp('12345')).not.toBeNull();
-    expect(validateOtp('abcdef')).not.toBeNull();
   });
   it('formats and shifts times across midnight', () => {
     expect(formatTime('18:30')).toBe('6:30 PM');
