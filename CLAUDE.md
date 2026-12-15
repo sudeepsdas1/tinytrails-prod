@@ -69,3 +69,7 @@ Weekly unlock (days 1 to 7 open on day 1, 8 to 14 on day 8, …). Each day: intr
 - Database: review `npx supabase@latest db push --db-url "$DATABASE_URL" --dry-run`, then apply with `--yes` after user approval. RLS tests: `cd apps/api && .venv/Scripts/python -m pytest tests/integration` (rolled back, safe)
 - Format: `pnpm exec prettier --write .`
 - Content: `pnpm --filter @tinytrails/content validate` (stub until Phase 2) · Art: `pnpm --filter @tinytrails/art gallery` (builds the index, writes `packages/art/gallery/index.html` and PNG contact sheets), `... validate` (style rules), `... build` (regenerate `src/generated`). Art map: `pnpm --filter @tinytrails/content art-map`. Dev route: `/dev/gallery` in the app
+- Builds (from `apps/mobile`): phone test APK `npx eas-cli@latest build --platform android --profile preview` (internal APK; needs the changes committed first); development client `--profile development`; store bundle `--profile production`. Public `EXPO_PUBLIC_*` values live in the EAS environments (`eas env:list preview`). Firebase turns on only when `GOOGLE_SERVICES_JSON` is set (see `docs/setup-firebase.md`).
+- API deploy: `render.yaml` + `apps/api/Dockerfile` (see `docs/deploy-api.md`). `expo lint -- --no-cache` if lint reports stale parse errors. App icons: `pnpm --filter @tinytrails/art icons`.
+- Test builds show Grown-ups > Testing tools and Activity preview when `EXPO_PUBLIC_DEV_MENU=true` (never set it for production).
+

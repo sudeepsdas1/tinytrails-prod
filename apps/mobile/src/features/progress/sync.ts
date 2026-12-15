@@ -1,3 +1,4 @@
+import { env } from '@/lib/env';
 import { getSupabase } from '@/lib/supabase';
 import { dayKey, useProgressStore, type TopicRecord } from './store';
 
@@ -23,7 +24,40 @@ async function push(childId: string): Promise<boolean> {
 
   try {
     const supabase = getSupabase();
-    if (topics.length > 0) {
+    if (env.apiBaseUrl) {
+      // Preferred path: the API stores progress and returns the server's streak (the source of truth).
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) return false;
+      const res = await fetch(
+        `${env.apiBaseUrl.replace(/\/$/, '')}/v1/profiles/${childId}/progress`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({
+            days: days.map((d) => ({
+              level: d.level,
+              day: d.day,
+              completed_at: d.completedAt,
+              stars: d.stars,
+            })),
+            topics: topics.map((t: TopicRecord) => ({
+              topic_id: t.topicId,
+              revision_done: t.revisionDone,
+              activity_done: t.activityDone,
+              parent_card_status: t.parentCard,
+              missed_items: t.missedItems,
+              client_updated_at: t.updatedAt,
+            })),
+          }),
+        },
+      );
+      if (!res.ok) throw new Error(`API ${res.status}`);
+      const body = (await res.json()) as {
+        streak: { current: number; longest: number; today: string };
+      };
+      useProgressStore.getState().setServerStreak(childId, body.streak);
+    } else if (topics.length > 0) {
       const { error } = await supabase.from('topic_results').upsert(
         topics.map((t: TopicRecord) => ({
           profile_id: childId,
@@ -38,7 +72,7 @@ async function push(childId: string): Promise<boolean> {
       );
       if (error) throw error;
     }
-    if (days.length > 0) {
+    if (!env.apiBaseUrl && days.length > 0) {
       const { error } = await supabase.from('day_progress').upsert(
         days.map((d) => ({
           profile_id: childId,

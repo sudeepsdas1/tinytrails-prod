@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Banner, Button, Card, Chip, Screen, Text } from '@/components/ui';
 import { signOut } from '@/features/auth/auth';
@@ -12,6 +12,9 @@ import {
   useSetLevel,
 } from '@/features/profiles/hooks';
 import { ACCENTS, speak } from '@/features/voice/speak';
+import { useAnalyticsConsent, track } from '@/features/analytics/analytics';
+import { registerForPush, unregisterPush } from '@/features/notifications/push';
+import { scheduleDailyReminder } from '@/features/notifications/reminder';
 import { isDevMenuEnabled } from '@/lib/env';
 import { friendlyError } from '@/lib/supabase';
 import { colors, spacing } from '@/theme/tokens';
@@ -25,6 +28,34 @@ export default function GrownUps() {
   const setLevel = useSetLevel();
   const [error, setError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const analyticsOn = useAnalyticsConsent((st) => st.enabled);
+  const setAnalyticsOn = useAnalyticsConsent((st) => st.setEnabled);
+  const [note, setNote] = useState<string | null>(null);
+
+  useEffect(() => {
+    track({ name: 'parent_screen_view', params: { screen: 'grownups' } });
+  }, []);
+
+  const applyReminder = (enabled: boolean, localTime: string) => {
+    reminder.save.mutate(
+      { enabled, local_time: `${localTime}:00` },
+      {
+        onError: fail,
+        onSuccess: () => {
+          track({ name: 'reminder_changed', params: { enabled } });
+          void scheduleDailyReminder(enabled, localTime).then((result) => {
+            setNote(
+              result === 'no-permission'
+                ? 'Notifications are switched off for this app in your phone settings, so the reminder cannot show.'
+                : null,
+            );
+            if (enabled && result === 'scheduled') void registerForPush();
+            if (!enabled) void unregisterPush();
+          });
+        },
+      },
+    );
+  };
 
   const fail = (e: unknown) => setError(friendlyError(e));
   const s = settings.data;
@@ -106,15 +137,11 @@ export default function GrownUps() {
       <Card style={styles.card}>
         <Text variant="heading">Daily reminder</Text>
         <View style={styles.wrap} accessibilityRole="radiogroup">
-          <Chip
-            label="On"
-            selected={!!r?.enabled}
-            onPress={() => reminder.save.mutate({ enabled: true }, { onError: fail })}
-          />
+          <Chip label="On" selected={!!r?.enabled} onPress={() => applyReminder(true, time)} />
           <Chip
             label="Off"
             selected={r ? !r.enabled : false}
-            onPress={() => reminder.save.mutate({ enabled: false }, { onError: fail })}
+            onPress={() => applyReminder(false, time)}
           />
         </View>
         {r?.enabled ? (
@@ -122,23 +149,37 @@ export default function GrownUps() {
             <Button
               label="−15 min"
               variant="secondary"
-              onPress={() =>
-                reminder.save.mutate({ local_time: shiftTime(time, -15) }, { onError: fail })
-              }
+              onPress={() => applyReminder(true, shiftTime(time, -15))}
             />
             <Text variant="heading">{formatTime(time)}</Text>
             <Button
               label="+15 min"
               variant="secondary"
-              onPress={() =>
-                reminder.save.mutate({ local_time: shiftTime(time, 15) }, { onError: fail })
-              }
+              onPress={() => applyReminder(true, shiftTime(time, 15))}
             />
           </View>
         ) : null}
         <Text variant="caption" color={colors.textSecondary}>
-          The time is saved to your account. Phone notifications are not switched on yet.
+          A gentle reminder on this phone at the time you choose. It never mentions your
+          child&apos;s name.
         </Text>
+        {note ? <Banner tone="info" message={note} /> : null}
+      </Card>
+
+      <Card style={styles.card}>
+        <Text variant="heading">Help improve Tiny Trails</Text>
+        <Text variant="body" color={colors.textSecondary}>
+          Share anonymous counts (like how many chapters get finished) and crash reports. Never your
+          child&apos;s name, never advertising. Off unless you switch it on.
+        </Text>
+        <View style={styles.wrap} accessibilityRole="radiogroup">
+          <Chip label="Share" selected={analyticsOn} onPress={() => setAnalyticsOn(true)} />
+          <Chip
+            label="Do not share"
+            selected={!analyticsOn}
+            onPress={() => setAnalyticsOn(false)}
+          />
+        </View>
       </Card>
 
       <Card style={styles.card}>

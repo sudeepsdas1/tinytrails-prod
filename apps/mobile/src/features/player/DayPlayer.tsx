@@ -9,6 +9,7 @@ import type { ChildProfile } from '@/features/profiles/api';
 import { computeStreak } from '@/features/progress/streak';
 import { useProgressStore, type TopicRecord } from '@/features/progress/store';
 import { syncProgress } from '@/features/progress/sync';
+import { track } from '@/features/analytics/analytics';
 import { useVoice } from '@/features/voice/useVoice';
 import { clock } from '@/lib/clock';
 import { spacing } from '@/theme/tokens';
@@ -80,6 +81,7 @@ export function DayPlayer({
       clock.today(),
     ).current;
     setResult({ stars: day.outro.stars, streak, summary });
+    track({ name: 'chapter_completed', params: { level, day: day.day } });
     void syncProgress(child.id);
   };
 

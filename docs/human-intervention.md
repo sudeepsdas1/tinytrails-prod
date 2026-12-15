@@ -19,3 +19,7 @@ Status: OPEN until verified.
 | 13 | ~~Edit email templates for `{{ .Token }}`~~ | Email sign-in | NOT NEEDED: email sign-in removed from the app (parents use Google, Apple on iOS) |
 | 14 | Provide public URLs for the Privacy Policy and Terms, and have both reviewed legally. The consent screen currently has no link and its wording is a draft | Consent screen, store listing | OPEN |
 | 15 | Build a development build with `eas build --profile development --platform android` and install it on a phone to test sign-in, the parental gate and onboarding. Needs `eas.json` (Phase 10 creates it; can be pulled forward) | On-device verification of Phase 5 | OPEN |
+| 16 | Firebase project, `GOOGLE_SERVICES_JSON` file variable on EAS, Crashlytics, FCM service account JSON on Render, hourly Render cron job: follow `docs/setup-firebase.md` | Server pushes, analytics, crash reports | OPEN |
+| 17 | Render deployment of the API: follow `docs/deploy-api.md`; then set `EXPO_PUBLIC_API_BASE_URL` on EAS and rebuild | Cloud sync, streak truth, Explorers board | OPEN |
+| 18 | Kids Category / Families decisions and forms: see `docs/kids-policy-check.md` | Store approval | OPEN |
+

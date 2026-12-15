@@ -38,9 +38,15 @@ interface ProgressState {
   byChild: Record<string, ChildProgress>;
   /** Testing aid: pretend the child is on this course day (grown-ups > Testing tools). */
   devCourseDay: Record<string, number | undefined>;
+  /** Last streak the server reported, with the date it was calculated for. */
+  serverStreak: Record<string, { current: number; longest: number; today: string } | undefined>;
   saveTopic: (childId: string, record: TopicRecord) => void;
   saveDay: (childId: string, record: DayRecord) => void;
   markSynced: (childId: string, dayKeys: string[], topicIds: string[]) => void;
+  setServerStreak: (
+    childId: string,
+    streak: { current: number; longest: number; today: string },
+  ) => void;
   setDevCourseDay: (childId: string, day: number | undefined) => void;
   resetChild: (childId: string) => void;
 }
@@ -50,6 +56,9 @@ export const useProgressStore = create<ProgressState>()(
     (set) => ({
       byChild: {},
       devCourseDay: {},
+      serverStreak: {},
+      setServerStreak: (childId, streak) =>
+        set((s) => ({ serverStreak: { ...s.serverStreak, [childId]: streak } })),
       saveTopic: (childId, record) =>
         set((s) => {
           const cur = s.byChild[childId] ?? empty();

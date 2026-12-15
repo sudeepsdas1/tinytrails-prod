@@ -15,3 +15,6 @@ android/
 # Firebase config files
 google-services.json
 GoogleService-Info.plist
+
+# Python build output
+*.egg-info/

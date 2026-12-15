@@ -39,10 +39,13 @@ export default function Home() {
   const next = nextDayToPlay(current, done, days.length);
   const doneDays = Object.values(progress.days).filter((d) => d.level === level);
   const stars = doneDays.reduce((sum, d) => sum + d.stars, 0);
-  const streak = computeStreak(
+  const localStreak = computeStreak(
     Object.values(progress.days).map((d) => d.completedOn),
     today,
   ).current;
+  // The server's number wins when it was calculated for today; offline we show the local one.
+  const serverStreak = useProgressStore((s) => (active ? s.serverStreak[active.id] : undefined));
+  const streak = serverStreak?.today === today ? serverStreak.current : localStreak;
 
   if (!active) return null;
 
