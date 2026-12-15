@@ -25,12 +25,12 @@ Updated 2026-12-16 (end of Phase 5).
 ## Activities (Phase 7): gaps that need content or a decision
 | Gap | Effect now | What would fix it |
 | --- | --- | --- |
-| No recorded sound effects (`sfx/*.mp3`) or instrument sounds, no audio library | `audio_choice` speaks the sound name; instrument pads buzz and flash | Produce the sfx files in `assets_manifest.csv`; approve adding `expo-audio` |
+| No environment sounds (doorbell, animals) or recorded voice | Instrument pads, clap and pop play synthesised sounds (expo-audio); `audio_choice` speaks the sound name | Record or license the sfx files in `assets_manifest.csv` |
 | No microphone / speech recognition | `voice_answer` relies on a grown-up tapping "I said it!"; the voice models the word after the listening time | Approve a recording or speech library (plan Q2); privacy review for kids' policies |
-| Story text is not written (BUILD_SPEC known gap) | `story` shows page turns and tells the grown-up to narrate | Write the ~101 story scripts (plan Q4); plug into `storyLines()` |
+| Story text is first-draft (101 stories, invented characters) | Played with page turns; last page is the question, no picture options yet | Parent or editor review of wording, especially the body-safety story; story-specific pictures |
 | `drag_sort` has no rule for which item goes in which basket | Any placement is accepted | Add a `groups` mapping to the curriculum data |
 | `paint` / `free_draw` pictures are not saved to the gallery | The drawing stays on the screen only | Local file saving (expo-file-system) plus the opt-in backup flow |
-| Mazes, riddles, spot-the-difference, simon-says, planning in `brain_game` | Fall back to "odd one out" | Hand-built puzzle data |
+| Simon says, planning, "what will happen if" in `brain_game` | Fall back to "odd one out" | Needs puzzle data from the user; mazes, riddles (item names only) and spot-the-difference are built |
 | `pretend_scene` has no scene scripts (plan Q6) | Generic prop taps | Scene scripts |
 | `quick_recall` revision is built into the player, not scored | Always succeeds, as specified | none |
-| 635 of 667 pictures are not drawn | Placeholders and label cards | Continue the art batches |
+| About 330 single pictures and 148 concept cards are not drawn (numbers, letters, scenes, actions) | Placeholders and label cards | Continue the art batches; glyph paths are needed for numbers and letters |
