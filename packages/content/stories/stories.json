@@ -1,0 +1,615 @@
+{
+ "1": {
+  "shiny_teeth": [
+   "Pip the bunny has a toothbrush. Brush, brush, brush!",
+   "Pip's teeth go shiny and white. Pip smiles a big smile.",
+   "{childName}, can you show Pip your big smile?"
+  ],
+  "happy_and_sad_faces": [
+   "Momo the bear drops his ice cream. Oh no! Momo looks sad.",
+   "Pip gives Momo a hug. Momo feels a little better.",
+   "{childName}, what can you do when a friend is sad?"
+  ],
+  "saying_hello_and_goodbye": [
+   "Pip meets Momo at the park. \"Hello, Momo!\" says Pip.",
+   "They play and play. Then it is time to go home.",
+   "{childName}, can you wave and say goodbye to Pip?"
+  ],
+  "bubbly_hands": [
+   "Momo has muddy hands. Squish, squish, mud!",
+   "Splash, splash! Soap and water make bubbly hands.",
+   "{childName}, can you rub your hands like Momo?"
+  ],
+  "sharing_is_fun": [
+   "Pip has a red ball. Momo has no ball.",
+   "Pip says, \"Let's play together!\" Pip shares the ball.",
+   "{childName}, how do you think Momo feels now?"
+  ],
+  "night_night": [
+   "The sun goes down. The sky turns dark and blue.",
+   "Pip puts on pyjamas and cuddles teddy.",
+   "{childName}, can you say night night to Pip?"
+  ],
+  "tidy_up_time": [
+   "Toys are on the floor. Blocks, cars and a ball!",
+   "Momo puts the blocks in the box. Pip puts the cars away.",
+   "{childName}, which toy will you put away?"
+  ],
+  "hugs_and_love_in_my_family": [
+   "Pip has a mama, a papa and a baby sister.",
+   "They all give Pip a big, warm hug.",
+   "{childName}, who gives you a big hug?"
+  ],
+  "gentle_hands": [
+   "Pip pats the kitten very hard. The kitten runs away.",
+   "Pip learns to pat softly, soft, soft. The kitten comes back and purrs.",
+   "{childName}, can you show me gentle hands?"
+  ],
+  "please_and_thank_you": [
+   "Momo wants some juice. \"Please,\" says Momo.",
+   "Pip gives the juice. \"Thank you!\" says Momo.",
+   "{childName}, what do we say when we get something nice?"
+  ],
+  "crunchy_carrots": [
+   "Pip the bunny loves carrots. Crunch, crunch, crunch!",
+   "Pip shares a carrot with Momo. Crunch, crunch!",
+   "{childName}, what is your favourite crunchy snack?"
+  ],
+  "rainy_day": [
+   "Drip, drop, drip! It is raining. Pip puts on a yellow raincoat.",
+   "Pip jumps in a puddle. Splash!",
+   "{childName}, can you jump like Pip?"
+  ],
+  "little_seed": [
+   "Momo plants a tiny seed in the soil.",
+   "Momo gives it water and sunshine. Day by day, a green shoot grows.",
+   "{childName}, what does a seed need to grow?"
+  ],
+  "gentle_hands_with_animals": [
+   "Pip sees a little duck by the pond.",
+   "Pip does not grab. Pip watches quietly and gives a soft wave.",
+   "{childName}, how can we be kind to animals?"
+  ],
+  "saying_sorry": [
+   "Momo bumps into Pip. Pip drops her blocks. Oh dear!",
+   "Momo says, \"I am sorry, Pip.\" Momo helps pick up the blocks.",
+   "{childName}, what did Momo say?"
+  ],
+  "my_turn_your_turn": [
+   "There is one swing. Pip goes first. Whee!",
+   "Then it is Momo's turn. \"My turn, your turn,\" they say.",
+   "{childName}, whose turn is it now?"
+  ],
+  "a_big_hug": [
+   "Momo feels a little shy today.",
+   "Pip comes close and gives Momo a big, soft hug.",
+   "{childName}, can you give a big hug to someone you love?"
+  ],
+  "at_the_park": [
+   "Pip and Momo go to the park. There is a slide and a swing.",
+   "Up the steps and whoosh, down the slide!",
+   "{childName}, what would you play at the park?"
+  ],
+  "splashy_bath": [
+   "It is bath time! Pip splashes in the warm water.",
+   "Pip washes her toes, her tummy and her nose.",
+   "{childName}, what do you wash first in the bath?"
+  ],
+  "little_helper": [
+   "Mama is carrying a basket. Pip wants to help.",
+   "Pip picks up the socks and puts them in the basket.",
+   "{childName}, how can you help at home?"
+  ],
+  "happy_sad_and_angry": [
+   "Pip is happy when the sun is out. Pip is sad when the kite breaks.",
+   "Pip is angry when the tower falls. Grr! Then Pip takes a big breath.",
+   "{childName}, can you show me an angry face, then a happy face?"
+  ],
+  "sharing_toys": [
+   "Momo has a box of cars. Pip has none.",
+   "Momo hands Pip a blue car. Vroom, vroom!",
+   "{childName}, can you share a toy with a friend?"
+  ],
+  "taking_turns": [
+   "Pip and Momo want to play with the drum.",
+   "Pip plays: boom, boom. Then Momo plays: boom, boom.",
+   "{childName}, can you wait for your turn?"
+  ],
+  "where_s_teddy": [
+   "Pip cannot find teddy. Under the bed? No.",
+   "In the box? No. Behind the chair? Yes! Teddy is here!",
+   "{childName}, where do you like to hide teddy?"
+  ],
+  "big_brave_doctor_visit": [
+   "Momo goes to see the doctor. Momo feels a little worried.",
+   "The doctor listens to Momo's heart. Thump, thump. It is not scary.",
+   "{childName}, how do you feel when you visit the doctor?"
+  ],
+  "the_noisy_farm": [
+   "Moo, says the cow. Baa, says the sheep.",
+   "Quack, says the duck. Oink, says the pig.",
+   "{childName}, can you make an animal sound?"
+  ],
+  "busy_bus_ride": [
+   "Pip and Momo ride the big yellow bus. The wheels go round and round.",
+   "They sit nicely and look out of the window.",
+   "{childName}, what can you see out of the window?"
+  ],
+  "being_brave_with_new_food": [
+   "Momo sees a new food on the plate. It looks different.",
+   "Momo takes one tiny taste. Hmm, it is yummy!",
+   "{childName}, would you like to try one tiny taste?"
+  ],
+  "sun_hat_day": [
+   "The sun is very hot today. Pip puts on a sun hat.",
+   "Pip drinks some water and plays in the shade.",
+   "{childName}, what do you wear on a sunny day?"
+  ],
+  "my_new_shoes": [
+   "Momo has new shoes. They are red.",
+   "Momo puts them on, left foot, right foot. Stomp, stomp!",
+   "{childName}, can you show me your shoes?"
+  ],
+  "grandma_s_visit": [
+   "Knock, knock! Grandma is here!",
+   "Pip runs to Grandma. Grandma gives a big hug and reads a story.",
+   "{childName}, who comes to visit you?"
+  ],
+  "lost_and_found": [
+   "Momo cannot find his hat. He feels a little sad.",
+   "Pip looks with Momo. There it is, under the table!",
+   "{childName}, who helps you find things?"
+  ],
+  "waiting_for_a_turn": [
+   "Pip wants to go on the slide. Momo is on it.",
+   "Pip waits and counts, one, two, three. Then it is Pip's turn.",
+   "{childName}, can you count while you wait?"
+  ],
+  "helping_tidy_up": [
+   "Pip and Momo have made a mess with paper and crayons.",
+   "They work together. Crayons in the pot. Paper in a pile.",
+   "{childName}, can you help put the crayons away?"
+  ],
+  "bedtime_for_the_moon": [
+   "The moon is very sleepy. It yawns a big yawn.",
+   "The stars twinkle softly. The moon pulls up a cloud blanket.",
+   "{childName}, can you yawn like the moon?"
+  ],
+  "the_hungry_duck": [
+   "Quack! The duck is hungry.",
+   "Pip gives the duck a few small pieces of bread. Nibble, nibble.",
+   "{childName}, what does the duck say?"
+  ],
+  "splish_splash_puddles": [
+   "After the rain there are big puddles.",
+   "Pip and Momo stomp and splash. Splish, splash!",
+   "{childName}, can you stomp like Pip?"
+  ],
+  "feeling_scared_and_getting_comfort": [
+   "A loud noise! Boom! Momo feels scared.",
+   "Pip holds Momo's hand. \"I am here,\" says Pip. Momo feels safe.",
+   "{childName}, who holds your hand when you are scared?"
+  ],
+  "being_kind_to_friends": [
+   "Pip sees Momo crying.",
+   "Pip sits beside Momo and says, \"Do you want a hug?\"",
+   "{childName}, what kind thing can you do for a friend?"
+  ],
+  "calm_down_breath_smell_the_flower_blow_the_candle": [
+   "Momo feels cross. His tummy feels tight.",
+   "Pip says, \"Smell the flower, blow the candle.\" In goes the breath, out goes the breath.",
+   "{childName}, can you smell the flower and blow the candle with me?"
+  ],
+  "playing_next_to_a_friend": [
+   "Pip builds with blocks. Momo builds with blocks, right next to Pip.",
+   "They do not talk much. They just play, side by side.",
+   "{childName}, do you like to play next to a friend?"
+  ],
+  "feeling_proud_i_did_it": [
+   "Pip tries and tries to put on her own sock.",
+   "Wiggle, wiggle, pull! The sock is on! \"I did it!\" says Pip.",
+   "{childName}, what did you do all by yourself?"
+  ],
+  "asking_for_help": [
+   "Momo cannot open his snack box. He pulls and pulls.",
+   "Momo says, \"Can you help me, please?\" Pip helps. Pop!",
+   "{childName}, who can you ask for help?"
+  ],
+  "how_do_others_feel": [
+   "Pip falls down and her face crumples. Pip is crying.",
+   "Momo sees and walks over to help.",
+   "{childName}, how do you think Pip feels?"
+  ],
+  "kind_words_and_hugs": [
+   "Momo says, \"I like your drawing, Pip.\"",
+   "Pip smiles and gives Momo a hug. Kind words feel warm.",
+   "{childName}, can you say something kind to someone?"
+  ],
+  "excited_and_calm": [
+   "Pip is so excited! It is a party! Pip jumps and claps.",
+   "Later, Pip is calm. Pip sits and breathes slowly.",
+   "{childName}, can you jump like Pip, and then be calm and still?"
+  ],
+  "listening_when_others_talk": [
+   "Momo has something to tell Pip.",
+   "Pip looks at Momo and listens with her ears and her eyes.",
+   "{childName}, what do we listen with?"
+  ],
+  "things_i_love_thank_you": [
+   "Pip loves the sun, her family and her teddy.",
+   "\"Thank you,\" says Pip, with a big smile.",
+   "{childName}, what do you love? Can you say thank you for it?"
+  ],
+  "being_a_good_friend": [
+   "Pip and Momo are friends. They share and take turns.",
+   "When Momo is sad, Pip helps. When Pip is sad, Momo helps.",
+   "{childName}, how can you be a good friend?"
+  ]
+ },
+ "2": {
+  "naming_feelings": [
+   "Pip the bunny wakes up with a funny feeling in her tummy.",
+   "\"I feel happy,\" says Pip, when she sees the sunshine.",
+   "Then her balloon floats away. Now Pip feels sad.",
+   "Pip's brother takes her paw. \"It is okay to feel sad,\" he says.",
+   "{childName}, can you name a feeling you had today?"
+  ],
+  "balloon_breathing_to_calm_down": [
+   "Momo the bear is very upset. His tower of blocks fell down.",
+   "His chest feels tight. His face feels hot.",
+   "Pip says, \"Pretend your tummy is a balloon. Breathe in, and it gets big.\"",
+   "\"Now breathe out slowly, and the balloon gets small.\" Momo does it three times.",
+   "{childName}, can you blow up your tummy balloon with me?"
+  ],
+  "the_brave_little_seed": [
+   "A tiny seed lies deep in the dark soil. It feels a little scared.",
+   "Rain falls. Drip, drop. The seed feels the water.",
+   "The seed pushes up, just a tiny bit at a time.",
+   "Pop! A green shoot sees the sunshine.",
+   "{childName}, what do you think the seed needs to grow big and strong?"
+  ],
+  "how_books_work_front_back_pages": [
+   "Pip finds a new book. Where do we start?",
+   "First we look at the front cover. It has the title and a picture.",
+   "We open the book and turn the pages one by one.",
+   "At the very end is the back cover. The story is finished.",
+   "{childName}, can you show me the front of a book?"
+  ],
+  "who_helps_at_night": [
+   "It is night. The moon is up and the town is quiet.",
+   "A nurse looks after sick people at the hospital.",
+   "A baker makes warm bread for the morning.",
+   "A bus driver takes people home safely.",
+   "{childName}, who helps you at night?"
+  ],
+  "the_lost_lantern": [
+   "Pip has a little lantern that glows at night. Tonight it is gone!",
+   "Pip looks by the gate. Pip looks under the tree.",
+   "Momo sees a soft glow. It is in the bush!",
+   "Momo and Pip carry the lantern home together.",
+   "{childName}, how do you think Pip felt when she found her lantern?"
+  ],
+  "grandpa_s_garden": [
+   "Grandpa has a garden full of vegetables.",
+   "\"Today we plant beans,\" says Grandpa. {childName} digs a little hole.",
+   "They drop in the seeds and cover them with soil.",
+   "They water the soil gently and wait.",
+   "{childName}, what do plants need besides water?"
+  ],
+  "sharing_and_taking_turns": [
+   "Pip and Momo both want the red truck.",
+   "Pip pulls. Momo pulls. Oh no, nobody is happy.",
+   "\"Let's take turns,\" says Pip. \"You first, then me.\"",
+   "Momo drives the truck, then Pip drives the truck. Now both are happy.",
+   "{childName}, what can we do when two friends want the same toy?"
+  ],
+  "the_rainy_day_picnic": [
+   "It starts to rain just as Pip and Momo start their picnic.",
+   "\"Let's have it inside!\" says Momo. They spread a blanket on the floor.",
+   "They eat sandwiches and sing a rainy day song.",
+   "The rain stops and a rainbow appears.",
+   "{childName}, where would you have a picnic on a rainy day?"
+  ],
+  "being_a_good_friend": [
+   "Pip sees Momo sitting alone.",
+   "Pip walks over and says, \"Do you want to play?\"",
+   "They build a sandcastle together.",
+   "Momo smiles. He is not alone any more.",
+   "{childName}, how can you be a good friend to someone?"
+  ],
+  "busy_bees": [
+   "Buzz, buzz! The bees wake up early.",
+   "Each bee flies to a flower and collects sweet nectar.",
+   "They carry it back to the hive.",
+   "Together they make golden honey.",
+   "{childName}, why do you think bees work together?"
+  ],
+  "words_go_left_to_right": [
+   "Pip points to the first word on the page.",
+   "\"We start here, on the left,\" says Pip.",
+   "Then we move to the right, word by word.",
+   "When the line ends we go down and start on the left again.",
+   "{childName}, can you point with your finger from left to right?"
+  ],
+  "the_sleepy_moon": [
+   "The moon is very tired after a long night.",
+   "A little star says, \"Come and rest on my cloud.\"",
+   "The cloud is as soft as cotton. The moon sinks in.",
+   "The moon closes one eye and then the other. Shh.",
+   "{childName}, what helps you to fall asleep?"
+  ],
+  "lunchbox_swap": [
+   "Pip opens her lunchbox. Pip has pasta. Momo has a sandwich.",
+   "Pip wants a sandwich. Momo wants pasta.",
+   "They ask nicely. \"May we swap, please?\"",
+   "Both like their new lunch. They say thank you.",
+   "{childName}, what is in your lunchbox?"
+  ],
+  "the_kind_firefighter": [
+   "There is a kitten stuck in a tree. It cannot get down.",
+   "A firefighter comes with a long ladder.",
+   "She climbs up slowly and carefully.",
+   "The kitten is safe. Everyone claps.",
+   "{childName}, how did the firefighter help?"
+  ],
+  "helping_others": [
+   "Mama is carrying shopping bags.",
+   "{childName} opens the door and holds it wide.",
+   "Neighbour Mo says, \"Thank you so much!\"",
+   "Helping makes everyone feel warm inside.",
+   "{childName}, how did helping make you feel?"
+  ],
+  "please_thank_you_and_sorry": [
+   "Momo wants a cup. \"Please can I have a cup?\" he asks.",
+   "Pip hands it over. \"Thank you,\" says Momo.",
+   "Momo bumps Pip's elbow and spills. Oh dear!",
+   "\"I am sorry,\" says Momo. He helps wipe up.",
+   "{childName}, when do we say sorry?"
+  ],
+  "ocean_friends": [
+   "Under the blue waves lives a little fish named Finn.",
+   "Finn meets a crab. \"Hello!\" says the crab.",
+   "Finn meets a turtle swimming slowly past.",
+   "They all swim together through the coral.",
+   "{childName}, which ocean friend do you like best?"
+  ],
+  "the_big_race": [
+   "Pip and Momo are in a race. Ready, steady, go!",
+   "Pip runs fast. Momo runs a bit slower.",
+   "Momo trips and Pip stops to help him up.",
+   "They cross the line together and cheer.",
+   "{childName}, why did Pip stop to help?"
+  ],
+  "my_new_friend": [
+   "It is the first day at a new place. Pip feels shy.",
+   "A girl with a red hat says, \"Hello! I am Rosa.\"",
+   "\"Can I play too?\" asks Pip.",
+   "\"Yes!\" says Rosa. They play with the blocks.",
+   "{childName}, what could you say to a new friend?"
+  ],
+  "the_shy_owl": [
+   "Olive the owl is shy. She hides in her tree.",
+   "The other animals sing at the party. Olive peeks out.",
+   "Pip says, \"Come and join us. You do not have to talk.\"",
+   "Olive sits next to Pip and hums quietly. She feels better.",
+   "{childName}, what helps when you feel shy?"
+  ],
+  "trying_new_things": [
+   "Momo sees a new ball game. He is not sure.",
+   "\"Let's try one go,\" says Pip.",
+   "Momo kicks the ball. It goes a little way!",
+   "Momo smiles. \"I like it!\" he says.",
+   "{childName}, what new thing would you like to try?"
+  ],
+  "waiting_patiently": [
+   "Pip is waiting for her cake to bake.",
+   "\"Is it ready?\" asks Pip. \"Not yet,\" says Mama.",
+   "Pip counts to ten and sings a song while she waits.",
+   "Ding! The cake is ready, and it smells so good.",
+   "{childName}, what can you do while you wait?"
+  ],
+  "super_sharer": [
+   "Pip has a big bag of berries.",
+   "She gives some to Momo. She gives some to Rosa.",
+   "Everybody has some, and Pip has some too.",
+   "They all say, \"Yum!\"",
+   "{childName}, who would you share your berries with?"
+  ],
+  "the_broken_tower": [
+   "Momo builds a tall tower. It reaches up, up, up!",
+   "Crash! The tower falls down. Momo feels cross.",
+   "He takes a deep breath, in and out.",
+   "\"Let's build again,\" says Pip. This time they build it together.",
+   "{childName}, what can you do when something goes wrong?"
+  ],
+  "the_busy_little_caterpillar": [
+   "A tiny caterpillar nibbles a green leaf. Munch, munch.",
+   "She eats and eats and grows bigger.",
+   "She wraps herself up in a snug cocoon and sleeps.",
+   "Days later, out comes a beautiful butterfly!",
+   "{childName}, what do you think the caterpillar turned into?"
+  ],
+  "teddy_goes_to_the_doctor": [
+   "Pip's teddy has a sore paw.",
+   "Pip takes teddy to the doctor. The doctor looks carefully.",
+   "\"A little bandage will help,\" says the doctor.",
+   "Teddy feels better and Pip says, \"Thank you.\"",
+   "{childName}, what do doctors do to help us?"
+  ],
+  "caring_for_living_things": [
+   "Pip has a pot of flowers and a goldfish.",
+   "Every day Pip gives the flowers water.",
+   "Every day Pip gives the goldfish a tiny bit of food.",
+   "The flowers bloom and the fish swims happily.",
+   "{childName}, how can you care for a plant or a pet?"
+  ],
+  "a_train_ride": [
+   "Choo, choo! Pip and Momo get on the train.",
+   "They find their seats and look out of the window.",
+   "They see fields, cows and a river.",
+   "The train stops. \"Our station!\" says Pip.",
+   "{childName}, what can you see from a train window?"
+  ],
+  "kind_words": [
+   "Rosa draws a picture. It is a little messy.",
+   "Momo says, \"I love your colours!\"",
+   "Rosa beams. Kind words make her feel good.",
+   "Rosa says, \"Thank you, Momo. Shall we draw together?\"",
+   "{childName}, what kind words can you say?"
+  ],
+  "snow_day": [
+   "The ground is white with snow.",
+   "Pip puts on her hat, scarf, coat and gloves.",
+   "She rolls a snowball and makes a snowman.",
+   "Then she goes inside for warm milk.",
+   "{childName}, what do you wear when it is cold?"
+  ],
+  "festival_of_lights": [
+   "Tonight is the festival of lights. Families light little lamps.",
+   "Pip's family puts lamps on the window ledge.",
+   "They share sweets with the neighbours.",
+   "The street glows warm and bright.",
+   "{childName}, what do you do at a happy festival?"
+  ],
+  "the_noisy_neighbour": [
+   "Next door someone is banging, bang, bang!",
+   "Pip puts her hands over her ears.",
+   "Pip goes next door and says kindly, \"It is very loud, please.\"",
+   "Neighbour Mo says, \"Sorry, I will be quieter.\" Pip says thank you.",
+   "{childName}, what can you say when something is too loud?"
+  ],
+  "building_a_nest": [
+   "Mama bird finds a twig. Papa bird finds some grass.",
+   "They weave them into a round nest.",
+   "Mama bird lays three small eggs.",
+   "They keep the eggs warm and wait.",
+   "{childName}, what will come out of the eggs?"
+  ],
+  "feeling_frustrated_what_helps": [
+   "Momo cannot do the puzzle. The piece will not fit.",
+   "Momo gets frustrated and grumbles, \"Grr!\"",
+   "Pip says, \"Take a deep breath, then try again.\"",
+   "Momo breathes and turns the piece. Click! It fits.",
+   "{childName}, what helps you when something is hard?"
+  ],
+  "asking_for_help": [
+   "The shelf is too high for Pip. She reaches and reaches.",
+   "She cannot get her book.",
+   "\"Can you help me, please?\" Pip asks Dad.",
+   "Dad lifts the book down. \"Thank you!\" says Pip.",
+   "{childName}, who do you ask when you need help?"
+  ],
+  "the_little_helper": [
+   "Pip sees Papa watering the plants.",
+   "\"May I help?\" asks Pip. She holds the little can.",
+   "She waters the plants slowly, so the soil does not flood.",
+   "The plants look happy and so does Pip.",
+   "{childName}, how do you help at home?"
+  ],
+  "under_the_sea": [
+   "Down, down, down under the sea. It is blue and quiet.",
+   "Fish glide by in a line.",
+   "A big whale sings a deep, slow song.",
+   "Tiny bubbles float up to the surface.",
+   "{childName}, can you make a whale song?"
+  ],
+  "the_tidy_up_song": [
+   "It is tidy up time. Pip sings, \"Tidy, tidy, tidy up!\"",
+   "Books go on the shelf. Blocks go in the box.",
+   "Soft toys go on the bed.",
+   "The room is neat and Pip feels proud.",
+   "{childName}, can you sing the tidy up song with me?"
+  ],
+  "happy_birthday_everyone": [
+   "Today is Rosa's birthday. Everybody sings.",
+   "Rosa blows out the candles. Puff!",
+   "Pip gives Rosa a card that she made.",
+   "They all eat cake and play party games.",
+   "{childName}, what do you like about birthdays?"
+  ],
+  "how_does_she_feel": [
+   "Rosa's balloon pops. Bang! Rosa's eyes fill with tears.",
+   "Pip looks at Rosa's face. Her mouth is turned down.",
+   "\"She looks sad,\" says Pip.",
+   "Pip gives Rosa a hug and says, \"Do you want my balloon?\"",
+   "{childName}, how do you think Rosa feels?"
+  ],
+  "letting_others_join_in": [
+   "Pip and Momo are building a castle.",
+   "Rosa watches. She wants to join.",
+   "\"You can play with us,\" says Pip. They make room.",
+   "The castle gets bigger and better.",
+   "{childName}, how can we let a friend join our game?"
+  ],
+  "excited_shy_and_proud": [
+   "Tomorrow is the show. Pip is excited. Her feet dance.",
+   "On the stage she feels shy. Her voice is small.",
+   "She takes a breath and sings her song.",
+   "Everyone claps. Pip feels so proud.",
+   "{childName}, can you show me a proud face?"
+  ],
+  "using_words_to_fix_problems": [
+   "Pip and Momo both grab the same crayon.",
+   "Pip wants to shout. Instead she says, \"I am using it now.\"",
+   "Momo says, \"May I have it after you?\"",
+   "\"Yes,\" says Pip. Problem solved with words.",
+   "{childName}, what can we say instead of grabbing?"
+  ],
+  "following_game_rules": [
+   "Pip, Momo and Rosa play a game. The rule is: wait for your turn.",
+   "Momo wants to go early, but he remembers the rule.",
+   "He waits. Then it is his turn.",
+   "The game is fun because everyone follows the rules.",
+   "{childName}, why are rules good in a game?"
+  ],
+  "listening_to_others": [
+   "Rosa is telling a story.",
+   "Pip looks at Rosa. Pip keeps quiet and listens with her ears.",
+   "When Rosa finishes, Pip says, \"I like the part with the dog.\"",
+   "Rosa smiles, because Pip really listened.",
+   "{childName}, how do we show someone we are listening?"
+  ],
+  "being_brave_in_the_dark": [
+   "Pip's room is dark tonight. Pip feels a little afraid.",
+   "Pip switches on her small night light.",
+   "The shapes in the room are only her toys and her chair.",
+   "Pip hugs teddy and takes slow breaths. She feels safe.",
+   "{childName}, what helps you feel safe at night?"
+  ],
+  "saying_thank_you": [
+   "Momo gets a present from Grandma.",
+   "\"Thank you, Grandma!\" says Momo, with a big smile.",
+   "Grandma smiles too. Thank you makes people happy.",
+   "Momo gives Grandma a hug.",
+   "{childName}, can you say thank you to someone today?"
+  ],
+  "my_body_belongs_to_me_body_safety": [
+   "Pip's body belongs to Pip. Her arms, her legs, all of her.",
+   "Pip says, \"I do not want a hug right now,\" and that is okay.",
+   "Grown-ups who care listen when Pip says no.",
+   "If something feels wrong, Pip tells a grown-up she trusts.",
+   "{childName}, who is a grown-up you can tell about your feelings?"
+  ],
+  "feeling_calm_and_relaxed": [
+   "Pip lies on the soft grass and looks at the clouds.",
+   "Her arms feel loose and heavy.",
+   "Her breath goes in and out, slow and soft.",
+   "Pip feels calm all over.",
+   "{childName}, can you lie still and breathe slowly like Pip?"
+  ],
+  "being_happy_for_others": [
+   "Rosa wins a little prize at the party.",
+   "Pip feels a tiny bit sad, but then she takes a breath.",
+   "\"Well done, Rosa!\" says Pip.",
+   "Rosa smiles, and Pip feels warm inside too.",
+   "{childName}, how can we be happy for a friend?"
+  ],
+  "i_can_do_it": [
+   "Momo wants to climb the little hill. It looks big.",
+   "\"I can do it,\" says Momo. He takes one step at a time.",
+   "He slips a little, but he tries again.",
+   "At the top Momo cheers, \"I did it!\"",
+   "{childName}, what can you do now that was hard before?"
+  ]
+ }
+}

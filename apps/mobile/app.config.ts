@@ -1,5 +1,24 @@
 import fs from 'node:fs';
+import { withAndroidManifest } from 'expo/config-plugins';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+/**
+ * react-native-firebase/messaging and expo-notifications both set the default notification colour
+ * in the Android manifest, which fails the manifest merge. Ours wins.
+ */
+const withNotificationColourFix = (config: ExpoConfig): ExpoConfig =>
+  withAndroidManifest(config, (c) => {
+    const app = c.modResults.manifest.application?.[0];
+    const meta = app?.['meta-data']?.find(
+      (m) => m.$['android:name'] === 'com.google.firebase.messaging.default_notification_color',
+    );
+    if (meta) {
+      const attrs = meta.$ as Record<string, string>;
+      attrs['tools:replace'] = 'android:resource';
+      c.modResults.manifest.$['xmlns:tools'] = 'http://schemas.android.com/tools';
+    }
+    return c;
+  });
 
 /**
  * Extends app.json. Firebase is switched on only when a google-services.json is available, either
@@ -23,7 +42,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     plugins.push('@react-native-firebase/app', '@react-native-firebase/crashlytics');
   }
 
-  return {
+  return withNotificationColourFix({
     ...config,
     name: config.name ?? 'Tiny Trails',
     slug: config.slug ?? 'udeedas',
@@ -35,5 +54,5 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       blockedPermissions: ['com.google.android.gms.permission.AD_ID'],
     },
     extra: { ...config.extra, firebaseEnabled: Boolean(googleServices) },
-  };
+  });
 };

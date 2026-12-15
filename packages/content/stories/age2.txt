@@ -1,0 +1,50 @@
+# Age 2 stories: id | line / line / line (last line is the question). {childName} is the child's nickname.
+shiny_teeth | Pip the bunny has a toothbrush. Brush, brush, brush! / Pip's teeth go shiny and white. Pip smiles a big smile. / {childName}, can you show Pip your big smile?
+happy_and_sad_faces | Momo the bear drops his ice cream. Oh no! Momo looks sad. / Pip gives Momo a hug. Momo feels a little better. / {childName}, what can you do when a friend is sad?
+saying_hello_and_goodbye | Pip meets Momo at the park. "Hello, Momo!" says Pip. / They play and play. Then it is time to go home. / {childName}, can you wave and say goodbye to Pip?
+bubbly_hands | Momo has muddy hands. Squish, squish, mud! / Splash, splash! Soap and water make bubbly hands. / {childName}, can you rub your hands like Momo?
+sharing_is_fun | Pip has a red ball. Momo has no ball. / Pip says, "Let's play together!" Pip shares the ball. / {childName}, how do you think Momo feels now?
+night_night | The sun goes down. The sky turns dark and blue. / Pip puts on pyjamas and cuddles teddy. / {childName}, can you say night night to Pip?
+tidy_up_time | Toys are on the floor. Blocks, cars and a ball! / Momo puts the blocks in the box. Pip puts the cars away. / {childName}, which toy will you put away?
+hugs_and_love_in_my_family | Pip has a mama, a papa and a baby sister. / They all give Pip a big, warm hug. / {childName}, who gives you a big hug?
+gentle_hands | Pip pats the kitten very hard. The kitten runs away. / Pip learns to pat softly, soft, soft. The kitten comes back and purrs. / {childName}, can you show me gentle hands?
+please_and_thank_you | Momo wants some juice. "Please," says Momo. / Pip gives the juice. "Thank you!" says Momo. / {childName}, what do we say when we get something nice?
+crunchy_carrots | Pip the bunny loves carrots. Crunch, crunch, crunch! / Pip shares a carrot with Momo. Crunch, crunch! / {childName}, what is your favourite crunchy snack?
+rainy_day | Drip, drop, drip! It is raining. Pip puts on a yellow raincoat. / Pip jumps in a puddle. Splash! / {childName}, can you jump like Pip?
+little_seed | Momo plants a tiny seed in the soil. / Momo gives it water and sunshine. Day by day, a green shoot grows. / {childName}, what does a seed need to grow?
+gentle_hands_with_animals | Pip sees a little duck by the pond. / Pip does not grab. Pip watches quietly and gives a soft wave. / {childName}, how can we be kind to animals?
+saying_sorry | Momo bumps into Pip. Pip drops her blocks. Oh dear! / Momo says, "I am sorry, Pip." Momo helps pick up the blocks. / {childName}, what did Momo say?
+my_turn_your_turn | There is one swing. Pip goes first. Whee! / Then it is Momo's turn. "My turn, your turn," they say. / {childName}, whose turn is it now?
+a_big_hug | Momo feels a little shy today. / Pip comes close and gives Momo a big, soft hug. / {childName}, can you give a big hug to someone you love?
+at_the_park | Pip and Momo go to the park. There is a slide and a swing. / Up the steps and whoosh, down the slide! / {childName}, what would you play at the park?
+splashy_bath | It is bath time! Pip splashes in the warm water. / Pip washes her toes, her tummy and her nose. / {childName}, what do you wash first in the bath?
+little_helper | Mama is carrying a basket. Pip wants to help. / Pip picks up the socks and puts them in the basket. / {childName}, how can you help at home?
+happy_sad_and_angry | Pip is happy when the sun is out. Pip is sad when the kite breaks. / Pip is angry when the tower falls. Grr! Then Pip takes a big breath. / {childName}, can you show me an angry face, then a happy face?
+sharing_toys | Momo has a box of cars. Pip has none. / Momo hands Pip a blue car. Vroom, vroom! / {childName}, can you share a toy with a friend?
+taking_turns | Pip and Momo want to play with the drum. / Pip plays: boom, boom. Then Momo plays: boom, boom. / {childName}, can you wait for your turn?
+where_s_teddy | Pip cannot find teddy. Under the bed? No. / In the box? No. Behind the chair? Yes! Teddy is here! / {childName}, where do you like to hide teddy?
+big_brave_doctor_visit | Momo goes to see the doctor. Momo feels a little worried. / The doctor listens to Momo's heart. Thump, thump. It is not scary. / {childName}, how do you feel when you visit the doctor?
+the_noisy_farm | Moo, says the cow. Baa, says the sheep. / Quack, says the duck. Oink, says the pig. / {childName}, can you make an animal sound?
+busy_bus_ride | Pip and Momo ride the big yellow bus. The wheels go round and round. / They sit nicely and look out of the window. / {childName}, what can you see out of the window?
+being_brave_with_new_food | Momo sees a new food on the plate. It looks different. / Momo takes one tiny taste. Hmm, it is yummy! / {childName}, would you like to try one tiny taste?
+sun_hat_day | The sun is very hot today. Pip puts on a sun hat. / Pip drinks some water and plays in the shade. / {childName}, what do you wear on a sunny day?
+my_new_shoes | Momo has new shoes. They are red. / Momo puts them on, left foot, right foot. Stomp, stomp! / {childName}, can you show me your shoes?
+grandma_s_visit | Knock, knock! Grandma is here! / Pip runs to Grandma. Grandma gives a big hug and reads a story. / {childName}, who comes to visit you?
+lost_and_found | Momo cannot find his hat. He feels a little sad. / Pip looks with Momo. There it is, under the table! / {childName}, who helps you find things?
+waiting_for_a_turn | Pip wants to go on the slide. Momo is on it. / Pip waits and counts, one, two, three. Then it is Pip's turn. / {childName}, can you count while you wait?
+helping_tidy_up | Pip and Momo have made a mess with paper and crayons. / They work together. Crayons in the pot. Paper in a pile. / {childName}, can you help put the crayons away?
+bedtime_for_the_moon | The moon is very sleepy. It yawns a big yawn. / The stars twinkle softly. The moon pulls up a cloud blanket. / {childName}, can you yawn like the moon?
+the_hungry_duck | Quack! The duck is hungry. / Pip gives the duck a few small pieces of bread. Nibble, nibble. / {childName}, what does the duck say?
+splish_splash_puddles | After the rain there are big puddles. / Pip and Momo stomp and splash. Splish, splash! / {childName}, can you stomp like Pip?
+feeling_scared_and_getting_comfort | A loud noise! Boom! Momo feels scared. / Pip holds Momo's hand. "I am here," says Pip. Momo feels safe. / {childName}, who holds your hand when you are scared?
+being_kind_to_friends | Pip sees Momo crying. / Pip sits beside Momo and says, "Do you want a hug?" / {childName}, what kind thing can you do for a friend?
+calm_down_breath_smell_the_flower_blow_the_candle | Momo feels cross. His tummy feels tight. / Pip says, "Smell the flower, blow the candle." In goes the breath, out goes the breath. / {childName}, can you smell the flower and blow the candle with me?
+playing_next_to_a_friend | Pip builds with blocks. Momo builds with blocks, right next to Pip. / They do not talk much. They just play, side by side. / {childName}, do you like to play next to a friend?
+feeling_proud_i_did_it | Pip tries and tries to put on her own sock. / Wiggle, wiggle, pull! The sock is on! "I did it!" says Pip. / {childName}, what did you do all by yourself?
+asking_for_help | Momo cannot open his snack box. He pulls and pulls. / Momo says, "Can you help me, please?" Pip helps. Pop! / {childName}, who can you ask for help?
+how_do_others_feel | Pip falls down and her face crumples. Pip is crying. / Momo sees and walks over to help. / {childName}, how do you think Pip feels?
+kind_words_and_hugs | Momo says, "I like your drawing, Pip." / Pip smiles and gives Momo a hug. Kind words feel warm. / {childName}, can you say something kind to someone?
+excited_and_calm | Pip is so excited! It is a party! Pip jumps and claps. / Later, Pip is calm. Pip sits and breathes slowly. / {childName}, can you jump like Pip, and then be calm and still?
+listening_when_others_talk | Momo has something to tell Pip. / Pip looks at Momo and listens with her ears and her eyes. / {childName}, what do we listen with?
+things_i_love_thank_you | Pip loves the sun, her family and her teddy. / "Thank you," says Pip, with a big smile. / {childName}, what do you love? Can you say thank you for it?
+being_a_good_friend | Pip and Momo are friends. They share and take turns. / When Momo is sad, Pip helps. When Pip is sad, Momo helps. / {childName}, how can you be a good friend?

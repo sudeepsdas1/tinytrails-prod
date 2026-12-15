@@ -16,6 +16,8 @@ import { useAnalyticsConsent, track } from '@/features/analytics/analytics';
 import { registerForPush, unregisterPush } from '@/features/notifications/push';
 import { scheduleDailyReminder } from '@/features/notifications/reminder';
 import { isDevMenuEnabled } from '@/lib/env';
+import { apiFetch, ApiUnavailable } from '@/lib/api';
+import { useProgressStore } from '@/features/progress/store';
 import { friendlyError } from '@/lib/supabase';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -31,6 +33,29 @@ export default function GrownUps() {
   const analyticsOn = useAnalyticsConsent((st) => st.enabled);
   const setAnalyticsOn = useAnalyticsConsent((st) => st.setEnabled);
   const [note, setNote] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+
+  const deleteAccount = async () => {
+    setDeleting(true);
+    setError(null);
+    try {
+      const res = await apiFetch('/v1/account', { method: 'DELETE' });
+      if (!res.ok) throw new Error('Could not delete the account. Please try again.');
+      for (const c of children.data ?? []) useProgressStore.getState().resetChild(c.id);
+      await signOut().catch(() => undefined);
+      router.replace('/');
+    } catch (e) {
+      setError(
+        e instanceof ApiUnavailable
+          ? 'Account deletion needs the Tiny Trails server, which is not set up in this build yet. Email us to have it done.'
+          : friendlyError(e),
+      );
+    } finally {
+      setDeleting(false);
+      setConfirmDelete(false);
+    }
+  };
 
   useEffect(() => {
     track({ name: 'parent_screen_view', params: { screen: 'grownups' } });
@@ -183,6 +208,18 @@ export default function GrownUps() {
       </Card>
 
       <Card style={styles.card}>
+        <Text variant="heading">Explorers board</Text>
+        <Text variant="body" color={colors.textSecondary}>
+          See the board and choose whether your child appears, with a nickname only.
+        </Text>
+        <Button
+          label="Open the board"
+          variant="secondary"
+          onPress={() => router.push('/grownups/explorers')}
+        />
+      </Card>
+
+      <Card style={styles.card}>
         <Text variant="heading">Account</Text>
         <Text variant="body" color={colors.textSecondary}>
           {email ?? 'Signed in'}
@@ -199,6 +236,27 @@ export default function GrownUps() {
               .finally(() => setSigningOut(false));
           }}
         />
+        {confirmDelete ? (
+          <View style={styles.gap}>
+            <Banner message="This permanently deletes your account, every child profile and all progress. It cannot be undone." />
+            <Button
+              label="Yes, delete everything"
+              loading={deleting}
+              onPress={() => void deleteAccount()}
+            />
+            <Button
+              label="Keep my account"
+              variant="secondary"
+              onPress={() => setConfirmDelete(false)}
+            />
+          </View>
+        ) : (
+          <Button
+            label="Delete my account"
+            variant="ghost"
+            onPress={() => setConfirmDelete(true)}
+          />
+        )}
       </Card>
       {isDevMenuEnabled ? (
         <>

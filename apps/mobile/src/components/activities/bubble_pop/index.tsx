@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
+import { playSound } from '@/features/audio/sounds';
 import { colors, spacing } from '@/theme/tokens';
 import { Frame } from '../kit/Frame';
 import { useFeedback, useSayOnShow } from '../kit/hooks';
@@ -88,6 +89,7 @@ export function BubblePop({ topic, say, line, onDone }: ActivityProps) {
   useSayOnShow(say, prompt);
 
   const pop = (name: string) => {
+    playSound('pop');
     if (name === palette.target.name) {
       const next = pops + 1;
       setPops(next);

@@ -2,6 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Text } from '@/components/ui';
+import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
 import type { ActivityProps } from '../types';
 import { Frame } from './Frame';
@@ -37,6 +38,7 @@ function PadRow({
           accessibilityLabel={n}
           onPress={() => {
             void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            playSound(instrumentSound(n) ?? 'drum');
             onTap(n);
           }}
           style={[
@@ -55,8 +57,7 @@ function PadRow({
 }
 
 /**
- * Instrument pads. The recorded instrument sounds are not produced yet (assets_manifest.csv), so
- * taps give a buzz and a flash for now. Modes: free play then "play the X"; repeat a pattern;
+ * Instrument pads. Taps play a bundled synthesised sound (assets/sounds), plus a buzz and a flash. Modes: free play then "play the X"; repeat a pattern;
  * tap one beat per syllable.
  */
 export function Pads({

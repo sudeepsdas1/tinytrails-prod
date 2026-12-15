@@ -3,6 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Text } from '@/components/ui';
+import { playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing } from '@/theme/tokens';
 import { Frame } from '../kit/Frame';
 import { useSayOnShow } from '../kit/hooks';
@@ -30,6 +31,7 @@ export function SongPlayer({ topic, say, line, onDone }: ActivityProps) {
           accessibilityLabel="Clap"
           onPress={() => {
             void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            playSound('clap');
             setClaps((c) => c + 1);
           }}
           style={styles.clap}

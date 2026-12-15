@@ -7,6 +7,7 @@
   "scripts": {
     "sync": "node scripts/sync-spec.mjs",
     "art-map": "python scripts/build_art_map.py",
+    "stories": "python scripts/build_stories.py",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"

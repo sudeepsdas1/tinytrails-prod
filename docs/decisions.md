@@ -40,3 +40,17 @@
 - 2026-12-16 (Phase 8): Explorers board returns only nickname, buddy and counts, and pads with entries marked `sample: true` until there are 5 real ones.
 - 2026-12-16 (Phase 9): Added `firebase-admin` (Python, for FCM) and `expo-notifications` plus the four React Native Firebase packages (all in the stack table: FCM, Firebase Analytics, Crashlytics, local scheduled notifications). `app.config.ts` enables Firebase only when a `google-services.json` exists. Streak-at-risk push goes out only in the 19:00 hour of the parent's time zone, so an hourly job sends at most one per day; no new database column was needed.
 - 2026-12-16 (Phase 9): Analytics and crash reporting are opt-in (default off) and whitelisted; see `docs/kids-policy-check.md`.
+
+## Sound (added with expo-audio)
+- `expo-audio` added with the user's approval. Instrument and feedback sounds (drum, bell, shaker, tambourine, whistle, chime, boop, pop, clap) are synthesised by `apps/mobile/scripts/make-sounds.py` into `apps/mobile/assets/sounds/`. They are original, so there is no licence issue. A recorded file with the same name can replace any of them.
+- `features/audio/sounds.ts` plays them and never throws. Wired into instrument pads, song_player (clap) and bubble_pop (pop).
+- Not done: environment sounds for audio_choice (doorbell, animals), and recorded voice lines. `voice_answer` keeps the grown-up tap; nothing is recorded (user decision).
+- Not tested on a phone: playback has only been type-checked and run through jest, where audio is skipped.
+
+## Story scripts
+- 101 stories (49 age 2 with 3 pages, 52 age 3 with 5 pages) are written in `packages/content/stories/age2.txt` and `age3.txt`, compiled by `pnpm --filter @tinytrails/content stories` into `stories.json`. The script checks every storyId in the curriculum has the right page count and ends with a question. `{childName}` is replaced with the nickname.
+- Characters: Pip the bunny, Momo the bear, Rosa, Olive the owl. I invented these, so the user should review the wording. The body-safety story (`my_body_belongs_to_me_body_safety`) especially should be reviewed by the parent or an expert.
+- Story pictures still use the owl placeholder illustration; the story question is read out but not yet shown as two picture options.
+
+## Build fix
+- EAS build fb37b227 failed on a manifest merge: expo-notifications and react-native-firebase/messaging both set `default_notification_color`. `app.config.ts` now adds `tools:replace="android:resource"` to it.

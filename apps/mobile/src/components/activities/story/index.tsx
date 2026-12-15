@@ -1,4 +1,5 @@
 import { Illustration } from '@tinytrails/art';
+import { getStory } from '@tinytrails/content';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Button, Card, Text } from '@/components/ui';
@@ -9,17 +10,17 @@ import { num, str } from '../kit/params';
 import type { ActivityProps } from '../types';
 
 /**
- * Narrated picture story. The curriculum lists story titles and panel counts but the story text is
- * not written yet (BUILD_SPEC "Known gaps"), so each page says so and the grown-up tells it.
- * When story text is added it plugs in through `storyLines`.
+ * Narrated picture story. The text comes from `getStory` in @tinytrails/content (written in
+ * packages/content/stories). If a story has no text the grown-up tells it.
  */
-export function storyLines(_storyId: string): string[] | null {
-  return null;
+export function storyLines(topicId: string, storyId: string): string[] | null {
+  const level = topicId.startsWith('a3-') ? 2 : 1;
+  return getStory(level, storyId);
 }
 
 export function Story({ topic, childName, say, line, onDone }: ActivityProps) {
   const panels = Math.max(1, num(topic.params, 'panels', 3));
-  const lines = storyLines(str(topic.params, 'storyId'));
+  const lines = storyLines(topic.id, str(topic.params, 'storyId'));
   const [page, setPage] = useState(0);
   const text = lines?.[page]
     ? line(lines[page] as string)
