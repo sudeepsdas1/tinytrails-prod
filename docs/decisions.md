@@ -66,3 +66,8 @@
 - Still falling back to simpler games: Simon says, "what will happen if", planning, sorting by 2 rules (needs sorting rule data, see questions to the user).
 - Batch 6 added the four feelings faces, body parts (knee, elbow, wrist, ankle, shoulder, lungs, tongue, skin), plants and space, grains and vegetables, and a few more animals and objects. The body-part pictures are simple and should get a design review.
 - Not drawn: numerals and letters (the art rules forbid `<text>`, so they need hand-drawn glyph paths), room scenes, action scenes (jump, run, push ...) and the 148 concept cards.
+
+## Environment sounds and voice recordings
+- 14 more sounds (doorbell, phone, clock, tap water, rain, car, car horn, plane, train, bicycle bell, piano, ball, cup, spoon) are synthesised by `make-sounds.py`. Nobody has listened to them yet; replace any that are unclear with a licensed recording of the same file name.
+- Animal noises are spoken by the voice ("Mooo!") instead of synthesised. Car, plane, ball, cup and spoon also say the word, because their sounds are not distinctive. See `features/audio/listening.ts`.
+- Voice recordings cannot be produced here. The hook is ready: `docs/voice-recording-script.csv` lists 1183+ lines; save recordings in `apps/mobile/assets/voice/<file>.mp3` and run `python apps/mobile/scripts/voice_lines.py`. Lines with a child's name, and prompts written in the app code, stay text-to-speech. Recordings ignore the accent and speed settings.

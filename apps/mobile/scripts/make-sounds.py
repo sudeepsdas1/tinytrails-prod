@@ -76,3 +76,67 @@ def main():
 
 
 main()
+
+
+# ------------------------------------------------ everyday sounds for the listening game
+
+
+def silence(dur):
+    return [0.0] * int(RATE * dur)
+
+
+def smooth(samples, k):
+    """Simple low-pass filter: larger k is duller."""
+    out, acc = [], 0.0
+    for s in samples:
+        acc += (s - acc) / k
+        out.append(acc)
+    return out
+
+
+def steady(samples_fn, dur):
+    """A sound held for `dur` seconds with a short fade in and out."""
+    n = int(RATE * dur)
+    fade = int(RATE * 0.05)
+    return [samples_fn(i / RATE) * min(1, i / fade, (n - i) / fade) for i in range(n)]
+
+
+def saw(f, t):
+    return 2 * ((f * t) % 1) - 1
+
+
+def ding(freq, dur=0.9):
+    return mix(tone(freq, dur, 5), [v * 0.4 for v in tone(freq * 2.76, dur * 0.6, 8)])
+
+
+def environment():
+    write("doorbell", at([(0.0, ding(660, 0.8)), (0.45, ding(523, 1.2))]))
+    ring = steady(lambda t: (math.sin(2 * math.pi * 440 * t) + math.sin(2 * math.pi * 480 * t)) * (1 if int(t * 22) % 2 else 0.2), 0.8)
+    write("phone", at([(0.0, ring), (1.2, ring)]))
+    tick = mix(tone(2200, 0.05, 9), [v * 0.5 for v in noise(0.02, 6)])
+    tock = mix(tone(1500, 0.05, 9), [v * 0.5 for v in noise(0.02, 6)])
+    write("clock", at([(i * 0.5, tick if i % 2 == 0 else tock) for i in range(6)]))
+    hiss = smooth(noise(2.0, 0.3), 3)
+    bubbles = [(rnd.random() * 1.8, [v * 0.35 for v in slide(500 + rnd.random() * 700, 1400, 0.05, 4)]) for _ in range(45)]
+    write("tap_water", mix(hiss, at(bubbles)))
+    drops = [(rnd.random() * 1.9, [v * (0.3 + rnd.random()) for v in slide(2500 + rnd.random() * 1500, 900, 0.025, 6)]) for _ in range(90)]
+    write("rain", mix([v * 0.35 for v in smooth(noise(2.0, 0.2), 2)], at(drops)))
+    horn = steady(lambda t: saw(349, t) + saw(440, t), 0.35)
+    write("car_horn", smooth(at([(0.0, horn), (0.5, horn + horn)]), 3))
+    car = steady(lambda t: saw(55 + 40 * min(t, 1.2), t) * (0.7 + 0.3 * math.sin(2 * math.pi * 17 * t)), 1.8)
+    write("car", smooth(car, 8))
+    drone = steady(lambda t: (saw(98, t) + saw(101, t) + saw(196, t) * 0.5) * (0.4 + 0.6 * min(1, t)), 2.2)
+    write("plane", smooth(mix(drone, [v * 0.6 for v in noise(2.2, 0.2)]), 10))
+    chuff = smooth(noise(0.16, 5), 4)
+    toot = steady(lambda t: math.sin(2 * math.pi * 370 * t) + math.sin(2 * math.pi * 466 * t) + math.sin(2 * math.pi * 554 * t), 0.7)
+    write("train", at([(i * 0.24, chuff) for i in range(6)] + [(1.5, toot)] + [(2.3 + i * 0.24, chuff) for i in range(3)]))
+    brr = [v * (1 if int(i / RATE * 30) % 2 else 0.25) for i, v in enumerate(ding(2100, 0.45))]
+    write("bicycle_bell", at([(0.0, brr), (0.55, brr)]))
+    write("piano", at([(i * 0.3, mix(tone(f, 0.9, 5), [v * 0.4 for v in tone(f * 2, 0.6, 7)])) for i, f in enumerate([262, 330, 392, 523])]))
+    thud = mix(slide(220, 70, 0.18, 6), [v * 0.25 for v in noise(0.02, 4)])
+    write("ball", at([(0.0, thud), (0.42, [v * 0.7 for v in thud]), (0.72, [v * 0.45 for v in thud]), (0.92, [v * 0.3 for v in thud])]))
+    write("cup", at([(0.0, ding(1250, 0.5)), (0.35, ding(1180, 0.5))]))
+    write("spoon", at([(0.0, ding(2500, 0.3)), (0.18, ding(2700, 0.3)), (0.36, ding(2400, 0.4))]))
+
+
+environment()

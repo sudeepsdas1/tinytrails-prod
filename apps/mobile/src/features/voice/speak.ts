@@ -1,4 +1,5 @@
 import * as Speech from 'expo-speech';
+import { playRecordedLine } from '@/features/audio/voice';
 
 export type VoiceAccent = 'en-US' | 'en-GB' | 'en-AU' | 'en-IN' | 'en-CA';
 export type VoiceSpeed = 'gentle' | 'normal';
@@ -13,9 +14,10 @@ export const ACCENTS: { value: VoiceAccent; label: string }[] = [
 
 const RATE: Record<VoiceSpeed, number> = { gentle: 0.8, normal: 1 };
 
-/** Device text-to-speech for now; recorded voice files replace this later without changing callers. */
+/** Plays a recorded line when there is one, otherwise the phone's text-to-speech. */
 export function speak(text: string, accent: VoiceAccent, speed: VoiceSpeed): void {
   Speech.stop();
+  if (playRecordedLine(text)) return;
   Speech.speak(text, { language: accent, rate: RATE[speed], pitch: 1.1 });
 }
 

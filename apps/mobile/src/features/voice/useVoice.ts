@@ -1,5 +1,6 @@
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect } from 'react';
+import { stopRecordedLine } from '@/features/audio/voice';
 import { useParentSettings } from '@/features/profiles/hooks';
 import { speak } from './speak';
 
@@ -14,6 +15,12 @@ export function useVoice() {
     },
     [accent, speed],
   );
-  useEffect(() => () => void Speech.stop(), []);
+  useEffect(
+    () => () => {
+      void Speech.stop();
+      stopRecordedLine();
+    },
+    [],
+  );
   return { say };
 }

@@ -25,7 +25,7 @@ Updated 2026-12-16 (end of Phase 5).
 ## Activities (Phase 7): gaps that need content or a decision
 | Gap | Effect now | What would fix it |
 | --- | --- | --- |
-| No environment sounds (doorbell, animals) or recorded voice | Instrument pads, clap and pop play synthesised sounds (expo-audio); `audio_choice` speaks the sound name | Record or license the sfx files in `assets_manifest.csv` |
+| Environment sounds are synthesised and unreviewed; no human voice recordings | `audio_choice` plays sounds and voices animal noises; all speech is text-to-speech | Listen on a phone and replace weak sounds; record the lines in `docs/voice-recording-script.csv` |
 | No microphone / speech recognition | `voice_answer` relies on a grown-up tapping "I said it!"; the voice models the word after the listening time | Approve a recording or speech library (plan Q2); privacy review for kids' policies |
 | Story text is first-draft (101 stories, invented characters) | Played with page turns; last page is the question, no picture options yet | Parent or editor review of wording, especially the body-safety story; story-specific pictures |
 | `drag_sort` has no rule for which item goes in which basket | Any placement is accepted | Add a `groups` mapping to the curriculum data |
@@ -33,4 +33,4 @@ Updated 2026-12-16 (end of Phase 5).
 | Simon says, planning, "what will happen if" in `brain_game` | Fall back to "odd one out" | Needs puzzle data from the user; mazes, riddles (item names only) and spot-the-difference are built |
 | `pretend_scene` has no scene scripts (plan Q6) | Generic prop taps | Scene scripts |
 | `quick_recall` revision is built into the player, not scored | Always succeeds, as specified | none |
-| About 330 single pictures and 148 concept cards are not drawn (numbers, letters, scenes, actions) | Placeholders and label cards | Continue the art batches; glyph paths are needed for numbers and letters |
+| About 248 single pictures and 148 concept cards are not drawn (numbers, letters, scenes, actions) | Placeholders and label cards | Continue the art batches; glyph paths are needed for numbers and letters |

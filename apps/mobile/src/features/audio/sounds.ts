@@ -11,6 +11,20 @@ const FILES = {
   boop: require('../../../assets/sounds/boop.wav'),
   pop: require('../../../assets/sounds/pop.wav'),
   clap: require('../../../assets/sounds/clap.wav'),
+  doorbell: require('../../../assets/sounds/doorbell.wav'),
+  phone: require('../../../assets/sounds/phone.wav'),
+  clock: require('../../../assets/sounds/clock.wav'),
+  tap_water: require('../../../assets/sounds/tap_water.wav'),
+  rain: require('../../../assets/sounds/rain.wav'),
+  car_horn: require('../../../assets/sounds/car_horn.wav'),
+  car: require('../../../assets/sounds/car.wav'),
+  plane: require('../../../assets/sounds/plane.wav'),
+  train: require('../../../assets/sounds/train.wav'),
+  bicycle_bell: require('../../../assets/sounds/bicycle_bell.wav'),
+  piano: require('../../../assets/sounds/piano.wav'),
+  ball: require('../../../assets/sounds/ball.wav'),
+  cup: require('../../../assets/sounds/cup.wav'),
+  spoon: require('../../../assets/sounds/spoon.wav'),
 } as const;
 
 export type SoundName = keyof typeof FILES;

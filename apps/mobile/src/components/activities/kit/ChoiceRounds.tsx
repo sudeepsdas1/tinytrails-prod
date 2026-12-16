@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { playSound, type SoundName } from '@/features/audio/sounds';
 import type { ActivityProps } from '../types';
 import { Frame, grid } from './Frame';
 import { useFeedback, useLater, useSayOnShow } from './hooks';
@@ -10,6 +11,8 @@ import { Tile } from './Tile';
 export interface ChoiceOptions {
   /** Words said before the prompt, e.g. "Listen!" for sound games. */
   speakTarget?: (target: Item) => string;
+  /** A sound to play after the prompt (and again on replay). */
+  soundFor?: (target: Item) => SoundName | undefined;
   /** Hide the label under each picture (default hides). */
   showLabels?: boolean;
 }
@@ -24,6 +27,7 @@ export function ChoiceRounds({
   line,
   onDone,
   speakTarget,
+  soundFor,
   showLabels,
 }: ActivityProps & ChoiceOptions) {
   const { praise, retry } = useFeedback({ say, line, topic });
@@ -63,6 +67,16 @@ export function ChoiceRounds({
       }))
     : '';
   useSayOnShow(say, spoken);
+
+  // Play the target's sound after the spoken prompt, so they do not talk over each other.
+  // The timer is cancelled when the round changes or the screen closes.
+  const [replays, setReplays] = useState(0);
+  const sound = current ? soundFor?.(current.target) : undefined;
+  useEffect(() => {
+    if (!sound) return undefined;
+    const id = setTimeout(() => playSound(sound), 500 + spoken.length * 75);
+    return () => clearTimeout(id);
+  }, [sound, spoken, round, replays]);
   if (!current) return null;
 
   const choose = (item: Item) => {
@@ -83,7 +97,13 @@ export function ChoiceRounds({
   };
 
   return (
-    <Frame caption={spoken} onReplay={() => say(spoken)}>
+    <Frame
+      caption={spoken}
+      onReplay={() => {
+        say(spoken);
+        setReplays((n) => n + 1);
+      }}
+    >
       <View style={grid.wrap}>
         {current.options.map((o) => (
           <Tile
