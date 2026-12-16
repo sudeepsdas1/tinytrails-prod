@@ -49,18 +49,28 @@ function loadVoices(): void {
     });
 }
 
-/** Plays a recorded line when there is one, otherwise the phone's text-to-speech. */
-export function speak(text: string, accent: VoiceAccent, speed: VoiceSpeed): void {
+/** Plays the hosted recording when there is one, otherwise the phone's text-to-speech. */
+export function speak(
+  text: string,
+  accent: VoiceAccent,
+  speed: VoiceSpeed,
+  childName?: string,
+): void {
   Speech.stop();
-  if (playRecordedLine(text)) return;
-  loadVoices();
-  const voice = pickVoice(installed, accent);
-  Speech.speak(text, {
-    language: accent,
-    rate: RATE[speed],
-    pitch: 1,
-    ...(voice ? { voice } : {}),
-  });
+  const sayWithPhone = () => {
+    loadVoices();
+    const voice = pickVoice(installed, accent);
+    Speech.speak(text, {
+      language: accent,
+      rate: RATE[speed],
+      pitch: 1,
+      ...(voice ? { voice } : {}),
+    });
+  };
+  // Recordings are already at the gentle pace.
+  const rate = speed === 'normal' ? 1.1 : 1;
+  if (playRecordedLine(text, { childName, rate, onFail: sayWithPhone })) return;
+  sayWithPhone();
 }
 
 export function accentFromRegion(region: string | null | undefined): VoiceAccent {

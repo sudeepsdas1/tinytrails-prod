@@ -1,0 +1,92 @@
+# Recorded voice audio
+
+Recorded lines are hosted outside the app. The APK holds only the code that downloads, caches and
+plays them. Status on 2026-12-17: **test samples only** (41 clips), not yet uploaded.
+
+## How it fits together
+
+1. `tools/voice/generate.py` runs on the developer's PC and writes `manifest.json` and
+   `clips/<first 16 hex of SHA-256>.mp3`.
+2. Both are uploaded to a Supabase Storage bucket named `voice` (public read, no public write).
+3. The app reads `<base>/manifest.json` once per start and keeps a copy for offline use. `<base>` is
+   `EXPO_PUBLIC_VOICE_BASE_URL`, or else `<Supabase URL>/storage/v1/object/public/voice`.
+4. A line is split into sentences. If every sentence is in the manifest, the clips play in order;
+   otherwise the whole line uses the phone's text-to-speech.
+5. Each clip is downloaded the first time it is played and kept in the app cache.
+
+Code: `apps/mobile/src/features/audio/voice.ts` and `lines.ts`. A test fails if recorded audio is
+added under `apps/mobile/assets` (the sound effects in `assets/sounds` are the one exception).
+
+**Changing recordings without a new APK:** upload the new clip and the new `manifest.json`. File
+names follow the content, so a changed clip is downloaded again. Removing an entry from the manifest
+makes that line use the phone voice. Storage may cache the manifest for up to an hour.
+
+**Public read:** the lines are generic app text with no child data, so the bucket is public rather
+than signed-URL. Signed URLs would need the API, which is not deployed.
+
+## Limits of the current version
+
+- Clips sit in the Android cache, which the system may clear when storage is low.
+- A line is downloaded when first played, so a new day is not ready offline in advance.
+- A download cut off part-way can leave a damaged file; that line then uses the phone voice until
+  the cache is cleared.
+- Fixing these three needs `expo-file-system` as a direct dependency (not yet approved).
+- Child names are never recorded: "Well done, Mia!" plays as "Well done!". The caption still shows
+  the name. Lines that cannot be reworded this way use the phone voice.
+- Recordings have one voice, so the accent setting applies only to the phone voice.
+- Lines the app composes (for example "Where is apple?") are not yet listed for full generation.
+
+## Regenerating
+
+```bash
+cd tools/voice
+python -m venv <folder outside the app>/venv
+<venv>/Scripts/python -m pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock.txt
+<venv>/Scripts/python -I -X utf8 generate.py --model-dir <model folder> --lines samples.txt --out out/af_heart --voice af_heart
+python review_page.py   # out/listen.html compares the voices
+```
+
+No administrator rights are needed. The model and environment stay outside the repository. On
+2026-12-17 they are in a temporary scratch folder, which a reboot or cleanup may delete.
+
+## Downloaded files
+
+From `github.com/thewh1teagle/kokoro-onnx`, release `model-files-v1.0` (published 2025-01-28).
+**GitHub publishes no checksum for these files**, so they were not verified against a publisher
+value. Sizes matched the release listing. Hashes of what was downloaded:
+
+| File | Bytes | SHA-256 |
+| --- | --- | --- |
+| `kokoro-v1.0.onnx` | 325532387 | `7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5` |
+| `voices-v1.0.bin` | 28214398 | `bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d` |
+
+`voices-v1.0.bin` is a zip of 54 NumPy arrays, loaded without pickle.
+
+## Packages
+
+From PyPI, wheels only, pinned with hashes in `tools/voice/requirements.lock.txt`. PyPI listed no
+known vulnerabilities for these versions on 2026-12-17.
+
+## Licences (engineering review, not legal advice)
+
+| Item | Licence | Shipped to users? |
+| --- | --- | --- |
+| Kokoro-82M model and voices | Apache-2.0 | No, only audio made with it |
+| kokoro-onnx 0.6.1 | MIT | No |
+| onnxruntime, dlinfo, attrs | MIT | No |
+| soundfile (libsndfile inside is LGPL) | BSD | No |
+| numpy, protobuf, joblib, cloudpickle, pycparser | BSD family | No |
+| cffi (MIT-0), flatbuffers and packaging (Apache), typing_extensions (PSF) | permissive | No |
+| espeakng-loader | MIT (from GitHub; not stated in the package) | No |
+| phonemizer, and the espeak-ng library | **GPL-3** | No, used only on the PC |
+
+To check before commercial release:
+
+- The GPL tools turn text into phonemes on the PC and are not distributed. GPL normally does not
+  cover a program's output.
+- The model card says Kokoro was trained on permissive and non-copyrighted audio, **including
+  synthetic audio from closed commercial speech services**. Whether that matters for Knowky is a
+  legal judgement.
+- Some training data is CC BY (Koniwa, SIWIS; Japanese and French). Consider crediting it.
+
+Model card: <https://huggingface.co/hexgrad/Kokoro-82M>

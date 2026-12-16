@@ -70,7 +70,7 @@
 ## Environment sounds and voice recordings
 - 14 more sounds (doorbell, phone, clock, tap water, rain, car, car horn, plane, train, bicycle bell, piano, ball, cup, spoon) are synthesised by `make-sounds.py`. Nobody has listened to them yet; replace any that are unclear with a licensed recording of the same file name.
 - Animal noises are spoken by the voice ("Mooo!") instead of synthesised. Car, plane, ball, cup and spoon also say the word, because their sounds are not distinctive. See `features/audio/listening.ts`.
-- Voice recordings cannot be produced here. The hook is ready: `docs/voice-recording-script.csv` lists 1183+ lines; save recordings in `apps/mobile/assets/voice/<file>.mp3` and run `python apps/mobile/scripts/voice_lines.py`. Lines with a child's name, and prompts written in the app code, stay text-to-speech. Recordings ignore the accent and speed settings.
+- Superseded on 2026-12-17: recordings are no longer bundled from `assets/voice`; see docs/voice-audio.md.
 
 ## 2026-12-17: open days, task introductions, phone voice
 
@@ -81,5 +81,7 @@
   text per component (`taskGuide.ts`); the curriculum's `howItWorks` is not shown because it
   describes things the screens do not do yet (dragging, listening to the child).
 - The phone voice now picks an offline voice for the accent and speaks at normal pitch. This is
-  still text-to-speech. Pre-recorded neural voice (Kokoro, generated on the developer PC) is
-  proposed and waits for approval of the tool download.
+  still text-to-speech.
+- Recorded voice (approved by the user with conditions): Kokoro, run on the developer PC only; audio
+  hosted in Supabase Storage, never in the APK; downloaded and cached with `expo-audio`, so no new app
+  dependency. Details, hashes and licences in docs/voice-audio.md.

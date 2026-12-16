@@ -22,4 +22,4 @@ Status: OPEN until verified.
 | 16 | Firebase project, `GOOGLE_SERVICES_JSON` file variable on EAS, Crashlytics, FCM service account JSON on Render, hourly Render cron job: follow `docs/setup-firebase.md` | Server pushes, analytics, crash reports | OPEN |
 | 17 | Render deployment of the API: follow `docs/deploy-api.md`; then set `EXPO_PUBLIC_API_BASE_URL` on EAS and rebuild | Cloud sync, streak truth, Explorers board | OPEN |
 | 18 | Kids Category / Families decisions and forms: see `docs/kids-policy-check.md` | Store approval | OPEN |
-
+| 19 | Listen to `tools/voice/out/listen.html`, pick a voice, then in Supabase Storage create a **public** bucket `voice` and upload that voice's `manifest.json` and `clips` folder (add no write policy) | Recorded voice in the app | OPEN |

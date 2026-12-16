@@ -7,6 +7,8 @@ export const env = {
   apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? '',
   /** "true" in test builds: shows Testing tools under Grown-ups. Leave unset for store releases. */
   devMenu: process.env.EXPO_PUBLIC_DEV_MENU ?? '',
+  /** Where the recorded voice lines are hosted. Defaults to the Supabase `voice` bucket. */
+  voiceBaseUrl: process.env.EXPO_PUBLIC_VOICE_BASE_URL ?? '',
   /** "true" in test builds: every chapter is open. Leave unset for store releases. */
   unlockAll: process.env.EXPO_PUBLIC_UNLOCK_ALL ?? '',
 };

@@ -25,7 +25,7 @@ Updated 2026-12-16 (end of Phase 5).
 ## Activities (Phase 7): gaps that need content or a decision
 | Gap | Effect now | What would fix it |
 | --- | --- | --- |
-| Environment sounds are synthesised and unreviewed; no human voice recordings | `audio_choice` plays sounds and voices animal noises; all speech is text-to-speech | Listen on a phone and replace weak sounds; record the lines in `docs/voice-recording-script.csv` |
+| Environment sounds are synthesised and unreviewed; recorded voice is test samples only | `audio_choice` plays sounds and voices animal noises; speech is the phone voice until recordings are uploaded | Listen on a phone; finish docs/voice-audio.md |
 | No microphone / speech recognition | `voice_answer` relies on a grown-up tapping "I said it!"; the voice models the word after the listening time | Approve a recording or speech library (plan Q2); privacy review for kids' policies |
 | Story text is first-draft (101 stories, invented characters) | Played with page turns; last page is the question, no picture options yet | Parent or editor review of wording, especially the body-safety story; story-specific pictures |
 | `drag_sort` has no rule for which item goes in which basket | Any placement is accepted | Add a `groups` mapping to the curriculum data |

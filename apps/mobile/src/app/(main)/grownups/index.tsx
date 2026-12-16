@@ -146,6 +146,9 @@ export default function GrownUps() {
             onPress={() => settings.save.mutate({ voice_speed: 'normal' }, { onError: fail })}
           />
         </View>
+        <Text variant="caption" color={colors.textSecondary}>
+          Recorded lines use one voice. The accent applies to the phone voice, used for the rest.
+        </Text>
         <Button
           label="Hear the voice"
           variant="secondary"
