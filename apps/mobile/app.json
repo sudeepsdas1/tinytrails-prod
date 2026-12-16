@@ -7,6 +7,8 @@
     "icon": "./assets/images/icon.png",
     "scheme": "udeedas",
     "userInterfaceStyle": "light",
+    "runtimeVersion": { "policy": "fingerprint" },
+    "updates": { "url": "https://u.expo.dev/5f147ac8-de71-4c0b-8324-3d32a1cdda19" },
     "ios": {
       "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.tinytrails.app",

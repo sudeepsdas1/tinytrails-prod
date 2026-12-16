@@ -85,3 +85,9 @@
 - Recorded voice (approved by the user with conditions): Kokoro, run on the developer PC only; audio
   hosted in Supabase Storage, never in the APK; downloaded and cached with `expo-audio`, so no new app
   dependency. Details, hashes and licences in docs/voice-audio.md.
+
+## 2026-12-17: EAS Update
+
+- Added `expo-updates` (asked for by the user, to avoid unnecessary builds). Fingerprint runtime
+  version; channels `preview` and `production`. "All days open" now follows the `preview` channel, so
+  it survives updates. See docs/updates.md.
