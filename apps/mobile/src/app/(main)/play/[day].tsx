@@ -6,6 +6,7 @@ import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
 import { courseDay, isUnlocked } from '@/features/progress/unlock';
 import { clock } from '@/lib/clock';
+import { isEveryDayOpen } from '@/lib/env';
 
 export default function PlayDay() {
   const router = useRouter();
@@ -16,7 +17,8 @@ export default function PlayDay() {
 
   const day = getDay(active.level, Number(dayParam));
   const current = devDay ?? courseDay(active.start_date, clock.today());
-  const open = day && (force === '1' || isUnlocked(day.unlock.opensOnDay, current));
+  const open =
+    day && (isEveryDayOpen || force === '1' || isUnlocked(day.unlock.opensOnDay, current));
 
   if (!day || !open) {
     return (

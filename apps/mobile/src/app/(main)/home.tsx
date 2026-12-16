@@ -12,6 +12,7 @@ import { syncProgress } from '@/features/progress/sync';
 import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { TrailMap } from '@/features/trail/TrailMap';
 import { clock } from '@/lib/clock';
+import { isEveryDayOpen } from '@/lib/env';
 import { shortDate } from '@/features/progress/dates';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
 
@@ -36,7 +37,9 @@ export default function Home() {
     const set = new Set(Object.keys(progress.days));
     return (d: number) => set.has(dayKey(level, d));
   }, [progress.days, level]);
-  const next = nextDayToPlay(current, done, days.length);
+  // Test builds open the whole year; otherwise chapters open a week at a time.
+  const openUpTo = isEveryDayOpen ? days.length : current;
+  const next = nextDayToPlay(openUpTo, done, days.length);
   const doneDays = Object.values(progress.days).filter((d) => d.level === level);
   const stars = doneDays.reduce((sum, d) => sum + d.stars, 0);
   const localStreak = computeStreak(
@@ -95,7 +98,7 @@ export default function Home() {
         key={`${active.id}-${level}`}
         days={days}
         startDate={active.start_date}
-        courseDay={current}
+        courseDay={openUpTo}
         isDone={done}
         nextDay={next}
         header={header}

@@ -71,3 +71,15 @@
 - 14 more sounds (doorbell, phone, clock, tap water, rain, car, car horn, plane, train, bicycle bell, piano, ball, cup, spoon) are synthesised by `make-sounds.py`. Nobody has listened to them yet; replace any that are unclear with a licensed recording of the same file name.
 - Animal noises are spoken by the voice ("Mooo!") instead of synthesised. Car, plane, ball, cup and spoon also say the word, because their sounds are not distinctive. See `features/audio/listening.ts`.
 - Voice recordings cannot be produced here. The hook is ready: `docs/voice-recording-script.csv` lists 1183+ lines; save recordings in `apps/mobile/assets/voice/<file>.mp3` and run `python apps/mobile/scripts/voice_lines.py`. Lines with a child's name, and prompts written in the app code, stay text-to-speech. Recordings ignore the accent and speed settings.
+
+## 2026-12-17: open days, task introductions, phone voice
+
+- Test (preview) builds set `EXPO_PUBLIC_UNLOCK_ALL=true` in `eas.json`, so every chapter is open.
+  Production builds do not set it and keep the weekly unlock.
+- Each task now has an introduction screen, and the day's first screen lists the whole plan for the
+  grown-up. Topic, goal, words and timing come from the curriculum. The "What to do" line is app
+  text per component (`taskGuide.ts`); the curriculum's `howItWorks` is not shown because it
+  describes things the screens do not do yet (dragging, listening to the child).
+- The phone voice now picks an offline voice for the accent and speaks at normal pitch. This is
+  still text-to-speech. Pre-recorded neural voice (Kokoro, generated on the developer PC) is
+  proposed and waits for approval of the tool download.

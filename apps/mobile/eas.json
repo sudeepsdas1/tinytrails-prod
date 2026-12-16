@@ -10,6 +10,7 @@
     "preview": {
       "distribution": "internal",
       "environment": "preview",
+      "env": { "EXPO_PUBLIC_UNLOCK_ALL": "true" },
       "android": { "buildType": "apk" }
     },
     "production": {

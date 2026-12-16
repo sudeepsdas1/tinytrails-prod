@@ -88,7 +88,7 @@ describe('voice lines', () => {
 });
 
 describe('day steps', () => {
-  it('runs intro, then revision + activity (+ parent card) per topic, then outro', () => {
+  it('runs intro, then revision, task intro, activity (+ parent card) per topic, then outro', () => {
     const day = getDay(1, 1);
     if (!day) throw new Error('day 1 missing');
     const steps = buildSteps(day);
@@ -96,8 +96,10 @@ describe('day steps', () => {
     expect(steps.at(-1)).toEqual({ kind: 'outro' });
     day.topics.forEach((t, i) => {
       const at = steps.findIndex((s) => s.kind === 'revision' && s.topic === i);
-      expect(steps[at + 1]).toEqual({ kind: 'activity', topic: i });
-      expect(steps[at + 2]?.kind === 'parentCard').toBe(
+      const activity = t.component === 'parent_card' ? at + 1 : at + 2;
+      if (activity === at + 2) expect(steps[at + 1]).toEqual({ kind: 'task', topic: i });
+      expect(steps[activity]).toEqual({ kind: 'activity', topic: i });
+      expect(steps[activity + 1]?.kind === 'parentCard').toBe(
         Boolean(t.parentCard) && t.component !== 'parent_card',
       );
     });
@@ -107,7 +109,10 @@ describe('day steps', () => {
       for (const d of getLevel(level).days) {
         const steps = buildSteps(d);
         const perTopic = d.topics.reduce(
-          (n, t) => n + 2 + (t.parentCard && t.component !== 'parent_card' ? 1 : 0),
+          (n, t) =>
+            n +
+            (t.component === 'parent_card' ? 2 : 3) +
+            (t.parentCard && t.component !== 'parent_card' ? 1 : 0),
           0,
         );
         expect(steps).toHaveLength(perTopic + 2);

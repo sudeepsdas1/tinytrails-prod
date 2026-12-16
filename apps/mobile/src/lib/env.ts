@@ -7,6 +7,8 @@ export const env = {
   apiBaseUrl: process.env.EXPO_PUBLIC_API_BASE_URL ?? '',
   /** "true" in test builds: shows Testing tools under Grown-ups. Leave unset for store releases. */
   devMenu: process.env.EXPO_PUBLIC_DEV_MENU ?? '',
+  /** "true" in test builds: every chapter is open. Leave unset for store releases. */
+  unlockAll: process.env.EXPO_PUBLIC_UNLOCK_ALL ?? '',
 };
 
 const PLACEHOLDER = /^YOUR_/;
@@ -16,3 +18,4 @@ export const isSupabaseConfigured = isSet(env.supabaseUrl) && isSet(env.supabase
 export const isGoogleConfigured = isSet(env.googleWebClientId);
 
 export const isDevMenuEnabled = __DEV__ || env.devMenu === 'true';
+export const isEveryDayOpen = env.unlockAll === 'true';

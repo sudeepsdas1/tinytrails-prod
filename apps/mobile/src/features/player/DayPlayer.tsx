@@ -19,6 +19,7 @@ import { OutroStep } from './OutroStep';
 import { ParentCardStep, type ParentCardOutcome } from './ParentCardStep';
 import { RevisionStep } from './RevisionStep';
 import { buildSteps } from './steps';
+import { TaskIntroStep } from './TaskIntroStep';
 
 /** Runs one chapter from the curriculum: intro, then for each topic revision, activity and parent card, then outro. */
 export function DayPlayer({
@@ -101,6 +102,7 @@ export function DayPlayer({
       <IntroStep
         buddy={child.buddy}
         title={day.title}
+        day={day}
         text={line(day.intro.voice)}
         say={say}
         onNext={next}
@@ -120,6 +122,18 @@ export function DayPlayer({
           patchTopic(topic.id, { revisionDone: true });
           next();
         }}
+      />
+    );
+  } else if (step.kind === 'task' && topic) {
+    body = (
+      <TaskIntroStep
+        key={topic.id}
+        topic={topic}
+        number={step.topic + 1}
+        total={day.topics.length}
+        voice={line(topic.voice.intro)}
+        say={say}
+        onNext={next}
       />
     );
   } else if (step.kind === 'activity' && topic) {
