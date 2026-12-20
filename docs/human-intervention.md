@@ -31,3 +31,8 @@ Status: OPEN until verified.
 | 24 | The leaderboard and Explorers data come from `explorers_view`: confirm on a phone that a second account can see a first account's nickname after both opt in | Leaderboard | OPEN |
 | 25 | Supply real story, song, rhyme and pretend-play text for the generic cards (Picture story, Action rhyme, Finger fun, Help the friend, ...): see `packages/content/level1/import-report.md` | Content | OPEN |
 
+
+26. **Firebase file in EAS (for crash reports).** `cd apps/mobile`, then
+    `npx eas-cli@latest env:create preview --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility sensitive`.
+    After that, build without `TT_CLOUD_CONFIG`. Until then, builds need `$env:TT_CLOUD_CONFIG = "1"` (PowerShell) before `eas build`, or the runtime version check fails.
+27. **Upload the second voice batch.** Supabase Storage, bucket `voice`, folder `h2`: upload `tools/voice/out/h2/upload-2/manifest.json` (replace the old one) and the 220 files in `tools/voice/out/h2/upload-2/clips/` into `h2/clips/`. The bucket should then hold 1,724 clips.

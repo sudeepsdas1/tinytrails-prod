@@ -4,12 +4,15 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Screen, Text } from '@/components/ui';
+import { SafeArea } from '@/components/SafeArea';
 import { track } from '@/features/analytics/analytics';
 import { playSound } from '@/features/audio/sounds';
-import { prefetchMonth } from '@/features/audio/voice';
+import { prefetchMonth, stopPrefetch } from '@/features/audio/voice';
 import { ActivityRunner } from '@/features/level1/ActivityRunner';
 import { DayView } from '@/features/level1/DayView';
-import { selectDays, useLevel1Progress } from '@/features/level1/progress';
+import { ALL_DONE, playable } from '@/features/level1/howto';
+import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/progress';
+import { ToffeeJar } from '@/features/level1/ToffeeJar';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
@@ -28,66 +31,83 @@ export default function DayRoute() {
   const day = getLevel1Day(dayNo);
   const days = useLevel1Progress(selectDays(active?.id));
   const [running, setRunning] = useState<number | null>(null);
-  const [celebrate, setCelebrate] = useState<{ stars: number; streak: number } | null>(null);
-  const finishing = useRef(false);
+  const [celebrate, setCelebrate] = useState<{ streak: number } | null>(null);
+  const saved = useRef(false);
 
   useEffect(() => {
-    if (day) void prefetchMonth(day.month);
+    if (!day) return;
+    // Start fetching the month's voice a little later, so the first lines play first.
+    const id = setTimeout(() => void prefetchMonth(day.month), 4000);
+    return () => {
+      clearTimeout(id);
+      stopPrefetch();
+    };
   }, [day]);
 
   if (!active || !day) return <Redirect href="/home" />;
+  const activities = playable(day);
   const rec = days[dayNo];
   const done = rec?.done ?? [];
   const toffees = rec?.toffees ?? 0;
+  const allToffees = totalToffees(days);
 
-  const completeDay = () => {
-    if (finishing.current) return;
-    finishing.current = true;
+  /** Saves the finished day straight away, before any animation, so leaving early loses nothing. */
+  const saveDay = (): number => {
     const store = useProgressStore.getState();
-    store.saveDay(active.id, {
-      level: 1,
-      day: dayNo,
-      completedOn: clock.today(),
-      completedAt: clock.nowIso(),
-      stars: 3,
-      summary: day.dayComplete.replace(/\*\*/g, ''),
-      synced: false,
-    });
-    useLevel1Progress.getState().markGolden(active.id, dayNo);
+    if (!saved.current) {
+      saved.current = true;
+      store.saveDay(active.id, {
+        level: 1,
+        day: dayNo,
+        completedOn: clock.today(),
+        completedAt: clock.nowIso(),
+        stars: 3,
+        summary: day.dayComplete.replace(/\*\*/g, ''),
+        synced: false,
+      });
+      useLevel1Progress.getState().markGolden(active.id, dayNo);
+      track({ name: 'chapter_completed', params: { level: 1, day: dayNo } });
+      void syncProgress(active.id);
+    }
     const all = Object.values(useProgressStore.getState().byChild[active.id]?.days ?? {});
-    const streak = computeStreak(
+    return computeStreak(
       all.map((d) => d.completedOn),
       clock.today(),
     ).current;
-    setCelebrate({ stars: 3, streak });
-    useTrailWalk.getState().start(dayNo);
-    playSound('chime');
-    say('Hooray! You finished today!');
-    track({ name: 'chapter_completed', params: { level: 1, day: dayNo } });
-    void syncProgress(active.id);
   };
 
-  const finishActivity = (order: number) => {
+  const earn = (order: number) => {
+    const before = useLevel1Progress.getState().byChild[active.id]?.[dayNo]?.done ?? [];
+    const wasFinished = activities.every((a) => before.includes(a.order));
     const next = useLevel1Progress.getState().finish(active.id, dayNo, order);
-    setRunning(null);
-    if (next.done.length >= day.activities.length) completeDay();
+    if (!wasFinished && activities.every((a) => next.done.includes(a.order))) saveDay();
   };
 
-  const firstNotDone = day.activities.find((a) => !done.includes(a.order)) ?? day.activities[0];
+  const close = () => {
+    setRunning(null);
+    const now = useLevel1Progress.getState().byChild[active.id]?.[dayNo];
+    const finishedNow = activities.every((a) => now?.done.includes(a.order));
+    if (finishedNow && saved.current) {
+      setCelebrate({ streak: saveDay() });
+      useTrailWalk.getState().start(dayNo);
+      playSound('chime');
+      say(ALL_DONE);
+    }
+  };
+
+  const firstNotDone = activities.find((a) => !done.includes(a.order)) ?? activities[0];
 
   if (celebrate) {
     return (
       <Screen footer={<Button label="Back to the trail" onPress={() => router.replace('/home')} />}>
         <View style={styles.center}>
           <Illustration slug="toffee_golden" size={220} />
-          <View style={styles.stars}>
-            {[0, 1, 2].map((i) => (
-              <Illustration key={i} slug="star" size={64} />
-            ))}
-          </View>
-          <View style={styles.streak} accessibilityLabel={`${celebrate.streak} day streak`}>
-            <Illustration slug="flame" size={44} />
-            <Text variant="heading">{celebrate.streak}</Text>
+          <View style={styles.row}>
+            <ToffeeJar count={allToffees} size={96} />
+            <View style={styles.row} accessibilityLabel={`${celebrate.streak} day streak`}>
+              <Illustration slug="flame" size={44} />
+              <Text variant="heading">{celebrate.streak}</Text>
+            </View>
           </View>
           <Text variant="body" color={colors.textSecondary} center>
             {day.dayComplete.replace(/\*\*/g, '')}
@@ -97,21 +117,33 @@ export default function DayRoute() {
     );
   }
 
-  const activity = running ? day.activities.find((a) => a.order === running) : undefined;
+  const activity = running ? activities.find((a) => a.order === running) : undefined;
   if (activity) {
     return (
       <Screen
-        footer={<Button label="Stop for now" variant="ghost" onPress={() => setRunning(null)} />}
+        footer={<Button label="Back to the day" variant="ghost" onPress={() => setRunning(null)} />}
         scroll={false}
       >
-        <ActivityRunner
+        <SafeArea
           key={activity.id}
-          activity={activity}
-          buddy={active.buddy}
-          toffees={toffees}
-          say={say}
-          onDone={() => finishActivity(activity.order)}
-        />
+          name={`activity ${activity.id}`}
+          fallback={
+            <View style={styles.center}>
+              <Illustration slug={`buddy_${active.buddy}`} size={160} />
+              <Text variant="body" center>
+                This game needs a fix. Let&apos;s pick another one.
+              </Text>
+            </View>
+          }
+        >
+          <ActivityRunner
+            activity={activity}
+            toffees={toffees}
+            say={say}
+            onEarn={() => earn(activity.order)}
+            onClose={close}
+          />
+        </SafeArea>
       </Screen>
     );
   }
@@ -124,6 +156,7 @@ export default function DayRoute() {
     >
       <DayView
         day={day}
+        activities={activities}
         buddy={active.buddy}
         done={done}
         toffees={toffees}
@@ -136,6 +169,5 @@ export default function DayRoute() {
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xl },
-  stars: { flexDirection: 'row', gap: spacing.sm },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
 });

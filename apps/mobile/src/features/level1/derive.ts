@@ -20,6 +20,8 @@ export interface Round {
   need?: number;
   /** Must be tapped in the order of `right` (steps in a routine, numbers). */
   ordered?: boolean;
+  /** Said when the round is done, in place of the usual praise (the card's own line). */
+  after?: string;
 }
 
 export type Plan =
@@ -79,6 +81,8 @@ const swatch = (c: string, i = 0): Option => ({
 const PIECE_COLORS = ['#FFC93C', '#5BC0EB', '#7BD389', '#FF9F1C', '#F15BB5', '#9B5DE5'];
 
 const intro = (a: Level1Activity) => a.voice;
+/** The card's n-th quoted line, if any (what the buddy says about a picture once tapped). */
+const quote = (a: Level1Activity, n: number): string | undefined => a.quotes[n];
 const repeat = <T>(n: number, f: (i: number) => T): T[] =>
   Array.from({ length: Math.max(1, n) }, (_, i) => f(i));
 
@@ -93,6 +97,7 @@ function tapReveal(a: Level1Activity, p: P): Plan {
         say: i === 0 ? intro(a) : subject,
         options: [glyph(subject, i)],
         right: 'any' as const,
+        ...(quote(a, i) ? { after: quote(a, i) } : {}),
       })),
     };
   if (kind === 'picture' && subject)
@@ -102,6 +107,7 @@ function tapReveal(a: Level1Activity, p: P): Plan {
         say: i === 0 ? intro(a) : subject,
         options: [word(subject, i)],
         right: 'any' as const,
+        ...(quote(a, i) ? { after: quote(a, i) } : {}),
       })),
     };
   const items = list(p, 'items');
@@ -112,6 +118,7 @@ function tapReveal(a: Level1Activity, p: P): Plan {
         say: i === 0 ? intro(a) : it,
         options: [word(it, i)],
         right: 'any' as const,
+        ...(quote(a, i) ? { after: quote(a, i) } : {}),
       })),
     };
   if (subject)

@@ -7,6 +7,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { isDevMenuEnabled } from '@/lib/env';
 
 export type AnalyticsEvent =
   | { name: 'parent_screen_view'; params: { screen: 'grownups' | 'add_child' | 'testing' } }
@@ -55,12 +56,30 @@ function modules() {
 
 /* eslint-enable @typescript-eslint/no-require-imports */
 
+/** Sends a caught error to Crashlytics when collection is on. Never throws. */
+export function recordError(error: Error, where: string): void {
+  if (__DEV__) console.warn(`[crash] ${where}`, error);
+  const m = modules();
+  if (!m) return;
+  try {
+    const c = m.crashlytics.getCrashlytics();
+    m.crashlytics.log(c, where);
+    m.crashlytics.recordError(c, error);
+  } catch {
+    // Firebase is not configured in this build.
+  }
+}
+
 async function applyCollection(enabled: boolean): Promise<void> {
   const m = modules();
   if (!m) return;
   try {
     await m.analytics.setAnalyticsCollectionEnabled(m.analytics.getAnalytics(), enabled);
-    await m.crashlytics.setCrashlyticsCollectionEnabled(m.crashlytics.getCrashlytics(), enabled);
+    // Test builds always send crash reports (no child data is in them), so crashes can be fixed.
+    await m.crashlytics.setCrashlyticsCollectionEnabled(
+      m.crashlytics.getCrashlytics(),
+      enabled || isDevMenuEnabled,
+    );
   } catch {
     // Firebase is not configured in this build; nothing to switch.
   }

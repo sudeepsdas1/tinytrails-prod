@@ -57,3 +57,7 @@ export const selectDays = (childId: string | undefined) => (s: State) =>
 
 export const dayFinished = (d: DayActivity | undefined, activityCount: number): boolean =>
   !!d && d.done.length >= activityCount;
+
+/** Every toffee a child has earned, across all days (one per activity, plus a golden one per day). */
+export const totalToffees = (days: Record<number, DayActivity>): number =>
+  Object.values(days).reduce((sum, d) => sum + d.toffees + (d.golden ? 1 : 0), 0);

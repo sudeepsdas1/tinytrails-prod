@@ -10,7 +10,6 @@
     "stories": "python scripts/build_stories.py",
     "validate": "tsx scripts/validate.ts",
     "import-level1": "tsx scripts/import-level1.ts",
-    "voice-lines": "tsx scripts/voice-lines.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"
   },

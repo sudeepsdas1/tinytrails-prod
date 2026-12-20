@@ -55,7 +55,7 @@ export function LeaderboardContent() {
               </Text>
             ) : null}
           </View>
-          <Illustration slug="star" size={28} />
+          <Illustration slug="toffee_golden" size={28} />
           <Text variant="heading">{e.days_done}</Text>
         </View>
       ))}

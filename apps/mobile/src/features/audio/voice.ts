@@ -12,7 +12,7 @@ import { clipKey, sentencesOf, withoutName } from './lines';
  */
 const STORAGE_KEY = 'voice-manifest-v2';
 const CLIP_FILE = /^[a-f0-9]{16}\.m4a$/;
-const LOAD_TIMEOUT_MS = 2500;
+const LOAD_TIMEOUT_MS = 6000;
 const FOLDER = 'h2';
 
 interface Manifest {
@@ -77,15 +77,19 @@ export function prepareVoice(): Promise<void> {
   return preparing;
 }
 
-/** The clips that say `text`, or null unless every sentence of it has been recorded. */
+/**
+ * The clips that say `text`, sentence by sentence. Sentences with no recording (or that still
+ * hold the child's name) are skipped; null when nothing of the line is recorded.
+ */
 export function clipUrls(text: string, childName = ''): string[] | null {
   const base = voiceBaseUrl();
   const parts = sentencesOf(withoutName(text, childName));
   if (!base || parts.length === 0) return null;
-  if (childName && parts.some((p) => p.includes(childName))) return null;
-  const files = parts.map((p) => manifest.clips[clipKey(p)]);
-  if (files.some((f) => !f)) return null;
-  return files.map((f) => `${base}/clips/${f}`);
+  const files = parts
+    .filter((p) => !childName || !p.includes(childName))
+    .map((p) => manifest.clips[clipKey(p)])
+    .filter((f): f is string => Boolean(f));
+  return files.length > 0 ? files.map((f) => `${base}/clips/${f}`) : null;
 }
 
 /** How long, in seconds, the recording of `text` lasts; null if any sentence is not recorded. */
@@ -112,15 +116,23 @@ export async function prefetchMonth(month: number): Promise<number> {
     .map((k) => manifest.clips[k])
     .filter((f): f is string => Boolean(f) && !fetched.has(f ?? ''));
   let failed = 0;
+  const mine = ++prefetchRun;
+  // One clip at a time, and never while a line is playing: many audio players at once was a
+  // likely cause of crashes on low-memory phones.
   const one = (file: string) =>
     new Promise<void>((resolve) => {
+      let settled = false;
       try {
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const { createAudioPlayer } = require('expo-audio') as typeof import('expo-audio');
         const player = createAudioPlayer(`${base}/clips/${file}`, { downloadFirst: true });
+        let sub: { remove: () => void } | undefined;
         const done = (ok: boolean) => {
+          if (settled) return;
+          settled = true;
           clearTimeout(t);
           try {
+            sub?.remove();
             player.remove();
           } catch {
             // already released
@@ -130,25 +142,44 @@ export async function prefetchMonth(month: number): Promise<number> {
           resolve();
         };
         const t = setTimeout(() => done(false), 15000);
-        player.addListener('playbackStatusUpdate', (st) => {
-          if (st.isLoaded) done(true);
+        sub = player.addListener('playbackStatusUpdate', (st) => {
+          // Release outside the native callback.
+          if (st.isLoaded) setTimeout(() => done(true), 0);
         });
       } catch {
-        failed += 1;
+        if (!settled) failed += 1;
+        settled = true;
         resolve();
       }
     });
-  for (let i = 0; i < files.length; i += 4)
-    await Promise.all(files.slice(i, i + 4).map((f) => one(f)));
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  for (const f of files) {
+    if (mine !== prefetchRun) break; // a newer month (or stopPrefetch) took over
+    while (current && mine === prefetchRun) await wait(400);
+    await one(f);
+  }
   return failed;
 }
 
+let prefetchRun = 0;
+/** Stops a running month download (the screen that asked for it closed). */
+export function stopPrefetch(): void {
+  prefetchRun += 1;
+}
+
 let current: AudioPlayer | null = null;
+let currentSub: { remove: () => void } | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let turn = 0;
 
 function release(): void {
   clearTimeout(timer);
+  try {
+    currentSub?.remove();
+  } catch {
+    // already gone
+  }
+  currentSub = null;
   try {
     current?.remove();
   } catch {
@@ -179,15 +210,22 @@ function playFrom(urls: string[], index: number, rate: number, onFail: () => voi
     const player = createAudioPlayer(url, { downloadFirst: true });
     current = player;
     let started = false;
-    player.addListener('playbackStatusUpdate', (status) => {
+    currentSub = player.addListener('playbackStatusUpdate', (status) => {
       if (mine !== turn || current !== player) return;
       if (status.isLoaded && !started) {
         started = true;
         clearTimeout(timer);
-        if (rate !== 1) player.setPlaybackRate(rate);
-        player.play();
+        try {
+          if (rate !== 1) player.setPlaybackRate(rate);
+          player.play();
+        } catch {
+          giveUp();
+        }
       } else if (status.didJustFinish) {
-        playFrom(urls, index + 1, rate, onFail);
+        // Leave the native callback before releasing this player.
+        setTimeout(() => {
+          if (mine === turn && current === player) playFrom(urls, index + 1, rate, onFail);
+        }, 0);
       }
     });
     timer = setTimeout(giveUp, LOAD_TIMEOUT_MS);

@@ -93,9 +93,13 @@ Model card: <https://huggingface.co/hexgrad/Kokoro-82M>
 
 ## Level 1 recordings (H2, Task 2)
 
-- Generator: `tools/voice/generate_h2.py`, fed by `pnpm --filter @tinytrails/content voice-lines`
-  (writes `tools/voice/h2/lines.json`: 1,504 unique sentences, each tagged with the months that use
-  it; month 0 holds app-wide lines). Voice `af_heart`, speed 0.9, same as before.
+- Generator: `tools/voice/generate_h2.py`, fed by `cd apps/mobile && npx tsx scripts/voice-lines.ts`
+  (writes `tools/voice/h2/lines.json`: 1,555 unique sentences as of 2026-12-21, each tagged with the
+  months that use it; month 0 holds app-wide lines). The script runs the app's activity logic, so
+  every question, how-to line, cheer and hint is listed. Voice `af_heart`, speed 0.9, same as before.
+  Run the generator with `<venv>/Scripts/python -E -s -X utf8 generate_h2.py ...` (`-I` hides the
+  script's own folder, so `import generate` fails). It skips clips that already exist.
+- The app never uses the phone voice: a sentence with no clip is skipped.
 - Format: mono AAC-LC `.m4a`, 24 kHz, 48 kbps, encoded by ffmpeg from the pinned PyPI wheel
   `imageio-ffmpeg==0.8.2` (BSD-2-Clause wheel; it bundles an LGPL/GPL ffmpeg build, used only on the
   developer PC and never shipped in the app). Installed with `--require-hashes --no-deps` into the

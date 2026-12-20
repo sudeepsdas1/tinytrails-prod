@@ -27,6 +27,7 @@ jest.mock('expo-audio', () => ({
       addListener: (_: string, l: Listener) => {
         player.listener = l;
         if (mockAutoLoad) setTimeout(() => l({ isLoaded: true, didJustFinish: false }), 0);
+        return { remove: jest.fn() };
       },
     };
     mockPlayers.push(player);
@@ -68,12 +69,15 @@ describe('splitting lines', () => {
 });
 
 describe('hosted recordings', () => {
-  it('uses them only when the whole line is recorded', () => {
+  it('plays the recorded sentences and skips the rest (never the phone voice)', () => {
     expect(clipUrls('Well done, Mia! Look again.', 'Mia')).toEqual([
       `https://example.test/voice/h2/clips/${A}`,
       `https://example.test/voice/h2/clips/${B}`,
     ]);
-    expect(clipUrls('Well done! Something new.')).toBeNull();
+    expect(clipUrls('Well done! Something new.')).toEqual([
+      `https://example.test/voice/h2/clips/${A}`,
+    ]);
+    expect(clipUrls('Something new.')).toBeNull();
     expect(clipUrls('This is Mia.', 'Mia')).toBeNull();
   });
 
@@ -97,20 +101,22 @@ describe('hosted recordings', () => {
   });
 
   it('plays the sentences one after the other', () => {
+    jest.useFakeTimers();
     const onFail = jest.fn();
     expect(playRecordedLine('Well done! Look again.', { onFail })).toBe(true);
     mockPlayers[0]!.listener!({ isLoaded: true, didJustFinish: false });
     expect(mockPlayers[0]!.play).toHaveBeenCalledTimes(1);
     mockPlayers[0]!.listener!({ isLoaded: true, didJustFinish: true });
+    jest.advanceTimersByTime(1);
     expect(mockPlayers[1]!.url).toContain(B);
     expect(onFail).not.toHaveBeenCalled();
   });
 
-  it('falls back to the phone voice when a clip cannot be fetched', () => {
+  it('gives up quietly when a clip cannot be fetched', () => {
     jest.useFakeTimers();
     const onFail = jest.fn();
     playRecordedLine('Well done!', { onFail });
-    jest.advanceTimersByTime(3000);
+    jest.advanceTimersByTime(6500);
     expect(onFail).toHaveBeenCalledTimes(1);
   });
 });

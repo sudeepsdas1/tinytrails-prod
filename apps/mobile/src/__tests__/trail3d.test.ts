@@ -1,0 +1,122 @@
+import { getLevel1Day, level1Outline } from '@tinytrails/content';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import { derivePlan } from '@/features/level1/derive';
+import {
+  HOW_TO,
+  PRAISE,
+  howToFor,
+  playable,
+  quotedIn,
+  rightLine,
+  wrongLine,
+} from '@/features/level1/howto';
+import { totalToffees, useLevel1Progress } from '@/features/level1/progress';
+import { friendOf, makeProjector, MONTH_FRIENDS } from '@/features/trail3d/friends';
+import { cameraFor, dayPoint, labelSide, pathX, seeded, SPACING } from '@/features/trail3d/path';
+import { createWorld, groundY } from '@/features/trail3d/world';
+
+describe('the 3D trail', () => {
+  it('winds left and right instead of running straight', () => {
+    const xs = Array.from({ length: 40 }, (_, i) => dayPoint(i).x);
+    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(4);
+    expect(dayPoint(3).z).toBe(-3 * SPACING);
+    expect([-1, 1]).toContain(labelSide(7));
+  });
+
+  it('keeps the path flat and the hills beside it', () => {
+    expect(groundY(pathX(-30), -30)).toBeCloseTo(0);
+    expect(groundY(pathX(-30) + 25, -30)).toBeGreaterThan(0);
+  });
+
+  it('moves the camera back on narrow phones so the trail fits', () => {
+    const tall = cameraFor(5, 0.45);
+    const wide = cameraFor(5, 1.6);
+    expect(tall.position.y).toBeGreaterThan(wide.position.y);
+  });
+
+  it('puts the next stops on screen, nearer ones lower and bigger', () => {
+    const project = makeProjector(10, 400, 800);
+    const near = project(dayPoint(10));
+    const far = project(dayPoint(14));
+    expect(near.visible).toBe(true);
+    expect(near.y).toBeGreaterThan(far.y);
+    expect(near.scale).toBeGreaterThan(far.scale);
+  });
+
+  it('builds a full forest window without errors', () => {
+    const world = createWorld({
+      total: 360,
+      monthAt: (i) => level1Outline[i]?.month ?? 1,
+      statusOf: (i) => (i < 3 ? 'done' : i === 3 ? 'next' : 'open'),
+      nextIndex: () => 3,
+    });
+    world.build(0, 40);
+    const counts = world.scene.children
+      .filter((c): c is import('three').InstancedMesh => 'isInstancedMesh' in c)
+      .map((m) => m.count);
+    expect(counts.reduce((a, b) => a + b, 0)).toBeGreaterThan(500);
+    world.build(100, 140); // moving the window
+    world.tick(1000);
+    world.dispose();
+  });
+
+  it('gives every month its own animal friend', () => {
+    expect(new Set(MONTH_FRIENDS).size).toBe(12);
+    expect(friendOf(1)).not.toBe(friendOf(2));
+  });
+
+  it('places the same trees every time', () => {
+    const a = seeded(42);
+    const b = seeded(42);
+    expect([a(), a(), a()]).toEqual([b(), b(), b()]);
+  });
+});
+
+describe('activities', () => {
+  const day = getLevel1Day(3)!;
+
+  it('leaves the parent cards out', () => {
+    const list = playable(day);
+    expect(list.length).toBeLessThan(day.activities.length);
+    expect(list.every((a) => a.type !== 'parent' && a.component !== 'parent_card')).toBe(true);
+  });
+
+  it('gives every activity a question and a clear "how to play" line', () => {
+    for (let n = 1; n <= 360; n += 37)
+      for (const a of playable(getLevel1Day(n)!)) {
+        expect(a.voice.length).toBeGreaterThan(0);
+        expect(Object.values(HOW_TO)).toContain(howToFor(a, derivePlan(a)));
+      }
+  });
+
+  it("uses the card's own lines for hints and cheers", () => {
+    const findA = day.activities.find((a) => a.title === 'Find the letter A')!;
+    expect(quotedIn(findA.wrongHint)).toEqual(["This one is A. Let's try again!"]);
+    expect(wrongLine(findA, 0)).toBe("This one is A. Let's try again!");
+    expect(wrongLine(findA, 1)).toBe('Look again.');
+    expect(PRAISE).toContain(rightLine(findA, 0));
+  });
+
+  it('has every fixed line recorded in the af_heart list', () => {
+    const lines = JSON.parse(
+      readFileSync(join(__dirname, '../../../../tools/voice/h2/lines.json'), 'utf8'),
+    ) as { text: string }[];
+    const have = new Set(lines.map((l) => l.text));
+    for (const l of [...Object.values(HOW_TO), ...PRAISE, 'Look again.'])
+      for (const s of l.match(/[^.!?]+[.!?]+/g) ?? [l]) expect(have).toContain(s.trim());
+  });
+});
+
+describe('toffees', () => {
+  it('counts a toffee once per activity, even when it is played again', () => {
+    const { finish, markGolden } = useLevel1Progress.getState();
+    finish('kid', 1, 1);
+    finish('kid', 1, 1);
+    finish('kid', 1, 2);
+    markGolden('kid', 1);
+    const days = useLevel1Progress.getState().byChild['kid']!;
+    expect(days[1]!.toffees).toBe(2);
+    expect(totalToffees(days)).toBe(3);
+  });
+});

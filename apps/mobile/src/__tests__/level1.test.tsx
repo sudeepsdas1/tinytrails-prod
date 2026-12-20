@@ -104,6 +104,11 @@ describe('a round of tapping', () => {
     expect(say).toHaveBeenCalledWith('Look again.');
     expect(done).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByLabelText('cat'));
+    expect(say).toHaveBeenCalledWith('Yes!');
+    expect(done).not.toHaveBeenCalled(); // the cheer is heard first
+    await act(async () => {
+      jest.advanceTimersByTime(4100);
+    });
     expect(done).toHaveBeenCalledTimes(1);
   });
 

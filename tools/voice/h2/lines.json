@@ -38,19 +38,13 @@
  {
   "text": "red",
   "months": [
-   0,
-   1,
-   6,
-   9
+   0
   ]
  },
  {
   "text": "blue",
   "months": [
-   0,
-   2,
-   8,
-   11
+   0
   ]
  },
  {
@@ -73,24 +67,19 @@
  {
   "text": "green",
   "months": [
-   0,
-   2
+   0
   ]
  },
  {
   "text": "purple",
   "months": [
-   0,
-   3,
-   12
+   0
   ]
  },
  {
   "text": "pink",
   "months": [
-   0,
-   7,
-   10
+   0
   ]
  },
  {
@@ -174,157 +163,235 @@
  {
   "text": "A",
   "months": [
-   0
+   0,
+   1,
+   4,
+   7
   ]
  },
  {
   "text": "B",
   "months": [
-   0
+   0,
+   1,
+   4,
+   7
   ]
  },
  {
   "text": "C",
   "months": [
-   0
+   0,
+   1,
+   4,
+   7
   ]
  },
  {
   "text": "D",
   "months": [
-   0
+   0,
+   1,
+   4,
+   7
   ]
  },
  {
   "text": "E",
   "months": [
-   0
+   0,
+   1,
+   4,
+   8
   ]
  },
  {
   "text": "F",
   "months": [
-   0
+   0,
+   1,
+   4,
+   8
   ]
  },
  {
   "text": "G",
   "months": [
-   0
+   0,
+   1,
+   5,
+   8
   ]
  },
  {
   "text": "H",
   "months": [
-   0
+   0,
+   1,
+   5,
+   8
   ]
  },
  {
   "text": "I",
   "months": [
-   0
+   0,
+   2,
+   5,
+   8
   ]
  },
  {
   "text": "J",
   "months": [
-   0
+   0,
+   2,
+   5,
+   8
   ]
  },
  {
   "text": "K",
   "months": [
-   0
+   0,
+   2,
+   5,
+   8
   ]
  },
  {
   "text": "L",
   "months": [
-   0
+   0,
+   2,
+   5,
+   8
   ]
  },
  {
   "text": "M",
   "months": [
-   0
+   0,
+   2,
+   5,
+   9
   ]
  },
  {
   "text": "N",
   "months": [
-   0
+   0,
+   2,
+   5,
+   9
   ]
  },
  {
   "text": "O",
   "months": [
-   0
+   0,
+   2,
+   6,
+   9
   ]
  },
  {
   "text": "P",
   "months": [
-   0
+   0,
+   2,
+   6,
+   9
   ]
  },
  {
   "text": "Q",
   "months": [
-   0
+   0,
+   3,
+   6,
+   9
   ]
  },
  {
   "text": "R",
   "months": [
-   0
+   0,
+   3,
+   6,
+   9
   ]
  },
  {
   "text": "S",
   "months": [
-   0
+   0,
+   3,
+   6,
+   9
   ]
  },
  {
   "text": "T",
   "months": [
-   0
+   0,
+   3,
+   6,
+   9
   ]
  },
  {
   "text": "U",
   "months": [
-   0
+   0,
+   3,
+   6,
+   10
   ]
  },
  {
   "text": "V",
   "months": [
-   0
+   0,
+   3,
+   6,
+   10
   ]
  },
  {
   "text": "W",
   "months": [
-   0
+   0,
+   3,
+   7,
+   10
   ]
  },
  {
   "text": "X",
   "months": [
-   0
+   0,
+   3,
+   7,
+   10
   ]
  },
  {
   "text": "Y",
   "months": [
-   0
+   0,
+   4,
+   7,
+   10
   ]
  },
  {
   "text": "Z",
   "months": [
-   0
+   0,
+   4,
+   7,
+   10
   ]
  },
  {
@@ -408,7 +475,19 @@
  {
   "text": "Look again.",
   "months": [
-   0
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -514,13 +593,439 @@
   ]
  },
  {
-  "text": "Give the phone to your grown-up.",
+  "text": "Yes!",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Super!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "You finished today!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Look!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "A new friend is here!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Let's walk together!",
   "months": [
    0
   ]
  },
  {
   "text": "Here is your toffee!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Tap the right letter.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the right one.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap a picture.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Listen, then tap a picture.",
+  "months": [
+   0,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the picture to hear about it.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap each one and count with me.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Say it out loud.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "I am listening.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Watch and listen.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Then tap the green tick.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the big letter.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the big shape.",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Tap a colour.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Pop the right bubble.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap them one by one.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap each picture.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap a cup to look inside.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap them in order.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Do the move with me, then tap the picture.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap every piece.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "thirteen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "fourteen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "fifteen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "sixteen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "seventeen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "eighteen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "nineteen!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "twenty!",
   "months": [
    0
   ]
@@ -547,7 +1052,6 @@
   "text": "A for apple!",
   "months": [
    1,
-   4,
    7,
    10
   ]
@@ -562,43 +1066,10 @@
   ]
  },
  {
-  "text": "Time to play with your grown-up!",
+  "text": "apple",
   "months": [
    1,
-   2,
-   3,
-   4,
-   5,
-   6,
    7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "We did it",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "a-a",
-  "months": [
-   1,
    10
   ]
  },
@@ -633,6 +1104,21 @@
   ]
  },
  {
+  "text": "1",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "This is an eyes!",
   "months": [
    1
@@ -653,6 +1139,22 @@
    10,
    11,
    12
+  ]
+ },
+ {
+  "text": "nose",
+  "months": [
+   1,
+   3,
+   10
+  ]
+ },
+ {
+  "text": "ears",
+  "months": [
+   1,
+   3,
+   10
   ]
  },
  {
@@ -699,6 +1201,23 @@
   ]
  },
  {
+  "text": "Again!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "Now you say it!",
   "months": [
    1,
@@ -726,13 +1245,6 @@
    10,
    11,
    12
-  ]
- },
- {
-  "text": "A says a!",
-  "months": [
-   1,
-   4
   ]
  },
  {
@@ -816,7 +1328,23 @@
   ]
  },
  {
-  "text": "The red ball glows and the voice says *\"This one is red!\"",
+  "text": "red ball",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "red car",
   "months": [
    1,
    2,
@@ -864,18 +1392,6 @@
   ]
  },
  {
-  "text": "Who is this?",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Dadi!",
-  "months": [
-   1
-  ]
- },
- {
   "text": "Where is A?",
   "months": [
    1,
@@ -908,15 +1424,6 @@
  },
  {
   "text": "This one is A.",
-  "months": [
-   1,
-   4,
-   7,
-   10
-  ]
- },
- {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is A.",
   "months": [
    1,
    4,
@@ -1010,7 +1517,7 @@
   ]
  },
  {
-  "text": "We climbed that many steps!",
+  "text": "wheel",
   "months": [
    1,
    2,
@@ -1100,55 +1607,15 @@
   ]
  },
  {
-  "text": "The ball still moves, and the voice names where it really is (*\"Now it's OUT of the box.",
-  "months": [
-   1,
-   4,
-   5,
-   6,
-   8,
-   11,
-   12
-  ]
- },
- {
   "text": "What goes with the eyes?",
   "months": [
    1
   ]
  },
  {
-  "text": "Yes!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Eyes and see go together!",
   "months": [
    1
-  ]
- },
- {
-  "text": "The voice explains the right answer in one simple sentence and asks again.",
-  "months": [
-   1,
-   3,
-   8,
-   10,
-   11,
-   12
   ]
  },
  {
@@ -1182,6 +1649,14 @@
   "months": [
    1,
    4,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "ball",
+  "months": [
+   1,
    7,
    10
   ]
@@ -1232,23 +1707,6 @@
    1,
    2,
    6,
-   11,
-   12
-  ]
- },
- {
-  "text": "If the child picks the wrong total, the voice counts the objects again together, slowly.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
    11,
    12
   ]
@@ -1440,23 +1898,6 @@
   ]
  },
  {
-  "text": "The picture bounces back and the voice gives the reason.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Where is B?",
   "months": [
    1,
@@ -1489,15 +1930,6 @@
  },
  {
   "text": "This one is B.",
-  "months": [
-   1,
-   4,
-   7,
-   10
-  ]
- },
- {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is B.",
   "months": [
    1,
    4,
@@ -1571,40 +2003,6 @@
   ]
  },
  {
-  "text": "The card slides back and the voice names both pictures.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "How many?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Can you give the monkey 1?",
   "months": [
    1
@@ -1674,6 +2072,15 @@
   ]
  },
  {
+  "text": "Find B.",
+  "months": [
+   1,
+   4,
+   7,
+   10
+  ]
+ },
+ {
   "text": "Same colour, same basket!",
   "months": [
    1,
@@ -1692,23 +2099,6 @@
  },
  {
   "text": "Put each ball in the basket of the same colour!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "The ball bounces back and the voice names its colour.",
   "months": [
    1,
    2,
@@ -1799,23 +2189,6 @@
   ]
  },
  {
-  "text": "The piece bumps the edge, slides back, and the voice says *\"Hmm, it doesn't fit.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Find the partner!",
   "months": [
    1,
@@ -1853,23 +2226,6 @@
   "text": "Eyes and see!",
   "months": [
    1
-  ]
- },
- {
-  "text": "The picture slides back and the right partner gives a small wave.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
   ]
  },
  {
@@ -1945,7 +2301,6 @@
   "text": "C for cat!",
   "months": [
    1,
-   4,
    7,
    11
   ]
@@ -1960,9 +2315,10 @@
   ]
  },
  {
-  "text": "C says c!",
+  "text": "cat",
   "months": [
    1,
+   7,
    11
   ]
  },
@@ -2042,21 +2398,6 @@
   ]
  },
  {
-  "text": "The voice describes both: *\"This one is small.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Get up and move!",
   "months": [
    1,
@@ -2068,6 +2409,36 @@
    7,
    8,
    9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "stomp like an elephant",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "hop like a bunny",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
    10,
    11,
    12
@@ -2092,6 +2463,14 @@
   "text": "Let's count to 2 together.",
   "months": [
    1
+  ]
+ },
+ {
+  "text": "2",
+  "months": [
+   1,
+   3,
+   11
   ]
  },
  {
@@ -2152,23 +2531,6 @@
   ]
  },
  {
-  "text": "A little more of the picture is shown, then the child tries again.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Where is C?",
   "months": [
    1,
@@ -2201,15 +2563,6 @@
  },
  {
   "text": "This one is C.",
-  "months": [
-   1,
-   4,
-   7,
-   11
-  ]
- },
- {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is C.",
   "months": [
    1,
    4,
@@ -2264,9 +2617,20 @@
   ]
  },
  {
-  "text": "The blue ball glows and the voice says *\"This one is blue!\"",
+  "text": "blue ball",
   "months": [
    1,
+   3,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "blue car",
+  "months": [
+   1,
+   3,
    6,
    8,
    11
@@ -2324,23 +2688,6 @@
   ]
  },
  {
-  "text": "The picture slides back and the voice gives a hint about the outline (*\"This one has long ears!\"",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "What should we do?",
   "months": [
    1,
@@ -2358,16 +2705,14 @@
   ]
  },
  {
-  "text": "The voice gently explains the kind choice and asks again.",
+  "text": "How does he feel?",
   "months": [
    1,
    2,
    3,
-   4,
    5,
    6,
    7,
-   8,
    9,
    10,
    11,
@@ -2405,6 +2750,14 @@
   "months": [
    1,
    4,
+   7,
+   11
+  ]
+ },
+ {
+  "text": "dog",
+  "months": [
+   1,
    7,
    11
   ]
@@ -2461,13 +2814,6 @@
    4,
    7,
    11
-  ]
- },
- {
-  "text": "d-d",
-  "months": [
-   1,
-   4
   ]
  },
  {
@@ -2604,21 +2950,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is D.",
-  "months": [
-   1,
-   4,
-   7,
-   11
-  ]
- },
- {
-  "text": "Show me 2 fingers!",
-  "months": [
-   1
-  ]
- },
- {
   "text": "Full… or empty?",
   "months": [
    1,
@@ -2704,40 +3035,6 @@
   ]
  },
  {
-  "text": "The empty glass echoes *\"Empty!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "* and the child tries again.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Let's count them!",
   "months": [
    1,
@@ -2793,7 +3090,9 @@
   "months": [
    1,
    2,
-   3
+   3,
+   4,
+   12
   ]
  },
  {
@@ -2802,6 +3101,15 @@
    1,
    2,
    3
+  ]
+ },
+ {
+  "text": "Find D.",
+  "months": [
+   1,
+   4,
+   7,
+   11
   ]
  },
  {
@@ -2872,6 +3180,14 @@
   ]
  },
  {
+  "text": "egg",
+  "months": [
+   1,
+   8,
+   11
+  ]
+ },
+ {
   "text": "Which two go together?",
   "months": [
    1,
@@ -2923,39 +3239,21 @@
   ]
  },
  {
-  "text": "Both cards gently shake and settle back.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "This is a mummy!",
   "months": [
    1
   ]
  },
  {
-  "text": "Where is its friend?",
+  "text": "papa",
   "months": [
-   1,
-   2,
-   4,
-   5,
-   7,
-   8,
-   10,
-   11
+   1
+  ]
+ },
+ {
+  "text": "dadi",
+  "months": [
+   1
   ]
  },
  {
@@ -3034,15 +3332,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is E.",
-  "months": [
-   1,
-   4,
-   8,
-   11
-  ]
- },
- {
   "text": "This is yellow!",
   "months": [
    1,
@@ -3086,44 +3375,24 @@
   ]
  },
  {
-  "text": "The yellow ball glows and the voice says *\"This one is yellow!\"",
-  "months": [
-   1,
-   6,
-   10
-  ]
- },
- {
-  "text": "How many now?",
+  "text": "yellow ball",
   "months": [
    1,
    2,
-   3,
    4,
-   5,
    6,
-   7,
-   8,
-   9,
    10,
-   11,
    12
   ]
  },
  {
-  "text": "Is it more or less?",
+  "text": "yellow car",
   "months": [
    1,
    2,
-   3,
    4,
-   5,
    6,
-   7,
-   8,
-   9,
    10,
-   11,
    12
   ]
  },
@@ -3161,7 +3430,6 @@
   "text": "F for fish!",
   "months": [
    1,
-   4,
    8,
    11
   ]
@@ -3176,9 +3444,10 @@
   ]
  },
  {
-  "text": "f-f",
+  "text": "fish",
   "months": [
    1,
+   8,
    11
   ]
  },
@@ -3223,13 +3492,6 @@
    4,
    8,
    11
-  ]
- },
- {
-  "text": "F says f!",
-  "months": [
-   1,
-   4
   ]
  },
  {
@@ -3281,15 +3543,6 @@
  },
  {
   "text": "This one is F.",
-  "months": [
-   1,
-   4,
-   8,
-   11
-  ]
- },
- {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is F.",
   "months": [
    1,
    4,
@@ -3351,6 +3604,15 @@
   "text": "Same nose!",
   "months": [
    1
+  ]
+ },
+ {
+  "text": "Find F.",
+  "months": [
+   1,
+   4,
+   8,
+   11
   ]
  },
  {
@@ -3428,10 +3690,35 @@
   ]
  },
  {
+  "text": "goat",
+  "months": [
+   1,
+   2,
+   5,
+   8,
+   11,
+   12
+  ]
+ },
+ {
   "text": "Thank you",
   "months": [
    1,
    2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "What would you say?",
+  "months": [
+   1,
    3,
    4,
    5,
@@ -3449,13 +3736,6 @@
    5,
    8,
    11
-  ]
- },
- {
-  "text": "g-g",
-  "months": [
-   1,
-   5
   ]
  },
  {
@@ -3505,12 +3785,17 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is G.",
+  "text": "Hot, don't touch!",
   "months": [
    1,
+   3,
+   4,
    5,
+   6,
    8,
-   11
+   9,
+   10,
+   12
   ]
  },
  {
@@ -3535,7 +3820,6 @@
   "text": "H for hat!",
   "months": [
    1,
-   5,
    8,
    11
   ]
@@ -3550,9 +3834,10 @@
   ]
  },
  {
-  "text": "H says h!",
+  "text": "hat",
   "months": [
    1,
+   8,
    11
   ]
  },
@@ -3637,7 +3922,7 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is H.",
+  "text": "Find H.",
   "months": [
    1,
    5,
@@ -3702,6 +3987,13 @@
    9,
    10,
    12
+  ]
+ },
+ {
+  "text": "Find C.",
+  "months": [
+   1,
+   7
   ]
  },
  {
@@ -3771,6 +4063,22 @@
   ]
  },
  {
+  "text": "Pop yellow!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "Where is a circle?",
   "months": [
    1,
@@ -3809,20 +4117,10 @@
   ]
  },
  {
-  "text": "The tapped object says its own shape name, and the right one glows gently.",
+  "text": "Find G.",
   "months": [
    1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   8
   ]
  },
  {
@@ -3839,6 +4137,12 @@
  },
  {
   "text": "This is a nose!",
+  "months": [
+   1
+  ]
+ },
+ {
+  "text": "mouth",
   "months": [
    1
   ]
@@ -3865,7 +4169,6 @@
   "text": "I for insect!",
   "months": [
    2,
-   5,
    8,
    11
   ]
@@ -3880,9 +4183,10 @@
   ]
  },
  {
-  "text": "i-i",
+  "text": "insect",
   "months": [
    2,
+   8,
    11
   ]
  },
@@ -3899,9 +4203,25 @@
   ]
  },
  {
+  "text": "4",
+  "months": [
+   2,
+   5,
+   12
+  ]
+ },
+ {
   "text": "This is a cat!",
   "months": [
    2
+  ]
+ },
+ {
+  "text": "hen",
+  "months": [
+   2,
+   5,
+   12
   ]
  },
  {
@@ -3911,13 +4231,6 @@
    5,
    8,
    11
-  ]
- },
- {
-  "text": "I says i!",
-  "months": [
-   2,
-   5
   ]
  },
  {
@@ -3957,9 +4270,18 @@
   ]
  },
  {
-  "text": "The green ball glows and the voice says *\"This one is green!\"",
+  "text": "green ball",
   "months": [
    2,
+   5,
+   8
+  ]
+ },
+ {
+  "text": "green car",
+  "months": [
+   2,
+   5,
    8
   ]
  },
@@ -4004,15 +4326,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is I.",
-  "months": [
-   2,
-   5,
-   8,
-   11
-  ]
- },
- {
   "text": "This is a square.",
   "months": [
    2
@@ -4036,6 +4349,13 @@
   "text": "A window is a square!",
   "months": [
    2
+  ]
+ },
+ {
+  "text": "book",
+  "months": [
+   2,
+   5
   ]
  },
  {
@@ -4105,17 +4425,6 @@
   ]
  },
  {
-  "text": "The cat still moves, and the voice names where it really is (*\"Now it's UNDER the table.",
-  "months": [
-   2,
-   4,
-   5,
-   6,
-   8,
-   11
-  ]
- },
- {
   "text": "Listen!",
   "months": [
    2,
@@ -4168,7 +4477,7 @@
   ]
  },
  {
-  "text": "The cat makes its own sound, and the voice says *\"That's a cat.",
+  "text": "Who says 'moo'?",
   "months": [
    2
   ]
@@ -4204,6 +4513,14 @@
   "months": [
    2,
    5,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "jug",
+  "months": [
+   2,
    8,
    11
   ]
@@ -4325,15 +4642,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is J.",
-  "months": [
-   2,
-   5,
-   8,
-   11
-  ]
- },
- {
   "text": "Where is the other cat?",
   "months": [
    2
@@ -4361,6 +4669,15 @@
   "text": "Only 4.",
   "months": [
    2
+  ]
+ },
+ {
+  "text": "Find J.",
+  "months": [
+   2,
+   5,
+   8,
+   11
   ]
  },
  {
@@ -4407,7 +4724,6 @@
   "text": "K for kite!",
   "months": [
    2,
-   5,
    8,
    12
   ]
@@ -4422,9 +4738,10 @@
   ]
  },
  {
-  "text": "K says k!",
+  "text": "kite",
   "months": [
    2,
+   8,
    12
   ]
  },
@@ -4447,6 +4764,15 @@
   "text": "Let's count to 5 together.",
   "months": [
    2
+  ]
+ },
+ {
+  "text": "5",
+  "months": [
+   2,
+   4,
+   5,
+   6
   ]
  },
  {
@@ -4487,15 +4813,6 @@
  },
  {
   "text": "This one is K.",
-  "months": [
-   2,
-   5,
-   8,
-   12
-  ]
- },
- {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is K.",
   "months": [
    2,
    5,
@@ -4545,9 +4862,19 @@
   ]
  },
  {
-  "text": "The orange ball glows and the voice says *\"This one is orange!\"",
+  "text": "orange ball",
   "months": [
    2,
+   5,
+   8,
+   10
+  ]
+ },
+ {
+  "text": "orange car",
+  "months": [
+   2,
+   5,
    8,
    10
   ]
@@ -4588,6 +4915,14 @@
   ]
  },
  {
+  "text": "lion",
+  "months": [
+   2,
+   8,
+   12
+  ]
+ },
+ {
   "text": "5 bananas!",
   "months": [
    2
@@ -4618,13 +4953,6 @@
    5,
    8,
    12
-  ]
- },
- {
-  "text": "l-l",
-  "months": [
-   2,
-   5
   ]
  },
  {
@@ -4695,27 +5023,11 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is L.",
+  "text": "Find L.",
   "months": [
    2,
    5,
    8,
-   12
-  ]
- },
- {
-  "text": "Show me 5 fingers!",
-  "months": [
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
    12
   ]
  },
@@ -4781,7 +5093,21 @@
   ]
  },
  {
+  "text": "mango",
+  "months": [
+   2,
+   9,
+   12
+  ]
+ },
+ {
   "text": "This is a goat!",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "duck",
   "months": [
    2
   ]
@@ -4835,15 +5161,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is M.",
-  "months": [
-   2,
-   5,
-   9,
-   12
-  ]
- },
- {
   "text": "woof!",
   "months": [
    2
@@ -4862,7 +5179,7 @@
   ]
  },
  {
-  "text": "The goat makes its own sound, and the voice says *\"That's a goat.",
+  "text": "Who says 'woof'?",
   "months": [
    2
   ]
@@ -4889,7 +5206,6 @@
   "text": "N for nest!",
   "months": [
    2,
-   5,
    9,
    12
   ]
@@ -4904,9 +5220,10 @@
   ]
  },
  {
-  "text": "n-n",
+  "text": "nest",
   "months": [
    2,
+   9,
    12
   ]
  },
@@ -4917,13 +5234,6 @@
    5,
    9,
    12
-  ]
- },
- {
-  "text": "N says n!",
-  "months": [
-   2,
-   5
   ]
  },
  {
@@ -4974,15 +5284,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is N.",
-  "months": [
-   2,
-   5,
-   9,
-   12
-  ]
- },
- {
   "text": "A green one?",
   "months": [
    2,
@@ -5001,6 +5302,15 @@
   "text": "Same goat!",
   "months": [
    2
+  ]
+ },
+ {
+  "text": "Find N.",
+  "months": [
+   2,
+   5,
+   9,
+   12
   ]
  },
  {
@@ -5039,6 +5349,14 @@
   ]
  },
  {
+  "text": "octopus",
+  "months": [
+   2,
+   9,
+   12
+  ]
+ },
+ {
   "text": "You made O!",
   "months": [
    2,
@@ -5048,48 +5366,9 @@
   ]
  },
  {
-  "text": "o-o",
-  "months": [
-   2,
-   6
-  ]
- },
- {
   "text": "It's a dog!",
   "months": [
    2
-  ]
- },
- {
-  "text": "UP!",
-  "months": [
-   2,
-   7,
-   12
-  ]
- },
- {
-  "text": "DOWN!",
-  "months": [
-   2,
-   7,
-   12
-  ]
- },
- {
-  "text": "IN",
-  "months": [
-   2,
-   7,
-   12
-  ]
- },
- {
-  "text": "OUT",
-  "months": [
-   2,
-   7,
-   12
   ]
  },
  {
@@ -5132,15 +5411,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is O.",
-  "months": [
-   2,
-   6,
-   9,
-   12
-  ]
- },
- {
   "text": "This is P!",
   "months": [
    2
@@ -5162,7 +5432,6 @@
   "text": "P for parrot!",
   "months": [
    2,
-   6,
    9,
    12
   ]
@@ -5177,9 +5446,12 @@
   ]
  },
  {
-  "text": "P says p!",
+  "text": "parrot",
   "months": [
    2,
+   4,
+   6,
+   9,
    12
   ]
  },
@@ -5238,12 +5510,19 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is P.",
+  "text": "Find P.",
   "months": [
    2,
    6,
    9,
    12
+  ]
+ },
+ {
+  "text": "Find K.",
+  "months": [
+   2,
+   8
   ]
  },
  {
@@ -5267,9 +5546,10 @@
   ]
  },
  {
-  "text": "Show me 4 fingers!",
+  "text": "Find O.",
   "months": [
-   2
+   2,
+   9
   ]
  },
  {
@@ -5307,6 +5587,12 @@
   ]
  },
  {
+  "text": "horse",
+  "months": [
+   2
+  ]
+ },
+ {
   "text": "This is Q!",
   "months": [
    3
@@ -5328,7 +5614,6 @@
   "text": "Q for queen!",
   "months": [
    3,
-   6,
    9,
    12
   ]
@@ -5343,9 +5628,10 @@
   ]
  },
  {
-  "text": "q-q",
+  "text": "queen",
   "months": [
    3,
+   9,
    12
   ]
  },
@@ -5364,9 +5650,31 @@
   ]
  },
  {
+  "text": "6",
+  "months": [
+   3,
+   5,
+   6
+  ]
+ },
+ {
   "text": "This is a watermelon!",
   "months": [
    3
+  ]
+ },
+ {
+  "text": "carrot",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "potato",
+  "months": [
+   3,
+   6
   ]
  },
  {
@@ -5376,13 +5684,6 @@
    6,
    9,
    12
-  ]
- },
- {
-  "text": "Q says q!",
-  "months": [
-   3,
-   6
   ]
  },
  {
@@ -5422,16 +5723,19 @@
   ]
  },
  {
-  "text": "The purple ball glows and the voice says *\"This one is purple!\"",
+  "text": "purple ball",
   "months": [
    3,
-   5
+   5,
+   6
   ]
  },
  {
-  "text": "Is this a fruit or a vegetable?",
+  "text": "purple car",
   "months": [
-   3
+   3,
+   5,
+   6
   ]
  },
  {
@@ -5474,19 +5778,9 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is Q.",
-  "months": [
-   3,
-   6,
-   9,
-   12
-  ]
- },
- {
   "text": "This is a triangle.",
   "months": [
-   3,
-   10
+   3
   ]
  },
  {
@@ -5507,6 +5801,13 @@
   "text": "A samosa is a triangle!",
   "months": [
    3
+  ]
+ },
+ {
+  "text": "pizza slice",
+  "months": [
+   3,
+   6
   ]
  },
  {
@@ -5576,17 +5877,6 @@
   ]
  },
  {
-  "text": "The bird still moves, and the voice names where it really is (*\"Now it's DOWN the tree.",
-  "months": [
-   3,
-   4,
-   5,
-   6,
-   8,
-   11
-  ]
- },
- {
   "text": "What goes with the banana?",
   "months": [
    3
@@ -5629,6 +5919,14 @@
   "months": [
    3,
    6,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "rabbit",
+  "months": [
+   3,
    9,
    12
   ]
@@ -5752,15 +6050,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is R.",
-  "months": [
-   3,
-   6,
-   9,
-   12
-  ]
- },
- {
   "text": "Where is the other orange?",
   "months": [
    3
@@ -5788,6 +6077,15 @@
   "text": "Only 6.",
   "months": [
    3
+  ]
+ },
+ {
+  "text": "Find R.",
+  "months": [
+   3,
+   6,
+   9,
+   12
   ]
  },
  {
@@ -5824,7 +6122,6 @@
   "text": "S for sun!",
   "months": [
    3,
-   6,
    9
   ]
  },
@@ -5837,9 +6134,10 @@
   ]
  },
  {
-  "text": "S says s!",
+  "text": "sun",
   "months": [
-   3
+   3,
+   9
   ]
  },
  {
@@ -5860,6 +6158,13 @@
   "text": "Let's count to 7 together.",
   "months": [
    3
+  ]
+ },
+ {
+  "text": "7",
+  "months": [
+   3,
+   6
   ]
  },
  {
@@ -5897,14 +6202,6 @@
  },
  {
   "text": "This one is S.",
-  "months": [
-   3,
-   6,
-   9
-  ]
- },
- {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is S.",
   "months": [
    3,
    6,
@@ -5953,9 +6250,19 @@
   ]
  },
  {
-  "text": "The pink ball glows and the voice says *\"This one is pink!\"",
+  "text": "pink ball",
   "months": [
    3,
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "pink car",
+  "months": [
+   3,
+   6,
    7,
    10
   ]
@@ -5994,6 +6301,13 @@
   ]
  },
  {
+  "text": "tiger",
+  "months": [
+   3,
+   9
+  ]
+ },
+ {
   "text": "7 balloons!",
   "months": [
    3
@@ -6011,13 +6325,6 @@
    3,
    6,
    9
-  ]
- },
- {
-  "text": "t-t",
-  "months": [
-   3,
-   6
   ]
  },
  {
@@ -6096,7 +6403,7 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is T.",
+  "text": "Find T.",
   "months": [
    3,
    6,
@@ -6155,7 +6462,20 @@
   ]
  },
  {
+  "text": "umbrella",
+  "months": [
+   3,
+   10
+  ]
+ },
+ {
   "text": "This is a carrot!",
+  "months": [
+   3
+  ]
+ },
+ {
+  "text": "tomato",
   "months": [
    3
   ]
@@ -6204,14 +6524,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is U.",
-  "months": [
-   3,
-   6,
-   10
-  ]
- },
- {
   "text": "What goes with the apple?",
   "months": [
    3
@@ -6245,7 +6557,6 @@
   "text": "V for van!",
   "months": [
    3,
-   6,
    10
   ]
  },
@@ -6258,9 +6569,10 @@
   ]
  },
  {
-  "text": "v-v",
+  "text": "van",
   "months": [
-   3
+   3,
+   10
   ]
  },
  {
@@ -6269,13 +6581,6 @@
    3,
    6,
    10
-  ]
- },
- {
-  "text": "V says v!",
-  "months": [
-   3,
-   6
   ]
  },
  {
@@ -6321,14 +6626,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is V.",
-  "months": [
-   3,
-   6,
-   10
-  ]
- },
- {
   "text": "Where is the other watermelon?",
   "months": [
    3
@@ -6338,6 +6635,14 @@
   "text": "Same watermelon!",
   "months": [
    3
+  ]
+ },
+ {
+  "text": "Find V.",
+  "months": [
+   3,
+   6,
+   10
   ]
  },
  {
@@ -6374,6 +6679,13 @@
   ]
  },
  {
+  "text": "watch",
+  "months": [
+   3,
+   10
+  ]
+ },
+ {
   "text": "You made W!",
   "months": [
    3,
@@ -6382,30 +6694,9 @@
   ]
  },
  {
-  "text": "w-w",
-  "months": [
-   3,
-   7
-  ]
- },
- {
   "text": "It's a cucumber!",
   "months": [
    3
-  ]
- },
- {
-  "text": "Wave your RIGHT hand!",
-  "months": [
-   3,
-   8
-  ]
- },
- {
-  "text": "Now your LEFT!",
-  "months": [
-   3,
-   8
   ]
  },
  {
@@ -6444,14 +6735,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is W.",
-  "months": [
-   3,
-   7,
-   10
-  ]
- },
- {
   "text": "This is X!",
   "months": [
    3
@@ -6473,7 +6756,6 @@
   "text": "X for box!",
   "months": [
    3,
-   7,
    10
   ]
  },
@@ -6486,9 +6768,11 @@
   ]
  },
  {
-  "text": "X says x!",
+  "text": "box",
   "months": [
-   3
+   3,
+   7,
+   10
   ]
  },
  {
@@ -6548,14 +6832,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is X.",
-  "months": [
-   3,
-   7,
-   10
-  ]
- },
- {
   "text": "A purple one?",
   "months": [
    3,
@@ -6567,13 +6843,22 @@
   ]
  },
  {
-  "text": "4 apples!",
+  "text": "Find X.",
   "months": [
-   3
+   3,
+   7,
+   10
   ]
  },
  {
-  "text": "Show me 1 fingers!",
+  "text": "Find S.",
+  "months": [
+   3,
+   9
+  ]
+ },
+ {
+  "text": "4 apples!",
   "months": [
    3
   ]
@@ -6624,7 +6909,20 @@
   ]
  },
  {
+  "text": "Find W.",
+  "months": [
+   3,
+   10
+  ]
+ },
+ {
   "text": "This is a potato!",
+  "months": [
+   3
+  ]
+ },
+ {
+  "text": "peas",
   "months": [
    3
   ]
@@ -6651,7 +6949,6 @@
   "text": "Y for yak!",
   "months": [
    4,
-   7,
    10
   ]
  },
@@ -6664,9 +6961,10 @@
   ]
  },
  {
-  "text": "y-y",
+  "text": "yak",
   "months": [
-   4
+   4,
+   10
   ]
  },
  {
@@ -6682,9 +6980,29 @@
   ]
  },
  {
+  "text": "8",
+  "months": [
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "This is a crow!",
   "months": [
    4
+  ]
+ },
+ {
+  "text": "sparrow",
+  "months": [
+   4,
+   6
   ]
  },
  {
@@ -6693,13 +7011,6 @@
    4,
    7,
    10
-  ]
- },
- {
-  "text": "Y says y!",
-  "months": [
-   4,
-   7
   ]
  },
  {
@@ -6739,9 +7050,18 @@
   ]
  },
  {
-  "text": "The brown ball glows and the voice says *\"This one is brown!\"",
+  "text": "brown ball",
   "months": [
    4,
+   6,
+   9
+  ]
+ },
+ {
+  "text": "brown car",
+  "months": [
+   4,
+   6,
    9
   ]
  },
@@ -6781,14 +7101,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is Y.",
-  "months": [
-   4,
-   7,
-   10
-  ]
- },
- {
   "text": "This is a rectangle.",
   "months": [
    4
@@ -6815,6 +7127,13 @@
   ]
  },
  {
+  "text": "phone",
+  "months": [
+   4,
+   6
+  ]
+ },
+ {
   "text": "caw caw!",
   "months": [
    4,
@@ -6834,7 +7153,7 @@
   ]
  },
  {
-  "text": "The sparrow makes its own sound, and the voice says *\"That's a sparrow.",
+  "text": "Who says 'caw caw'?",
   "months": [
    4
   ]
@@ -6869,6 +7188,15 @@
   "months": [
    4,
    7,
+   10
+  ]
+ },
+ {
+  "text": "zebra",
+  "months": [
+   4,
+   6,
+   8,
    10
   ]
  },
@@ -6947,13 +7275,6 @@
   ]
  },
  {
-  "text": "brown!",
-  "months": [
-   4,
-   9
-  ]
- },
- {
   "text": "Where is Z?",
   "months": [
    4,
@@ -6989,14 +7310,6 @@
   ]
  },
  {
-  "text": "The card wobbles gently, the right letter glows, and the voice says: *\"This one is Z.",
-  "months": [
-   4,
-   7,
-   10
-  ]
- },
- {
   "text": "Where is the other owl?",
   "months": [
    4
@@ -7025,6 +7338,14 @@
   "months": [
    4,
    5
+  ]
+ },
+ {
+  "text": "Find Z.",
+  "months": [
+   4,
+   7,
+   10
   ]
  },
  {
@@ -7080,7 +7401,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"hat… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with a?",
   "months": [
    4,
    10
@@ -7124,6 +7445,13 @@
   "text": "Let's count to 9 together.",
   "months": [
    4
+  ]
+ },
+ {
+  "text": "9",
+  "months": [
+   4,
+   7
   ]
  },
  {
@@ -7173,7 +7501,15 @@
   ]
  },
  {
-  "text": "The black ball glows and the voice says *\"This one is black!\"",
+  "text": "black ball",
+  "months": [
+   4,
+   7,
+   9
+  ]
+ },
+ {
+  "text": "black car",
   "months": [
    4,
    7,
@@ -7221,7 +7557,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"dog… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with b?",
   "months": [
    4,
    10
@@ -7231,13 +7567,6 @@
   "text": "9 cars!",
   "months": [
    4
-  ]
- },
- {
-  "text": "b-b",
-  "months": [
-   4,
-   7
   ]
  },
  {
@@ -7266,14 +7595,6 @@
   "months": [
    4,
    11
-  ]
- },
- {
-  "text": "5!",
-  "months": [
-   4,
-   5,
-   6
   ]
  },
  {
@@ -7357,16 +7678,20 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"octopus… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with c?",
   "months": [
    4,
-   6,
-   11,
-   12
+   11
   ]
  },
  {
   "text": "This is a parrot!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "peacock",
   "months": [
    4
   ]
@@ -7381,6 +7706,13 @@
   "text": "Let's count to 10 together.",
   "months": [
    4
+  ]
+ },
+ {
+  "text": "10",
+  "months": [
+   4,
+   7
   ]
  },
  {
@@ -7420,9 +7752,18 @@
   ]
  },
  {
-  "text": "The white ball glows and the voice says *\"This one is white!\"",
+  "text": "white ball",
   "months": [
    4,
+   7,
+   11
+  ]
+ },
+ {
+  "text": "white car",
+  "months": [
+   4,
+   7,
    11
   ]
  },
@@ -7445,16 +7786,9 @@
   ]
  },
  {
-  "text": "The duck makes its own sound, and the voice says *\"That's a duck.",
+  "text": "Who says 'squawk'?",
   "months": [
    4
-  ]
- },
- {
-  "text": "white!",
-  "months": [
-   4,
-   5
   ]
  },
  {
@@ -7498,17 +7832,10 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"ball… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with d?",
   "months": [
    4,
    11
-  ]
- },
- {
-  "text": "D says d!",
-  "months": [
-   4,
-   7
   ]
  },
  {
@@ -7642,30 +7969,16 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"fish… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with e?",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "e-e",
-  "months": [
-   4,
-   8
-  ]
- },
- {
   "text": "It's a peacock!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Which is big?",
-  "months": [
-   4,
-   9
   ]
  },
  {
@@ -7709,7 +8022,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"egg… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with f?",
   "months": [
    4,
    11
@@ -7726,6 +8039,13 @@
   "months": [
    4,
    9
+  ]
+ },
+ {
+  "text": "Find A.",
+  "months": [
+   4,
+   10
   ]
  },
  {
@@ -7748,7 +8068,32 @@
   ]
  },
  {
+  "text": "White!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "Pop white!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "Find E.",
+  "months": [
+   4,
+   11
+  ]
+ },
+ {
   "text": "This is a sparrow!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "pigeon",
   "months": [
    4
   ]
@@ -7794,7 +8139,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"cat… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with g?",
   "months": [
    5,
    11
@@ -7807,10 +8152,17 @@
   ]
  },
  {
-  "text": "G says g!",
+  "text": "train",
   "months": [
    5,
-   8
+   7
+  ]
+ },
+ {
+  "text": "aeroplane",
+  "months": [
+   5,
+   7
   ]
  },
  {
@@ -7854,7 +8206,7 @@
   ]
  },
  {
-  "text": "The grey ball glows and the voice says *\"This one is grey!\"",
+  "text": "grey ball",
   "months": [
    5,
    7,
@@ -7862,15 +8214,11 @@
   ]
  },
  {
-  "text": "Which one went far?",
+  "text": "grey car",
   "months": [
-   5
-  ]
- },
- {
-  "text": "Which one is fast?",
-  "months": [
-   5
+   5,
+   7,
+   11
   ]
  },
  {
@@ -7893,7 +8241,7 @@
   ]
  },
  {
-  "text": "The aeroplane makes its own sound, and the voice says *\"That's an aeroplane.",
+  "text": "Who says 'beep beep'?",
   "months": [
    5
   ]
@@ -7940,11 +8288,10 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"nest… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with h?",
   "months": [
    5,
-   11,
-   12
+   11
   ]
  },
  {
@@ -8009,14 +8356,6 @@
   "months": [
    5,
    7
-  ]
- },
- {
-  "text": "grey!",
-  "months": [
-   5,
-   7,
-   11
   ]
  },
  {
@@ -8096,7 +8435,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"lion… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with i?",
   "months": [
    5,
    11
@@ -8142,6 +8481,13 @@
   ]
  },
  {
+  "text": "Which starts with j?",
+  "months": [
+   5,
+   11
+  ]
+ },
+ {
   "text": "7 apples!",
   "months": [
    5
@@ -8151,13 +8497,6 @@
   "text": "Let's colour the boat!",
   "months": [
    5
-  ]
- },
- {
-  "text": "j-j",
-  "months": [
-   5,
-   8
   ]
  },
  {
@@ -8213,7 +8552,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"box… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with k?",
   "months": [
    5,
    12
@@ -8221,6 +8560,12 @@
  },
  {
   "text": "This is a train!",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "bicycle",
   "months": [
    5
   ]
@@ -8244,7 +8589,7 @@
   ]
  },
  {
-  "text": "The fire engine makes its own sound, and the voice says *\"That's a fire engine.",
+  "text": "Who says 'choo choo'?",
   "months": [
    5
   ]
@@ -8291,18 +8636,10 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"insect… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with l?",
   "months": [
    5,
-   6,
    12
-  ]
- },
- {
-  "text": "L says l!",
-  "months": [
-   5,
-   8
   ]
  },
  {
@@ -8358,10 +8695,10 @@
   ]
  },
  {
-  "text": "m-m",
+  "text": "Which starts with m?",
   "months": [
    5,
-   9
+   12
   ]
  },
  {
@@ -8412,10 +8749,9 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"mango… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with n?",
   "months": [
    5,
-   7,
    12
   ]
  },
@@ -8433,16 +8769,10 @@
   ]
  },
  {
-  "text": "orange!",
+  "text": "Find I.",
   "months": [
    5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   11
   ]
  },
  {
@@ -8453,7 +8783,20 @@
   ]
  },
  {
+  "text": "Find M.",
+  "months": [
+   5,
+   12
+  ]
+ },
+ {
   "text": "This is an aeroplane!",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "boat",
   "months": [
    5
   ]
@@ -8499,7 +8842,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"queen… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with o?",
   "months": [
    6,
    12
@@ -8552,17 +8895,16 @@
   ]
  },
  {
-  "text": "O says o!",
+  "text": "bear",
   "months": [
    6,
-   9
+   8
   ]
  },
  {
   "text": "This is an oval.",
   "months": [
-   6,
-   11
+   6
   ]
  },
  {
@@ -8586,6 +8928,13 @@
   ]
  },
  {
+  "text": "mirror",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
   "text": "roar!",
   "months": [
    6,
@@ -8605,7 +8954,7 @@
   ]
  },
  {
-  "text": "The elephant makes its own sound, and the voice says *\"That's an elephant.",
+  "text": "Who says 'roar'?",
   "months": [
    6
   ]
@@ -8651,7 +9000,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"rabbit… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with p?",
   "months": [
    6,
    12
@@ -8759,6 +9108,13 @@
   ]
  },
  {
+  "text": "Which starts with q?",
+  "months": [
+   6,
+   12
+  ]
+ },
+ {
   "text": "Which one is TALL?",
   "months": [
    6
@@ -8792,10 +9148,9 @@
   ]
  },
  {
-  "text": "The voice describes both: *\"This one is short.",
+  "text": "Tall or short?",
   "months": [
-   6,
-   8
+   6
   ]
  },
  {
@@ -8821,6 +9176,13 @@
   "text": "11, 12!",
   "months": [
    6
+  ]
+ },
+ {
+  "text": "12",
+  "months": [
+   6,
+   8
   ]
  },
  {
@@ -8870,7 +9232,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"parrot… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with r?",
   "months": [
    6,
    12
@@ -8904,13 +9266,6 @@
   "text": "Let's colour the zebra!",
   "months": [
    6
-  ]
- },
- {
-  "text": "r-r",
-  "months": [
-   6,
-   9
   ]
  },
  {
@@ -8970,13 +9325,19 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"zebra… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with s?",
   "months": [
    6
   ]
  },
  {
   "text": "This is a zebra!",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "deer",
   "months": [
    6
   ]
@@ -9007,6 +9368,13 @@
   ]
  },
  {
+  "text": "13",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
   "text": "grr!",
   "months": [
    6
@@ -9025,7 +9393,7 @@
   ]
  },
  {
-  "text": "The monkey makes its own sound, and the voice says *\"That's a monkey.",
+  "text": "Who says 'grr'?",
   "months": [
    6
   ]
@@ -9061,10 +9429,9 @@
   ]
  },
  {
-  "text": "T says t!",
+  "text": "Which starts with t?",
   "months": [
-   6,
-   9
+   6
   ]
  },
  {
@@ -9130,17 +9497,9 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"van… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with u?",
   "months": [
-   6,
-   7
-  ]
- },
- {
-  "text": "u-u",
-  "months": [
-   6,
-   10
+   6
   ]
  },
  {
@@ -9186,7 +9545,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"umbrella… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with v?",
   "months": [
    6
   ]
@@ -9218,7 +9577,20 @@
   ]
  },
  {
+  "text": "Find Q.",
+  "months": [
+   6,
+   12
+  ]
+ },
+ {
   "text": "10 balloons!",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "Find U.",
   "months": [
    6
   ]
@@ -9239,6 +9611,12 @@
  },
  {
   "text": "This is a bear!",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "crocodile",
   "months": [
    6
   ]
@@ -9274,6 +9652,12 @@
   ]
  },
  {
+  "text": "Which starts with w?",
+  "months": [
+   7
+  ]
+ },
+ {
   "text": "This is 14!",
   "months": [
    7,
@@ -9299,16 +9683,30 @@
   ]
  },
  {
+  "text": "14",
+  "months": [
+   7,
+   8
+  ]
+ },
+ {
   "text": "This is an ant!",
   "months": [
    7
   ]
  },
  {
-  "text": "W says w!",
+  "text": "bee",
   "months": [
    7,
-   10
+   8
+  ]
+ },
+ {
+  "text": "ladybird",
+  "months": [
+   7,
+   8
   ]
  },
  {
@@ -9335,6 +9733,13 @@
   "text": "A starfish is a star!",
   "months": [
    7
+  ]
+ },
+ {
+  "text": "night star",
+  "months": [
+   7,
+   8
   ]
  },
  {
@@ -9381,13 +9786,6 @@
   ]
  },
  {
-  "text": "The dog still moves, and the voice names where it really is (*\"Now it's BEHIND the house.",
-  "months": [
-   7,
-   12
-  ]
- },
- {
   "text": "bzzz!",
   "months": [
    7,
@@ -9407,7 +9805,7 @@
   ]
  },
  {
-  "text": "The mosquito makes its own sound, and the voice says *\"That's a mosquito.",
+  "text": "Who says 'bzzz'?",
   "months": [
    7
   ]
@@ -9455,12 +9853,6 @@
   ]
  },
  {
-  "text": "Box!",
-  "months": [
-   7
-  ]
- },
- {
   "text": "Fox!",
   "months": [
    7
@@ -9473,7 +9865,7 @@
   ]
  },
  {
-  "text": "The voice says both words slowly, stretching the end sound, and asks again.",
+  "text": "Hear the x sound",
   "months": [
    7
   ]
@@ -9565,6 +9957,12 @@
   ]
  },
  {
+  "text": "Which starts with y?",
+  "months": [
+   7
+  ]
+ },
+ {
   "text": "This is 15!",
   "months": [
    7,
@@ -9587,6 +9985,13 @@
   "text": "11, 12, 13, 14, 15!",
   "months": [
    7
+  ]
+ },
+ {
+  "text": "15",
+  "months": [
+   7,
+   9
   ]
  },
  {
@@ -9632,7 +10037,7 @@
   ]
  },
  {
-  "text": "The voice says the word slowly (*\"sun… that starts with a different sound\"*) and lets the child try again.",
+  "text": "Which starts with z?",
   "months": [
    7
   ]
@@ -9650,28 +10055,10 @@
   ]
  },
  {
-  "text": "z-z",
-  "months": [
-   7,
-   10
-  ]
- },
- {
   "text": "A pink one?",
   "months": [
    7,
    8
-  ]
- },
- {
-  "text": "8!",
-  "months": [
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
   ]
  },
  {
@@ -9722,18 +10109,15 @@
   ]
  },
  {
-  "text": "Take small a home to big A!",
+  "text": "caterpillar",
   "months": [
    7
   ]
  },
  {
-  "text": "The small letter bounces back softly and the right house glows.",
+  "text": "Take small a home to big A!",
   "months": [
-   7,
-   8,
-   9,
-   10
+   7
   ]
  },
  {
@@ -9755,7 +10139,7 @@
   ]
  },
  {
-  "text": "The cricket makes its own sound, and the voice says *\"That's a cricket.",
+  "text": "Who says 'chirp chirp'?",
   "months": [
    7
   ]
@@ -9794,13 +10178,6 @@
   "text": "Take small b home to big B!",
   "months": [
    7
-  ]
- },
- {
-  "text": "B says b!",
-  "months": [
-   7,
-   10
   ]
  },
  {
@@ -9866,13 +10243,6 @@
   ]
  },
  {
-  "text": "c-c",
-  "months": [
-   7,
-   11
-  ]
- },
- {
   "text": "It's a ladybird!",
   "months": [
    7
@@ -9921,7 +10291,19 @@
   ]
  },
  {
+  "text": "Find Y.",
+  "months": [
+   7
+  ]
+ },
+ {
   "text": "This is a ladybird!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "grasshopper",
   "months": [
    7
   ]
@@ -9982,22 +10364,36 @@
   ]
  },
  {
+  "text": "16",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
   "text": "This is an egg!",
   "months": [
    8
   ]
  },
  {
-  "text": "Take small e home to big E!",
+  "text": "curd",
   "months": [
-   8
+   8,
+   9
   ]
  },
  {
-  "text": "E says e!",
+  "text": "biscuit",
   "months": [
    8,
-   11
+   9
+  ]
+ },
+ {
+  "text": "Take small e home to big E!",
+  "months": [
+   8
   ]
  },
  {
@@ -10024,6 +10420,13 @@
   "text": "A heart balloon is a heart!",
   "months": [
    8
+  ]
+ },
+ {
+  "text": "heart cookie",
+  "months": [
+   8,
+   9
   ]
  },
  {
@@ -10168,6 +10571,12 @@
   ]
  },
  {
+  "text": "Long or short?",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "Take small g home to big G!",
   "months": [
    8
@@ -10196,6 +10605,13 @@
   "text": "11, 12, 13, 14, 15, 16, 17!",
   "months": [
    8
+  ]
+ },
+ {
+  "text": "17",
+  "months": [
+   8,
+   9
   ]
  },
  {
@@ -10259,13 +10675,6 @@
   ]
  },
  {
-  "text": "h-h",
-  "months": [
-   8,
-   11
-  ]
- },
- {
   "text": "This is big I.",
   "months": [
    8
@@ -10302,6 +10711,12 @@
   ]
  },
  {
+  "text": "shirt",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "Take small i home to big I!",
   "months": [
    8
@@ -10330,6 +10745,13 @@
   "text": "11, 12, 13, 14, 15, 16, 17, 18!",
   "months": [
    8
+  ]
+ },
+ {
+  "text": "18",
+  "months": [
+   8,
+   9
   ]
  },
  {
@@ -10378,13 +10800,6 @@
   "text": "Take small j home to big J!",
   "months": [
    8
-  ]
- },
- {
-  "text": "J says j!",
-  "months": [
-   8,
-   11
   ]
  },
  {
@@ -10439,13 +10854,6 @@
   "text": "Take small k home to big K!",
   "months": [
    8
-  ]
- },
- {
-  "text": "k-k",
-  "months": [
-   8,
-   12
   ]
  },
  {
@@ -10516,6 +10924,12 @@
   ]
  },
  {
+  "text": "frock",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "This is big M.",
   "months": [
    9
@@ -10571,22 +10985,36 @@
   ]
  },
  {
+  "text": "19",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
   "text": "This is a comb!",
   "months": [
    9
   ]
  },
  {
-  "text": "Take small m home to big M!",
+  "text": "toothbrush",
   "months": [
-   9
+   9,
+   10
   ]
  },
  {
-  "text": "M says m!",
+  "text": "soap",
   "months": [
    9,
-   12
+   10
+  ]
+ },
+ {
+  "text": "Take small m home to big M!",
+  "months": [
+   9
   ]
  },
  {
@@ -10613,6 +11041,13 @@
   "text": "A kite is a diamond!",
   "months": [
    9
+  ]
+ },
+ {
+  "text": "road sign",
+  "months": [
+   9,
+   10
   ]
  },
  {
@@ -10664,14 +11099,6 @@
   ]
  },
  {
-  "text": "The duck still moves, and the voice names where it really is (*\"Now it's RIGHT the pond.",
-  "months": [
-   9,
-   10,
-   12
-  ]
- },
- {
   "text": "ding dong!",
   "months": [
    9,
@@ -10691,7 +11118,7 @@
   ]
  },
  {
-  "text": "The clock makes its own sound, and the voice says *\"That's a clock.",
+  "text": "Who says 'ding dong'?",
   "months": [
    9
   ]
@@ -10850,6 +11277,13 @@
   ]
  },
  {
+  "text": "20",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
   "text": "It's a toothbrush!",
   "months": [
    9
@@ -10904,13 +11338,6 @@
   ]
  },
  {
-  "text": "p-p",
-  "months": [
-   9,
-   12
-  ]
- },
- {
   "text": "This is big Q.",
   "months": [
    9
@@ -10947,6 +11374,12 @@
   ]
  },
  {
+  "text": "pillow",
+  "months": [
+   9
+  ]
+ },
+ {
   "text": "Take small q home to big Q!",
   "months": [
    9
@@ -10971,7 +11404,7 @@
   ]
  },
  {
-  "text": "The tap water makes its own sound, and the voice says *\"That's a tap water.",
+  "text": "Who says 'ring ring'?",
   "months": [
    9
   ]
@@ -11010,13 +11443,6 @@
   "text": "Take small r home to big R!",
   "months": [
    9
-  ]
- },
- {
-  "text": "R says r!",
-  "months": [
-   9,
-   12
   ]
  },
  {
@@ -11069,12 +11495,6 @@
  },
  {
   "text": "Take small s home to big S!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "s-s",
   "months": [
    9
   ]
@@ -11134,6 +11554,12 @@
   ]
  },
  {
+  "text": "chair",
+  "months": [
+   9
+  ]
+ },
+ {
   "text": "This is big U.",
   "months": [
    10
@@ -11170,13 +11596,19 @@
   ]
  },
  {
-  "text": "Take small u home to big U!",
+  "text": "scared",
   "months": [
    10
   ]
  },
  {
-  "text": "U says u!",
+  "text": "sleepy",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Take small u home to big U!",
   "months": [
    10
   ]
@@ -11351,12 +11783,6 @@
   ]
  },
  {
-  "text": "x-x",
-  "months": [
-   10
-  ]
- },
- {
   "text": "This is big Y.",
   "months": [
    10
@@ -11388,6 +11814,12 @@
  },
  {
   "text": "This is a scared!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "excited",
   "months": [
    10
   ]
@@ -11447,12 +11879,6 @@
   ]
  },
  {
-  "text": "Z says z!",
-  "months": [
-   10
-  ]
- },
- {
   "text": "Where is the other sad?",
   "months": [
    10
@@ -11484,6 +11910,18 @@
  },
  {
   "text": "This is a sleeping!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "tidying toys",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "holding hands on the road",
   "months": [
    11
   ]
@@ -11623,6 +12061,18 @@
   ]
  },
  {
+  "text": "cake",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "gift",
+  "months": [
+   12
+  ]
+ },
+ {
   "text": "What goes with the cake?",
   "months": [
    12
@@ -11689,6 +12139,12 @@
   ]
  },
  {
+  "text": "candles",
+  "months": [
+   12
+  ]
+ },
+ {
   "text": "Gift and ribbon go together!",
   "months": [
    12
@@ -11720,6 +12176,12 @@
  },
  {
   "text": "This is a gift!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "lights",
   "months": [
    12
   ]

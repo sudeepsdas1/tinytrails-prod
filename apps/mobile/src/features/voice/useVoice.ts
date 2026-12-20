@@ -1,10 +1,9 @@
-import * as Speech from 'expo-speech';
 import { useCallback, useEffect } from 'react';
 import { prepareVoice, stopRecordedLine } from '@/features/audio/voice';
 import { useActiveChild, useParentSettings } from '@/features/profiles/hooks';
 import { speak } from './speak';
 
-/** Speaks lines with the parent's chosen accent and speed, and goes quiet when the screen closes. */
+/** Speaks lines in the recorded voice at the parent's chosen speed; goes quiet when the screen closes. */
 export function useVoice() {
   const { data } = useParentSettings();
   const accent = data?.voice_accent ?? 'en-US';
@@ -21,7 +20,6 @@ export function useVoice() {
   }, []);
   useEffect(
     () => () => {
-      void Speech.stop();
       stopRecordedLine();
     },
     [],

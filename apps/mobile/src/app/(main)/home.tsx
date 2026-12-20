@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Banner, Text } from '@/components/ui';
+import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/progress';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
@@ -13,6 +14,10 @@ import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { BottomBar } from '@/features/nav/BottomBar';
 import { GrownUpsButton } from '@/features/nav/GrownUpsButton';
 import { ForestTrail } from '@/features/trail/ForestTrail';
+import { Trail3D } from '@/features/trail3d/Trail3D';
+import { useVoice } from '@/features/voice/useVoice';
+import { SafeArea } from '@/components/SafeArea';
+import { MuteButton } from '@/features/level1/Controls';
 import { clock } from '@/lib/clock';
 import { WEEKLY_UNLOCK } from '@/lib/env';
 import { colors, spacing, touch } from '@/theme/tokens';
@@ -27,7 +32,11 @@ export default function Home() {
   const { active } = useActiveChild();
   const progress = useProgressStore(selectChildProgress(active?.id));
   const devDay = useProgressStore((s) => (active ? s.devCourseDay[active.id] : undefined));
+  const level1Days = useLevel1Progress(selectDays(active?.id));
   const [notice, setNotice] = useState<string | null>(null);
+  // The flat trail is used if this phone cannot draw the 3D one.
+  const [flat, setFlat] = useState(false);
+  const { say } = useVoice();
 
   const childId = active?.id;
   useEffect(() => {
@@ -45,8 +54,7 @@ export default function Home() {
   const total = level1Outline.length;
   const openUpTo = WEEKLY_UNLOCK ? Math.min(total, Math.ceil(current / 7) * 7) : total;
   const next = nextDayToPlay(openUpTo, done, total);
-  const doneDays = Object.values(progress.days).filter((d) => d.level === 1);
-  const stars = doneDays.reduce((sum, d) => sum + d.stars, 0);
+  const toffees = totalToffees(level1Days);
   const localStreak = computeStreak(
     Object.values(progress.days).map((d) => d.completedOn),
     today,
@@ -55,9 +63,14 @@ export default function Home() {
   const streak = serverStreak?.today === today ? serverStreak.current : localStreak;
 
   if (!active) return null;
+  const open = (d: number) => {
+    setNotice(null);
+    router.push(`/day/${d}`);
+  };
+  const locked = (d: number) => setNotice(`Day ${d} opens soon. Come back then!`);
 
   const header = (
-    <View style={styles.header}>
+    <View style={[styles.header, !flat && styles.headerOver3d]}>
       <View style={styles.stat} accessibilityLabel={`${streak} day streak`}>
         <Illustration slug="flame" size={36} />
         <Text variant="heading">{streak}</Text>
@@ -67,9 +80,9 @@ export default function Home() {
           Hi, {active.first_name}!
         </Text>
       </View>
-      <View style={styles.stat} accessibilityLabel={`${stars} stars`}>
-        <Illustration slug="star" size={36} />
-        <Text variant="heading">{stars}</Text>
+      <View style={styles.stat} accessibilityLabel={`${toffees} toffees`}>
+        <Illustration slug="toffee" size={36} />
+        <Text variant="heading">{toffees}</Text>
       </View>
     </View>
   );
@@ -77,26 +90,46 @@ export default function Home() {
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <GrownUpsButton />
+      <View style={[styles.mute, { top: insets.top + spacing.sm }]}>
+        <MuteButton size={64} />
+      </View>
       {notice ? (
         <View style={styles.notice}>
           <Banner tone="info" message={notice} />
         </View>
       ) : null}
-      <ForestTrail
-        key={active.id}
-        outline={level1Outline}
-        themes={THEMES}
-        buddy={active.buddy}
-        nextDay={next}
-        isDone={done}
-        isOpen={isOpen}
-        header={header}
-        onOpen={(d) => {
-          setNotice(null);
-          router.push(`/day/${d}`);
-        }}
-        onLocked={(d) => setNotice(`Day ${d} opens soon. Come back then!`)}
-      />
+      {flat ? (
+        <ForestTrail
+          key={active.id}
+          outline={level1Outline}
+          themes={THEMES}
+          buddy={active.buddy}
+          nextDay={next}
+          isDone={done}
+          isOpen={isOpen}
+          header={header}
+          onOpen={open}
+          onLocked={locked}
+        />
+      ) : (
+        <SafeArea name="trail3d" fallback={null} onError={() => setFlat(true)}>
+          <Trail3D
+            key={active.id}
+            outline={level1Outline}
+            themes={THEMES}
+            buddy={active.buddy}
+            childId={active.id}
+            nextDay={next}
+            isDone={done}
+            isOpen={isOpen}
+            header={header}
+            say={say}
+            onOpen={open}
+            onLocked={locked}
+            onFail={() => setFlat(true)}
+          />
+        </SafeArea>
+      )}
       <BottomBar />
     </View>
   );
@@ -112,6 +145,14 @@ const styles = StyleSheet.create({
     paddingTop: touch.parent + spacing.md,
     paddingBottom: spacing.sm,
   },
+  headerOver3d: {
+    marginHorizontal: spacing.lg,
+    marginTop: touch.parent + spacing.xl,
+    paddingTop: spacing.sm,
+    borderRadius: 24,
+    backgroundColor: '#FFFFFFD9',
+  },
+  mute: { position: 'absolute', left: spacing.lg, zIndex: 10 },
   stat: { alignItems: 'center', minWidth: 64, gap: spacing.xs },
   hello: { flex: 1, alignItems: 'center' },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },

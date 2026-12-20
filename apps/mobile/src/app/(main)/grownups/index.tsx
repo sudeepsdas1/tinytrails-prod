@@ -12,7 +12,7 @@ import {
   useActiveChild,
   useRemoveChild,
 } from '@/features/profiles/hooks';
-import { ACCENTS, speak } from '@/features/voice/speak';
+import { speak } from '@/features/voice/speak';
 import { track } from '@/features/analytics/analytics';
 import { registerForPush, unregisterPush } from '@/features/notifications/push';
 import { scheduleDailyReminder } from '@/features/notifications/reminder';
@@ -133,16 +133,6 @@ export default function GrownUps() {
       <Card style={styles.card}>
         <Text variant="heading">Voice</Text>
         <View style={styles.wrap} accessibilityRole="radiogroup">
-          {ACCENTS.map((a) => (
-            <Chip
-              key={a.value}
-              label={a.label}
-              selected={s?.voice_accent === a.value}
-              onPress={() => settings.save.mutate({ voice_accent: a.value }, { onError: fail })}
-            />
-          ))}
-        </View>
-        <View style={styles.wrap} accessibilityRole="radiogroup">
           <Chip
             label="Gentle"
             selected={s?.voice_speed === 'gentle'}
@@ -155,7 +145,7 @@ export default function GrownUps() {
           />
         </View>
         <Text variant="caption" color={colors.textSecondary}>
-          Recorded lines use one voice. The accent applies to the phone voice, used for the rest.
+          Every line is spoken in one recorded voice. Choose how fast it talks.
         </Text>
         <Button
           label="Hear the voice"

@@ -28,6 +28,40 @@ def key(sentence):
     return re.sub(r"[^a-z0-9]+", "_", sentence.lower()).strip("_")
 
 
+# Letter sounds written "/s/" in the curriculum, as the model's phonemes.
+# Held sounds are lengthened; stop sounds need a short vowel to be audible.
+SOUNDS = {
+    "a": "æ", "b": "bə", "c": "kə", "d": "də", "e": "ɛ", "f": "fː", "g": "ɡə", "h": "hə",
+    "i": "ɪ", "j": "dʒə", "k": "kə", "l": "lː", "m": "mː", "n": "nː", "o": "ɑː", "p": "pə",
+    "q": "kwə", "r": "ɹː", "s": "sː", "t": "tə", "u": "ʌ", "v": "vː", "w": "wə", "x": "ks",
+    "y": "jə", "z": "zː",
+}
+SOUND = re.compile(r"(?<![A-Za-z])/([a-z])/(?![A-Za-z])")
+
+
+def read_aloud(sentence):
+    """Signs the model would skip or misread: "a = b + c" and "egg/eggs"."""
+    s = sentence.replace(" = ", " is ").replace(" + ", " and ")
+    return re.sub(r"(?<=[A-Za-z])/(?=[A-Za-z])", ", ", s)
+
+
+def phonemes(kokoro, text, lang):
+    """Phonemes for a line, with each "/x/" replaced by the sound itself."""
+    parts = SOUND.split(text)
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2:
+            out.append(SOUNDS[part])
+        elif part.strip(" ,.!?:"):
+            out.append(kokoro.tokenizer.phonemize(part, lang))
+            tail = part.rstrip()[-1]
+            if tail in ",.!?:" and not out[-1].rstrip().endswith(tail):
+                out[-1] += tail
+        elif part.strip():
+            out[-1] += part.strip()
+    return " ".join(out)
+
+
 def spoken(sentence):
     """What the model is asked to say: a capital and a full stop give a finished intonation."""
     s = sentence[0].upper() + sentence[1:]
@@ -53,10 +87,21 @@ def main():
         for s in sentences(line):
             wanted.setdefault(key(s), s)
 
+    # A long run can be stopped and started again: clips already made with these settings are kept.
+    done_file = args.out / "done.json"
+    settings = {"voice": args.voice, "speed": args.speed}
+    done = json.loads(done_file.read_text(encoding="utf8")) if done_file.exists() else {}
+    done = done.get("rows", {}) if done.get("settings") == settings else {}
+
     clips, rows = {}, []
-    for k, sentence in wanted.items():
-        text = spoken(sentence)
-        samples, rate = kokoro.create(text, voice=args.voice, speed=args.speed, lang=lang)
+    for count, (k, sentence) in enumerate(wanted.items()):
+        if k in done and (clips_dir / done[k][1]).exists():
+            rows.append(done[k])
+            clips[k] = done[k][1]
+            continue
+        text = read_aloud(spoken(sentence))
+        said = phonemes(kokoro, text, lang)
+        samples, rate = kokoro.create(said, voice=args.voice, speed=args.speed, lang=lang, is_phonemes=True)
         peak = float(np.max(np.abs(samples)))
         if peak == 0:
             raise SystemExit(f"silent clip for: {sentence}")
@@ -68,7 +113,17 @@ def main():
         clips[k] = name
         seconds = len(samples) / rate
         rows.append([sentence, name, f"{seconds:.2f}", len(data), round(len(data) * 8 / seconds / 1000),
-                     rate, kokoro.tokenizer.phonemize(text, lang)])
+                     rate, said])
+        done[k] = rows[-1]
+        if count % 50 == 0:
+            done_file.write_text(json.dumps({"settings": settings, "rows": done}), encoding="utf8")
+            print(f"{count}/{len(wanted)}", flush=True)
+    done_file.write_text(json.dumps({"settings": settings, "rows": done}), encoding="utf8")
+
+    # Drop clips that no sentence uses any more, so the upload folder holds only what is needed.
+    for old in clips_dir.glob("*.mp3"):
+        if old.name not in clips.values():
+            old.unlink()
 
     manifest = {"format": 1, "voice": args.voice, "speed": args.speed, "clips": clips}
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf8")

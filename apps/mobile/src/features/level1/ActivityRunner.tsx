@@ -1,66 +1,86 @@
+import { Illustration } from '@tinytrails/art';
+import type { Level1Activity } from '@tinytrails/content';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import type { Level1Activity } from '@tinytrails/content';
-import { Illustration } from '@tinytrails/art';
 import { playSound } from '@/features/audio/sounds';
 import { spacing } from '@/theme/tokens';
+import { MuteButton, QuestionBar } from './Controls';
 import { derivePlan } from './derive';
+import { TOFFEE_LINE, howToFor, rightLine, wrongLine } from './howto';
 import { CountView, SpeakView, WatchView } from './OtherViews';
-import { ParentView } from './ParentView';
-import { RoundsView } from './RoundsView';
+import { RoundsView, fullPrompt } from './RoundsView';
 import { ToffeeJar } from './ToffeeJar';
 
 /**
- * Runs one activity. Everything the child touches is a picture; the voice does the talking.
- * When the activity ends a toffee drops in the jar, then `onDone` is called.
+ * Runs one activity: the question on top (read aloud, with a "how to play" line and an ear button
+ * to hear it again), the pictures to tap below, and the toffee jar. When the activity ends,
+ * `onEarn` is called at once (so the toffee is saved even if the child leaves straight away),
+ * then `onClose` after the toffee has dropped.
  */
 export function ActivityRunner({
   activity,
-  buddy,
   toffees,
   say,
-  onDone,
+  onEarn,
+  onClose,
 }: {
   activity: Level1Activity;
-  buddy: string;
-  /** Toffees in the jar before this activity. */
+  /** Toffees in the jar right now (from the saved progress). */
   toffees: number;
   say: (t: string) => void;
-  onDone: (outcome?: 'done' | 'later') => void;
+  onEarn: () => void;
+  onClose: () => void;
 }) {
   const plan = useMemo(() => derivePlan(activity), [activity]);
-  const [finished, setFinished] = useState<'done' | 'later' | null>(null);
-
-  useEffect(() => {
-    if (plan.mode === 'count' || plan.mode === 'speak' || plan.mode === 'watch') say(plan.say);
-    // once per activity
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activity.id]);
+  const howTo = howToFor(activity, plan);
+  const [finished, setFinished] = useState(false);
+  const [question, setQuestion] = useState(
+    plan.mode === 'rounds' ? (plan.rounds[0]?.say ?? activity.voice) : activity.voice,
+  );
 
   useEffect(() => {
     if (!finished) return;
     playSound('chime');
-    const id = setTimeout(() => onDone(finished), 1600);
+    say(TOFFEE_LINE);
+    const id = setTimeout(onClose, 1800);
     return () => clearTimeout(id);
-    // onDone is stable for the life of a finished activity
+    // onClose is stable for the life of a finished activity
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
 
-  const done = () => setFinished('done');
-  const header = (
-    <View style={styles.top}>
-      <ToffeeJar count={toffees + (finished ? 1 : 0)} />
-    </View>
-  );
+  const done = () => {
+    if (finished) return;
+    onEarn();
+    setFinished(true);
+  };
 
   let body: React.ReactNode;
   if (finished) {
     body = <Illustration slug="toffee" size={200} />;
   } else if (plan.mode === 'rounds') {
-    body = <RoundsView key={activity.id} rounds={plan.rounds} say={say} onAllDone={done} />;
+    body = (
+      <RoundsView
+        key={activity.id}
+        rounds={plan.rounds}
+        howTo={howTo}
+        say={say}
+        onPrompt={setQuestion}
+        rightLine={(n) => rightLine(activity, n)}
+        wrongLine={(r) => wrongLine(activity, r)}
+        onAllDone={done}
+      />
+    );
   } else if (plan.mode === 'count') {
     body = (
-      <CountView key={activity.id} word={plan.word} total={plan.total} say={say} onAllDone={done} />
+      <CountView
+        key={activity.id}
+        word={plan.word}
+        total={plan.total}
+        question={question}
+        howTo={howTo}
+        say={say}
+        onAllDone={done}
+      />
     );
   } else if (plan.mode === 'speak') {
     body = (
@@ -71,29 +91,20 @@ export function ActivityRunner({
             ? { id: 'g', glyph: plan.glyph }
             : { id: 'w', word: plan.word ?? activity.title }
         }
+        question={question}
+        howTo={howTo}
         pauseMs={plan.pauseMs}
         say={say}
         onAllDone={done}
-      />
-    );
-  } else if (plan.mode === 'parent') {
-    return (
-      <ParentView
-        key={activity.id}
-        activity={activity}
-        buddy={buddy}
-        say={say}
-        onFinish={(o) => {
-          setFinished(o);
-        }}
       />
     );
   } else {
     body = (
       <WatchView
         key={activity.id}
-        options={plan.options}
-        line={plan.say}
+        options={plan.mode === 'watch' ? plan.options : []}
+        question={question}
+        howTo={howTo}
         say={say}
         onAllDone={done}
       />
@@ -101,14 +112,24 @@ export function ActivityRunner({
   }
   return (
     <View style={styles.root}>
-      {header}
+      <View style={styles.top}>
+        <MuteButton />
+        <ToffeeJar count={toffees} />
+      </View>
+      {finished ? null : (
+        <QuestionBar
+          question={question}
+          howTo={howTo}
+          onRepeat={() => say(fullPrompt(question, howTo))}
+        />
+      )}
       <View style={styles.body}>{body}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, gap: spacing.lg },
-  top: { alignItems: 'flex-end' },
+  root: { flex: 1, gap: spacing.md },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   body: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });
