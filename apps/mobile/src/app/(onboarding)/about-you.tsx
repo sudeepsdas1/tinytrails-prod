@@ -8,12 +8,11 @@ import { type ParentRole, useOnboarding } from '@/features/onboarding/store';
 import { ACCENTS, accentFromRegion, speak } from '@/features/voice/speak';
 import { colors, spacing } from '@/theme/tokens';
 
+// Stored with the existing database values: mum, dad, caregiver.
 const ROLES: { value: ParentRole; label: string }[] = [
-  { value: 'mum', label: 'Mum' },
-  { value: 'dad', label: 'Dad' },
-  { value: 'grandparent', label: 'Grandparent' },
-  { value: 'caregiver', label: 'Caregiver' },
-  { value: 'other', label: 'Someone else' },
+  { value: 'mum', label: 'Mother' },
+  { value: 'dad', label: 'Father' },
+  { value: 'caregiver', label: 'Guardian' },
 ];
 
 export default function AboutYou() {
@@ -37,7 +36,12 @@ export default function AboutYou() {
     );
 
   return (
-    <OnboardingShell step={2} title="About you and the voice" onNext={() => router.push('/habit')}>
+    <OnboardingShell
+      step={2}
+      title="About you and the voice"
+      onNext={() => router.push('/habit')}
+      nextDisabled={!ROLES.some((r) => r.value === draft.role)}
+    >
       <View style={styles.gap}>
         <Text variant="bodyStrong">I am {name}&apos;s…</Text>
         <View style={styles.wrap} accessibilityRole="radiogroup">

@@ -105,3 +105,9 @@
 
 ## H2 Task 4: welcome screen (2026-12-20)
 - Logo is the fox buddy on a peach disc until a proper logo is drawn. Tagline in `features/onboarding/brand.ts`; three options listed there, default is option 2.
+
+## H2 Task 5: onboarding (2026-12-20)
+- Roles shown: Mother, Father, Guardian. Stored as the existing database values `mum`, `dad`, `caregiver`, so no migration. The choice is now required (Next stays disabled until picked).
+- Privacy Policy and Terms of Use are drafted in `features/legal/documents.ts` from what the app does, shown in-app with a "needs legal review" banner. Company name, contact, deletion route, liability and purchases are bracketed placeholders for the owner.
+- Consent is now a checkbox with links to both pages; `CONSENT_VERSION` raised to `v2-2026-12`, so earlier consents are recorded as the older text.
+- All chips share a minimum width of 112 dp with centred text.

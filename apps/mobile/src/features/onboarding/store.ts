@@ -15,7 +15,7 @@ export const BUDDIES: Buddy[] = [
   'koala',
   'tiger',
 ];
-export const CONSENT_VERSION = 'v1-2026-12';
+export const CONSENT_VERSION = 'v2-2026-12';
 
 export interface OnboardingDraft {
   childName: string;

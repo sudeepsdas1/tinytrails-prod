@@ -28,7 +28,7 @@ export function Chip({ label, selected, onPress, disabled }: ChipProps) {
         disabled && { opacity: 0.45 },
       ]}
     >
-      <Text variant="bodyStrong" color={colors.text}>
+      <Text variant="bodyStrong" color={colors.text} center>
         {label}
       </Text>
     </Pressable>
@@ -38,7 +38,7 @@ export function Chip({ label, selected, onPress, disabled }: ChipProps) {
 const styles = StyleSheet.create({
   chip: {
     minHeight: touch.parent,
-    minWidth: 64,
+    minWidth: 112,
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
     alignItems: 'center',

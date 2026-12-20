@@ -1,7 +1,8 @@
-import { useRouter } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Card, Chip, Text } from '@/components/ui';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Illustration } from '@tinytrails/art';
+import { Card, Text } from '@/components/ui';
 import { useSession } from '@/features/auth/session';
 import { OnboardingShell } from '@/features/onboarding/OnboardingShell';
 import { useActiveChildStore } from '@/features/profiles/hooks';
@@ -80,11 +81,28 @@ export default function PromiseScreen() {
           </Card>
         ))}
       </View>
-      <Chip
-        label="I am this child's parent or legal guardian, and I agree"
-        selected={draft.consented}
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: draft.consented }}
+        accessibilityLabel="I confirm I am this child's parent or legal guardian, and I agree to the Privacy Policy and Terms of Use"
         onPress={() => update({ consented: !draft.consented })}
-      />
+        style={styles.consent}
+      >
+        <View style={[styles.box, draft.consented && styles.boxOn]}>
+          {draft.consented ? <Illustration slug="check" size={24} /> : null}
+        </View>
+        <Text variant="body" style={styles.consentText}>
+          I confirm I am this child&apos;s parent or legal guardian, and I agree to the{' '}
+          <Link href="/privacy" style={styles.link}>
+            Privacy Policy
+          </Link>{' '}
+          and{' '}
+          <Link href="/terms" style={styles.link}>
+            Terms of Use
+          </Link>
+          .
+        </Text>
+      </Pressable>
     </OnboardingShell>
   );
 }
@@ -92,4 +110,18 @@ export default function PromiseScreen() {
 const styles = StyleSheet.create({
   list: { gap: spacing.md },
   card: { gap: spacing.xs },
+  consent: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', minHeight: 56 },
+  consentText: { flex: 1 },
+  box: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    borderWidth: 3,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  link: { color: colors.primary, textDecorationLine: 'underline', fontWeight: '700' },
 });
