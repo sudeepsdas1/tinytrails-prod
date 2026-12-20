@@ -90,3 +90,23 @@ To check before commercial release:
 - Some training data is CC BY (Koniwa, SIWIS; Japanese and French). Consider crediting it.
 
 Model card: <https://huggingface.co/hexgrad/Kokoro-82M>
+
+## Level 1 recordings (H2, Task 2)
+
+- Generator: `tools/voice/generate_h2.py`, fed by `pnpm --filter @tinytrails/content voice-lines`
+  (writes `tools/voice/h2/lines.json`: 1,504 unique sentences, each tagged with the months that use
+  it; month 0 holds app-wide lines). Voice `af_heart`, speed 0.9, same as before.
+- Format: mono AAC-LC `.m4a`, 24 kHz, 48 kbps, encoded by ffmpeg from the pinned PyPI wheel
+  `imageio-ffmpeg==0.8.2` (BSD-2-Clause wheel; it bundles an LGPL/GPL ffmpeg build, used only on the
+  developer PC and never shipped in the app). Installed with `--require-hashes --no-deps` into the
+  same isolated voice env; the hash is in `requirements.lock.txt`.
+- Names: `clips/<16 hex>.m4a`, where the hash is SHA-256 of `voice|speed|sentence key`. A clip keeps
+  its name until its words, voice or speed change.
+- Manifest `h2/manifest.json` (format 2): `clips` (key to file and seconds), `months` (month number
+  to the keys it needs; `0` is app-wide).
+- Upload to the bucket as `voice/h2/manifest.json` and `voice/h2/clips/*.m4a`. The old
+  `voice/manifest.json` and `voice/clips/` are no longer read and can be deleted.
+- App: `prefetchMonth(month)` downloads a month plus the app-wide clips, a few at a time
+  (through `expo-audio`'s `downloadFirst`, so no new dependency). Anything not fetched still plays
+  on first use, or falls back to the phone voice. Child names are not recorded: the phone voice
+  says the name, then the recording follows.

@@ -1,5 +1,6 @@
 import * as Speech from 'expo-speech';
-import { playRecordedLine } from '@/features/audio/voice';
+import { withoutName } from '@/features/audio/lines';
+import { clipUrls, playRecordedLine } from '@/features/audio/voice';
 
 export type VoiceAccent = 'en-US' | 'en-GB' | 'en-AU' | 'en-IN' | 'en-CA';
 export type VoiceSpeed = 'gentle' | 'normal';
@@ -49,6 +50,8 @@ function loadVoices(): void {
     });
 }
 
+const clipsExist = (text: string, name: string) => clipUrls(text, name) !== null;
+
 /** Plays the hosted recording when there is one, otherwise the phone's text-to-speech. */
 export function speak(
   text: string,
@@ -57,19 +60,26 @@ export function speak(
   childName?: string,
 ): void {
   Speech.stop();
-  const sayWithPhone = () => {
+  const sayWithPhone = (what: string = text, onDone?: () => void) => {
     loadVoices();
     const voice = pickVoice(installed, accent);
-    Speech.speak(text, {
+    Speech.speak(what, {
       language: accent,
       rate: RATE[speed],
       pitch: 1,
       ...(voice ? { voice } : {}),
+      ...(onDone ? { onDone } : {}),
     });
   };
   // Recordings are already at the gentle pace.
   const rate = speed === 'normal' ? 1.1 : 1;
-  if (playRecordedLine(text, { childName, rate, onFail: sayWithPhone })) return;
+  const play = () => playRecordedLine(text, { childName, rate, onFail: () => sayWithPhone() });
+  // A name cannot be recorded in advance: the phone says it, then the recording follows.
+  if (childName && withoutName(text, childName) !== text && clipsExist(text, childName)) {
+    sayWithPhone(childName, play);
+    return;
+  }
+  if (play()) return;
   sayWithPhone();
 }
 

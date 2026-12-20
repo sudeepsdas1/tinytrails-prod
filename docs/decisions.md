@@ -91,3 +91,8 @@
 - Added `expo-updates` (asked for by the user, to avoid unnecessary builds). Fingerprint runtime
   version; channels `preview` and `production`. "All days open" now follows the `preview` channel, so
   it survives updates. See docs/updates.md.
+
+## H2 Task 2: Level 1 voice (2026-12-20)
+- Encoder: `imageio-ffmpeg` 0.8.2 (hash-pinned wheel, isolated env) chosen over a standalone ffmpeg download or staying on MP3, to meet the `.m4a` AAC requirement with the fewest new moving parts.
+- Clip names hash voice, speed and sentence key, so regenerating with unchanged text never renames files and the bucket only gains or loses what changed.
+- Month files are fetched through expo-audio, not expo-file-system (not an approved dependency). Cached files live in the OS cache and may be cleared by the system; clips then download again on use. Moving to expo-file-system would give a durable, checkable cache and needs the user's approval.

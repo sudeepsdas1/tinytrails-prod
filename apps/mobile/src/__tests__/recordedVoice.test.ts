@@ -3,6 +3,8 @@ import { join, relative } from 'path';
 import { sentencesOf, clipKey, withoutName } from '@/features/audio/lines';
 import {
   clipUrls,
+  lineSeconds,
+  prefetchMonth,
   parseManifest,
   playRecordedLine,
   prepareVoice,
@@ -12,6 +14,7 @@ import {
 jest.mock('@/lib/env', () => ({ env: { voiceBaseUrl: 'https://example.test/voice/' } }));
 
 type Listener = (s: { isLoaded: boolean; didJustFinish: boolean }) => void;
+let mockAutoLoad = false;
 const mockPlayers: { url: string; listener?: Listener; play: jest.Mock; remove: jest.Mock }[] = [];
 jest.mock('expo-audio', () => ({
   createAudioPlayer: (url: string) => {
@@ -23,6 +26,7 @@ jest.mock('expo-audio', () => ({
       setPlaybackRate: jest.fn(),
       addListener: (_: string, l: Listener) => {
         player.listener = l;
+        if (mockAutoLoad) setTimeout(() => l({ isLoaded: true, didJustFinish: false }), 0);
       },
     };
     mockPlayers.push(player);
@@ -30,9 +34,13 @@ jest.mock('expo-audio', () => ({
   },
 }));
 
-const A = '0123456789abcdef.mp3';
-const B = 'fedcba9876543210.mp3';
-const manifest = { format: 1, clips: { well_done: A, look_again: B } };
+const A = '0123456789abcdef.m4a';
+const B = 'fedcba9876543210.m4a';
+const manifest = {
+  format: 2,
+  clips: { well_done: { f: A, d: 0.9 }, look_again: { f: B, d: 1.1 } },
+  months: { '0': ['well_done'], '1': ['look_again'] },
+};
 
 beforeAll(async () => {
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => manifest });
@@ -62,16 +70,30 @@ describe('splitting lines', () => {
 describe('hosted recordings', () => {
   it('uses them only when the whole line is recorded', () => {
     expect(clipUrls('Well done, Mia! Look again.', 'Mia')).toEqual([
-      `https://example.test/voice/clips/${A}`,
-      `https://example.test/voice/clips/${B}`,
+      `https://example.test/voice/h2/clips/${A}`,
+      `https://example.test/voice/h2/clips/${B}`,
     ]);
     expect(clipUrls('Well done! Something new.')).toBeNull();
     expect(clipUrls('This is Mia.', 'Mia')).toBeNull();
   });
 
   it('ignores manifest entries that point elsewhere', () => {
-    expect(parseManifest({ format: 1, clips: { a: '../x.mp3', b: A } })).toEqual({ b: A });
-    expect(parseManifest({ clips: {} })).toBeNull();
+    const parsed = parseManifest({ format: 2, clips: { a: { f: '../x.m4a' }, b: { f: A, d: 2 } } });
+    expect(parsed?.clips).toEqual({ b: A });
+    expect(parseManifest({ format: 1, clips: {} })).toBeNull();
+  });
+
+  it('adds up how long a recorded line lasts', () => {
+    expect(lineSeconds('Well done! Look again.')).toBeCloseTo(2);
+    expect(lineSeconds('Well done! Something new.')).toBeNull();
+  });
+
+  it('fetches a month and the app-wide clips, once', async () => {
+    mockAutoLoad = true;
+    const failed = await prefetchMonth(1);
+    mockAutoLoad = false;
+    expect(failed).toBe(0);
+    expect(mockPlayers.map((p) => p.url.split('/').pop()).sort()).toEqual([A, B].sort());
   });
 
   it('plays the sentences one after the other', () => {

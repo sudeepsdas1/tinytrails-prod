@@ -5,37 +5,53 @@ import { clipKey, sentencesOf, withoutName } from './lines';
 
 /**
  * Recorded voice lines, hosted outside the app (see docs/voice-audio.md). Storage holds
- * `manifest.json` (sentence -> file) and `clips/<content hash>.mp3`. Each clip is downloaded the
- * first time it is needed and kept in the app cache. Anything missing uses the phone voice.
+ * `h2/manifest.json` (sentence -> file and length, plus the sentences each month needs) and
+ * `h2/clips/<hash>.m4a`. A month's clips are fetched in one go (`prefetchMonth`); any clip not yet
+ * fetched is downloaded when first needed and kept in the app cache. Anything missing uses the
+ * phone voice.
  */
-const STORAGE_KEY = 'voice-manifest-v1';
-const CLIP_FILE = /^[a-f0-9]{16}\.mp3$/;
+const STORAGE_KEY = 'voice-manifest-v2';
+const CLIP_FILE = /^[a-f0-9]{16}\.m4a$/;
 const LOAD_TIMEOUT_MS = 2500;
+const FOLDER = 'h2';
 
-let clips: Record<string, string> = {};
+interface Manifest {
+  clips: Record<string, string>;
+  seconds: Record<string, number>;
+  months: Record<string, string[]>;
+}
+const EMPTY: Manifest = { clips: {}, seconds: {}, months: {} };
+let manifest: Manifest = EMPTY;
 let preparing: Promise<void> | null = null;
 
 export function voiceBaseUrl(): string {
   const fromSupabase = env.supabaseUrl ? `${env.supabaseUrl}/storage/v1/object/public/voice` : '';
   const base = env.voiceBaseUrl || fromSupabase;
-  return base.startsWith('https://') ? base.replace(/\/+$/, '') : '';
+  return base.startsWith('https://') ? `${base.replace(/\/+$/, '')}/${FOLDER}` : '';
 }
 
 /** Keeps only well-formed entries, so a bad manifest cannot point outside the clips folder. */
-export function parseManifest(value: unknown): Record<string, string> | null {
-  const list = (value as { format?: unknown; clips?: unknown } | null) ?? {};
-  if (list.format !== 1 || typeof list.clips !== 'object' || !list.clips) return null;
-  return Object.fromEntries(
-    Object.entries(list.clips as Record<string, unknown>).filter(
-      (e): e is [string, string] => typeof e[1] === 'string' && CLIP_FILE.test(e[1]),
-    ),
-  );
+export function parseManifest(value: unknown): Manifest | null {
+  const m = (value as { format?: unknown; clips?: unknown; months?: unknown } | null) ?? {};
+  if (m.format !== 2 || typeof m.clips !== 'object' || !m.clips) return null;
+  const parsed: Manifest = { clips: {}, seconds: {}, months: {} };
+  for (const [k, v] of Object.entries(m.clips as Record<string, unknown>)) {
+    const e = v as { f?: unknown; d?: unknown } | null;
+    if (typeof e?.f === 'string' && CLIP_FILE.test(e.f)) {
+      parsed.clips[k] = e.f;
+      if (typeof e.d === 'number') parsed.seconds[k] = e.d;
+    }
+  }
+  if (typeof m.months === 'object' && m.months)
+    for (const [month, keys] of Object.entries(m.months as Record<string, unknown>))
+      if (Array.isArray(keys)) parsed.months[month] = keys.filter((x): x is string => typeof x === 'string');
+  return parsed;
 }
 
 async function loadManifest(base: string): Promise<void> {
   try {
     const saved = await AsyncStorage.getItem(STORAGE_KEY);
-    if (saved) clips = parseManifest(JSON.parse(saved)) ?? clips;
+    if (saved) manifest = parseManifest(JSON.parse(saved)) ?? manifest;
   } catch {
     // a damaged copy is replaced by the next download
   }
@@ -45,7 +61,7 @@ async function loadManifest(base: string): Promise<void> {
     const body: unknown = await response.json();
     const fresh = parseManifest(body);
     if (!fresh) return;
-    clips = fresh;
+    manifest = fresh;
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(body));
   } catch {
     preparing = null; // offline: try again on the next screen
@@ -66,9 +82,62 @@ export function clipUrls(text: string, childName = ''): string[] | null {
   const parts = sentencesOf(withoutName(text, childName));
   if (!base || parts.length === 0) return null;
   if (childName && parts.some((p) => p.includes(childName))) return null;
-  const files = parts.map((p) => clips[clipKey(p)]);
+  const files = parts.map((p) => manifest.clips[clipKey(p)]);
   if (files.some((f) => !f)) return null;
   return files.map((f) => `${base}/clips/${f}`);
+}
+
+/** How long, in seconds, the recording of `text` lasts; null if any sentence is not recorded. */
+export function lineSeconds(text: string): number | null {
+  const parts = sentencesOf(text).map((p) => manifest.seconds[clipKey(p)]);
+  return parts.length > 0 && parts.every((x) => x !== undefined)
+    ? parts.reduce<number>((a, b) => a + (b ?? 0), 0)
+    : null;
+}
+
+const fetched = new Set<string>();
+
+/**
+ * Downloads every clip a month needs, plus the app-wide ones (month 0), a few at a time, so the
+ * month then plays offline. Resolves with how many clips could not be fetched.
+ */
+export async function prefetchMonth(month: number): Promise<number> {
+  await prepareVoice();
+  const base = voiceBaseUrl();
+  if (!base) return 0;
+  const files = [...new Set([...(manifest.months['0'] ?? []), ...(manifest.months[String(month)] ?? [])])]
+    .map((k) => manifest.clips[k])
+    .filter((f): f is string => Boolean(f) && !fetched.has(f ?? ''));
+  let failed = 0;
+  const one = (file: string) =>
+    new Promise<void>((resolve) => {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const { createAudioPlayer } = require('expo-audio') as typeof import('expo-audio');
+        const player = createAudioPlayer(`${base}/clips/${file}`, { downloadFirst: true });
+        const done = (ok: boolean) => {
+          clearTimeout(t);
+          try {
+            player.remove();
+          } catch {
+            // already released
+          }
+          if (ok) fetched.add(file);
+          else failed += 1;
+          resolve();
+        };
+        const t = setTimeout(() => done(false), 15000);
+        player.addListener('playbackStatusUpdate', (st) => {
+          if (st.isLoaded) done(true);
+        });
+      } catch {
+        failed += 1;
+        resolve();
+      }
+    });
+  for (let i = 0; i < files.length; i += 4)
+    await Promise.all(files.slice(i, i + 4).map((f) => one(f)));
+  return failed;
 }
 
 let current: AudioPlayer | null = null;
