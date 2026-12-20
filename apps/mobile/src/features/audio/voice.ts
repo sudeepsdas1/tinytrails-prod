@@ -44,7 +44,8 @@ export function parseManifest(value: unknown): Manifest | null {
   }
   if (typeof m.months === 'object' && m.months)
     for (const [month, keys] of Object.entries(m.months as Record<string, unknown>))
-      if (Array.isArray(keys)) parsed.months[month] = keys.filter((x): x is string => typeof x === 'string');
+      if (Array.isArray(keys))
+        parsed.months[month] = keys.filter((x): x is string => typeof x === 'string');
   return parsed;
 }
 
@@ -105,7 +106,9 @@ export async function prefetchMonth(month: number): Promise<number> {
   await prepareVoice();
   const base = voiceBaseUrl();
   if (!base) return 0;
-  const files = [...new Set([...(manifest.months['0'] ?? []), ...(manifest.months[String(month)] ?? [])])]
+  const files = [
+    ...new Set([...(manifest.months['0'] ?? []), ...(manifest.months[String(month)] ?? [])]),
+  ]
     .map((k) => manifest.clips[k])
     .filter((f): f is string => Boolean(f) && !fetched.has(f ?? ''));
   let failed = 0;

@@ -15,6 +15,12 @@ export const env = {
   unlockAll: process.env.EXPO_PUBLIC_UNLOCK_ALL ?? '',
 };
 
+/**
+ * Weekly unlock (days open a week at a time). Off by default: every day is open. Set
+ * EXPO_PUBLIC_WEEKLY_UNLOCK=true to bring the old rule back.
+ */
+export const WEEKLY_UNLOCK = process.env.EXPO_PUBLIC_WEEKLY_UNLOCK === 'true';
+
 const PLACEHOLDER = /^YOUR_/;
 const isSet = (v: string) => v.length > 0 && !PLACEHOLDER.test(v);
 
