@@ -4,17 +4,19 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Banner, Button, Text } from '@/components/ui';
+import { Banner, Text } from '@/components/ui';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
 import { syncProgress } from '@/features/progress/sync';
 import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
+import { BottomBar } from '@/features/nav/BottomBar';
+import { GrownUpsButton } from '@/features/nav/GrownUpsButton';
 import { TrailMap } from '@/features/trail/TrailMap';
 import { clock } from '@/lib/clock';
 import { isEveryDayOpen } from '@/lib/env';
 import { shortDate } from '@/features/progress/dates';
-import { colors, spacing } from '@/theme/tokens';
+import { colors, spacing, touch } from '@/theme/tokens';
 
 export default function Home() {
   const router = useRouter();
@@ -73,6 +75,7 @@ export default function Home() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
+      <GrownUpsButton />
       {notice ? (
         <View style={styles.notice}>
           <Banner tone="info" message={notice} />
@@ -94,13 +97,7 @@ export default function Home() {
           setNotice(`Day ${d.day} opens on ${shortDate(opensOn)}. Come back then!`)
         }
       />
-      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
-        <Button
-          label="For grown-ups"
-          variant="secondary"
-          onPress={() => router.push('/grownups')}
-        />
-      </View>
+      <BottomBar />
     </View>
   );
 }
@@ -112,10 +109,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
-    paddingTop: spacing.lg,
+    paddingTop: touch.parent + spacing.md, // clears the For grown-ups button
   },
   stat: { alignItems: 'center', minWidth: 64, gap: spacing.xs },
   hello: { flex: 1, alignItems: 'center' },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
-  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md },
 });

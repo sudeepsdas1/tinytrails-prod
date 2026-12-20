@@ -117,3 +117,8 @@
 - Remove is a real delete; progress, streak and opt-in rows go with it (database `on delete cascade`), and local progress is cleared.
 - Switching children now happens only there; the avatar switcher on the home screen is gone.
 - The level is set from the birth month and year whenever a child is added or edited. The manual Level 1 / Level 2 chips are removed.
+
+## H2 Task 7: home and bottom bar (2026-12-20)
+- Routes stay `/home` (Trail), `/memories`, `/leaderboard`; a shared `BottomBar` sits on each, so existing links keep working. Memories and Leaderboard are placeholders until Tasks 11 and 12.
+- "For grown-ups" is a small pill in the top-right corner of all three screens; it opens the parental gate first, as before.
+- New SVG tab icons in `packages/art/art/ui` (tab_trail, tab_memories, tab_leaderboard); art validate passes (300 files).
