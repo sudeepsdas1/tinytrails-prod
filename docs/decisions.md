@@ -96,3 +96,12 @@
 - Encoder: `imageio-ffmpeg` 0.8.2 (hash-pinned wheel, isolated env) chosen over a standalone ffmpeg download or staying on MP3, to meet the `.m4a` AAC requirement with the fewest new moving parts.
 - Clip names hash voice, speed and sentence key, so regenerating with unchanged text never renames files and the bucket only gains or loses what changed.
 - Month files are fetched through expo-audio, not expo-file-system (not an approved dependency). Cached files live in the OS cache and may be cleared by the system; clips then download again on use. Moving to expo-file-system would give a durable, checkable cache and needs the user's approval.
+
+## H2 Task 3: performance (2026-12-20)
+- Reanimated, Worklets and Gesture Handler were already installed but unused. The only animations (`useShake`, `useBounce`, bubble rise, tap-reveal) already use the native driver, so moving them would change nothing measurable and risk test breakage. Left as they are.
+- No drag gestures exist yet (tasks use taps). Real dragging arrives in Task 10, and will be built with Gesture Handler + Reanimated so it runs on the UI thread.
+- Skia and FlashList were not added: neither is in the stack table, no list is long, and no screen needs Skia-only effects. Revisit for the Task 8 forest scene and Task 11 Memories if they prove slow on a real phone.
+- No before/after numbers: no code changed and there is no device available to measure frame rates.
+
+## H2 Task 4: welcome screen (2026-12-20)
+- Logo is the fox buddy on a peach disc until a proper logo is drawn. Tagline in `features/onboarding/brand.ts`; three options listed there, default is option 2.

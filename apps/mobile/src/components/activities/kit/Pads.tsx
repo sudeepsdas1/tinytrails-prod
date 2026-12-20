@@ -13,7 +13,7 @@ import { num } from './params';
 const DEFAULT_NAMES = ['drum', 'bell', 'shaker', 'tambourine'];
 const PAD_COLOURS = [colors.pink, colors.sky, colors.yellow, colors.mint];
 
-function padNamesFor(topic: ActivityProps['topic']): string[] {
+export function padNamesFor(topic: ActivityProps['topic']): string[] {
   const count = Math.max(2, Math.min(num(topic.params, 'pads', 3), 4));
   const labels = itemsOf(topic).map((i) => i.label);
   const names = [...labels, ...DEFAULT_NAMES].filter((n, i, a) => a.indexOf(n) === i);

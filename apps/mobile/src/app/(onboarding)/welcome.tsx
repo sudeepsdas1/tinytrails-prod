@@ -2,8 +2,10 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Illustration } from '@tinytrails/art';
 import { Button, Screen, Text } from '@/components/ui';
+import { TAGLINE } from '@/features/onboarding/brand';
 import { colors, radius, spacing } from '@/theme/tokens';
 
+/** First screen: the logo, the name, one line about the app, and two buttons. */
 export default function Welcome() {
   const router = useRouter();
   return (
@@ -19,44 +21,29 @@ export default function Welcome() {
         </>
       }
     >
-      <Text variant="heading" color={colors.textSecondary} center>
-        Tiny Trails
-      </Text>
-      <View style={styles.hero}>
-        {(['lion', 'bunny', 'panda', 'fox'] as const).map((b) => (
-          <Illustration key={b} slug={`buddy_${b}`} size={76} />
-        ))}
-      </View>
-      <Text variant="display" center accessibilityRole="header">
-        One playground to learn and grow, together
-      </Text>
-      <Text variant="body" color={colors.textSecondary} center>
-        Every day, your little one takes a new step on the trail: a short chapter of games, songs,
-        stories and real-world play, made for ages 2 to 4.
-      </Text>
-      <View style={styles.pills}>
-        {['No ads, ever', 'Short daily chapters', 'Made to share with you'].map((t) => (
-          <View key={t} style={styles.pill}>
-            <Text variant="caption">{t}</Text>
-          </View>
-        ))}
+      <View style={styles.center}>
+        <View style={styles.logo} accessibilityLabel="Tiny Trails logo" accessible>
+          <Illustration slug="buddy_fox" size={132} />
+        </View>
+        <Text variant="display" center accessibilityRole="header">
+          Tiny Trails
+        </Text>
+        <Text variant="title" color={colors.textSecondary} center>
+          {TAGLINE}
+        </Text>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: spacing.xs,
-    paddingVertical: spacing.lg,
-  },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
-  pill: {
-    backgroundColor: colors.peach,
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg },
+  logo: {
+    width: 188,
+    height: 188,
     borderRadius: radius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    backgroundColor: colors.peach,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

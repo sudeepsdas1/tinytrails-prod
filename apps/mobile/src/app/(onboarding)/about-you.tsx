@@ -33,6 +33,7 @@ export default function AboutYou() {
       `Hello ${name}! I'm so happy to play with you. Let's go on an adventure!`,
       draft.voiceAccent,
       draft.voiceSpeed,
+      name,
     );
 
   return (
