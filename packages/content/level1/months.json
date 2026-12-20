@@ -1,0 +1,206 @@
+[
+ {
+  "month": 1,
+  "theme": "Me, my body and my family",
+  "firstDay": 1,
+  "lastDay": 30,
+  "learns": {
+   "Letters": "A, B, C, D, E, F, G, H (letter, sound and a word)",
+   "Numbers": "1 to 3",
+   "Colours": "red, blue, yellow",
+   "Shapes": "circle",
+   "Size and position": "in and out, big and small, full and empty, tower of 2",
+   "Matching": "find the same, shadows, pairs (2 at a time)",
+   "Theme of the month": "Me, my body and my family",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a brown teddy bear"
+ },
+ {
+  "month": 2,
+  "theme": "Pets and farm animals",
+  "firstDay": 31,
+  "lastDay": 60,
+  "learns": {
+   "Letters": "I, J, K, L, M, N, O, P (letter, sound and a word)",
+   "Numbers": "1 to 5; more and less",
+   "Colours": "green, orange, red, blue, yellow",
+   "Shapes": "square, circle",
+   "Size and position": "on and under, big and small, full and empty, tower of 3",
+   "Matching": "find the same, shadows, pairs (2 at a time)",
+   "Theme of the month": "Pets and farm animals",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a little red car"
+ },
+ {
+  "month": 3,
+  "theme": "Fruits and vegetables",
+  "firstDay": 61,
+  "lastDay": 90,
+  "learns": {
+   "Letters": "Q, R, S, T, U, V, W, X (letter, sound and a word)",
+   "Numbers": "1 to 7; more and less",
+   "Colours": "purple, pink, red, blue, yellow, green, orange",
+   "Shapes": "triangle, circle, square",
+   "Size and position": "up and down, big and small, full and empty, tower of 3",
+   "Matching": "find the same, shadows, pairs (3 at a time)",
+   "Theme of the month": "Fruits and vegetables",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a panda teddy"
+ },
+ {
+  "month": 4,
+  "theme": "Birds",
+  "firstDay": 91,
+  "lastDay": 120,
+  "learns": {
+   "Letters": "Y, Z, A, B, C, D, E, F (first sounds in words; letter, sound and a word)",
+   "Numbers": "1 to 10; more and less",
+   "Colours": "brown, black, white",
+   "Shapes": "rectangle, circle, square, triangle",
+   "Size and position": "big and small, big and small, full and empty, tower of 4",
+   "Matching": "find the same, shadows, pairs (3 at a time)",
+   "Theme of the month": "Birds",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a blue bus"
+ },
+ {
+  "month": 5,
+  "theme": "Vehicles",
+  "firstDay": 121,
+  "lastDay": 150,
+  "learns": {
+   "Letters": "G, H, I, J, K, L, M, N (first sounds in words)",
+   "Numbers": "1 to 10; more and less",
+   "Colours": "grey, red, blue, yellow, green, orange, purple, pink, brown, black, white",
+   "Shapes": "circle, square, triangle, rectangle",
+   "Size and position": "full and empty, big and small, full and empty, tower of 4",
+   "Matching": "find the same, shadows, pairs (3 at a time)",
+   "Theme of the month": "Vehicles",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a bunny teddy"
+ },
+ {
+  "month": 6,
+  "theme": "Wild animals",
+  "firstDay": 151,
+  "lastDay": 180,
+  "learns": {
+   "Letters": "O, P, Q, R, S, T, U, V (first sounds in words)",
+   "Numbers": "11 to 13 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "red, green, blue, orange, yellow, purple, pink, brown, black, white, grey",
+   "Shapes": "oval, circle, square, triangle, rectangle",
+   "Size and position": "tall and short, big and small, full and empty, tower of 4",
+   "Matching": "find the same, shadows, pairs (3 at a time)",
+   "Theme of the month": "Wild animals",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a fire engine"
+ },
+ {
+  "month": 7,
+  "theme": "Insects and the garden",
+  "firstDay": 181,
+  "lastDay": 210,
+  "learns": {
+   "Letters": "W, X, Y, Z, A, B, C, D (big and small letters; first sounds in words)",
+   "Numbers": "1 to 15 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "pink, brown, black, white, grey, red, blue, yellow, green, orange, purple",
+   "Shapes": "star, circle, square, triangle, rectangle, oval",
+   "Size and position": "next to and behind, big and small, full and empty, tower of 5",
+   "Matching": "find the same, shadows, pairs (4 at a time)",
+   "Theme of the month": "Insects and the garden",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "an elephant teddy"
+ },
+ {
+  "month": 8,
+  "theme": "Food and clothes",
+  "firstDay": 211,
+  "lastDay": 240,
+  "learns": {
+   "Letters": "E, F, G, H, I, J, K, L (big and small letters)",
+   "Numbers": "11 to 18 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "blue, yellow, green, purple, orange, pink, red, brown, black, white, grey",
+   "Shapes": "heart, circle, square, triangle, rectangle, oval, star",
+   "Size and position": "long and short, big and small, full and empty, tower of 5",
+   "Matching": "find the same, shadows, pairs (4 at a time)",
+   "Theme of the month": "Food and clothes",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a green train"
+ },
+ {
+  "month": 9,
+  "theme": "Things at home and sounds around me",
+  "firstDay": 241,
+  "lastDay": 270,
+  "learns": {
+   "Letters": "M, N, O, P, Q, R, S, T (big and small letters)",
+   "Numbers": "1 to 20 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "brown, grey, black, white, red, blue, yellow, green, orange, purple, pink",
+   "Shapes": "diamond, circle, square, triangle, rectangle, oval, star, heart",
+   "Size and position": "left and right, big and small, full and empty, tower of 5",
+   "Matching": "find the same, shadows, pairs (4 at a time)",
+   "Theme of the month": "Things at home and sounds around me",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a lion teddy"
+ },
+ {
+  "month": 10,
+  "theme": "Feelings and good manners",
+  "firstDay": 271,
+  "lastDay": 300,
+  "learns": {
+   "Letters": "U, V, W, X, Y, Z, A, B (big and small letters; letter review)",
+   "Numbers": "1 to 20 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "yellow, green, orange, purple, pink, brown, red, blue, black, white, grey",
+   "Shapes": "circle, square, triangle, rectangle, oval, star, heart, diamond",
+   "Size and position": "left and right, big and small, full and empty, tower of 5",
+   "Matching": "find the same, shadows, pairs (4 at a time)",
+   "Theme of the month": "Feelings and good manners",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a yellow auto-rickshaw"
+ },
+ {
+  "month": 11,
+  "theme": "Healthy habits and staying safe",
+  "firstDay": 301,
+  "lastDay": 330,
+  "learns": {
+   "Letters": "C, D, E, F, G, H, I, J (letter review)",
+   "Numbers": "1 to 20 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "grey, black, white, red, blue, yellow, green, orange, purple, pink, brown",
+   "Shapes": "circle, square, triangle, rectangle, oval, star, heart, diamond",
+   "Size and position": "all positions, big and small, full and empty, tower of 5",
+   "Matching": "find the same, shadows, pairs (4 at a time)",
+   "Theme of the month": "Healthy habits and staying safe",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a polar bear teddy"
+ },
+ {
+  "month": 12,
+  "theme": "Celebrations and the big review",
+  "firstDay": 331,
+  "lastDay": 360,
+  "learns": {
+   "Letters": "K, L, M, N, O, P, Q, R (letter review)",
+   "Numbers": "1 to 20 (counting aloud past 10 with 'ten and some more'); more and less",
+   "Colours": "red, blue, yellow, green, orange, purple, pink, brown, black, white, grey",
+   "Shapes": "circle, square, triangle, rectangle, oval, star, heart, diamond",
+   "Size and position": "all positions, big and small, full and empty, tower of 5",
+   "Matching": "find the same, shadows, pairs (4 at a time)",
+   "Theme of the month": "Celebrations and the big review",
+   "Every day also": "words, rhymes and stories; thinking games; music and art; movement; feelings and manners; healthy habits"
+  },
+  "toy": "a shiny gold racing car"
+ }
+]
