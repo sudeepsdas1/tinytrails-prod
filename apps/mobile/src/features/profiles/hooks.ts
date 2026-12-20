@@ -76,6 +76,28 @@ export function useAddChild() {
   });
 }
 
+export function useUpdateChild() {
+  const userId = useSession((s) => s.userId);
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, child }: { id: string; child: api.NewChild }) => api.updateChild(id, child),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['children', userId] }),
+  });
+}
+
+export function useRemoveChild() {
+  const userId = useSession((s) => s.userId);
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.deleteChild(id),
+    onSuccess: (_void, id) => {
+      if (useActiveChildStore.getState().activeChildId === id)
+        useActiveChildStore.getState().setActiveChildId(null);
+      return client.invalidateQueries({ queryKey: ['children', userId] });
+    },
+  });
+}
+
 export function useSetLevel() {
   const userId = useSession((s) => s.userId);
   const client = useQueryClient();

@@ -9,7 +9,8 @@ import {
   useChildren,
   useParentSettings,
   useReminder,
-  useSetLevel,
+  useActiveChild,
+  useRemoveChild,
 } from '@/features/profiles/hooks';
 import { ACCENTS, speak } from '@/features/voice/speak';
 import { useAnalyticsConsent, track } from '@/features/analytics/analytics';
@@ -17,6 +18,7 @@ import { registerForPush, unregisterPush } from '@/features/notifications/push';
 import { scheduleDailyReminder } from '@/features/notifications/reminder';
 import { isDevMenuEnabled } from '@/lib/env';
 import { apiFetch, ApiUnavailable } from '@/lib/api';
+import { KidCard } from '@/features/profiles/KidCard';
 import { useProgressStore } from '@/features/progress/store';
 import { friendlyError } from '@/lib/supabase';
 import { colors, spacing } from '@/theme/tokens';
@@ -27,7 +29,10 @@ export default function GrownUps() {
   const children = useChildren();
   const settings = useParentSettings();
   const reminder = useReminder();
-  const setLevel = useSetLevel();
+  const { active, setActive } = useActiveChild();
+  const activeId = active?.id ?? null;
+  const removeChild = useRemoveChild();
+  const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const analyticsOn = useAnalyticsConsent((st) => st.enabled);
@@ -94,33 +99,37 @@ export default function GrownUps() {
       </Text>
       {error ? <Banner message={error} /> : null}
 
-      <Card style={styles.card}>
-        <Text variant="heading">Children</Text>
-        {(children.data ?? []).map((c) => (
-          <View key={c.id} style={styles.gap}>
-            <Text variant="bodyStrong">{c.first_name}</Text>
-            <View style={styles.wrap} accessibilityRole="radiogroup">
-              <Chip
-                label="Level 1 (age 2)"
-                selected={c.level === 1}
-                onPress={() => setLevel.mutate({ id: c.id, level: 1 }, { onError: fail })}
-              />
-              <Chip
-                label="Level 2 (age 3)"
-                selected={c.level === 2}
-                onPress={() => setLevel.mutate({ id: c.id, level: 2 }, { onError: fail })}
-              />
-            </View>
-          </View>
-        ))}
-        {(children.data?.length ?? 0) < 6 ? (
-          <Button
-            label="Add a child"
-            variant="secondary"
-            onPress={() => router.push('/grownups/add-child')}
-          />
-        ) : null}
-      </Card>
+      <Text variant="heading">Kids</Text>
+      {(children.data ?? []).map((c) => (
+        <KidCard
+          key={c.id}
+          child={c}
+          active={c.id === activeId}
+          canRemove={(children.data?.length ?? 0) > 1}
+          confirming={removing === c.id}
+          busy={removeChild.isPending}
+          onEdit={() => router.push({ pathname: '/grownups/edit-child', params: { id: c.id } })}
+          onMakeActive={() => setActive(c.id)}
+          onAskRemove={() => setRemoving(c.id)}
+          onCancelRemove={() => setRemoving(null)}
+          onConfirmRemove={() =>
+            removeChild.mutate(c.id, {
+              onSuccess: () => {
+                useProgressStore.getState().resetChild(c.id);
+                setRemoving(null);
+              },
+              onError: fail,
+            })
+          }
+        />
+      ))}
+      {(children.data?.length ?? 0) < 6 ? (
+        <Button
+          label="Add a child"
+          variant="secondary"
+          onPress={() => router.push('/grownups/add-child')}
+        />
+      ) : null}
 
       <Card style={styles.card}>
         <Text variant="heading">Voice</Text>

@@ -111,3 +111,9 @@
 - Privacy Policy and Terms of Use are drafted in `features/legal/documents.ts` from what the app does, shown in-app with a "needs legal review" banner. Company name, contact, deletion route, liability and purchases are bracketed placeholders for the owner.
 - Consent is now a checkbox with links to both pages; `CONSENT_VERSION` raised to `v2-2026-12`, so earlier consents are recorded as the older text.
 - All chips share a minimum width of 112 dp with centred text.
+
+## H2 Task 6: kid profiles (2026-12-20)
+- The grown-ups screen now has a "Kids" section: one card per child with Edit, Make active and Remove. Up to 6 children. The last remaining child cannot be removed (delete the account instead), so the app never has zero profiles.
+- Remove is a real delete; progress, streak and opt-in rows go with it (database `on delete cascade`), and local progress is cleared.
+- Switching children now happens only there; the avatar switcher on the home screen is gone.
+- The level is set from the birth month and year whenever a child is added or edited. The manual Level 1 / Level 2 chips are removed.

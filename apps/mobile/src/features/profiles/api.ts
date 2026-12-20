@@ -66,6 +66,26 @@ export async function createChild(parentId: string, child: NewChild): Promise<Ch
   return data as ChildProfile;
 }
 
+export async function updateChild(childId: string, child: NewChild): Promise<void> {
+  const { error } = await getSupabase()
+    .from('child_profiles')
+    .update({
+      first_name: child.name.trim(),
+      birth_month: child.month,
+      birth_year: child.year,
+      buddy: child.buddy,
+      level: child.level,
+    })
+    .eq('id', childId);
+  if (error) throw error;
+}
+
+/** Deletes the profile; its progress, streak and opt-in rows go with it (on delete cascade). */
+export async function deleteChild(childId: string): Promise<void> {
+  const { error } = await getSupabase().from('child_profiles').delete().eq('id', childId);
+  if (error) throw error;
+}
+
 export async function updateChildLevel(childId: string, level: Level): Promise<void> {
   const { error } = await getSupabase().from('child_profiles').update({ level }).eq('id', childId);
   if (error) throw error;

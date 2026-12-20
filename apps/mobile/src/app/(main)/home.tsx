@@ -2,7 +2,7 @@ import { Illustration } from '@tinytrails/art';
 import { getLevel } from '@tinytrails/content';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Banner, Button, Text } from '@/components/ui';
 import { useActiveChild } from '@/features/profiles/hooks';
@@ -14,12 +14,12 @@ import { TrailMap } from '@/features/trail/TrailMap';
 import { clock } from '@/lib/clock';
 import { isEveryDayOpen } from '@/lib/env';
 import { shortDate } from '@/features/progress/dates';
-import { colors, radius, spacing, touch } from '@/theme/tokens';
+import { colors, spacing } from '@/theme/tokens';
 
 export default function Home() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { active, children, setActive } = useActiveChild();
+  const { active } = useActiveChild();
   const progress = useProgressStore(selectChildProgress(active?.id));
   const devDay = useProgressStore((s) => (active ? s.devCourseDay[active.id] : undefined));
   const [notice, setNotice] = useState<string | null>(null);
@@ -73,22 +73,6 @@ export default function Home() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      {children.length > 1 ? (
-        <View style={styles.switcher} accessibilityRole="radiogroup">
-          {children.map((c) => (
-            <Pressable
-              key={c.id}
-              accessibilityRole="radio"
-              accessibilityLabel={`Play as ${c.first_name}`}
-              accessibilityState={{ selected: c.id === active.id }}
-              onPress={() => setActive(c.id)}
-              style={[styles.child, c.id === active.id ? styles.childOn : styles.childOff]}
-            >
-              <Illustration slug={`buddy_${c.buddy}`} size={44} />
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
       {notice ? (
         <View style={styles.notice}>
           <Banner tone="info" message={notice} />
@@ -132,22 +116,6 @@ const styles = StyleSheet.create({
   },
   stat: { alignItems: 'center', minWidth: 64, gap: spacing.xs },
   hello: { flex: 1, alignItems: 'center' },
-  switcher: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    justifyContent: 'center',
-    paddingTop: spacing.sm,
-  },
-  child: {
-    width: touch.child,
-    height: 60,
-    borderRadius: radius.lg,
-    borderWidth: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  childOn: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-  childOff: { borderColor: colors.border, backgroundColor: colors.surface },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
   footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md },
 });
