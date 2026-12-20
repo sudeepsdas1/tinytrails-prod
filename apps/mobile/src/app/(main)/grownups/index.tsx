@@ -13,11 +13,12 @@ import {
   useRemoveChild,
 } from '@/features/profiles/hooks';
 import { ACCENTS, speak } from '@/features/voice/speak';
-import { useAnalyticsConsent, track } from '@/features/analytics/analytics';
+import { track } from '@/features/analytics/analytics';
 import { registerForPush, unregisterPush } from '@/features/notifications/push';
 import { scheduleDailyReminder } from '@/features/notifications/reminder';
 import { isDevMenuEnabled } from '@/lib/env';
 import { apiFetch, ApiUnavailable } from '@/lib/api';
+import { LeaderboardSettings } from '@/features/leaderboard/LeaderboardSettings';
 import { KidCard } from '@/features/profiles/KidCard';
 import { useProgressStore } from '@/features/progress/store';
 import { friendlyError } from '@/lib/supabase';
@@ -35,8 +36,6 @@ export default function GrownUps() {
   const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
-  const analyticsOn = useAnalyticsConsent((st) => st.enabled);
-  const setAnalyticsOn = useAnalyticsConsent((st) => st.setEnabled);
   const [note, setNote] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -203,32 +202,18 @@ export default function GrownUps() {
         {note ? <Banner tone="info" message={note} /> : null}
       </Card>
 
-      <Card style={styles.card}>
-        <Text variant="heading">Help improve Tiny Trails</Text>
-        <Text variant="body" color={colors.textSecondary}>
-          Share anonymous counts (like how many chapters get finished) and crash reports. Never your
-          child&apos;s name, never advertising. Off unless you switch it on.
-        </Text>
-        <View style={styles.wrap} accessibilityRole="radiogroup">
-          <Chip label="Share" selected={analyticsOn} onPress={() => setAnalyticsOn(true)} />
-          <Chip
-            label="Do not share"
-            selected={!analyticsOn}
-            onPress={() => setAnalyticsOn(false)}
-          />
-        </View>
-      </Card>
+      {active ? <LeaderboardSettings child={active} /> : null}
 
       <Card style={styles.card}>
-        <Text variant="heading">Explorers board</Text>
-        <Text variant="body" color={colors.textSecondary}>
-          See the board and choose whether your child appears, with a nickname only.
-        </Text>
-        <Button
-          label="Open the board"
-          variant="secondary"
-          onPress={() => router.push('/grownups/explorers')}
-        />
+        <Text variant="heading">Privacy and terms</Text>
+        <View style={styles.wrap}>
+          <Button
+            label="Privacy Policy"
+            variant="secondary"
+            onPress={() => router.push('/privacy')}
+          />
+          <Button label="Terms of Use" variant="secondary" onPress={() => router.push('/terms')} />
+        </View>
       </Card>
 
       <Card style={styles.card}>
@@ -276,11 +261,6 @@ export default function GrownUps() {
             label="Testing tools"
             variant="ghost"
             onPress={() => router.push('/grownups/testing')}
-          />
-          <Button
-            label="Activity preview"
-            variant="ghost"
-            onPress={() => router.push('/grownups/activities')}
           />
         </>
       ) : null}

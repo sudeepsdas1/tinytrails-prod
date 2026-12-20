@@ -23,3 +23,11 @@ Status: OPEN until verified.
 | 17 | Render deployment of the API: follow `docs/deploy-api.md`; then set `EXPO_PUBLIC_API_BASE_URL` on EAS and rebuild | Cloud sync, streak truth, Explorers board | OPEN |
 | 18 | Kids Category / Families decisions and forms: see `docs/kids-policy-check.md` | Store approval | OPEN |
 | 19 | Listen to `tools/voice/out/listen.html`, pick a voice, then in Supabase Storage create a **public** bucket `voice` and upload that voice's `manifest.json` and `clips` folder (add no write policy) | Recorded voice in the app | OPEN |
+| 19a | **Update to item 19 (H2):** the voice now lives under `voice/h2/`. Upload `tools/voice/out/h2/manifest.json` to `voice/h2/manifest.json` and the whole `tools/voice/out/h2/clips` folder to `voice/h2/clips/` (1,504 `.m4a`, 16 MB). The old `voice/manifest.json` and `voice/clips/` can be deleted | Recorded voice | OPEN |
+| 20 | Review and apply `supabase/migrations/20261220000100_leaderboard_nickname_unique.sql` (unique leaderboard nicknames): `npx supabase@latest db push --db-url "$DATABASE_URL" --dry-run`, then `--yes`. The leaderboard works without it, but two children could pick the same nickname | Leaderboard | OPEN |
+| 21 | One native build carrying `expo-updates`, the recorded-voice playback and everything in H2 tasks 4 to 13, then install and test on a phone. After that, JavaScript changes go out with `publish-update.mjs` | All on-device testing | OPEN |
+| 22 | Fill the bracketed placeholders in `apps/mobile/src/features/legal/documents.ts` (company, contact, deletion route, purchases, liability) and get a lawyer to review the Privacy Policy and Terms | Release | OPEN |
+| 23 | Pick the welcome tagline in `apps/mobile/src/features/onboarding/brand.ts` (three options listed there) | Welcome screen | OPEN |
+| 24 | The leaderboard and Explorers data come from `explorers_view`: confirm on a phone that a second account can see a first account's nickname after both opt in | Leaderboard | OPEN |
+| 25 | Supply real story, song, rhyme and pretend-play text for the generic cards (Picture story, Action rhyme, Finger fun, Help the friend, ...): see `packages/content/level1/import-report.md` | Content | OPEN |
+
