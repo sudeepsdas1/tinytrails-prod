@@ -13,10 +13,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Level1Day } from '../../../packages/content/src/level1/schema';
-import { derivePlan } from '../src/features/level1/derive';
+import { HOW_TO_LINES, derivePlan, spokenLines } from '../src/features/level1/derive';
 import {
   ALL_DONE,
-  HOW_TO,
+  GAME_LINES,
   LETS_GO,
   LOOK_AGAIN,
   NEW_FRIEND,
@@ -24,9 +24,7 @@ import {
   PRAISE,
   TOFFEE_LINE,
   cheersOf,
-  howToFor,
   playable,
-  quotedIn,
   wrongLine,
 } from '../src/features/level1/howto';
 
@@ -72,28 +70,24 @@ for (const l of [
   NEW_FRIEND,
   LETS_GO,
   TOFFEE_LINE,
-  ...Object.values(HOW_TO),
+  ...HOW_TO_LINES,
+  ...GAME_LINES,
   ...NUMBER_WORDS.map((w) => `${w}!`),
   ...NUMBER_WORDS,
+  // A tapped letter or number says its own name.
+  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+  ...Array.from({ length: 21 }, (_, i) => String(i)),
 ])
   add(l, 0);
 
 for (const d of days)
   for (const a of playable(d)) {
     const m = d.month;
-    add(a.voice, m);
-    for (const q of a.quotes) add(q, m);
-    for (const q of quotedIn(a.wrongHint)) add(q, m);
+    // Only what the app really says: the plan's lines (letter sounds already fixed), the card's
+    // cheers and its hint. The raw card text is not read out.
     for (const q of cheersOf(a)) add(q, m);
     add(wrongLine(a, 0), m);
-    const plan = derivePlan(a);
-    add(howToFor(a, plan), m);
-    if (plan.mode === 'rounds')
-      for (const r of plan.rounds) {
-        add(r.say, m);
-        add(r.after, m);
-      }
-    else if (plan.mode !== 'parent') add(plan.say, m);
+    for (const l of spokenLines(derivePlan(a))) add(l, m);
   }
 
 const out = [...lines.values()].map((e) => ({

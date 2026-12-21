@@ -156,3 +156,59 @@
 - `npx expo install --fix` aligned the versions Expo Doctor flagged (react-native-worklets 0.13.0 to 0.13.3, expo, expo-router, expo-notifications, @expo/ui, jest-expo); expo-doctor now passes 18/18.
 - Camera moved closer on tall phones (the trail looked small).
 - This build is the first with Firebase (GOOGLE_SERVICES_JSON in EAS), so a crash is reported to Crashlytics.
+
+## Phone-test feedback round 2: 3D not seen, voice repeats, activity logic (2026-12-21)
+**RCA: why the 3D trail was not seen.** The phone has most likely never drawn it. The first 3D build crashed at launch, and the guard added after it was too strict:
+- **One-way switch.** Any failure turned 3D off for good: the app closing or going to the background in the first ~3 s (the "starting" mark was only cleared after 180 frames), any caught GL error, or any render error in the labels. Nothing ever retried.
+- **No record of why.** So the cause could not be told from the phone.
+- **Fix** (`features/trail3d/safety.ts`, storage key bumped to `-v2`, so phones left flat by v1 try once more):
+  - 3D counts as working after 30 drawn frames (about 1 s).
+  - Closing the trail normally or going to the background clears the start mark (not a crash).
+  - A crash during start skips 3D for that launch only; 3D turns off after two crashes in a row.
+  - Every reason is saved and shown in Grown-ups > Testing tools > 3D trail ("Status: ...") next to "Try the 3D trail again".
+  - Crashlytics still gets the error. If 3D stays off, that status line is the first thing to read.
+
+**RCA: stutter and load during activities.**
+- **GL loop kept running behind the activities.** Home stays mounted under the day and activity screens, so the 3D loop kept drawing at 30 fps the whole time a child played. It now sleeps while home is not focused (`useIsFocused`) or the app is in the background, and wakes on return.
+- **Labels re-rendered every touch event.** Dragging the trail updated state on every touch event, and every label got a new object and a new function each time, so `memo` never skipped. Now:
+  - drag updates are limited to one per frame;
+  - labels get only numbers (positions rounded to whole pixels, sizes in 5% steps);
+  - one shared tap handler is used;
+  - pill contents and animals are memoised separately, so a drag only moves views.
+- **No backend move.** The load is all on-device rendering and audio. The content is static JSON bundled with the app, and voice clips are cached files. Moving logic to the server would add network waits without removing any of that work, so the architecture stays.
+
+**Voice.**
+- **Queue.** A line never restarts while it plays (taps in a row no longer restart it midway). A different line waits, at most two wait, and a line already waiting is not added again.
+- **No idle loop.** The 8 s idle re-read now happens once per pause, not every 8 s.
+- **Single question read.** The question is read once when Play is pressed (the ear button reads it again, cutting off whatever is playing).
+- **Letter names.** A tapped letter or number says its name ("B") unless the next line already says it.
+
+**Letter sounds.**
+- The cards write sounds as "d-d" (and "a-a-apple"), which the voice read as the letter name twice ("This is D! D says D-D").
+- `fixLine()` turns them into "/d/", which the generator speaks as the sound itself; on screen it reads as the usual phonics notation.
+- The cards' cheers and hints go through the same fix.
+- A test checks that no "x-x" is left and that every "/…/" is one letter.
+
+**Activities rebuilt** (`derive.ts`, `Games.tsx`). Every activity is checked against its own data; a question with a right answer accepts only that answer. New screens:
+- Sort (tap a picture, then its basket).
+- Paint: a grey picture; the chosen pot paints it, and the real colour wins. Day 20 #4 "tap the yellow pot then the picture" now has its banana.
+- Feed (count food to an animal; it is full at the target).
+- Position (in, out, on, under, next to, behind, left, right: tap the glowing spot).
+- Cups (the ball hides and the cups swap slowly).
+- Memory pairs, a jigsaw from real art cut into pieces, and move-and-freeze timers.
+- Clap along, and finger drawing or tracing (a faint big letter underneath).
+- Tap rounds now support a picture shown above the choices (what's missing, shadows, big/small letter), labels, and instrument sounds. Counting ends with "How many? Tap the number!".
+
+"Any tap is right" is left only where every answer is right:
+- tap-to-hear cards (one picture),
+- kind choices (manners, pretend play),
+- "pop all the balloons".
+
+**Guides.** Every activity opens with a "How to play" card: the question, 2 to 4 numbered steps and a big Play button.
+
+**Fixes found by the review.**
+- "grey" was not a known colour ("grey grey ball").
+- A bare colour word ("yellow") showed a placeholder instead of a colour disc.
+- "/ks/" was not a sound the generator knows (now "/x/").
+
+**Art still missing.** These show a labelled placeholder (never an emoji). Most used: mango, parrot, soap, caterpillar, roti, crow, pillow, comb, ladybird, gloves, sparrow, insect, samosa, aeroplane, queen, zebra, butterfly, grasshopper, saucer, stove, iron, watermelon, pigeon, chair, table, van, idli, dal, potato. Full list: run the review in the art-gap step.

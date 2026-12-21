@@ -2,7 +2,7 @@ import { Illustration } from '@tinytrails/art';
 import type { OutlineEntry } from '@tinytrails/content';
 import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Animated, Easing, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, AppState, Easing, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import * as THREE from 'three';
 import { Text } from '@/components/ui';
 import { recordError } from '@/features/analytics/analytics';
@@ -12,13 +12,16 @@ import { useTrailWalk } from '@/features/trail/walk';
 import { colors, radius, spacing } from '@/theme/tokens';
 import { friendOf, makeProjector, useMonthFriends, type OnScreen } from './friends';
 import { PIXELS_PER_DAY, cameraFor, clamp, dayPoint, labelSide } from './path';
-import { markBroken, markWorking } from './safety';
+import { markBroken, markStopped, markWorking } from './safety';
 import { createWorld, type StopStatus, type World } from './world';
 
 /** What the drag handlers remember between events: the view position and the glide frame. */
 class Motion {
   t = 0;
   glide = 0;
+  /** The drag position waiting for the next frame, and that frame. */
+  pending = 0;
+  moveFrame = 0;
   follow(t: number) {
     this.t = t;
   }
@@ -44,6 +47,8 @@ interface Props {
   onLocked: (day: number) => void;
   /** The phone cannot draw 3D: the caller shows the flat trail instead. */
   onFail: () => void;
+  /** Another screen is on top: stop drawing (the GL loop costs battery and makes games stutter). */
+  paused?: boolean;
 }
 
 const statusFor = (props: Pick<Props, 'outline' | 'isDone' | 'isOpen' | 'nextDay'>, i: number): StopStatus => {
@@ -62,29 +67,74 @@ function poseCamera(camera: THREE.PerspectiveCamera, t: number, aspect: number) 
   camera.updateProjectionMatrix();
 }
 
-/** One day stop's tappable label: "Day 12" beside the stop, with a tick or a lock. */
-const StopLabel = memo(function StopLabel({
+/** The pill's contents. Memoised on a coarse size step, so dragging only moves it. */
+const PillContent = memo(function PillContent({
   day,
   status,
-  at,
-  side,
-  monthSign,
-  animal,
-  onPress,
+  step,
 }: {
   day: number;
   status: StopStatus;
-  at: OnScreen;
+  step: number;
+}) {
+  const s = step / 20;
+  return (
+    <>
+      {status === 'done' ? <Illustration slug="check" size={26 * s} /> : null}
+      {status === 'locked' ? <Illustration slug="lock" size={24 * s} /> : null}
+      <Text
+        variant="bodyStrong"
+        color={status === 'next' ? colors.surface : colors.ink}
+        style={{ fontSize: 17 * s, lineHeight: 22 * s }}
+        numberOfLines={1}
+      >
+        {`Day ${day}`}
+      </Text>
+    </>
+  );
+});
+
+/** An animal beside a stop; redrawn only when its size changes by a few pixels. */
+const StopAnimal = memo(function StopAnimal({ slug, size }: { slug: string; size: number }) {
+  return <Illustration slug={slug} size={size} />;
+});
+
+/**
+ * One day stop's tappable label: "Day 12" beside the stop, with a tick or a lock. Every prop is a
+ * plain number or string (positions rounded to whole pixels) so `memo` skips labels that have not
+ * moved, and those that did move only change their position.
+ */
+const StopLabel = memo(function StopLabel({
+  day,
+  status,
+  x,
+  y,
+  scale,
+  side,
+  monthSign,
+  animal,
+  onPick,
+}: {
+  day: number;
+  status: StopStatus;
+  x: number;
+  y: number;
+  /** Pixels per world unit, rounded to half a pixel. */
+  scale: number;
   side: -1 | 1;
   monthSign?: string;
   animal?: string;
-  onPress: () => void;
+  onPick: (day: number) => void;
 }) {
-  const s = clamp(at.scale / 34, 0.55, 1.15);
-  const disc = Math.max(56, at.scale * 2.6);
+  // Sizes move in steps of 5%, so the pill's insides are redrawn rarely while dragging.
+  const step = Math.round(clamp(scale / 34, 0.55, 1.15) * 20);
+  const s = step / 20;
+  const disc = Math.max(56, scale * 2.6);
   const pillWidth = 108 * s;
-  const gap = at.scale * 1.5 + 6;
-  const left = side > 0 ? at.x + gap : at.x - gap - pillWidth;
+  const gap = scale * 1.5 + 6;
+  const left = side > 0 ? x + gap : x - gap - pillWidth;
+  const animalSize = Math.round((scale * 2.8) / 4) * 4;
+  const onPress = () => onPick(day);
   return (
     <>
       {animal ? (
@@ -92,16 +142,16 @@ const StopLabel = memo(function StopLabel({
           pointerEvents="none"
           style={[
             styles.abs,
-            { left: at.x - side * (gap + at.scale * 2.4) - at.scale * 1.4, top: at.y - at.scale * 2.6 },
+            { left: x - side * (gap + scale * 2.4) - animalSize / 2, top: y - scale * 2.6 },
           ]}
         >
-          <Illustration slug={animal} size={at.scale * 2.8} />
+          <StopAnimal slug={animal} size={animalSize} />
         </View>
       ) : null}
       {monthSign ? (
         <View
           pointerEvents="none"
-          style={[styles.abs, styles.sign, { left: left - 10 * s, top: at.y - 54 * s, transform: [{ scale: s }] }]}
+          style={[styles.abs, styles.sign, { left: left - 10 * s, top: y - 54 * s, transform: [{ scale: s }] }]}
         >
           <Text variant="caption" color={colors.ink} numberOfLines={1}>
             {monthSign}
@@ -113,7 +163,7 @@ const StopLabel = memo(function StopLabel({
         accessibilityLabel={`Day ${day}${status === 'done' ? ', done' : status === 'locked' ? ', locked' : ''}`}
         onPress={onPress}
         hitSlop={10}
-        style={[styles.abs, { left: at.x - disc / 2, top: at.y - disc / 2, width: disc, height: disc }]}
+        style={[styles.abs, { left: x - disc / 2, top: y - disc / 2, width: disc, height: disc }]}
       />
       <Pressable
         accessibilityElementsHidden
@@ -126,25 +176,10 @@ const StopLabel = memo(function StopLabel({
           status === 'next' && styles.pillNext,
           status === 'done' && styles.pillDone,
           status === 'locked' && styles.pillLocked,
-          {
-            left,
-            top: at.y - 22 * s,
-            width: pillWidth,
-            height: 44 * s,
-            borderRadius: 22 * s,
-          },
+          { left, top: y - 22 * s, width: pillWidth, height: 44 * s, borderRadius: 22 * s },
         ]}
       >
-        {status === 'done' ? <Illustration slug="check" size={26 * s} /> : null}
-        {status === 'locked' ? <Illustration slug="lock" size={24 * s} /> : null}
-        <Text
-          variant="bodyStrong"
-          color={status === 'next' ? colors.surface : colors.ink}
-          style={{ fontSize: 17 * s, lineHeight: 22 * s }}
-          numberOfLines={1}
-        >
-          {`Day ${day}`}
-        </Text>
+        <PillContent day={day} status={status} step={step} />
       </Pressable>
     </>
   );
@@ -228,7 +263,7 @@ function Walkers({
  * down to walk along it; tap a stop to open the day.
  */
 export function Trail3D(props: Props) {
-  const { outline, themes, buddy, childId, nextDay, header, say, onOpen, onLocked, onFail } = props;
+  const { outline, themes, buddy, childId, nextDay, header, say, onFail } = props;
   const total = outline.length;
   const nextIndex = clamp(outline.findIndex((e) => e.day === nextDay), 0, total - 1);
   const walkFrom = useTrailWalk((s) => s.from);
@@ -247,9 +282,9 @@ export function Trail3D(props: Props) {
   const meet = useMonthFriends((s) => s.meet);
 
   // Latest values for the GL loop (it runs outside React).
-  const live = useRef({ t, props, nextIndex });
+  const live = useRef({ t, props, nextIndex, sleeping: false });
   useEffect(() => {
-    live.current = { t, props, nextIndex };
+    live.current = { ...live.current, t, props, nextIndex };
   });
   const gl = useRef<{ world: World; dirty: boolean } | null>(null);
   const builtAround = useRef(-1000);
@@ -319,7 +354,13 @@ export function Trail3D(props: Props) {
         startT = motion.t;
       },
       onPanResponderMove: (_e, g) => {
-        setT(clamp(startT - g.dy / PIXELS_PER_DAY, 0, total - 1));
+        // At most one update per screen frame, however fast the touch events come.
+        motion.pending = clamp(startT - g.dy / PIXELS_PER_DAY, 0, total - 1);
+        if (motion.moveFrame) return;
+        motion.moveFrame = requestAnimationFrame(() => {
+          motion.moveFrame = 0;
+          setT(motion.pending);
+        });
       },
       onPanResponderRelease: (_e, g) => {
         let v = (-g.vy * 1000) / PIXELS_PER_DAY; // stops per second
@@ -337,11 +378,40 @@ export function Trail3D(props: Props) {
       },
     });
   });
-  useEffect(() => () => cancelAnimationFrame(motion.glide), [motion]);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(motion.glide);
+      cancelAnimationFrame(motion.moveFrame);
+    },
+    [motion],
+  );
 
-  // GL set-up and the draw loop.
+  // GL set-up and the draw loop. The loop sleeps while another screen is on top or the app is in
+  // the background, and wakes when the trail is seen again.
   const stop = useRef<() => void>(() => undefined);
-  useEffect(() => () => stop.current(), []);
+  const wake = useRef<() => void>(() => undefined);
+  const drew = useRef(false);
+  const [background, setBackground] = useState(false);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => {
+      setBackground(s !== 'active');
+      // Going to the background is not a crash: do not count this start against 3D.
+      if (s !== 'active' && !drew.current) void markStopped();
+    });
+    return () => sub.remove();
+  }, []);
+  const sleeping = (props.paused ?? false) || background;
+  useEffect(() => {
+    live.current.sleeping = sleeping;
+    if (!sleeping) wake.current();
+  }, [sleeping]);
+  useEffect(
+    () => () => {
+      stop.current();
+      if (!drew.current) void markStopped();
+    },
+    [],
+  );
   const onContextCreate = (ctx: ExpoWebGLRenderingContext) => {
     try {
       let width = ctx.drawingBufferWidth;
@@ -390,8 +460,13 @@ export function Trail3D(props: Props) {
           // the GL context may already be gone
         }
       };
+      let asleep = false;
       const draw = (time: number) => {
         if (dead) return;
+        if (live.current.sleeping) {
+          asleep = true;
+          return;
+        }
         raf = requestAnimationFrame(draw);
         frame += 1;
         if (frame % 2 === 1) return; // about 30 frames a second is plenty and saves battery
@@ -405,24 +480,42 @@ export function Trail3D(props: Props) {
           world.tick(time);
           renderer.render(world.scene, camera);
           ctx.endFrameEXP();
-          // About 3 seconds of drawing: 3D works on this phone.
-          if (frame === 180) void markWorking();
+          // About half a second of drawing: 3D works on this phone.
+          if (frame === 30) {
+            drew.current = true;
+            void markWorking();
+          }
         } catch (e) {
           // Errors here are outside React, so nothing else would catch them: stop and go flat.
           shutDown();
-          recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: draw');
-          void markBroken();
+          const err = e instanceof Error ? e : new Error(String(e));
+          recordError(err, 'trail3d: draw');
+          void markBroken(`Drawing failed: ${err.message}`.slice(0, 200));
           onFail();
         }
       };
       raf = requestAnimationFrame(draw);
       stop.current = shutDown;
+      wake.current = () => {
+        if (dead || !asleep) return;
+        asleep = false;
+        if (gl.current) gl.current.dirty = true;
+        raf = requestAnimationFrame(draw);
+      };
     } catch (e) {
-      recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: GL set-up');
-      void markBroken();
+      const err = e instanceof Error ? e : new Error(String(e));
+      recordError(err, 'trail3d: GL set-up');
+      void markBroken(`3D could not start: ${err.message}`.slice(0, 200));
       onFail();
     }
   };
+
+  // One tap handler for every label, so the labels' props stay the same between frames.
+  const [pick] = useState(() => (day: number) => {
+    const p = live.current.props;
+    if (p.isOpen(day)) p.onOpen(day);
+    else p.onLocked(day);
+  });
 
   // Labels, buddy and animals drawn over the 3D picture.
   const project = size.w > 0 ? makeProjector(t, size.w, size.h) : null;
@@ -443,11 +536,13 @@ export function Trail3D(props: Props) {
           key={entry.day}
           day={entry.day}
           status={statusFor(props, i)}
-          at={at}
+          x={Math.round(at.x)}
+          y={Math.round(at.y)}
+          scale={Math.round(at.scale * 2) / 2}
           side={labelSide(i)}
           monthSign={startsMonth ? `Month ${entry.month}: ${themes[entry.month] ?? ''}` : undefined}
           animal={animal}
-          onPress={() => (props.isOpen(entry.day) ? onOpen(entry.day) : onLocked(entry.day))}
+          onPick={pick}
         />,
       );
     }

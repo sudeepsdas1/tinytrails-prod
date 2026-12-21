@@ -38,13 +38,37 @@
  {
   "text": "red",
   "months": [
-   0
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
   "text": "blue",
   "months": [
-   0
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -54,6 +78,7 @@
    1,
    2,
    3,
+   4,
    5,
    6,
    7,
@@ -67,19 +92,46 @@
  {
   "text": "green",
   "months": [
-   0
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
   "text": "purple",
   "months": [
-   0
+   0,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
   "text": "pink",
   "months": [
-   0
+   0,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   12
   ]
  },
  {
@@ -165,8 +217,14 @@
   "months": [
    0,
    1,
+   2,
    4,
-   7
+   5,
+   7,
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
@@ -174,8 +232,14 @@
   "months": [
    0,
    1,
+   2,
    4,
-   7
+   5,
+   7,
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
@@ -183,8 +247,16 @@
   "months": [
    0,
    1,
+   2,
    4,
-   7
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -192,8 +264,15 @@
   "months": [
    0,
    1,
+   2,
    4,
-   7
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -201,8 +280,14 @@
   "months": [
    0,
    1,
+   2,
    4,
-   8
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -210,8 +295,14 @@
   "months": [
    0,
    1,
+   2,
    4,
-   8
+   5,
+   7,
+   8,
+   9,
+   11,
+   12
   ]
  },
  {
@@ -219,8 +310,15 @@
   "months": [
    0,
    1,
+   2,
    5,
-   8
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -228,8 +326,17 @@
   "months": [
    0,
    1,
+   2,
+   3,
+   4,
    5,
-   8
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -237,8 +344,15 @@
   "months": [
    0,
    2,
+   3,
    5,
-   8
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -246,8 +360,14 @@
   "months": [
    0,
    2,
+   3,
    5,
-   8
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -255,8 +375,14 @@
   "months": [
    0,
    2,
+   3,
    5,
-   8
+   6,
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
@@ -264,8 +390,14 @@
   "months": [
    0,
    2,
+   3,
    5,
-   8
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -273,8 +405,14 @@
   "months": [
    0,
    2,
+   3,
    5,
-   9
+   6,
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
@@ -282,8 +420,15 @@
   "months": [
    0,
    2,
+   3,
    5,
-   9
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -291,8 +436,16 @@
   "months": [
    0,
    2,
+   3,
+   4,
+   5,
    6,
-   9
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -300,17 +453,28 @@
   "months": [
    0,
    2,
+   3,
    6,
-   9
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
   "text": "Q",
   "months": [
    0,
+   2,
    3,
+   4,
    6,
-   9
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
@@ -318,8 +482,13 @@
   "months": [
    0,
    3,
+   4,
    6,
-   9
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
@@ -327,8 +496,12 @@
   "months": [
    0,
    3,
+   4,
    6,
-   9
+   7,
+   8,
+   9,
+   10
   ]
  },
  {
@@ -336,8 +509,13 @@
   "months": [
    0,
    3,
+   4,
    6,
-   9
+   7,
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
@@ -345,8 +523,13 @@
   "months": [
    0,
    3,
+   4,
    6,
-   10
+   7,
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
@@ -354,8 +537,14 @@
   "months": [
    0,
    3,
+   4,
+   5,
    6,
-   10
+   7,
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
@@ -363,17 +552,29 @@
   "months": [
    0,
    3,
+   4,
    7,
-   10
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
   "text": "X",
   "months": [
    0,
+   2,
    3,
+   4,
+   5,
+   6,
    7,
-   10
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -381,17 +582,27 @@
   "months": [
    0,
    4,
+   5,
    7,
-   10
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
   "text": "Z",
   "months": [
    0,
+   3,
    4,
+   5,
+   6,
    7,
-   10
+   8,
+   9,
+   10,
+   11
   ]
  },
  {
@@ -403,7 +614,18 @@
  {
   "text": "Well done!",
   "months": [
-   0
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
@@ -535,19 +757,7 @@
  {
   "text": "Ready?",
   "months": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   0
   ]
  },
  {
@@ -625,7 +835,17 @@
  {
   "text": "Look!",
   "months": [
-   0
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -665,23 +885,13 @@
   ]
  },
  {
-  "text": "Tap the right one.",
+  "text": "Tap the right number.",
   "months": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   9,
-   10,
-   11,
-   12
+   0
   ]
  },
  {
-  "text": "Tap a picture.",
+  "text": "Tap the right picture.",
   "months": [
    0,
    1,
@@ -699,7 +909,7 @@
   ]
  },
  {
-  "text": "Listen, then tap a picture.",
+  "text": "Listen, then tap the right picture.",
   "months": [
    0,
    2,
@@ -783,7 +993,7 @@
   ]
  },
  {
-  "text": "Watch and listen.",
+  "text": "Tap a picture, then tap its basket.",
   "months": [
    0,
    1,
@@ -796,6 +1006,194 @@
    8,
    9,
    10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap a paint pot, then tap the picture.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the food to feed the animal.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the spot where it should go.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Watch the ball.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Then tap its cup.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap two pictures that are the same.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap each piece to put it in the picture.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Stand up and do it with me!",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the big button and clap along.",
+  "months": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Draw over the big letter with your finger.",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Draw anything you like.",
+  "months": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
    11,
    12
   ]
@@ -804,22 +1202,19 @@
   "text": "Then tap the green tick.",
   "months": [
    0,
-   1,
    2,
    3,
    4,
    5,
-   6,
    7,
    8,
    9,
-   10,
    11,
    12
   ]
  },
  {
-  "text": "Tap the big letter.",
+  "text": "Tap them in the right order.",
   "months": [
    0,
    1,
@@ -837,13 +1232,13 @@
   ]
  },
  {
-  "text": "Tap the big shape.",
+  "text": "Tap the one you like.",
   "months": [
    0
   ]
  },
  {
-  "text": "Tap a colour.",
+  "text": "Pop the right balloons.",
   "months": [
    0,
    1,
@@ -861,7 +1256,7 @@
   ]
  },
  {
-  "text": "Pop the right bubble.",
+  "text": "Tap the one that is the same.",
   "months": [
    0,
    1,
@@ -879,7 +1274,37 @@
   ]
  },
  {
-  "text": "Tap them one by one.",
+  "text": "Tap a picture first.",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Tap a paint pot first.",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Which cup has the ball?",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Tap it!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Beautiful!",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "Tap the green tick.",
   "months": [
    0,
    1,
@@ -897,89 +1322,15 @@
   ]
  },
  {
-  "text": "Tap each picture.",
+  "text": "Keep drawing over the letter!",
   "months": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   0
   ]
  },
  {
-  "text": "Tap a cup to look inside.",
+  "text": "Draw a little more!",
   "months": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Tap them in order.",
-  "months": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Do the move with me, then tap the picture.",
-  "months": [
-   0,
-   1,
-   2,
-   3,
-   5,
-   6,
-   7,
-   8,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Tap every piece.",
-  "months": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   8,
-   9,
-   10,
-   12
+   0
   ]
  },
  {
@@ -1031,19 +1382,201 @@
   ]
  },
  {
+  "text": "0",
+  "months": [
+   0
+  ]
+ },
+ {
+  "text": "1",
+  "months": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "2",
+  "months": [
+   0,
+   1,
+   3,
+   11
+  ]
+ },
+ {
+  "text": "3",
+  "months": [
+   0,
+   1,
+   2,
+   4,
+   12
+  ]
+ },
+ {
+  "text": "4",
+  "months": [
+   0,
+   2,
+   5,
+   12
+  ]
+ },
+ {
+  "text": "5",
+  "months": [
+   0,
+   2,
+   5
+  ]
+ },
+ {
+  "text": "6",
+  "months": [
+   0,
+   3,
+   5,
+   6
+  ]
+ },
+ {
+  "text": "7",
+  "months": [
+   0,
+   3,
+   6
+  ]
+ },
+ {
+  "text": "8",
+  "months": [
+   0,
+   4,
+   6
+  ]
+ },
+ {
+  "text": "9",
+  "months": [
+   0,
+   4,
+   7
+  ]
+ },
+ {
+  "text": "10",
+  "months": [
+   0,
+   4,
+   7
+  ]
+ },
+ {
+  "text": "11",
+  "months": [
+   0,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "text": "12",
+  "months": [
+   0,
+   6,
+   8
+  ]
+ },
+ {
+  "text": "13",
+  "months": [
+   0,
+   6,
+   8
+  ]
+ },
+ {
+  "text": "14",
+  "months": [
+   0,
+   7,
+   8
+  ]
+ },
+ {
+  "text": "15",
+  "months": [
+   0,
+   7,
+   9
+  ]
+ },
+ {
+  "text": "16",
+  "months": [
+   0,
+   8,
+   9
+  ]
+ },
+ {
+  "text": "17",
+  "months": [
+   0,
+   8,
+   9
+  ]
+ },
+ {
+  "text": "18",
+  "months": [
+   0,
+   8,
+   9
+  ]
+ },
+ {
+  "text": "19",
+  "months": [
+   0,
+   9,
+   10
+  ]
+ },
+ {
+  "text": "20",
+  "months": [
+   0,
+   9,
+   10
+  ]
+ },
+ {
   "text": "This is A!",
   "months": [
    1
   ]
  },
  {
-  "text": "A says 'a-a'.",
+  "text": "A says /a/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say a-a?",
+  "text": "Can you say /a/?",
   "months": [
    1
   ]
@@ -1057,7 +1590,7 @@
   ]
  },
  {
-  "text": "a-a-apple.",
+  "text": "/a/, apple.",
   "months": [
    1,
    4,
@@ -1066,7 +1599,7 @@
   ]
  },
  {
-  "text": "apple",
+  "text": "This is an apple.",
   "months": [
    1,
    7,
@@ -1104,21 +1637,6 @@
   ]
  },
  {
-  "text": "1",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "This is an eyes!",
   "months": [
    1
@@ -1142,7 +1660,7 @@
   ]
  },
  {
-  "text": "nose",
+  "text": "This is a nose.",
   "months": [
    1,
    3,
@@ -1150,7 +1668,7 @@
   ]
  },
  {
-  "text": "ears",
+  "text": "This is an ears.",
   "months": [
    1,
    3,
@@ -1158,7 +1676,16 @@
   ]
  },
  {
-  "text": "Put your finger on the green dot.",
+  "text": "Let's draw A!",
+  "months": [
+   1,
+   4,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "Start at the top.",
   "months": [
    1,
    2,
@@ -1175,46 +1702,12 @@
   ]
  },
  {
-  "text": "Down… and across!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "You made A!",
+  "text": "You drew A!",
   "months": [
    1,
    4,
    7,
    10
-  ]
- },
- {
-  "text": "Again!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
   ]
  },
  {
@@ -1233,15 +1726,16 @@
   ]
  },
  {
-  "text": "Your turn!",
+  "text": "This one is red!",
   "months": [
    1,
    2,
    3,
-   4,
    5,
    6,
    7,
+   8,
+   9,
    10,
    11,
    12
@@ -1296,6 +1790,38 @@
   ]
  },
  {
+  "text": "Red ball!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Red car!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "Tap the red ball!",
   "months": [
    1,
@@ -1312,55 +1838,7 @@
   ]
  },
  {
-  "text": "This one is red!",
-  "months": [
-   1,
-   2,
-   3,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "red ball",
-  "months": [
-   1,
-   2,
-   3,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "red car",
-  "months": [
-   1,
-   2,
-   3,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Which cup?",
+  "text": "Which cup is it under?",
   "months": [
    1,
    2,
@@ -1375,20 +1853,12 @@
   ]
  },
  {
-  "text": "Let's think!",
+  "text": "This one is A.",
   "months": [
    1,
-   2,
-   3,
    4,
-   5,
-   6,
    7,
-   8,
-   9,
-   10,
-   11,
-   12
+   10
   ]
  },
  {
@@ -1402,28 +1872,6 @@
  },
  {
   "text": "Tap A!",
-  "months": [
-   1,
-   4,
-   7,
-   10
-  ]
- },
- {
-  "text": "Which one is A?",
-  "months": [
-   1,
-   2,
-   4,
-   5,
-   7,
-   8,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is A.",
   "months": [
    1,
    4,
@@ -1500,6 +1948,23 @@
   ]
  },
  {
+  "text": "This is a clock.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "A clock is a circle!",
   "months": [
    1,
@@ -1517,7 +1982,7 @@
   ]
  },
  {
-  "text": "wheel",
+  "text": "This is a wheel.",
   "months": [
    1,
    2,
@@ -1529,55 +1994,6 @@
    8,
    9,
    10,
-   11,
-   12
-  ]
- },
- {
-  "text": "IN the box… now OUT of the box!",
-  "months": [
-   1,
-   4,
-   5,
-   6,
-   8,
-   11,
-   12
-  ]
- },
- {
-  "text": "Put the ball IN the box!",
-  "months": [
-   1,
-   3,
-   4,
-   5,
-   6,
-   8,
-   11,
-   12
-  ]
- },
- {
-  "text": "The ball is IN the box!",
-  "months": [
-   1,
-   4,
-   5,
-   6,
-   8,
-   11,
-   12
-  ]
- },
- {
-  "text": "Now put it OUT of the box!",
-  "months": [
-   1,
-   4,
-   5,
-   6,
-   8,
    11,
    12
   ]
@@ -1607,13 +2023,63 @@
   ]
  },
  {
-  "text": "What goes with the eyes?",
+  "text": "Put the ball IN the box!",
+  "months": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "IN!",
+  "months": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Now put it OUT of the box!",
+  "months": [
+   1,
+   4,
+   5,
+   6,
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "OUT!",
+  "months": [
+   1,
+   4,
+   5,
+   6,
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Eyes and see go together!",
   "months": [
    1
   ]
  },
  {
-  "text": "Eyes and see go together!",
+  "text": "What goes with the eyes?",
   "months": [
    1
   ]
@@ -1625,13 +2091,13 @@
   ]
  },
  {
-  "text": "B says 'b-b'.",
+  "text": "B says /b/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say b-b?",
+  "text": "Can you say /b/?",
   "months": [
    1
   ]
@@ -1645,7 +2111,7 @@
   ]
  },
  {
-  "text": "b-b-ball.",
+  "text": "/b/, ball.",
   "months": [
    1,
    4,
@@ -1654,7 +2120,7 @@
   ]
  },
  {
-  "text": "ball",
+  "text": "This is a ball.",
   "months": [
    1,
    7,
@@ -1696,9 +2162,20 @@
   ]
  },
  {
-  "text": "1 ducks!",
+  "text": "One… two… Tap each one and count with me.",
   "months": [
-   1
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -1707,8 +2184,32 @@
    1,
    2,
    6,
+   7,
    11,
    12
+  ]
+ },
+ {
+  "text": "Tap the number!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "1 ducks!",
+  "months": [
+   1
   ]
  },
  {
@@ -1742,7 +2243,22 @@
   ]
  },
  {
-  "text": "You made B!",
+  "text": "There is the cat!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's draw B!",
   "months": [
    1,
    4,
@@ -1751,7 +2267,16 @@
   ]
  },
  {
-  "text": "Tap the red pot, then tap the picture!",
+  "text": "You drew B!",
+  "months": [
+   1,
+   4,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "An apple is red!",
   "months": [
    1,
    7,
@@ -1759,7 +2284,7 @@
   ]
  },
  {
-  "text": "What colour is an apple?",
+  "text": "What colour is a apple?",
   "months": [
    1,
    7,
@@ -1781,14 +2306,6 @@
    10,
    11,
    12
-  ]
- },
- {
-  "text": "An apple is red!",
-  "months": [
-   1,
-   7,
-   11
   ]
  },
  {
@@ -1842,30 +2359,7 @@
   ]
  },
  {
-  "text": "My art",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Does it go with things on my face or things on my body?",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "things on my face",
+  "text": "Sort them: things on my face or things on my body?",
   "months": [
    1,
    3,
@@ -1873,7 +2367,7 @@
   ]
  },
  {
-  "text": "things on my body",
+  "text": "hands.",
   "months": [
    1,
    3,
@@ -1881,20 +2375,52 @@
   ]
  },
  {
-  "text": "A cow lives on the farm!",
+  "text": "nose.",
   "months": [
    1,
-   2,
    3,
+   11
+  ]
+ },
+ {
+  "text": "feet.",
+  "months": [
+   1,
+   3,
+   11
+  ]
+ },
+ {
+  "text": "eyes.",
+  "months": [
+   1,
+   3,
+   11
+  ]
+ },
+ {
+  "text": "things on my face!",
+  "months": [
+   1,
+   3,
+   11
+  ]
+ },
+ {
+  "text": "things on my body!",
+  "months": [
+   1,
+   3,
+   11
+  ]
+ },
+ {
+  "text": "This one is B.",
+  "months": [
+   1,
    4,
-   5,
-   6,
    7,
-   8,
-   9,
-   10,
-   11,
-   12
+   10
   ]
  },
  {
@@ -1913,62 +2439,6 @@
    4,
    7,
    10
-  ]
- },
- {
-  "text": "Which one is B?",
-  "months": [
-   1,
-   2,
-   4,
-   5,
-   7,
-   8,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is B.",
-  "months": [
-   1,
-   4,
-   7,
-   10
-  ]
- },
- {
-  "text": "Same or different?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Find the same!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
   ]
  },
  {
@@ -1999,17 +2469,19 @@
  {
   "text": "Same eyes!",
   "months": [
-   1
+   1,
+   3,
+   11
   ]
  },
  {
-  "text": "Can you give the monkey 1?",
+  "text": "The monkey wants 1 banana!",
   "months": [
    1
   ]
  },
  {
-  "text": "Count as you feed!",
+  "text": "Can you feed it?",
   "months": [
    1,
    2,
@@ -2023,12 +2495,6 @@
    10,
    11,
    12
-  ]
- },
- {
-  "text": "The monkey wants 1 banana!",
-  "months": [
-   1
   ]
  },
  {
@@ -2055,29 +2521,138 @@
   ]
  },
  {
-  "text": "Let's make something!",
+  "text": "Let's make music!",
   "months": [
    1,
    2,
    3,
-   4,
    5,
    6,
    7,
    8,
-   9,
    10,
    11,
    12
   ]
  },
  {
-  "text": "Find B.",
+  "text": "Listen to each one.",
   "months": [
    1,
-   4,
+   2,
+   3,
+   5,
+   6,
    7,
-   10
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the instrument the voice asks for.",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the drum!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That is the drum!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the bell!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That is the bell!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the piano!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That is the piano!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -2098,7 +2673,7 @@
   ]
  },
  {
-  "text": "Put each ball in the basket of the same colour!",
+  "text": "Put each ball in its colour.",
   "months": [
    1,
    2,
@@ -2115,43 +2690,16 @@
   ]
  },
  {
-  "text": "Which hole does this one fit?",
+  "text": "blue ball.",
   "months": [
    1,
    2,
    3,
    4,
-   5,
    6,
-   7,
    8,
    9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Put the shapes in their homes!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Circle fits!",
-  "months": [
-   1
+   11
   ]
  },
  {
@@ -2189,7 +2737,7 @@
   ]
  },
  {
-  "text": "Find the partner!",
+  "text": "Put the shapes in their homes!",
   "months": [
    1,
    2,
@@ -2206,7 +2754,7 @@
   ]
  },
  {
-  "text": "Who goes with who?",
+  "text": "Which shape fits this hole?",
   "months": [
    1,
    2,
@@ -2223,9 +2771,96 @@
   ]
  },
  {
-  "text": "Eyes and see!",
+  "text": "Circle fits!",
   "months": [
-   1
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Square fits!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Find the same picture!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Match them up.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap a picture, then tap the same one below.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "ears.",
+  "months": [
+   1,
+   3,
+   11
   ]
  },
  {
@@ -2263,36 +2898,19 @@
   ]
  },
  {
-  "text": "Do you remember?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "This is C!",
   "months": [
    1
   ]
  },
  {
-  "text": "C says 'c-c'.",
+  "text": "C says /c/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say c-c?",
+  "text": "Can you say /c/?",
   "months": [
    1
   ]
@@ -2306,7 +2924,7 @@
   ]
  },
  {
-  "text": "c-c-cat.",
+  "text": "/c/, cat.",
   "months": [
    1,
    4,
@@ -2315,11 +2933,42 @@
   ]
  },
  {
-  "text": "cat",
+  "text": "This is a cat.",
   "months": [
    1,
+   2,
    7,
    11
+  ]
+ },
+ {
+  "text": "This one is small.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Where is the big one?",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -2368,41 +3017,86 @@
   ]
  },
  {
-  "text": "This one is small.",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Where is the big one?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "Get up and move!",
   "months": [
    1,
    2,
    3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Copy the animals.",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Jump like a frog!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Stomp like an elephant!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Hop like a bunny!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Do you remember?",
+  "months": [
+   1,
+   2,
+   3,
    4,
    5,
    6,
@@ -2415,37 +3109,16 @@
   ]
  },
  {
-  "text": "stomp like an elephant",
+  "text": "Let's draw C!",
   "months": [
    1,
-   2,
-   3,
-   5,
-   6,
+   4,
    7,
-   8,
-   10,
-   11,
-   12
+   11
   ]
  },
  {
-  "text": "hop like a bunny",
-  "months": [
-   1,
-   2,
-   3,
-   5,
-   6,
-   7,
-   8,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "You made C!",
+  "text": "You drew C!",
   "months": [
    1,
    4,
@@ -2456,21 +3129,15 @@
  {
   "text": "This is 2!",
   "months": [
-   1
+   1,
+   3,
+   11
   ]
  },
  {
   "text": "Let's count to 2 together.",
   "months": [
    1
-  ]
- },
- {
-  "text": "2",
-  "months": [
-   1,
-   3,
-   11
   ]
  },
  {
@@ -2525,9 +3192,37 @@
   ]
  },
  {
-  "text": "It's a hands!",
+  "text": "Tap who it is!",
   "months": [
-   1
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "It's the hands!",
+  "months": [
+   1,
+   3,
+   11
+  ]
+ },
+ {
+  "text": "This one is C.",
+  "months": [
+   1,
+   4,
+   7,
+   11
   ]
  },
  {
@@ -2549,24 +3244,11 @@
   ]
  },
  {
-  "text": "Which one is C?",
+  "text": "This one is blue!",
   "months": [
    1,
-   2,
-   4,
-   5,
-   7,
+   6,
    8,
-   11,
-   12
-  ]
- },
- {
-  "text": "This one is C.",
-  "months": [
-   1,
-   4,
-   7,
    11
   ]
  },
@@ -2599,27 +3281,19 @@
   ]
  },
  {
+  "text": "Blue car!",
+  "months": [
+   1,
+   3,
+   6,
+   8,
+   11
+  ]
+ },
+ {
   "text": "Tap the blue ball!",
   "months": [
    1,
-   6,
-   8,
-   11
-  ]
- },
- {
-  "text": "This one is blue!",
-  "months": [
-   1,
-   6,
-   8,
-   11
-  ]
- },
- {
-  "text": "blue ball",
-  "months": [
-   1,
    3,
    6,
    8,
@@ -2627,13 +3301,20 @@
   ]
  },
  {
-  "text": "blue car",
+  "text": "This one has long ears!",
   "months": [
    1,
+   2,
    3,
+   4,
+   5,
    6,
+   7,
    8,
-   11
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -2671,7 +3352,23 @@
   ]
  },
  {
-  "text": "This one has long ears!",
+  "text": "It is the eyes.",
+  "months": [
+   1,
+   4,
+   11
+  ]
+ },
+ {
+  "text": "It is the nose.",
+  "months": [
+   1,
+   4,
+   11
+  ]
+ },
+ {
+  "text": "How do they feel?",
   "months": [
    1,
    2,
@@ -2680,7 +3377,6 @@
    5,
    6,
    7,
-   8,
    9,
    10,
    11,
@@ -2688,7 +3384,7 @@
   ]
  },
  {
-  "text": "What should we do?",
+  "text": "Look at the faces!",
   "months": [
    1,
    2,
@@ -2697,7 +3393,6 @@
    5,
    6,
    7,
-   8,
    9,
    10,
    11,
@@ -2705,17 +3400,119 @@
   ]
  },
  {
-  "text": "How does he feel?",
+  "text": "Which face is scared?",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   10,
+   11
+  ]
+ },
+ {
+  "text": "Tap scared!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   10,
+   11
+  ]
+ },
+ {
+  "text": "That face is scared.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   10,
+   11
+  ]
+ },
+ {
+  "text": "Which face is happy?",
   "months": [
    1,
    2,
    3,
    5,
+   7,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap happy!",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That face is happy.",
+  "months": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Which face is angry?",
+  "months": [
+   1,
+   4,
+   5,
    6,
    7,
    9,
    10,
-   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap angry!",
+  "months": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "That face is angry.",
+  "months": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
    12
   ]
  },
@@ -2726,13 +3523,13 @@
   ]
  },
  {
-  "text": "D says 'd-d'.",
+  "text": "D says /d/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say d-d?",
+  "text": "Can you say /d/?",
   "months": [
    1
   ]
@@ -2746,7 +3543,7 @@
   ]
  },
  {
-  "text": "d-d-dog.",
+  "text": "/d/, dog.",
   "months": [
    1,
    4,
@@ -2755,11 +3552,24 @@
   ]
  },
  {
-  "text": "dog",
+  "text": "This is a dog.",
   "months": [
    1,
    7,
    11
+  ]
+ },
+ {
+  "text": "How many fish?",
+  "months": [
+   1,
+   2,
+   4,
+   6,
+   7,
+   9,
+   11,
+   12
   ]
  },
  {
@@ -2773,42 +3583,31 @@
   ]
  },
  {
-  "text": "How many fish?",
-  "months": [
-   1,
-   2,
-   4,
-   7,
-   9,
-   11,
-   12
-  ]
- },
- {
   "text": "Let's colour the feet!",
   "months": [
-   1
+   1,
+   4,
+   11
   ]
  },
  {
-  "text": "Pick any colour.",
+  "text": "A feet is lovely!",
   "months": [
    1,
-   2,
-   3,
    4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   11
   ]
  },
  {
-  "text": "You made D!",
+  "text": "A feet is colourful!",
+  "months": [
+   1,
+   4,
+   11
+  ]
+ },
+ {
+  "text": "Let's draw D!",
   "months": [
    1,
    4,
@@ -2817,7 +3616,16 @@
   ]
  },
  {
-  "text": "Tap the blue pot, then tap the picture!",
+  "text": "You drew D!",
+  "months": [
+   1,
+   4,
+   7,
+   11
+  ]
+ },
+ {
+  "text": "A whale is blue!",
   "months": [
    1,
    2,
@@ -2834,22 +3642,6 @@
  },
  {
   "text": "What colour is a whale?",
-  "months": [
-   1,
-   2,
-   3,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "A whale is blue!",
   "months": [
    1,
    2,
@@ -2893,7 +3685,7 @@
   ]
  },
  {
-  "text": "Let's do it the healthy way!",
+  "text": "What comes first?",
   "months": [
    1,
    2,
@@ -2907,6 +3699,65 @@
    10,
    11,
    12
+  ]
+ },
+ {
+  "text": "Water, Soap, Rub, Rinse.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap them in order!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That is the right order.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "This one is D.",
+  "months": [
+   1,
+   4,
+   7,
+   11
   ]
  },
  {
@@ -2925,79 +3776,6 @@
    4,
    7,
    11
-  ]
- },
- {
-  "text": "Which one is D?",
-  "months": [
-   1,
-   2,
-   4,
-   5,
-   7,
-   8,
-   11,
-   12
-  ]
- },
- {
-  "text": "This one is D.",
-  "months": [
-   1,
-   4,
-   7,
-   11
-  ]
- },
- {
-  "text": "Full… or empty?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Tap the FULL glass!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Full!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
   ]
  },
  {
@@ -3035,6 +3813,57 @@
   ]
  },
  {
+  "text": "Full… or empty?",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the FULL one!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the EMPTY one!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "Let's count them!",
   "months": [
    1,
@@ -3052,70 +3881,27 @@
   ]
  },
  {
-  "text": "How many can you find?",
+  "text": "How many tummy?",
   "months": [
    1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Tap each one!",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "3!",
-  "months": [
-   1,
-   2,
-   3,
    4,
    12
   ]
  },
  {
-  "text": "You found 3!",
-  "months": [
-   1,
-   2,
-   3
-  ]
- },
- {
-  "text": "Find D.",
+  "text": "3 tummy!",
   "months": [
    1,
    4,
-   7,
+   12
+  ]
+ },
+ {
+  "text": "Eyes and see!",
+  "months": [
+   1,
+   3,
    11
-  ]
- },
- {
-  "text": "Can you give the elephant 2?",
-  "months": [
-   1
   ]
  },
  {
@@ -3131,6 +3917,21 @@
   ]
  },
  {
+  "text": "yellow ball.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   11,
+   12
+  ]
+ },
+ {
   "text": "What's missing?",
   "months": [
    1,
@@ -3141,7 +3942,54 @@
    7,
    9,
    10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's think!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "One toy is gone.",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "The kite was missing.",
+  "months": [
+   1,
+   4,
+   5,
    11
+  ]
+ },
+ {
+  "text": "The doll was missing.",
+  "months": [
+   1,
+   7
   ]
  },
  {
@@ -3151,13 +3999,13 @@
   ]
  },
  {
-  "text": "E says 'e-e'.",
+  "text": "E says /e/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say e-e?",
+  "text": "Can you say /e/?",
   "months": [
    1
   ]
@@ -3171,7 +4019,7 @@
   ]
  },
  {
-  "text": "e-e-egg.",
+  "text": "/e/, egg.",
   "months": [
    1,
    4,
@@ -3180,28 +4028,12 @@
   ]
  },
  {
-  "text": "egg",
+  "text": "This is an egg.",
   "months": [
    1,
-   8,
-   11
-  ]
- },
- {
-  "text": "Which two go together?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
    6,
-   7,
    8,
-   9,
-   10,
-   11,
-   12
+   11
   ]
  },
  {
@@ -3222,7 +4054,75 @@
   ]
  },
  {
-  "text": "Two socks, a pair!",
+  "text": "socks.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Two socks!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "A pair!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "shoes.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Two shoes!",
   "months": [
    1,
    2,
@@ -3245,19 +4145,28 @@
   ]
  },
  {
-  "text": "papa",
+  "text": "This is a papa.",
   "months": [
    1
   ]
  },
  {
-  "text": "dadi",
+  "text": "This is a dadi.",
   "months": [
    1
   ]
  },
  {
-  "text": "You made E!",
+  "text": "Let's draw E!",
+  "months": [
+   1,
+   4,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "You drew E!",
   "months": [
    1,
    4,
@@ -3268,7 +4177,10 @@
  {
   "text": "This is 3!",
   "months": [
-   1
+   1,
+   2,
+   4,
+   12
   ]
  },
  {
@@ -3288,6 +4200,31 @@
    7,
    9,
    10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Clap along with me!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "This one is E.",
+  "months": [
+   1,
+   4,
+   8,
    11
   ]
  },
@@ -3310,25 +4247,11 @@
   ]
  },
  {
-  "text": "Which one is E?",
+  "text": "This one is yellow!",
   "months": [
    1,
-   2,
-   4,
-   5,
-   8,
-   9,
-   11,
-   12
-  ]
- },
- {
-  "text": "This one is E.",
-  "months": [
-   1,
-   4,
-   8,
-   11
+   6,
+   10
   ]
  },
  {
@@ -3359,25 +4282,20 @@
   ]
  },
  {
+  "text": "Yellow car!",
+  "months": [
+   1,
+   2,
+   4,
+   6,
+   10,
+   12
+  ]
+ },
+ {
   "text": "Tap the yellow ball!",
   "months": [
    1,
-   6,
-   10
-  ]
- },
- {
-  "text": "This one is yellow!",
-  "months": [
-   1,
-   6,
-   10
-  ]
- },
- {
-  "text": "yellow ball",
-  "months": [
-   1,
    2,
    4,
    6,
@@ -3386,24 +4304,13 @@
   ]
  },
  {
-  "text": "yellow car",
-  "months": [
-   1,
-   2,
-   4,
-   6,
-   10,
-   12
-  ]
- },
- {
-  "text": "What goes with the ears?",
+  "text": "Ears and hear go together!",
   "months": [
    1
   ]
  },
  {
-  "text": "Ears and hear go together!",
+  "text": "What goes with the ears?",
   "months": [
    1
   ]
@@ -3415,13 +4322,13 @@
   ]
  },
  {
-  "text": "F says 'f-f'.",
+  "text": "F says /f/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say f-f?",
+  "text": "Can you say /f/?",
   "months": [
    1
   ]
@@ -3435,7 +4342,7 @@
   ]
  },
  {
-  "text": "f-f-fish.",
+  "text": "/f/, fish.",
   "months": [
    1,
    4,
@@ -3444,7 +4351,7 @@
   ]
  },
  {
-  "text": "fish",
+  "text": "This is a fish.",
   "months": [
    1,
    8,
@@ -3453,6 +4360,23 @@
  },
  {
   "text": "Find the biggest one first!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap the cups from biggest to smallest.",
   "months": [
    1,
    2,
@@ -3486,7 +4410,71 @@
   ]
  },
  {
-  "text": "You made F!",
+  "text": "Tap the biggest cup first.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "What a tall tower!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Clap the beat!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's clap together!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's draw F!",
   "months": [
    1,
    4,
@@ -3495,9 +4483,12 @@
   ]
  },
  {
-  "text": "3 flowers!",
+  "text": "You drew F!",
   "months": [
-   1
+   1,
+   4,
+   8,
+   11
   ]
  },
  {
@@ -3507,6 +4498,22 @@
    5,
    6,
    10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "3 flowers!",
+  "months": [
+   1
+  ]
+ },
+ {
+  "text": "This one is F.",
+  "months": [
+   1,
+   4,
+   8,
    11
   ]
  },
@@ -3529,29 +4536,7 @@
   ]
  },
  {
-  "text": "Which one is F?",
-  "months": [
-   1,
-   2,
-   4,
-   5,
-   8,
-   9,
-   11,
-   12
-  ]
- },
- {
-  "text": "This one is F.",
-  "months": [
-   1,
-   4,
-   8,
-   11
-  ]
- },
- {
-  "text": "Tap the yellow pot, then tap the picture!",
+  "text": "A banana is yellow!",
   "months": [
    1,
    8,
@@ -3560,14 +4545,6 @@
  },
  {
   "text": "What colour is a banana?",
-  "months": [
-   1,
-   8,
-   11
-  ]
- },
- {
-  "text": "A banana is yellow!",
   "months": [
    1,
    8,
@@ -3607,21 +4584,90 @@
   ]
  },
  {
-  "text": "Find F.",
-  "months": [
-   1,
-   4,
-   8,
-   11
-  ]
- },
- {
-  "text": "Can you give the bear 3?",
+  "text": "Freeze dance!",
   "months": [
    1,
    2,
-   3,
+   4,
    5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Dance, and stop when I say freeze!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Dance, dance, dance!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Freeze!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Stay still like a statue!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Dance again!",
+  "months": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
    10,
    11,
    12
@@ -3661,13 +4707,13 @@
   ]
  },
  {
-  "text": "G says 'g-g'.",
+  "text": "G says /g/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say g-g?",
+  "text": "Can you say /g/?",
   "months": [
    1
   ]
@@ -3681,7 +4727,7 @@
   ]
  },
  {
-  "text": "g-g-goat.",
+  "text": "/g/, goat.",
   "months": [
    1,
    5,
@@ -3690,7 +4736,7 @@
   ]
  },
  {
-  "text": "goat",
+  "text": "This is a goat.",
   "months": [
    1,
    2,
@@ -3701,7 +4747,7 @@
   ]
  },
  {
-  "text": "Thank you",
+  "text": "A friend gives you a toy.",
   "months": [
    1,
    2,
@@ -3716,9 +4762,10 @@
   ]
  },
  {
-  "text": "What would you say?",
+  "text": "What do you say?",
   "months": [
    1,
+   2,
    3,
    4,
    5,
@@ -3730,7 +4777,37 @@
   ]
  },
  {
-  "text": "You made G!",
+  "text": "Tap Thank you!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Thank you!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Let's draw G!",
   "months": [
    1,
    5,
@@ -3739,9 +4816,27 @@
   ]
  },
  {
-  "text": "It's a mouth!",
+  "text": "You drew G!",
+  "months": [
+   1,
+   5,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "It's the mouth!",
   "months": [
    1
+  ]
+ },
+ {
+  "text": "This one is G.",
+  "months": [
+   1,
+   5,
+   8,
+   11
   ]
  },
  {
@@ -3763,31 +4858,85 @@
   ]
  },
  {
-  "text": "Which one is G?",
+  "text": "Hot!",
   "months": [
    1,
    2,
+   3,
+   4,
    5,
    6,
    8,
    9,
-   11,
+   10,
    12
   ]
  },
  {
-  "text": "This one is G.",
+  "text": "Don't touch!",
   "months": [
    1,
+   2,
+   3,
+   4,
    5,
+   6,
    8,
-   11
+   9,
+   10,
+   12
   ]
  },
  {
-  "text": "Hot, don't touch!",
+  "text": "Tap the safe things.",
   "months": [
    1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Not the hot ones!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Tap the things that are safe to touch!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Hot things, we do not touch.",
+  "months": [
+   1,
+   2,
    3,
    4,
    5,
@@ -3805,13 +4954,13 @@
   ]
  },
  {
-  "text": "H says 'h-h'.",
+  "text": "H says /h/.",
   "months": [
    1
   ]
  },
  {
-  "text": "Can you say h-h?",
+  "text": "Can you say /h/?",
   "months": [
    1
   ]
@@ -3825,7 +4974,7 @@
   ]
  },
  {
-  "text": "h-h-hat.",
+  "text": "/h/, hat.",
   "months": [
    1,
    5,
@@ -3834,7 +4983,7 @@
   ]
  },
  {
-  "text": "hat",
+  "text": "This is a hat.",
   "months": [
    1,
    8,
@@ -3848,11 +4997,89 @@
   ]
  },
  {
-  "text": "You made H!",
+  "text": "A hands is lovely!",
+  "months": [
+   1
+  ]
+ },
+ {
+  "text": "A hands is colourful!",
+  "months": [
+   1
+  ]
+ },
+ {
+  "text": "Which face is sad?",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap sad!",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That face is sad.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's draw H!",
   "months": [
    1,
    5,
    8,
+   11
+  ]
+ },
+ {
+  "text": "You drew H!",
+  "months": [
+   1,
+   5,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "How many apples?",
+  "months": [
+   1,
+   3,
+   5,
+   6,
+   8,
+   10,
    11
   ]
  },
@@ -3864,21 +5091,36 @@
   ]
  },
  {
-  "text": "How many apples?",
+  "text": "A puzzle with 2 pieces!",
   "months": [
    1,
+   2,
    3,
    5,
-   8,
-   10,
-   11
+   12
   ]
  },
  {
-  "text": "Jigsaw: 2 pieces Let's think!",
+  "text": "Let's build the duck.",
   "months": [
    1,
-   3
+   7
+  ]
+ },
+ {
+  "text": "You made the duck!",
+  "months": [
+   1,
+   7
+  ]
+ },
+ {
+  "text": "This one is H.",
+  "months": [
+   1,
+   5,
+   8,
+   11
   ]
  },
  {
@@ -3900,49 +5142,15 @@
   ]
  },
  {
-  "text": "Which one is H?",
+  "text": "How many feet?",
   "months": [
-   1,
-   2,
-   5,
-   6,
-   8,
-   9,
-   11,
-   12
+   1
   ]
  },
  {
-  "text": "This one is H.",
+  "text": "3 feet!",
   "months": [
-   1,
-   5,
-   8,
-   11
-  ]
- },
- {
-  "text": "Find H.",
-  "months": [
-   1,
-   5,
-   8,
-   11
-  ]
- },
- {
-  "text": "Can you give the rabbit 3?",
-  "months": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   7,
-   9,
-   10,
-   11,
-   12
+   1
   ]
  },
  {
@@ -3964,6 +5172,22 @@
   "text": "Do what I say!",
   "months": [
    1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Listen carefully.",
+  "months": [
+   1,
+   2,
    3,
    4,
    5,
@@ -3990,16 +5214,33 @@
   ]
  },
  {
-  "text": "Find C.",
+  "text": "Touch your nose, then spin around!",
   "months": [
    1,
-   7
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
-  "text": "1 balloons!",
+  "text": "Stomp, then sit down!",
   "months": [
-   1
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12
   ]
  },
  {
@@ -4009,8 +5250,15 @@
    3,
    4,
    6,
+   8,
    9,
    11
+  ]
+ },
+ {
+  "text": "1 balloons!",
+  "months": [
+   1
   ]
  },
  {
@@ -4036,22 +5284,6 @@
    2,
    3,
    4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "Pop the yellow balloons!",
-  "months": [
-   1,
-   2,
-   3,
    5,
    6,
    7,
@@ -4103,30 +5335,34 @@
   ]
  },
  {
-  "text": "Find a circle!",
+  "text": "Find the circle things!",
   "months": [
    1,
    2
   ]
  },
  {
-  "text": "The clock is a circle!",
+  "text": "Tap them.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "They are circles.",
   "months": [
    1,
    2
-  ]
- },
- {
-  "text": "Find G.",
-  "months": [
-   1,
-   8
-  ]
- },
- {
-  "text": "Can you give the giraffe 2?",
-  "months": [
-   1
   ]
  },
  {
@@ -4136,15 +5372,25 @@
   ]
  },
  {
-  "text": "This is a nose!",
+  "text": "This is a mouth.",
   "months": [
    1
   ]
  },
  {
-  "text": "mouth",
+  "text": "The ball was missing.",
   "months": [
-   1
+   2,
+   4
+  ]
+ },
+ {
+  "text": "The boat was missing.",
+  "months": [
+   2,
+   4,
+   10,
+   12
   ]
  },
  {
@@ -4154,13 +5400,13 @@
   ]
  },
  {
-  "text": "I says 'i-i'.",
+  "text": "I says /i/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say i-i?",
+  "text": "Can you say /i/?",
   "months": [
    2
   ]
@@ -4174,7 +5420,7 @@
   ]
  },
  {
-  "text": "i-i-insect.",
+  "text": "/i/, insect.",
   "months": [
    2,
    5,
@@ -4183,7 +5429,7 @@
   ]
  },
  {
-  "text": "insect",
+  "text": "This is an insect.",
   "months": [
    2,
    8,
@@ -4193,7 +5439,9 @@
  {
   "text": "This is 4!",
   "months": [
-   2
+   2,
+   5,
+   12
   ]
  },
  {
@@ -4203,7 +5451,7 @@
   ]
  },
  {
-  "text": "4",
+  "text": "This is a hen.",
   "months": [
    2,
    5,
@@ -4211,26 +5459,28 @@
   ]
  },
  {
-  "text": "This is a cat!",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "hen",
-  "months": [
-   2,
-   5,
-   12
-  ]
- },
- {
-  "text": "You made I!",
+  "text": "Let's draw I!",
   "months": [
    2,
    5,
    8,
    11
+  ]
+ },
+ {
+  "text": "You drew I!",
+  "months": [
+   2,
+   5,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "This one is green!",
+  "months": [
+   2,
+   8
   ]
  },
  {
@@ -4256,33 +5506,54 @@
   ]
  },
  {
+  "text": "Green ball!",
+  "months": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "text": "Green car!",
+  "months": [
+   2,
+   5,
+   8
+  ]
+ },
+ {
   "text": "Tap the green ball!",
   "months": [
    2,
-   8
-  ]
- },
- {
-  "text": "This one is green!",
-  "months": [
-   2,
-   8
-  ]
- },
- {
-  "text": "green ball",
-  "months": [
-   2,
    5,
    8
   ]
  },
  {
-  "text": "green car",
+  "text": "Let's paint!",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "This one is I.",
   "months": [
    2,
    5,
-   8
+   8,
+   11
   ]
  },
  {
@@ -4296,28 +5567,6 @@
  },
  {
   "text": "Tap I!",
-  "months": [
-   2,
-   5,
-   8,
-   11
-  ]
- },
- {
-  "text": "Which one is I?",
-  "months": [
-   2,
-   3,
-   5,
-   6,
-   8,
-   9,
-   11,
-   12
-  ]
- },
- {
-  "text": "This one is I.",
   "months": [
    2,
    5,
@@ -4346,60 +5595,23 @@
   ]
  },
  {
-  "text": "A window is a square!",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "book",
+  "text": "This is a window.",
   "months": [
    2,
    5
   ]
  },
  {
-  "text": "ON the table… now UNDER the table!",
+  "text": "A window is a square!",
   "months": [
-   2,
-   4,
-   5,
-   6,
-   8,
-   11
+   2
   ]
  },
  {
-  "text": "Put the cat ON the table!",
+  "text": "This is a book.",
   "months": [
    2,
-   4,
-   5,
-   6,
-   8,
-   11
-  ]
- },
- {
-  "text": "The cat is ON the table!",
-  "months": [
-   2,
-   4,
-   5,
-   6,
-   8,
-   11
-  ]
- },
- {
-  "text": "Now put it UNDER the table!",
-  "months": [
-   2,
-   4,
-   5,
-   6,
-   8,
-   11
+   5
   ]
  },
  {
@@ -4425,6 +5637,67 @@
   ]
  },
  {
+  "text": "Put the cat ON the table!",
+  "months": [
+   2,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "ON!",
+  "months": [
+   2,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "Now put it UNDER the table!",
+  "months": [
+   2,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "UNDER!",
+  "months": [
+   2,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "That's a cat.",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "Listen again!",
+  "months": [
+   2,
+   4,
+   5,
+   6,
+   7,
+   9
+  ]
+ },
+ {
   "text": "Listen!",
   "months": [
    2,
@@ -4447,37 +5720,13 @@
   ]
  },
  {
-  "text": "moo!",
-  "months": [
-   2,
-   5
-  ]
- },
- {
-  "text": "The cow says moo!",
+  "text": "Moo!",
   "months": [
    2
   ]
  },
  {
-  "text": "That's a cat.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Listen again!",
-  "months": [
-   2,
-   4,
-   5,
-   6,
-   7,
-   9
-  ]
- },
- {
-  "text": "Who says 'moo'?",
+  "text": "Who says moo?",
   "months": [
    2
   ]
@@ -4489,13 +5738,13 @@
   ]
  },
  {
-  "text": "J says 'j-j'.",
+  "text": "J says /j/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say j-j?",
+  "text": "Can you say /j/?",
   "months": [
    2
   ]
@@ -4509,7 +5758,7 @@
   ]
  },
  {
-  "text": "j-j-jug.",
+  "text": "/j/, jug.",
   "months": [
    2,
    5,
@@ -4518,11 +5767,21 @@
   ]
  },
  {
-  "text": "jug",
+  "text": "This is a jug.",
   "months": [
    2,
    8,
    11
+  ]
+ },
+ {
+  "text": "How many mangoes?",
+  "months": [
+   2,
+   3,
+   7,
+   8,
+   12
   ]
  },
  {
@@ -4532,16 +5791,49 @@
   ]
  },
  {
-  "text": "How many mangoes?",
+  "text": "Pop all the balloons with one finger!",
   "months": [
    2,
    3,
+   4,
+   5,
+   7,
    8,
+   9,
+   11,
    12
   ]
  },
  {
-  "text": "You made J!",
+  "text": "Tap every balloon to pop it.",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "All gone!",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's draw J!",
   "months": [
    2,
    5,
@@ -4550,7 +5842,16 @@
   ]
  },
  {
-  "text": "Tap the green pot, then tap the picture!",
+  "text": "You drew J!",
+  "months": [
+   2,
+   5,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "A frog is green!",
   "months": [
    2,
    6,
@@ -4566,14 +5867,6 @@
   ]
  },
  {
-  "text": "A frog is green!",
-  "months": [
-   2,
-   6,
-   10
-  ]
- },
- {
   "text": "Real ones are green.",
   "months": [
    2,
@@ -4582,23 +5875,61 @@
   ]
  },
  {
-  "text": "Does it go with farm or home?",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "farm",
+  "text": "Sort them: farm or home?",
   "months": [
    2,
    5
   ]
  },
  {
-  "text": "home",
+  "text": "goat.",
   "months": [
    2,
    5
+  ]
+ },
+ {
+  "text": "dog.",
+  "months": [
+   2,
+   5
+  ]
+ },
+ {
+  "text": "cow.",
+  "months": [
+   2,
+   5
+  ]
+ },
+ {
+  "text": "cat.",
+  "months": [
+   2,
+   5
+  ]
+ },
+ {
+  "text": "farm!",
+  "months": [
+   2,
+   5
+  ]
+ },
+ {
+  "text": "home!",
+  "months": [
+   2,
+   5
+  ]
+ },
+ {
+  "text": "This one is J.",
+  "months": [
+   2,
+   5,
+   8,
+   11
   ]
  },
  {
@@ -4620,28 +5951,6 @@
   ]
  },
  {
-  "text": "Which one is J?",
-  "months": [
-   2,
-   3,
-   5,
-   6,
-   8,
-   9,
-   11,
-   12
-  ]
- },
- {
-  "text": "This one is J.",
-  "months": [
-   2,
-   5,
-   8,
-   11
-  ]
- },
- {
   "text": "Where is the other cat?",
   "months": [
    2
@@ -4649,12 +5958,6 @@
  },
  {
   "text": "Same cat!",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you give the monkey 4?",
   "months": [
    2
   ]
@@ -4672,16 +5975,7 @@
   ]
  },
  {
-  "text": "Find J.",
-  "months": [
-   2,
-   5,
-   8,
-   11
-  ]
- },
- {
-  "text": "Square fits!",
+  "text": "Our friend is sad.",
   "months": [
    2,
    3,
@@ -4691,15 +5985,68 @@
    7,
    8,
    9,
-   10,
    11,
    12
   ]
  },
  {
-  "text": "Cow and calf!",
+  "text": "How can we help?",
   "months": [
-   2
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap one!",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Tap a kind way to help.",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "That is so kind!",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
   ]
  },
  {
@@ -4709,13 +6056,13 @@
   ]
  },
  {
-  "text": "K says 'k-k'.",
+  "text": "K says /k/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say k-k?",
+  "text": "Can you say /k/?",
   "months": [
    2
   ]
@@ -4729,7 +6076,7 @@
   ]
  },
  {
-  "text": "k-k-kite.",
+  "text": "/k/, kite.",
   "months": [
    2,
    5,
@@ -4738,15 +6085,41 @@
   ]
  },
  {
-  "text": "kite",
+  "text": "This is a kite.",
   "months": [
    2,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Bath, Pyjamas, Story, Sleep.",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Let's draw K!",
+  "months": [
+   2,
+   5,
    8,
    12
   ]
  },
  {
-  "text": "You made K!",
+  "text": "You drew K!",
   "months": [
    2,
    5,
@@ -4757,7 +6130,8 @@
  {
   "text": "This is 5!",
   "months": [
-   2
+   2,
+   5
   ]
  },
  {
@@ -4767,18 +6141,19 @@
   ]
  },
  {
-  "text": "5",
+  "text": "It's the hen!",
   "months": [
    2,
-   4,
-   5,
-   6
+   5
   ]
  },
  {
-  "text": "It's a hen!",
+  "text": "This one is K.",
   "months": [
-   2
+   2,
+   5,
+   8,
+   12
   ]
  },
  {
@@ -4800,24 +6175,11 @@
   ]
  },
  {
-  "text": "Which one is K?",
+  "text": "This one is orange!",
   "months": [
    2,
-   3,
-   5,
-   6,
    8,
-   9,
-   12
-  ]
- },
- {
-  "text": "This one is K.",
-  "months": [
-   2,
-   5,
-   8,
-   12
+   10
   ]
  },
  {
@@ -4837,7 +6199,45 @@
   ]
  },
  {
-  "text": "Orange orange!",
+  "text": "Orange (the fruit)!",
+  "months": [
+   2,
+   5,
+   8,
+   10
+  ]
+ },
+ {
+  "text": "Orange!",
+  "months": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Orange ball!",
+  "months": [
+   2,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Orange car!",
   "months": [
    2,
    5,
@@ -4849,34 +6249,33 @@
   "text": "Tap the orange ball!",
   "months": [
    2,
-   8,
-   10
-  ]
- },
- {
-  "text": "This one is orange!",
-  "months": [
-   2,
-   8,
-   10
-  ]
- },
- {
-  "text": "orange ball",
-  "months": [
-   2,
    5,
    8,
    10
   ]
  },
  {
-  "text": "orange car",
+  "text": "It is the cow.",
   "months": [
-   2,
-   5,
-   8,
-   10
+   2
+  ]
+ },
+ {
+  "text": "It is the dog.",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "Let's build the elephant.",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "You made the elephant!",
+  "months": [
+   2
   ]
  },
  {
@@ -4886,13 +6285,13 @@
   ]
  },
  {
-  "text": "L says 'l-l'.",
+  "text": "L says /l/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say l-l?",
+  "text": "Can you say /l/?",
   "months": [
    2
   ]
@@ -4906,7 +6305,7 @@
   ]
  },
  {
-  "text": "l-l-lion.",
+  "text": "/l/, lion.",
   "months": [
    2,
    5,
@@ -4915,10 +6314,22 @@
   ]
  },
  {
-  "text": "lion",
+  "text": "This is a lion.",
   "months": [
    2,
    8,
+   12
+  ]
+ },
+ {
+  "text": "How many bananas?",
+  "months": [
+   2,
+   3,
+   5,
+   7,
+   8,
+   10,
    12
   ]
  },
@@ -4929,25 +6340,34 @@
   ]
  },
  {
-  "text": "How many bananas?",
-  "months": [
-   2,
-   3,
-   5,
-   7,
-   10,
-   12
-  ]
- },
- {
   "text": "Let's colour the duck!",
   "months": [
    2,
-   4
+   4,
+   5,
+   7
   ]
  },
  {
-  "text": "You made L!",
+  "text": "A duck is lovely!",
+  "months": [
+   2,
+   4,
+   5,
+   7
+  ]
+ },
+ {
+  "text": "A duck is colourful!",
+  "months": [
+   2,
+   4,
+   5,
+   7
+  ]
+ },
+ {
+  "text": "Let's draw L!",
   "months": [
    2,
    5,
@@ -4956,17 +6376,12 @@
   ]
  },
  {
-  "text": "Tap the orange pot, then tap the picture!",
+  "text": "You drew L!",
   "months": [
    2,
-   6
-  ]
- },
- {
-  "text": "What colour is an orange?",
-  "months": [
-   2,
-   6
+   5,
+   8,
+   12
   ]
  },
  {
@@ -4977,10 +6392,26 @@
   ]
  },
  {
+  "text": "What colour is a orange (the fruit)?",
+  "months": [
+   2,
+   6
+  ]
+ },
+ {
   "text": "Real ones are orange.",
   "months": [
    2,
    6
+  ]
+ },
+ {
+  "text": "This one is L.",
+  "months": [
+   2,
+   5,
+   8,
+   12
   ]
  },
  {
@@ -5002,39 +6433,17 @@
   ]
  },
  {
-  "text": "Which one is L?",
+  "text": "How many horse?",
   "months": [
    2,
-   3,
-   5,
-   6,
-   8,
-   9,
-   12
+   5
   ]
  },
  {
-  "text": "This one is L.",
+  "text": "3 horse!",
   "months": [
    2,
-   5,
-   8,
-   12
-  ]
- },
- {
-  "text": "Find L.",
-  "months": [
-   2,
-   5,
-   8,
-   12
-  ]
- },
- {
-  "text": "Can you give the elephant 5?",
-  "months": [
-   2
+   5
   ]
  },
  {
@@ -5064,13 +6473,13 @@
   ]
  },
  {
-  "text": "M says 'm-m'.",
+  "text": "M says /m/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say m-m?",
+  "text": "Can you say /m/?",
   "months": [
    2
   ]
@@ -5084,7 +6493,7 @@
   ]
  },
  {
-  "text": "m-m-mango.",
+  "text": "/m/, mango.",
   "months": [
    2,
    5,
@@ -5093,7 +6502,7 @@
   ]
  },
  {
-  "text": "mango",
+  "text": "This is a mango.",
   "months": [
    2,
    9,
@@ -5101,19 +6510,31 @@
   ]
  },
  {
-  "text": "This is a goat!",
+  "text": "This is a duck.",
   "months": [
    2
   ]
  },
  {
-  "text": "duck",
+  "text": "Let's draw M!",
   "months": [
-   2
+   2,
+   5,
+   9,
+   12
   ]
  },
  {
-  "text": "You made M!",
+  "text": "You drew M!",
+  "months": [
+   2,
+   5,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "This one is M.",
   "months": [
    2,
    5,
@@ -5140,46 +6561,19 @@
   ]
  },
  {
-  "text": "Which one is M?",
-  "months": [
-   2,
-   3,
-   5,
-   6,
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "This one is M.",
-  "months": [
-   2,
-   5,
-   9,
-   12
-  ]
- },
- {
-  "text": "woof!",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "The dog says woof!",
-  "months": [
-   2
-  ]
- },
- {
   "text": "That's a goat.",
   "months": [
    2
   ]
  },
  {
-  "text": "Who says 'woof'?",
+  "text": "Woof!",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "Who says woof?",
   "months": [
    2
   ]
@@ -5191,13 +6585,13 @@
   ]
  },
  {
-  "text": "N says 'n-n'.",
+  "text": "N says /n/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say n-n?",
+  "text": "Can you say /n/?",
   "months": [
    2
   ]
@@ -5211,7 +6605,7 @@
   ]
  },
  {
-  "text": "n-n-nest.",
+  "text": "/n/, nest.",
   "months": [
    2,
    5,
@@ -5220,7 +6614,7 @@
   ]
  },
  {
-  "text": "nest",
+  "text": "This is a nest.",
   "months": [
    2,
    9,
@@ -5228,7 +6622,16 @@
   ]
  },
  {
-  "text": "You made N!",
+  "text": "Let's draw N!",
+  "months": [
+   2,
+   5,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "You drew N!",
   "months": [
    2,
    5,
@@ -5245,6 +6648,15 @@
   ]
  },
  {
+  "text": "This one is N.",
+  "months": [
+   2,
+   5,
+   9,
+   12
+  ]
+ },
+ {
   "text": "Where is N?",
   "months": [
    2,
@@ -5255,27 +6667,6 @@
  },
  {
   "text": "Tap N!",
-  "months": [
-   2,
-   5,
-   9,
-   12
-  ]
- },
- {
-  "text": "Which one is N?",
-  "months": [
-   2,
-   3,
-   5,
-   6,
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "This one is N.",
   "months": [
    2,
    5,
@@ -5305,28 +6696,19 @@
   ]
  },
  {
-  "text": "Find N.",
-  "months": [
-   2,
-   5,
-   9,
-   12
-  ]
- },
- {
   "text": "This is O!",
   "months": [
    2
   ]
  },
  {
-  "text": "O says 'o-o'.",
+  "text": "O says /o/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say o-o?",
+  "text": "Can you say /o/?",
   "months": [
    2
   ]
@@ -5340,7 +6722,7 @@
   ]
  },
  {
-  "text": "o-o-octopus.",
+  "text": "/o/, octopus.",
   "months": [
    2,
    6,
@@ -5349,7 +6731,7 @@
   ]
  },
  {
-  "text": "octopus",
+  "text": "This is an octopus.",
   "months": [
    2,
    9,
@@ -5357,7 +6739,26 @@
   ]
  },
  {
-  "text": "You made O!",
+  "text": "The car was missing.",
+  "months": [
+   2,
+   5,
+   9,
+   10
+  ]
+ },
+ {
+  "text": "The teddy was missing.",
+  "months": [
+   2,
+   5,
+   6,
+   9,
+   11
+  ]
+ },
+ {
+  "text": "Let's draw O!",
   "months": [
    2,
    6,
@@ -5366,9 +6767,27 @@
   ]
  },
  {
-  "text": "It's a dog!",
+  "text": "You drew O!",
+  "months": [
+   2,
+   6,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "It's the dog!",
   "months": [
    2
+  ]
+ },
+ {
+  "text": "This one is O.",
+  "months": [
+   2,
+   6,
+   9,
+   12
   ]
  },
  {
@@ -5390,40 +6809,19 @@
   ]
  },
  {
-  "text": "Which one is O?",
-  "months": [
-   2,
-   3,
-   6,
-   7,
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "This one is O.",
-  "months": [
-   2,
-   6,
-   9,
-   12
-  ]
- },
- {
   "text": "This is P!",
   "months": [
    2
   ]
  },
  {
-  "text": "P says 'p-p'.",
+  "text": "P says /p/.",
   "months": [
    2
   ]
  },
  {
-  "text": "Can you say p-p?",
+  "text": "Can you say /p/?",
   "months": [
    2
   ]
@@ -5437,7 +6835,7 @@
   ]
  },
  {
-  "text": "p-p-parrot.",
+  "text": "/p/, parrot.",
   "months": [
    2,
    6,
@@ -5446,7 +6844,7 @@
   ]
  },
  {
-  "text": "parrot",
+  "text": "This is a parrot.",
   "months": [
    2,
    4,
@@ -5462,7 +6860,37 @@
   ]
  },
  {
-  "text": "You made P!",
+  "text": "A cat is lovely!",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "A cat is colourful!",
+  "months": [
+   2
+  ]
+ },
+ {
+  "text": "Let's draw P!",
+  "months": [
+   2,
+   6,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "You drew P!",
+  "months": [
+   2,
+   6,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "This one is P.",
   "months": [
    2,
    6,
@@ -5489,48 +6917,15 @@
   ]
  },
  {
-  "text": "Which one is P?",
+  "text": "How many goat?",
   "months": [
-   2,
-   3,
-   6,
-   7,
-   9,
-   10,
-   12
+   2
   ]
  },
  {
-  "text": "This one is P.",
+  "text": "3 goat!",
   "months": [
-   2,
-   6,
-   9,
-   12
-  ]
- },
- {
-  "text": "Find P.",
-  "months": [
-   2,
-   6,
-   9,
-   12
-  ]
- },
- {
-  "text": "Find K.",
-  "months": [
-   2,
-   8
-  ]
- },
- {
-  "text": "4 cars!",
-  "months": [
-   2,
-   7,
-   12
+   2
   ]
  },
  {
@@ -5546,23 +6941,10 @@
   ]
  },
  {
-  "text": "Find O.",
+  "text": "4 cars!",
   "months": [
    2,
-   9
-  ]
- },
- {
-  "text": "Can you give the giraffe 5?",
-  "months": [
-   2,
-   3,
-   4,
-   5,
    7,
-   9,
-   10,
-   11,
    12
   ]
  },
@@ -5581,13 +6963,7 @@
   ]
  },
  {
-  "text": "This is a hen!",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "horse",
+  "text": "This is a horse.",
   "months": [
    2
   ]
@@ -5599,13 +6975,13 @@
   ]
  },
  {
-  "text": "Q says 'q-q'.",
+  "text": "Q says /q/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say q-q?",
+  "text": "Can you say /q/?",
   "months": [
    3
   ]
@@ -5619,7 +6995,7 @@
   ]
  },
  {
-  "text": "q-q-queen.",
+  "text": "/q/, queen.",
   "months": [
    3,
    6,
@@ -5628,7 +7004,7 @@
   ]
  },
  {
-  "text": "queen",
+  "text": "This is a queen.",
   "months": [
    3,
    9,
@@ -5639,7 +7015,8 @@
   "text": "This is 6!",
   "months": [
    3,
-   5
+   5,
+   6
   ]
  },
  {
@@ -5650,40 +7027,48 @@
   ]
  },
  {
-  "text": "6",
-  "months": [
-   3,
-   5,
-   6
-  ]
- },
- {
   "text": "This is a watermelon!",
   "months": [
    3
   ]
  },
  {
-  "text": "carrot",
+  "text": "This is a carrot.",
   "months": [
    3,
    6
   ]
  },
  {
-  "text": "potato",
+  "text": "This is a potato.",
   "months": [
    3,
    6
   ]
  },
  {
-  "text": "You made Q!",
+  "text": "Let's draw Q!",
   "months": [
    3,
    6,
    9,
    12
+  ]
+ },
+ {
+  "text": "You drew Q!",
+  "months": [
+   3,
+   6,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "This one is purple!",
+  "months": [
+   3,
+   5
   ]
  },
  {
@@ -5709,33 +7094,39 @@
   ]
  },
  {
+  "text": "Purple ball!",
+  "months": [
+   3,
+   5,
+   6,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Purple car!",
+  "months": [
+   3,
+   5,
+   6
+  ]
+ },
+ {
   "text": "Tap the purple ball!",
   "months": [
    3,
-   5
-  ]
- },
- {
-  "text": "This one is purple!",
-  "months": [
-   3,
-   5
-  ]
- },
- {
-  "text": "purple ball",
-  "months": [
-   3,
    5,
    6
   ]
  },
  {
-  "text": "purple car",
+  "text": "This one is Q.",
   "months": [
    3,
-   5,
-   6
+   6,
+   9,
+   12
   ]
  },
  {
@@ -5749,27 +7140,6 @@
  },
  {
   "text": "Tap Q!",
-  "months": [
-   3,
-   6,
-   9,
-   12
-  ]
- },
- {
-  "text": "Which one is Q?",
-  "months": [
-   3,
-   4,
-   6,
-   7,
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "This one is Q.",
   "months": [
    3,
    6,
@@ -5798,60 +7168,23 @@
   ]
  },
  {
-  "text": "A samosa is a triangle!",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "pizza slice",
+  "text": "This is a samosa.",
   "months": [
    3,
    6
   ]
  },
  {
-  "text": "UP the tree… now DOWN the tree!",
+  "text": "A samosa is a triangle!",
   "months": [
-   3,
-   4,
-   5,
-   6,
-   8,
-   11
+   3
   ]
  },
  {
-  "text": "Put the bird UP the tree!",
+  "text": "This is a pizza slice.",
   "months": [
    3,
-   4,
-   5,
-   6,
-   8,
-   11
-  ]
- },
- {
-  "text": "The bird is UP the tree!",
-  "months": [
-   3,
-   4,
-   5,
-   6,
-   8,
-   11
-  ]
- },
- {
-  "text": "Now put it DOWN the tree!",
-  "months": [
-   3,
-   4,
-   5,
-   6,
-   8,
-   11
+   6
   ]
  },
  {
@@ -5877,13 +7210,57 @@
   ]
  },
  {
-  "text": "What goes with the banana?",
+  "text": "Put the bird UP in the tree!",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "UP!",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "Now put it DOWN by the tree!",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "DOWN!",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   8,
+   11
+  ]
+ },
+ {
+  "text": "Banana and yellow go together!",
   "months": [
    3
   ]
  },
  {
-  "text": "Banana and yellow go together!",
+  "text": "What goes with the banana?",
   "months": [
    3
   ]
@@ -5895,13 +7272,13 @@
   ]
  },
  {
-  "text": "R says 'r-r'.",
+  "text": "R says /r/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say r-r?",
+  "text": "Can you say /r/?",
   "months": [
    3
   ]
@@ -5915,7 +7292,7 @@
   ]
  },
  {
-  "text": "r-r-rabbit.",
+  "text": "/r/, rabbit.",
   "months": [
    3,
    6,
@@ -5924,11 +7301,20 @@
   ]
  },
  {
-  "text": "rabbit",
+  "text": "This is a rabbit.",
   "months": [
    3,
    9,
    12
+  ]
+ },
+ {
+  "text": "How many buttons?",
+  "months": [
+   3,
+   4,
+   8,
+   9
   ]
  },
  {
@@ -5938,15 +7324,7 @@
   ]
  },
  {
-  "text": "How many buttons?",
-  "months": [
-   3,
-   4,
-   8
-  ]
- },
- {
-  "text": "You made R!",
+  "text": "Let's draw R!",
   "months": [
    3,
    6,
@@ -5955,7 +7333,16 @@
   ]
  },
  {
-  "text": "Tap the purple pot, then tap the picture!",
+  "text": "You drew R!",
+  "months": [
+   3,
+   6,
+   9,
+   12
+  ]
+ },
+ {
+  "text": "A bunch of grapes is purple!",
   "months": [
    3,
    6,
@@ -5973,15 +7360,6 @@
   ]
  },
  {
-  "text": "A bunch of grapes is purple!",
-  "months": [
-   3,
-   6,
-   8,
-   10
-  ]
- },
- {
   "text": "Real ones are purple.",
   "months": [
    3,
@@ -5991,23 +7369,63 @@
   ]
  },
  {
-  "text": "Does it go with fruits or vegetables?",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "fruits",
+  "text": "Sort them: fruits or vegetables?",
   "months": [
    3,
    6
   ]
  },
  {
-  "text": "vegetables",
+  "text": "carrot.",
+  "months": [
+   3,
+   6,
+   11
+  ]
+ },
+ {
+  "text": "apple.",
+  "months": [
+   3,
+   6,
+   11
+  ]
+ },
+ {
+  "text": "potato.",
   "months": [
    3,
    6
+  ]
+ },
+ {
+  "text": "banana.",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "fruits!",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "vegetables!",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "This one is R.",
+  "months": [
+   3,
+   6,
+   9,
+   12
   ]
  },
  {
@@ -6029,27 +7447,6 @@
   ]
  },
  {
-  "text": "Which one is R?",
-  "months": [
-   3,
-   4,
-   6,
-   7,
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "This one is R.",
-  "months": [
-   3,
-   6,
-   9,
-   12
-  ]
- },
- {
   "text": "Where is the other orange?",
   "months": [
    3
@@ -6057,12 +7454,6 @@
  },
  {
   "text": "Same orange!",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you give the monkey 6?",
   "months": [
    3
   ]
@@ -6080,24 +7471,32 @@
   ]
  },
  {
-  "text": "Find R.",
+  "text": "Let's build the lion.",
   "months": [
    3,
-   6,
-   9,
-   12
+   9
+  ]
+ },
+ {
+  "text": "You made the lion!",
+  "months": [
+   3,
+   9
   ]
  },
  {
   "text": "Triangle fits!",
   "months": [
-   3
-  ]
- },
- {
-  "text": "Banana and yellow!",
-  "months": [
-   3
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -6107,13 +7506,13 @@
   ]
  },
  {
-  "text": "S says 's-s'.",
+  "text": "S says /s/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say s-s?",
+  "text": "Can you say /s/?",
   "months": [
    3
   ]
@@ -6126,7 +7525,7 @@
   ]
  },
  {
-  "text": "s-s-sun.",
+  "text": "/s/, sun.",
   "months": [
    3,
    6,
@@ -6134,14 +7533,29 @@
   ]
  },
  {
-  "text": "sun",
+  "text": "This is a sun.",
   "months": [
    3,
    9
   ]
  },
  {
-  "text": "You made S!",
+  "text": "Banana and yellow!",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "Let's draw S!",
+  "months": [
+   3,
+   6,
+   9
+  ]
+ },
+ {
+  "text": "You drew S!",
   "months": [
    3,
    6,
@@ -6151,7 +7565,8 @@
  {
   "text": "This is 7!",
   "months": [
-   3
+   3,
+   6
   ]
  },
  {
@@ -6161,16 +7576,18 @@
   ]
  },
  {
-  "text": "7",
+  "text": "It's the orange!",
   "months": [
    3,
    6
   ]
  },
  {
-  "text": "It's an orange!",
+  "text": "This one is S.",
   "months": [
-   3
+   3,
+   6,
+   9
   ]
  },
  {
@@ -6190,22 +7607,11 @@
   ]
  },
  {
-  "text": "Which one is S?",
+  "text": "This one is pink!",
   "months": [
    3,
-   4,
-   6,
    7,
-   9,
    10
-  ]
- },
- {
-  "text": "This one is S.",
-  "months": [
-   3,
-   6,
-   9
   ]
  },
  {
@@ -6234,37 +7640,51 @@
   ]
  },
  {
+  "text": "Pink ball!",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "text": "Pink car!",
+  "months": [
+   3,
+   6,
+   7,
+   10
+  ]
+ },
+ {
   "text": "Tap the pink ball!",
   "months": [
    3,
-   7,
-   10
-  ]
- },
- {
-  "text": "This one is pink!",
-  "months": [
-   3,
-   7,
-   10
-  ]
- },
- {
-  "text": "pink ball",
-  "months": [
-   3,
    6,
    7,
    10
   ]
  },
  {
-  "text": "pink car",
+  "text": "It is the apple.",
   "months": [
-   3,
-   6,
-   7,
-   10
+   3
+  ]
+ },
+ {
+  "text": "It is the banana.",
+  "months": [
+   3
+  ]
+ },
+ {
+  "text": "It is the mango.",
+  "months": [
+   3
   ]
  },
  {
@@ -6274,13 +7694,13 @@
   ]
  },
  {
-  "text": "T says 't-t'.",
+  "text": "T says /t/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say t-t?",
+  "text": "Can you say /t/?",
   "months": [
    3
   ]
@@ -6293,7 +7713,7 @@
   ]
  },
  {
-  "text": "t-t-tiger.",
+  "text": "/t/, tiger.",
   "months": [
    3,
    6,
@@ -6301,7 +7721,7 @@
   ]
  },
  {
-  "text": "tiger",
+  "text": "This is a tiger.",
   "months": [
    3,
    9
@@ -6316,11 +7736,26 @@
  {
   "text": "Let's colour the watermelon!",
   "months": [
-   3
+   3,
+   6
   ]
  },
  {
-  "text": "You made T!",
+  "text": "A watermelon is lovely!",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "A watermelon is colourful!",
+  "months": [
+   3,
+   6
+  ]
+ },
+ {
+  "text": "Let's draw T!",
   "months": [
    3,
    6,
@@ -6328,7 +7763,15 @@
   ]
  },
  {
-  "text": "Tap the pink pot, then tap the picture!",
+  "text": "You drew T!",
+  "months": [
+   3,
+   6,
+   9
+  ]
+ },
+ {
+  "text": "A lotus flower is pink!",
   "months": [
    3,
    5,
@@ -6337,14 +7780,6 @@
  },
  {
   "text": "What colour is a lotus flower?",
-  "months": [
-   3,
-   5,
-   8
-  ]
- },
- {
-  "text": "A lotus flower is pink!",
   "months": [
    3,
    5,
@@ -6368,6 +7803,14 @@
   ]
  },
  {
+  "text": "This one is T.",
+  "months": [
+   3,
+   6,
+   9
+  ]
+ },
+ {
   "text": "Where is T?",
   "months": [
    3,
@@ -6384,36 +7827,17 @@
   ]
  },
  {
-  "text": "Which one is T?",
+  "text": "How many carrot?",
   "months": [
    3,
-   4,
-   6,
-   7,
-   9,
-   10
+   6
   ]
  },
  {
-  "text": "This one is T.",
+  "text": "3 carrot!",
   "months": [
    3,
-   6,
-   9
-  ]
- },
- {
-  "text": "Find T.",
-  "months": [
-   3,
-   6,
-   9
-  ]
- },
- {
-  "text": "Can you give the elephant 7?",
-  "months": [
-   3
+   6
   ]
  },
  {
@@ -6435,13 +7859,13 @@
   ]
  },
  {
-  "text": "U says 'u-u'.",
+  "text": "U says /u/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say u-u?",
+  "text": "Can you say /u/?",
   "months": [
    3
   ]
@@ -6454,7 +7878,7 @@
   ]
  },
  {
-  "text": "u-u-umbrella.",
+  "text": "/u/, umbrella.",
   "months": [
    3,
    6,
@@ -6462,26 +7886,66 @@
   ]
  },
  {
-  "text": "umbrella",
+  "text": "This is an umbrella.",
   "months": [
    3,
    10
   ]
  },
  {
-  "text": "This is a carrot!",
+  "text": "gloves.",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Two gloves!",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "This is a tomato.",
   "months": [
    3
   ]
  },
  {
-  "text": "tomato",
+  "text": "Let's draw U!",
   "months": [
-   3
+   3,
+   6,
+   10
   ]
  },
  {
-  "text": "You made U!",
+  "text": "You drew U!",
+  "months": [
+   3,
+   6,
+   10
+  ]
+ },
+ {
+  "text": "This one is U.",
   "months": [
    3,
    6,
@@ -6505,32 +7969,13 @@
   ]
  },
  {
-  "text": "Which one is U?",
-  "months": [
-   3,
-   4,
-   6,
-   7,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is U.",
-  "months": [
-   3,
-   6,
-   10
-  ]
- },
- {
-  "text": "What goes with the apple?",
+  "text": "Apple and red go together!",
   "months": [
    3
   ]
  },
  {
-  "text": "Apple and red go together!",
+  "text": "What goes with the apple?",
   "months": [
    3
   ]
@@ -6542,13 +7987,13 @@
   ]
  },
  {
-  "text": "V says 'v-v'.",
+  "text": "V says /v/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say v-v?",
+  "text": "Can you say /v/?",
   "months": [
    3
   ]
@@ -6561,7 +8006,7 @@
   ]
  },
  {
-  "text": "v-v-van.",
+  "text": "/v/, van.",
   "months": [
    3,
    6,
@@ -6569,14 +8014,22 @@
   ]
  },
  {
-  "text": "van",
+  "text": "This is a van.",
   "months": [
    3,
    10
   ]
  },
  {
-  "text": "You made V!",
+  "text": "Let's draw V!",
+  "months": [
+   3,
+   6,
+   10
+  ]
+ },
+ {
+  "text": "You drew V!",
   "months": [
    3,
    6,
@@ -6588,6 +8041,14 @@
   "months": [
    3,
    12
+  ]
+ },
+ {
+  "text": "This one is V.",
+  "months": [
+   3,
+   6,
+   10
   ]
  },
  {
@@ -6607,25 +8068,6 @@
   ]
  },
  {
-  "text": "Which one is V?",
-  "months": [
-   3,
-   4,
-   6,
-   7,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is V.",
-  "months": [
-   3,
-   6,
-   10
-  ]
- },
- {
   "text": "Where is the other watermelon?",
   "months": [
    3
@@ -6638,27 +8080,19 @@
   ]
  },
  {
-  "text": "Find V.",
-  "months": [
-   3,
-   6,
-   10
-  ]
- },
- {
   "text": "This is W!",
   "months": [
    3
   ]
  },
  {
-  "text": "W says 'w-w'.",
+  "text": "W says /w/.",
   "months": [
    3
   ]
  },
  {
-  "text": "Can you say w-w?",
+  "text": "Can you say /w/?",
   "months": [
    3
   ]
@@ -6671,7 +8105,7 @@
   ]
  },
  {
-  "text": "w-w-watch.",
+  "text": "/w/, watch.",
   "months": [
    3,
    7,
@@ -6679,14 +8113,14 @@
   ]
  },
  {
-  "text": "watch",
+  "text": "This is a watch.",
   "months": [
    3,
    10
   ]
  },
  {
-  "text": "You made W!",
+  "text": "Let's draw W!",
   "months": [
    3,
    7,
@@ -6694,9 +8128,25 @@
   ]
  },
  {
-  "text": "It's a cucumber!",
+  "text": "You drew W!",
+  "months": [
+   3,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "It's the cucumber!",
   "months": [
    3
+  ]
+ },
+ {
+  "text": "This one is W.",
+  "months": [
+   3,
+   7,
+   10
   ]
  },
  {
@@ -6709,25 +8159,6 @@
  },
  {
   "text": "Tap W!",
-  "months": [
-   3,
-   7,
-   10
-  ]
- },
- {
-  "text": "Which one is W?",
-  "months": [
-   3,
-   4,
-   7,
-   8,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is W.",
   "months": [
    3,
    7,
@@ -6768,10 +8199,9 @@
   ]
  },
  {
-  "text": "box",
+  "text": "This is a box.",
   "months": [
    3,
-   7,
    10
   ]
  },
@@ -6782,7 +8212,27 @@
   ]
  },
  {
-  "text": "You made X!",
+  "text": "A apple is lovely!",
+  "months": [
+   3
+  ]
+ },
+ {
+  "text": "A apple is colourful!",
+  "months": [
+   3
+  ]
+ },
+ {
+  "text": "Let's draw X!",
+  "months": [
+   3,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "You drew X!",
   "months": [
    3,
    7,
@@ -6794,6 +8244,14 @@
   "months": [
    3,
    12
+  ]
+ },
+ {
+  "text": "This one is X.",
+  "months": [
+   3,
+   7,
+   10
   ]
  },
  {
@@ -6813,25 +8271,6 @@
   ]
  },
  {
-  "text": "Which one is X?",
-  "months": [
-   3,
-   4,
-   7,
-   8,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is X.",
-  "months": [
-   3,
-   7,
-   10
-  ]
- },
- {
   "text": "A purple one?",
   "months": [
    3,
@@ -6843,18 +8282,15 @@
   ]
  },
  {
-  "text": "Find X.",
+  "text": "How many banana?",
   "months": [
-   3,
-   7,
-   10
+   3
   ]
  },
  {
-  "text": "Find S.",
+  "text": "3 banana!",
   "months": [
-   3,
-   9
+   3
   ]
  },
  {
@@ -6879,7 +8315,7 @@
   ]
  },
  {
-  "text": "Find a triangle!",
+  "text": "Find the triangle things!",
   "months": [
    3,
    4,
@@ -6894,7 +8330,7 @@
   ]
  },
  {
-  "text": "The samosa is a triangle!",
+  "text": "They are triangles.",
   "months": [
    3,
    4,
@@ -6909,20 +8345,7 @@
   ]
  },
  {
-  "text": "Find W.",
-  "months": [
-   3,
-   10
-  ]
- },
- {
-  "text": "This is a potato!",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "peas",
+  "text": "This is a peas.",
   "months": [
    3
   ]
@@ -6934,13 +8357,13 @@
   ]
  },
  {
-  "text": "Y says 'y-y'.",
+  "text": "Y says /y/.",
   "months": [
    4
   ]
  },
  {
-  "text": "Can you say y-y?",
+  "text": "Can you say /y/?",
   "months": [
    4
   ]
@@ -6953,7 +8376,7 @@
   ]
  },
  {
-  "text": "y-y-yak.",
+  "text": "/y/, yak.",
   "months": [
    4,
    7,
@@ -6961,7 +8384,7 @@
   ]
  },
  {
-  "text": "yak",
+  "text": "This is a yak.",
   "months": [
    4,
    10
@@ -6970,7 +8393,8 @@
  {
   "text": "This is 8!",
   "months": [
-   4
+   4,
+   6
   ]
  },
  {
@@ -6980,37 +8404,39 @@
   ]
  },
  {
-  "text": "8",
-  "months": [
-   4,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "This is a crow!",
   "months": [
    4
   ]
  },
  {
-  "text": "sparrow",
+  "text": "This is a sparrow.",
   "months": [
    4,
    6
   ]
  },
  {
-  "text": "You made Y!",
+  "text": "Let's draw Y!",
   "months": [
    4,
    7,
    10
+  ]
+ },
+ {
+  "text": "You drew Y!",
+  "months": [
+   4,
+   7,
+   10
+  ]
+ },
+ {
+  "text": "This one is brown!",
+  "months": [
+   4,
+   9
   ]
  },
  {
@@ -7036,33 +8462,52 @@
   ]
  },
  {
+  "text": "Brown!",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Brown ball!",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "text": "Brown car!",
+  "months": [
+   4,
+   6,
+   9
+  ]
+ },
+ {
   "text": "Tap the brown ball!",
   "months": [
    4,
-   9
-  ]
- },
- {
-  "text": "This one is brown!",
-  "months": [
-   4,
-   9
-  ]
- },
- {
-  "text": "brown ball",
-  "months": [
-   4,
    6,
    9
   ]
  },
  {
-  "text": "brown car",
+  "text": "This one is Y.",
   "months": [
    4,
-   6,
-   9
+   7,
+   10
   ]
  },
  {
@@ -7075,25 +8520,6 @@
  },
  {
   "text": "Tap Y!",
-  "months": [
-   4,
-   7,
-   10
-  ]
- },
- {
-  "text": "Which one is Y?",
-  "months": [
-   4,
-   5,
-   7,
-   8,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is Y.",
   "months": [
    4,
    7,
@@ -7121,29 +8547,23 @@
   ]
  },
  {
+  "text": "This is a door.",
+  "months": [
+   4,
+   6
+  ]
+ },
+ {
   "text": "A door is a rectangle!",
   "months": [
    4
   ]
  },
  {
-  "text": "phone",
+  "text": "This is a phone.",
   "months": [
    4,
    6
-  ]
- },
- {
-  "text": "caw caw!",
-  "months": [
-   4,
-   6
-  ]
- },
- {
-  "text": "The crow says caw caw!",
-  "months": [
-   4
   ]
  },
  {
@@ -7153,7 +8573,13 @@
   ]
  },
  {
-  "text": "Who says 'caw caw'?",
+  "text": "Cawcaw!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "Who says cawcaw?",
   "months": [
    4
   ]
@@ -7165,13 +8591,13 @@
   ]
  },
  {
-  "text": "Z says 'z-z'.",
+  "text": "Z says /z/.",
   "months": [
    4
   ]
  },
  {
-  "text": "Can you say z-z?",
+  "text": "Can you say /z/?",
   "months": [
    4
   ]
@@ -7184,7 +8610,7 @@
   ]
  },
  {
-  "text": "z-z-zebra.",
+  "text": "/z/, zebra.",
   "months": [
    4,
    7,
@@ -7192,11 +8618,20 @@
   ]
  },
  {
-  "text": "zebra",
+  "text": "This is a zebra.",
   "months": [
    4,
    6,
    8,
+   10
+  ]
+ },
+ {
+  "text": "How many stars?",
+  "months": [
+   4,
+   5,
+   9,
    10
   ]
  },
@@ -7207,15 +8642,7 @@
   ]
  },
  {
-  "text": "How many stars?",
-  "months": [
-   4,
-   5,
-   10
-  ]
- },
- {
-  "text": "You made Z!",
+  "text": "Let's draw Z!",
   "months": [
    4,
    7,
@@ -7223,15 +8650,7 @@
   ]
  },
  {
-  "text": "Tap the brown pot, then tap the picture!",
-  "months": [
-   4,
-   7,
-   10
-  ]
- },
- {
-  "text": "What colour is a teddy bear?",
+  "text": "You drew Z!",
   "months": [
    4,
    7,
@@ -7247,6 +8666,14 @@
   ]
  },
  {
+  "text": "What colour is a teddy bear?",
+  "months": [
+   4,
+   7,
+   10
+  ]
+ },
+ {
   "text": "Real ones are brown.",
   "months": [
    4,
@@ -7255,23 +8682,60 @@
   ]
  },
  {
-  "text": "Does it go with birds that fly or birds that swim?",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "birds that fly",
+  "text": "Sort them: birds that fly or birds that swim?",
   "months": [
    4,
    7
   ]
  },
  {
-  "text": "birds that swim",
+  "text": "crow.",
   "months": [
    4,
    7
+  ]
+ },
+ {
+  "text": "parrot.",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "swan.",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "duck.",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "birds that fly!",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "birds that swim!",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "This one is Z.",
+  "months": [
+   4,
+   7,
+   10
   ]
  },
  {
@@ -7291,25 +8755,6 @@
   ]
  },
  {
-  "text": "Which one is Z?",
-  "months": [
-   4,
-   5,
-   7,
-   8,
-   10,
-   11
-  ]
- },
- {
-  "text": "This one is Z.",
-  "months": [
-   4,
-   7,
-   10
-  ]
- },
- {
   "text": "Where is the other owl?",
   "months": [
    4
@@ -7322,42 +8767,51 @@
   ]
  },
  {
-  "text": "Can you give the monkey 8?",
-  "months": [
-   4
-  ]
- },
- {
   "text": "The monkey wants 8 bananas!",
   "months": [
-   4
+   4,
+   6,
+   7,
+   8,
+   9
   ]
  },
  {
   "text": "Only 8.",
   "months": [
    4,
-   5
-  ]
- },
- {
-  "text": "Find Z.",
-  "months": [
-   4,
+   5,
+   6,
    7,
+   8,
+   9,
    10
   ]
  },
  {
   "text": "Rectangle fits!",
   "months": [
-   4
+   4,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
-  "text": "Bird and nest!",
+  "text": "bird.",
   "months": [
-   4
+   4,
+   7
+  ]
+ },
+ {
+  "text": "hen.",
+  "months": [
+   4,
+   7
   ]
  },
  {
@@ -7367,30 +8821,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: a-a, a-a, a-a!",
+  "text": "Listen to its sound: /a/, /a/, /a/!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Listen: a-a.",
-  "months": [
-   4,
-   10
-  ]
- },
- {
-  "text": "Which one starts with a-a?",
-  "months": [
-   4,
-   10
-  ]
- },
- {
-  "text": "a-a-ant!",
-  "months": [
-   4,
-   10
   ]
  },
  {
@@ -7401,44 +8834,24 @@
   ]
  },
  {
-  "text": "Which starts with a?",
+  "text": "Listen: /a/.",
   "months": [
    4,
    10
   ]
  },
  {
-  "text": "biggest",
+  "text": "Which one starts with /a/?",
   "months": [
    4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
-  ]
- },
- {
-  "text": "smallest",
-  "months": [
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12
+   10
   ]
  },
  {
   "text": "This is 9!",
   "months": [
-   4
+   4,
+   7
   ]
  },
  {
@@ -7448,16 +8861,18 @@
   ]
  },
  {
-  "text": "9",
+  "text": "It's the pigeon!",
   "months": [
    4,
    7
   ]
  },
  {
-  "text": "It's a pigeon!",
+  "text": "This one is black!",
   "months": [
-   4
+   4,
+   7,
+   9
   ]
  },
  {
@@ -7485,6 +8900,36 @@
   ]
  },
  {
+  "text": "Black!",
+  "months": [
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Black ball!",
+  "months": [
+   4,
+   7,
+   9,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Black car!",
+  "months": [
+   4,
+   7,
+   9
+  ]
+ },
+ {
   "text": "Tap the black ball!",
   "months": [
    4,
@@ -7493,27 +8938,21 @@
   ]
  },
  {
-  "text": "This one is black!",
+  "text": "It is the crow.",
   "months": [
-   4,
-   7,
-   9
+   4
   ]
  },
  {
-  "text": "black ball",
+  "text": "It is the parrot.",
   "months": [
-   4,
-   7,
-   9
+   4
   ]
  },
  {
-  "text": "black car",
+  "text": "It is the sparrow.",
   "months": [
-   4,
-   7,
-   9
+   4
   ]
  },
  {
@@ -7523,30 +8962,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: b-b, b-b, b-b!",
+  "text": "Listen to its sound: /b/, /b/, /b/!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Listen: b-b.",
-  "months": [
-   4,
-   10
-  ]
- },
- {
-  "text": "Which one starts with b-b?",
-  "months": [
-   4,
-   10
-  ]
- },
- {
-  "text": "b-b-banana!",
-  "months": [
-   4,
-   10
   ]
  },
  {
@@ -7557,7 +8975,14 @@
   ]
  },
  {
-  "text": "Which starts with b?",
+  "text": "Listen: /b/.",
+  "months": [
+   4,
+   10
+  ]
+ },
+ {
+  "text": "Which one starts with /b/?",
   "months": [
    4,
    10
@@ -7570,7 +8995,7 @@
   ]
  },
  {
-  "text": "Tap the black pot, then tap the picture!",
+  "text": "A crow is black!",
   "months": [
    4,
    11
@@ -7584,13 +9009,6 @@
   ]
  },
  {
-  "text": "A crow is black!",
-  "months": [
-   4,
-   11
-  ]
- },
- {
   "text": "Real ones are black.",
   "months": [
    4,
@@ -7598,33 +9016,33 @@
   ]
  },
  {
-  "text": "You found 5!",
+  "text": "How many owl?",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "5 owl!",
+  "months": [
+   4,
+   7
+  ]
+ },
+ {
+  "text": "The elephant wants 8 bananas!",
   "months": [
    4,
    5,
-   6
+   6,
+   7,
+   8,
+   9,
+   10
   ]
  },
  {
-  "text": "Can you give the elephant 9?",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "The elephant wants 9 bananas!",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "Only 9.",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "Jigsaw: 4 pieces Let's think!",
+  "text": "A puzzle with 4 pieces!",
   "months": [
    4,
    5,
@@ -7636,36 +9054,29 @@
   ]
  },
  {
+  "text": "Let's build the car.",
+  "months": [
+   4,
+   10
+  ]
+ },
+ {
+  "text": "You made the car!",
+  "months": [
+   4,
+   10
+  ]
+ },
+ {
   "text": "Remember C?",
   "months": [
    4
   ]
  },
  {
-  "text": "Listen to its sound: c-c, c-c, c-c!",
+  "text": "Listen to its sound: /c/, /c/, /c/!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Listen: c-c.",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "Which one starts with c-c?",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "c-c-cup!",
-  "months": [
-   4,
-   11
   ]
  },
  {
@@ -7678,20 +9089,21 @@
   ]
  },
  {
-  "text": "Which starts with c?",
+  "text": "Listen: /c/.",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "This is a parrot!",
+  "text": "Which one starts with /c/?",
   "months": [
-   4
+   4,
+   11
   ]
  },
  {
-  "text": "peacock",
+  "text": "This is a peacock.",
   "months": [
    4
   ]
@@ -7699,7 +9111,8 @@
  {
   "text": "This is 10!",
   "months": [
-   4
+   4,
+   7
   ]
  },
  {
@@ -7709,10 +9122,22 @@
   ]
  },
  {
-  "text": "10",
+  "text": "Let's build the teddy.",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "You made the teddy!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "This one is white!",
   "months": [
    4,
-   7
+   11
   ]
  },
  {
@@ -7738,45 +9163,42 @@
   ]
  },
  {
+  "text": "White!",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "text": "White ball!",
+  "months": [
+   4,
+   6,
+   7,
+   9,
+   11
+  ]
+ },
+ {
+  "text": "White car!",
+  "months": [
+   4,
+   7,
+   11
+  ]
+ },
+ {
   "text": "Tap the white ball!",
   "months": [
    4,
-   11
-  ]
- },
- {
-  "text": "This one is white!",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "white ball",
-  "months": [
-   4,
    7,
    11
-  ]
- },
- {
-  "text": "white car",
-  "months": [
-   4,
-   7,
-   11
-  ]
- },
- {
-  "text": "squawk!",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "The parrot says squawk!",
-  "months": [
-   4
   ]
  },
  {
@@ -7786,7 +9208,13 @@
   ]
  },
  {
-  "text": "Who says 'squawk'?",
+  "text": "Squawk!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "Who says squawk?",
   "months": [
    4
   ]
@@ -7798,30 +9226,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: d-d, d-d, d-d!",
+  "text": "Listen to its sound: /d/, /d/, /d/!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Listen: d-d.",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "Which one starts with d-d?",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "d-d-duck!",
-  "months": [
-   4,
-   11
   ]
  },
  {
@@ -7832,7 +9239,14 @@
   ]
  },
  {
-  "text": "Which starts with d?",
+  "text": "Listen: /d/.",
+  "months": [
+   4,
+   11
+  ]
+ },
+ {
+  "text": "Which one starts with /d/?",
   "months": [
    4,
    11
@@ -7842,11 +9256,12 @@
   "text": "10 buttons!",
   "months": [
    4,
-   8
+   8,
+   9
   ]
  },
  {
-  "text": "Tap the white pot, then tap the picture!",
+  "text": "A cloud is white!",
   "months": [
    4,
    7,
@@ -7855,14 +9270,6 @@
  },
  {
   "text": "What colour is a cloud?",
-  "months": [
-   4,
-   7,
-   9
-  ]
- },
- {
-  "text": "A cloud is white!",
   "months": [
    4,
    7,
@@ -7898,34 +9305,13 @@
   ]
  },
  {
-  "text": "Can you give the bear 10?",
+  "text": "The bear wants 8 bananas!",
   "months": [
    4,
    6,
    7,
    8,
    9
-  ]
- },
- {
-  "text": "The bear wants 10 bananas!",
-  "months": [
-   4,
-   6,
-   7,
-   8,
-   9
-  ]
- },
- {
-  "text": "Only 10.",
-  "months": [
-   4,
-   6,
-   7,
-   8,
-   9,
-   10
   ]
  },
  {
@@ -7935,30 +9321,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: e-e, e-e, e-e!",
+  "text": "Listen to its sound: /e/, /e/, /e/!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Listen: e-e.",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "Which one starts with e-e?",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "e-e-elephant!",
-  "months": [
-   4,
-   11
   ]
  },
  {
@@ -7969,14 +9334,29 @@
   ]
  },
  {
-  "text": "Which starts with e?",
+  "text": "Listen: /e/.",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "It's a peacock!",
+  "text": "Which one starts with /e/?",
+  "months": [
+   4,
+   11
+  ]
+ },
+ {
+  "text": "The drum was missing.",
+  "months": [
+   4,
+   6,
+   7
+  ]
+ },
+ {
+  "text": "It's the peacock!",
   "months": [
    4
   ]
@@ -7988,30 +9368,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: f-f, f-f, f-f!",
+  "text": "Listen to its sound: /f/, /f/, /f/!",
   "months": [
    4
-  ]
- },
- {
-  "text": "Listen: f-f.",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "Which one starts with f-f?",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "f-f-flower!",
-  "months": [
-   4,
-   11
   ]
  },
  {
@@ -8022,7 +9381,14 @@
   ]
  },
  {
-  "text": "Which starts with f?",
+  "text": "Listen: /f/.",
+  "months": [
+   4,
+   11
+  ]
+ },
+ {
+  "text": "Which one starts with /f/?",
   "months": [
    4,
    11
@@ -8035,6 +9401,18 @@
   ]
  },
  {
+  "text": "A pigeon is lovely!",
+  "months": [
+   4
+  ]
+ },
+ {
+  "text": "A pigeon is colourful!",
+  "months": [
+   4
+  ]
+ },
+ {
   "text": "2 balloons!",
   "months": [
    4,
@@ -8042,10 +9420,15 @@
   ]
  },
  {
-  "text": "Find A.",
+  "text": "How many duck?",
   "months": [
-   4,
-   10
+   4
+  ]
+ },
+ {
+  "text": "5 duck!",
+  "months": [
+   4
   ]
  },
  {
@@ -8062,38 +9445,13 @@
   ]
  },
  {
-  "text": "Pop the white balloons!",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "White!",
-  "months": [
-   4
-  ]
- },
- {
   "text": "Pop white!",
   "months": [
    4
   ]
  },
  {
-  "text": "Find E.",
-  "months": [
-   4,
-   11
-  ]
- },
- {
-  "text": "This is a sparrow!",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "pigeon",
+  "text": "This is a pigeon.",
   "months": [
    4
   ]
@@ -8105,30 +9463,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: g-g, g-g, g-g!",
+  "text": "Listen to its sound: /g/, /g/, /g/!",
   "months": [
    5
-  ]
- },
- {
-  "text": "Listen: g-g.",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "Which one starts with g-g?",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "g-g-grapes!",
-  "months": [
-   5,
-   11
   ]
  },
  {
@@ -8139,7 +9476,14 @@
   ]
  },
  {
-  "text": "Which starts with g?",
+  "text": "Listen: /g/.",
+  "months": [
+   5,
+   11
+  ]
+ },
+ {
+  "text": "Which one starts with /g/?",
   "months": [
    5,
    11
@@ -8152,17 +9496,25 @@
   ]
  },
  {
-  "text": "train",
+  "text": "This is a train.",
   "months": [
    5,
    7
   ]
  },
  {
-  "text": "aeroplane",
+  "text": "This is an aeroplane.",
   "months": [
    5,
    7
+  ]
+ },
+ {
+  "text": "This one is grey!",
+  "months": [
+   5,
+   7,
+   11
   ]
  },
  {
@@ -8190,6 +9542,36 @@
   ]
  },
  {
+  "text": "Grey!",
+  "months": [
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "text": "Grey ball!",
+  "months": [
+   5,
+   7,
+   8,
+   10,
+   11
+  ]
+ },
+ {
+  "text": "Grey car!",
+  "months": [
+   5,
+   7,
+   11
+  ]
+ },
+ {
   "text": "Tap the grey ball!",
   "months": [
    5,
@@ -8198,38 +9580,13 @@
   ]
  },
  {
-  "text": "This one is grey!",
+  "text": "Let's build the cow.",
   "months": [
-   5,
-   7,
-   11
+   5
   ]
  },
  {
-  "text": "grey ball",
-  "months": [
-   5,
-   7,
-   11
-  ]
- },
- {
-  "text": "grey car",
-  "months": [
-   5,
-   7,
-   11
-  ]
- },
- {
-  "text": "beep beep!",
-  "months": [
-   5,
-   7
-  ]
- },
- {
-  "text": "The car says beep beep!",
+  "text": "You made the cow!",
   "months": [
    5
   ]
@@ -8241,7 +9598,13 @@
   ]
  },
  {
-  "text": "Who says 'beep beep'?",
+  "text": "Beepbeep!",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "Who says beepbeep?",
   "months": [
    5
   ]
@@ -8253,30 +9616,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: h-h, h-h, h-h!",
+  "text": "Listen to its sound: /h/, /h/, /h/!",
   "months": [
    5
-  ]
- },
- {
-  "text": "Listen: h-h.",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "Which one starts with h-h?",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "h-h-hen!",
-  "months": [
-   5,
-   11
   ]
  },
  {
@@ -8288,7 +9630,14 @@
   ]
  },
  {
-  "text": "Which starts with h?",
+  "text": "Listen: /h/.",
+  "months": [
+   5,
+   11
+  ]
+ },
+ {
+  "text": "Which one starts with /h/?",
   "months": [
    5,
    11
@@ -8303,21 +9652,14 @@
   ]
  },
  {
-  "text": "Tap the grey pot, then tap the picture!",
-  "months": [
-   5,
-   9
-  ]
- },
- {
-  "text": "What colour is an elephant?",
-  "months": [
-   5,
-   9
-  ]
- },
- {
   "text": "An elephant is grey!",
+  "months": [
+   5,
+   9
+  ]
+ },
+ {
+  "text": "What colour is a elephant?",
   "months": [
    5,
    9
@@ -8339,20 +9681,49 @@
   ]
  },
  {
-  "text": "Does it go with on the road or in the sky?",
-  "months": [
-   5
-  ]
- },
- {
-  "text": "on the road",
+  "text": "Sort them: on the road or in the sky?",
   "months": [
    5,
    7
   ]
  },
  {
-  "text": "in the sky",
+  "text": "car.",
+  "months": [
+   5,
+   7
+  ]
+ },
+ {
+  "text": "helicopter.",
+  "months": [
+   5,
+   7
+  ]
+ },
+ {
+  "text": "aeroplane.",
+  "months": [
+   5,
+   7
+  ]
+ },
+ {
+  "text": "bus.",
+  "months": [
+   5,
+   7
+  ]
+ },
+ {
+  "text": "on the road!",
+  "months": [
+   5,
+   7
+  ]
+ },
+ {
+  "text": "in the sky!",
   "months": [
    5,
    7
@@ -8371,15 +9742,6 @@
   ]
  },
  {
-  "text": "Can you give the monkey 3?",
-  "months": [
-   5,
-   10,
-   11,
-   12
-  ]
- },
- {
   "text": "The monkey wants 3 bananas!",
   "months": [
    5,
@@ -8389,9 +9751,17 @@
   ]
  },
  {
-  "text": "Car and road!",
+  "text": "train.",
   "months": [
-   5
+   5,
+   7
+  ]
+ },
+ {
+  "text": "boat.",
+  "months": [
+   5,
+   7
   ]
  },
  {
@@ -8401,30 +9771,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: i-i, i-i, i-i!",
+  "text": "Listen to its sound: /i/, /i/, /i/!",
   "months": [
    5
-  ]
- },
- {
-  "text": "Listen: i-i.",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "Which one starts with i-i?",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "i-i-igloo!",
-  "months": [
-   5,
-   11
   ]
  },
  {
@@ -8435,14 +9784,40 @@
   ]
  },
  {
-  "text": "Which starts with i?",
+  "text": "Listen: /i/.",
   "months": [
    5,
    11
   ]
  },
  {
-  "text": "It's a bicycle!",
+  "text": "Which one starts with /i/?",
+  "months": [
+   5,
+   11
+  ]
+ },
+ {
+  "text": "It's the bicycle!",
+  "months": [
+   5,
+   7
+  ]
+ },
+ {
+  "text": "It is the car.",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "It is the bus.",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "It is the train.",
   "months": [
    5
   ]
@@ -8454,34 +9829,20 @@
   ]
  },
  {
-  "text": "Listen to its sound: j-j, j-j, j-j!",
+  "text": "Listen to its sound: /j/, /j/, /j/!",
   "months": [
    5
   ]
  },
  {
-  "text": "Listen: j-j.",
+  "text": "Listen: /j/.",
   "months": [
    5,
    11
   ]
  },
  {
-  "text": "Which one starts with j-j?",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "j-j-jeep!",
-  "months": [
-   5,
-   11
-  ]
- },
- {
-  "text": "Which starts with j?",
+  "text": "Which one starts with /j/?",
   "months": [
    5,
    11
@@ -8496,19 +9857,36 @@
  {
   "text": "Let's colour the boat!",
   "months": [
-   5
+   5,
+   7
   ]
  },
  {
-  "text": "Can you give the elephant 8?",
+  "text": "A boat is lovely!",
   "months": [
-   5
+   5,
+   7
   ]
  },
  {
-  "text": "The elephant wants 8 bananas!",
+  "text": "A boat is colourful!",
   "months": [
-   5
+   5,
+   7
+  ]
+ },
+ {
+  "text": "How many auto-rickshaw?",
+  "months": [
+   5,
+   8
+  ]
+ },
+ {
+  "text": "5 auto-rickshaw!",
+  "months": [
+   5,
+   8
   ]
  },
  {
@@ -8518,30 +9896,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: k-k, k-k, k-k!",
+  "text": "Listen to its sound: /k/, /k/, /k/!",
   "months": [
    5
-  ]
- },
- {
-  "text": "Listen: k-k.",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "Which one starts with k-k?",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "k-k-key!",
-  "months": [
-   5,
-   12
   ]
  },
  {
@@ -8552,32 +9909,21 @@
   ]
  },
  {
-  "text": "Which starts with k?",
+  "text": "Listen: /k/.",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "This is a train!",
+  "text": "Which one starts with /k/?",
   "months": [
-   5
+   5,
+   12
   ]
  },
  {
-  "text": "bicycle",
-  "months": [
-   5
-  ]
- },
- {
-  "text": "choo choo!",
-  "months": [
-   5
-  ]
- },
- {
-  "text": "The train says choo choo!",
+  "text": "This is a bicycle.",
   "months": [
    5
   ]
@@ -8589,7 +9935,13 @@
   ]
  },
  {
-  "text": "Who says 'choo choo'?",
+  "text": "Choochoo!",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "Who says choochoo?",
   "months": [
    5
   ]
@@ -8601,30 +9953,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: l-l, l-l, l-l!",
+  "text": "Listen to its sound: /l/, /l/, /l/!",
   "months": [
    5
-  ]
- },
- {
-  "text": "Listen: l-l.",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "Which one starts with l-l?",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "l-l-lamp!",
-  "months": [
-   5,
-   12
   ]
  },
  {
@@ -8636,7 +9967,14 @@
   ]
  },
  {
-  "text": "Which starts with l?",
+  "text": "Listen: /l/.",
+  "months": [
+   5,
+   12
+  ]
+ },
+ {
+  "text": "Which one starts with /l/?",
   "months": [
    5,
    12
@@ -8668,41 +10006,39 @@
   ]
  },
  {
-  "text": "Listen to its sound: m-m, m-m, m-m!",
+  "text": "Listen to its sound: /m/, /m/, /m/!",
   "months": [
    5
   ]
  },
  {
-  "text": "Listen: m-m.",
+  "text": "Listen: /m/.",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "Which one starts with m-m?",
+  "text": "Which one starts with /m/?",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "m-m-moon!",
+  "text": "Let's build the apple.",
   "months": [
-   5,
-   12
+   5
   ]
  },
  {
-  "text": "Which starts with m?",
+  "text": "You made the apple!",
   "months": [
-   5,
-   12
+   5
   ]
  },
  {
-  "text": "It's a bus!",
+  "text": "It's the bus!",
   "months": [
    5
   ]
@@ -8714,30 +10050,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: n-n, n-n, n-n!",
+  "text": "Listen to its sound: /n/, /n/, /n/!",
   "months": [
    5
-  ]
- },
- {
-  "text": "Listen: n-n.",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "Which one starts with n-n?",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "n-n-nose!",
-  "months": [
-   5,
-   12
   ]
  },
  {
@@ -8749,7 +10064,14 @@
   ]
  },
  {
-  "text": "Which starts with n?",
+  "text": "Listen: /n/.",
+  "months": [
+   5,
+   12
+  ]
+ },
+ {
+  "text": "Which one starts with /n/?",
   "months": [
    5,
    12
@@ -8762,6 +10084,18 @@
   ]
  },
  {
+  "text": "A train is lovely!",
+  "months": [
+   5
+  ]
+ },
+ {
+  "text": "A train is colourful!",
+  "months": [
+   5
+  ]
+ },
+ {
   "text": "2 cars!",
   "months": [
    5,
@@ -8769,10 +10103,15 @@
   ]
  },
  {
-  "text": "Find I.",
+  "text": "How many aeroplane?",
   "months": [
-   5,
-   11
+   5
+  ]
+ },
+ {
+  "text": "5 aeroplane!",
+  "months": [
+   5
   ]
  },
  {
@@ -8783,20 +10122,7 @@
   ]
  },
  {
-  "text": "Find M.",
-  "months": [
-   5,
-   12
-  ]
- },
- {
-  "text": "This is an aeroplane!",
-  "months": [
-   5
-  ]
- },
- {
-  "text": "boat",
+  "text": "This is a boat.",
   "months": [
    5
   ]
@@ -8808,30 +10134,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: o-o, o-o, o-o!",
+  "text": "Listen to its sound: /o/, /o/, /o/!",
   "months": [
    6
-  ]
- },
- {
-  "text": "Listen: o-o.",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "Which one starts with o-o?",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "o-o-ox!",
-  "months": [
-   6,
-   12
   ]
  },
  {
@@ -8842,7 +10147,14 @@
   ]
  },
  {
-  "text": "Which starts with o?",
+  "text": "Listen: /o/.",
+  "months": [
+   6,
+   12
+  ]
+ },
+ {
+  "text": "Which one starts with /o/?",
   "months": [
    6,
    12
@@ -8869,33 +10181,13 @@
   ]
  },
  {
-  "text": "10 in the box… and 1 more.",
-  "months": [
-   6,
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "text": "11!",
-  "months": [
-   6,
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "text": "This is a giraffe!",
   "months": [
    6
   ]
  },
  {
-  "text": "bear",
+  "text": "This is a bear.",
   "months": [
    6,
    8
@@ -8928,23 +10220,10 @@
   ]
  },
  {
-  "text": "mirror",
+  "text": "This is a mirror.",
   "months": [
    6,
    8
-  ]
- },
- {
-  "text": "roar!",
-  "months": [
-   6,
-   8
-  ]
- },
- {
-  "text": "The lion says roar!",
-  "months": [
-   6
   ]
  },
  {
@@ -8954,7 +10233,13 @@
   ]
  },
  {
-  "text": "Who says 'roar'?",
+  "text": "Roar!",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "Who says roar?",
   "months": [
    6
   ]
@@ -8966,30 +10251,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: p-p, p-p, p-p!",
+  "text": "Listen to its sound: /p/, /p/, /p/!",
   "months": [
    6
-  ]
- },
- {
-  "text": "Listen: p-p.",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "Which one starts with p-p?",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "p-p-pen!",
-  "months": [
-   6,
-   12
   ]
  },
  {
@@ -9000,7 +10264,14 @@
   ]
  },
  {
-  "text": "Which starts with p?",
+  "text": "Listen: /p/.",
+  "months": [
+   6,
+   12
+  ]
+ },
+ {
+  "text": "Which one starts with /p/?",
   "months": [
    6,
    12
@@ -9009,24 +10280,54 @@
  {
   "text": "10 ducks!",
   "months": [
-   6
+   6,
+   7
   ]
  },
  {
-  "text": "Does it go with jungle or water?",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "jungle",
+  "text": "Sort them: jungle or water?",
   "months": [
    6,
    8
   ]
  },
  {
-  "text": "water",
+  "text": "tiger.",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "hippo.",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "crocodile.",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "lion.",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "jungle!",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "water!",
   "months": [
    6,
    8
@@ -9045,33 +10346,23 @@
   ]
  },
  {
-  "text": "Can you give the monkey 10?",
-  "months": [
-   6,
-   7,
-   8,
-   9
-  ]
- },
- {
-  "text": "The monkey wants 10 bananas!",
-  "months": [
-   6,
-   7,
-   8,
-   9
-  ]
- },
- {
   "text": "Oval fits!",
   "months": [
    6
   ]
  },
  {
-  "text": "Lion and cub!",
+  "text": "monkey.",
   "months": [
-   6
+   6,
+   8
+  ]
+ },
+ {
+  "text": "elephant.",
+  "months": [
+   6,
+   8
   ]
  },
  {
@@ -9081,57 +10372,23 @@
   ]
  },
  {
-  "text": "Listen to its sound: q-q, q-q, q-q!",
+  "text": "Listen to its sound: /q/, /q/, /q/!",
   "months": [
    6
   ]
  },
  {
-  "text": "Listen: q-q.",
+  "text": "Listen: /q/.",
   "months": [
    6,
    12
   ]
  },
  {
-  "text": "Which one starts with q-q?",
+  "text": "Which one starts with /q/?",
   "months": [
    6,
    12
-  ]
- },
- {
-  "text": "q-q-quilt!",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "Which starts with q?",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "Which one is TALL?",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Tap the TALL one!",
-  "months": [
-   6,
-   8
-  ]
- },
- {
-  "text": "Now tap the SHORT one!",
-  "months": [
-   6,
-   8
   ]
  },
  {
@@ -9148,9 +10405,24 @@
   ]
  },
  {
-  "text": "Tall or short?",
+  "text": "Which one is TALL?",
   "months": [
    6
+  ]
+ },
+ {
+  "text": "Tap the TALL one!",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "Tap the SHORT one!",
+  "months": [
+   6,
+   8,
+   9
   ]
  },
  {
@@ -9167,26 +10439,26 @@
   ]
  },
  {
-  "text": "10 in the box… and 2 more.",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "11, 12!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "12",
+  "text": "It's the giraffe!",
   "months": [
    6,
    8
   ]
  },
  {
-  "text": "It's a giraffe!",
+  "text": "It is the lion.",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "It is the tiger.",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "It is the elephant.",
   "months": [
    6
   ]
@@ -9198,30 +10470,9 @@
   ]
  },
  {
-  "text": "Listen to its sound: r-r, r-r, r-r!",
+  "text": "Listen to its sound: /r/, /r/, /r/!",
   "months": [
    6
-  ]
- },
- {
-  "text": "Listen: r-r.",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "Which one starts with r-r?",
-  "months": [
-   6,
-   12
-  ]
- },
- {
-  "text": "r-r-rain!",
-  "months": [
-   6,
-   12
   ]
  },
  {
@@ -9232,7 +10483,14 @@
   ]
  },
  {
-  "text": "Which starts with r?",
+  "text": "Listen: /r/.",
+  "months": [
+   6,
+   12
+  ]
+ },
+ {
+  "text": "Which one starts with /r/?",
   "months": [
    6,
    12
@@ -9248,44 +10506,44 @@
   ]
  },
  {
-  "text": "12 fish!",
+  "text": "10 fish!",
   "months": [
    6
-  ]
- },
- {
-  "text": "10 and 2 more.",
-  "months": [
-   6,
-   7,
-   8,
-   9
   ]
  },
  {
   "text": "Let's colour the zebra!",
   "months": [
-   6
+   6,
+   8
   ]
  },
  {
-  "text": "Can you give the elephant 10?",
+  "text": "A zebra is lovely!",
   "months": [
    6,
-   7,
-   8,
-   9,
-   10
+   8
   ]
  },
  {
-  "text": "The elephant wants 10 bananas!",
+  "text": "A zebra is colourful!",
   "months": [
    6,
-   7,
-   8,
-   9,
-   10
+   8
+  ]
+ },
+ {
+  "text": "How many bear?",
+  "months": [
+   6,
+   8
+  ]
+ },
+ {
+  "text": "5 bear!",
+  "months": [
+   6,
+   8
   ]
  },
  {
@@ -9295,25 +10553,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: s-s, s-s, s-s!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Listen: s-s.",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Which one starts with s-s?",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "s-s-sock!",
+  "text": "Listen to its sound: /s/, /s/, /s/!",
   "months": [
    6
   ]
@@ -9325,19 +10565,19 @@
   ]
  },
  {
-  "text": "Which starts with s?",
+  "text": "Listen: /s/.",
   "months": [
    6
   ]
  },
  {
-  "text": "This is a zebra!",
+  "text": "Which one starts with /s/?",
   "months": [
    6
   ]
  },
  {
-  "text": "deer",
+  "text": "This is a deer.",
   "months": [
    6
   ]
@@ -9356,44 +10596,19 @@
   ]
  },
  {
-  "text": "10 in the box… and 3 more.",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "11, 12, 13!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "13",
-  "months": [
-   6,
-   8
-  ]
- },
- {
-  "text": "grr!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "The tiger says grr!",
-  "months": [
-   6
-  ]
- },
- {
   "text": "That's a monkey.",
   "months": [
    6
   ]
  },
  {
-  "text": "Who says 'grr'?",
+  "text": "Grr!",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "Who says grr?",
   "months": [
    6
   ]
@@ -9405,33 +10620,31 @@
   ]
  },
  {
-  "text": "Listen to its sound: t-t, t-t, t-t!",
+  "text": "Listen to its sound: /t/, /t/, /t/!",
   "months": [
    6
   ]
  },
  {
-  "text": "Listen: t-t.",
+  "text": "Listen: /t/.",
   "months": [
    6
   ]
  },
  {
-  "text": "Which one starts with t-t?",
+  "text": "Which one starts with /t/?",
   "months": [
    6
   ]
  },
  {
-  "text": "t-t-tomato!",
+  "text": "The block was missing.",
   "months": [
-   6
-  ]
- },
- {
-  "text": "Which starts with t?",
-  "months": [
-   6
+   6,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -9466,25 +10679,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: u-u, u-u, u-u!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Listen: u-u.",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Which one starts with u-u?",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "u-u-up!",
+  "text": "Listen to its sound: /u/, /u/, /u/!",
   "months": [
    6
   ]
@@ -9497,13 +10692,19 @@
   ]
  },
  {
-  "text": "Which starts with u?",
+  "text": "Listen: /u/.",
   "months": [
    6
   ]
  },
  {
-  "text": "It's a tiger!",
+  "text": "Which one starts with /u/?",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "It's the tiger!",
   "months": [
    6
   ]
@@ -9515,25 +10716,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: v-v, v-v, v-v!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Listen: v-v.",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Which one starts with v-v?",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "v-v-violin!",
+  "text": "Listen to its sound: /v/, /v/, /v/!",
   "months": [
    6
   ]
@@ -9545,7 +10728,13 @@
   ]
  },
  {
-  "text": "Which starts with v?",
+  "text": "Listen: /v/.",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "Which one starts with /v/?",
   "months": [
    6
   ]
@@ -9557,66 +10746,60 @@
   ]
  },
  {
-  "text": "12 apples!",
+  "text": "A elephant is lovely!",
   "months": [
    6
   ]
  },
  {
-  "text": "Can you give the rabbit 10?",
+  "text": "A elephant is colourful!",
   "months": [
-   6,
-   8
+   6
   ]
  },
  {
-  "text": "The rabbit wants 10 bananas!",
+  "text": "10 apples!",
   "months": [
    6,
-   8
+   8,
+   10
   ]
  },
  {
-  "text": "Find Q.",
+  "text": "How many monkey?",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "5 monkey!",
+  "months": [
+   6
+  ]
+ },
+ {
+  "text": "The rabbit wants 8 bananas!",
   "months": [
    6,
-   12
+   8
   ]
  },
  {
   "text": "10 balloons!",
   "months": [
-   6
+   6,
+   8
   ]
  },
  {
-  "text": "Find U.",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "Can you give the giraffe 10?",
+  "text": "The giraffe wants 8 bananas!",
   "months": [
    6,
    8
   ]
  },
  {
-  "text": "The giraffe wants 10 bananas!",
-  "months": [
-   6,
-   8
-  ]
- },
- {
-  "text": "This is a bear!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "crocodile",
+  "text": "This is a crocodile.",
   "months": [
    6
   ]
@@ -9628,31 +10811,19 @@
   ]
  },
  {
-  "text": "Listen to its sound: w-w, w-w, w-w!",
+  "text": "Listen to its sound: /w/, /w/, /w/!",
   "months": [
    7
   ]
  },
  {
-  "text": "Listen: w-w.",
+  "text": "Listen: /w/.",
   "months": [
    7
   ]
  },
  {
-  "text": "Which one starts with w-w?",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "w-w-water!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Which starts with w?",
+  "text": "Which one starts with /w/?",
   "months": [
    7
   ]
@@ -9671,39 +10842,20 @@
   ]
  },
  {
-  "text": "10 in the box… and 4 more.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "11, 12, 13, 14!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "14",
-  "months": [
-   7,
-   8
-  ]
- },
- {
   "text": "This is an ant!",
   "months": [
    7
   ]
  },
  {
-  "text": "bee",
+  "text": "This is a bee.",
   "months": [
    7,
    8
   ]
  },
  {
-  "text": "ladybird",
+  "text": "This is a ladybird.",
   "months": [
    7,
    8
@@ -9730,45 +10882,23 @@
   ]
  },
  {
-  "text": "A starfish is a star!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "night star",
+  "text": "This is a starfish.",
   "months": [
    7,
    8
   ]
  },
  {
-  "text": "NEXT TO the house… now BEHIND the house!",
+  "text": "A starfish is a star!",
   "months": [
-   7,
-   12
+   7
   ]
  },
  {
-  "text": "Put the dog NEXT TO the house!",
+  "text": "This is a night star.",
   "months": [
    7,
-   8,
-   12
-  ]
- },
- {
-  "text": "The dog is NEXT TO the house!",
-  "months": [
-   7,
-   12
-  ]
- },
- {
-  "text": "Now put it BEHIND the house!",
-  "months": [
-   7,
-   12
+   8
   ]
  },
  {
@@ -9786,16 +10916,33 @@
   ]
  },
  {
-  "text": "bzzz!",
+  "text": "Put the dog NEXT TO the house!",
   "months": [
    7,
-   8
+   8,
+   12
   ]
  },
  {
-  "text": "The bee says bzzz!",
+  "text": "NEXT TO!",
   "months": [
-   7
+   7,
+   8,
+   12
+  ]
+ },
+ {
+  "text": "Now put it BEHIND the house!",
+  "months": [
+   7,
+   12
+  ]
+ },
+ {
+  "text": "BEHIND!",
+  "months": [
+   7,
+   12
   ]
  },
  {
@@ -9805,7 +10952,13 @@
   ]
  },
  {
-  "text": "Who says 'bzzz'?",
+  "text": "Bzzz!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Who says bzzz?",
   "months": [
    7
   ]
@@ -9829,74 +10982,62 @@
   ]
  },
  {
-  "text": "ks",
+  "text": "Which one ends with /x/, like box?",
   "months": [
    7
   ]
  },
  {
-  "text": "X says ks.",
+  "text": "10 mangoes!",
   "months": [
-   7
+   7,
+   8
   ]
  },
  {
-  "text": "Listen: bo-ks, box!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Which one has ks at the end?",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Fox!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Both end with ks!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Hear the x sound",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "14 mangoes!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "10 and 4 more.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Does it go with can fly or can crawl?",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "can fly",
+  "text": "Sort them: can fly or can crawl?",
   "months": [
    7,
    9
   ]
  },
  {
-  "text": "can crawl",
+  "text": "butterfly.",
+  "months": [
+   7,
+   9
+  ]
+ },
+ {
+  "text": "bee.",
+  "months": [
+   7,
+   9
+  ]
+ },
+ {
+  "text": "ant.",
+  "months": [
+   7,
+   9
+  ]
+ },
+ {
+  "text": "caterpillar.",
+  "months": [
+   7,
+   9
+  ]
+ },
+ {
+  "text": "can fly!",
+  "months": [
+   7,
+   9
+  ]
+ },
+ {
+  "text": "can crawl!",
   "months": [
    7,
    9
@@ -9921,43 +11062,25 @@
   ]
  },
  {
-  "text": "Bee and flower!",
-  "months": [
-   7
-  ]
- },
- {
   "text": "Remember Y?",
   "months": [
    7
   ]
  },
  {
-  "text": "Listen to its sound: y-y, y-y, y-y!",
+  "text": "Listen to its sound: /y/, /y/, /y/!",
   "months": [
    7
   ]
  },
  {
-  "text": "Listen: y-y.",
+  "text": "Listen: /y/.",
   "months": [
    7
   ]
  },
  {
-  "text": "Which one starts with y-y?",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "y-y-yo-yo!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Which starts with y?",
+  "text": "Which one starts with /y/?",
   "months": [
    7
   ]
@@ -9976,26 +11099,32 @@
   ]
  },
  {
-  "text": "10 in the box… and 5 more.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "11, 12, 13, 14, 15!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "15",
+  "text": "It's the caterpillar!",
   "months": [
    7,
    9
   ]
  },
  {
-  "text": "It's a caterpillar!",
+  "text": "It is the butterfly.",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "It is the ant.",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "It is the bee.",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "It is the ladybird.",
   "months": [
    7
   ]
@@ -10007,25 +11136,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: z-z, z-z, z-z!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Listen: z-z.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Which one starts with z-z?",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "z-z-zip!",
+  "text": "Listen to its sound: /z/, /z/, /z/!",
   "months": [
    7
   ]
@@ -10037,7 +11148,13 @@
   ]
  },
  {
-  "text": "Which starts with z?",
+  "text": "Listen: /z/.",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Which one starts with /z/?",
   "months": [
    7
   ]
@@ -10045,13 +11162,29 @@
  {
   "text": "10 bananas!",
   "months": [
-   7
+   7,
+   8
   ]
  },
  {
   "text": "Let's colour the grasshopper!",
   "months": [
-   7
+   7,
+   9
+  ]
+ },
+ {
+  "text": "A grasshopper is lovely!",
+  "months": [
+   7,
+   9
+  ]
+ },
+ {
+  "text": "A grasshopper is colourful!",
+  "months": [
+   7,
+   9
   ]
  },
  {
@@ -10062,14 +11195,17 @@
   ]
  },
  {
-  "text": "You found 8!",
+  "text": "How many dragonfly?",
   "months": [
    7,
-   8,
-   9,
-   10,
-   11,
-   12
+   9
+  ]
+ },
+ {
+  "text": "8 dragonfly!",
+  "months": [
+   7,
+   9
   ]
  },
  {
@@ -10085,31 +11221,13 @@
   ]
  },
  {
-  "text": "They both say 'a-a'.",
+  "text": "They both say /a/.",
   "months": [
    7
   ]
  },
  {
-  "text": "This is small a.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Big A, small a, they are a family!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "This is a bee!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "caterpillar",
+  "text": "This is a caterpillar.",
   "months": [
    7
   ]
@@ -10121,13 +11239,19 @@
   ]
  },
  {
-  "text": "chirp chirp!",
+  "text": "Big A!",
   "months": [
    7
   ]
  },
  {
-  "text": "The grasshopper says chirp chirp!",
+  "text": "Where is small a?",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Big A, small a!",
   "months": [
    7
   ]
@@ -10139,7 +11263,13 @@
   ]
  },
  {
-  "text": "Who says 'chirp chirp'?",
+  "text": "Chirpchirp!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Who says chirpchirp?",
   "months": [
    7
   ]
@@ -10157,19 +11287,19 @@
   ]
  },
  {
-  "text": "They both say 'b-b'.",
+  "text": "They both say /b/.",
   "months": [
    7
   ]
  },
  {
-  "text": "This is small b.",
+  "text": "Let's build the rabbit.",
   "months": [
    7
   ]
  },
  {
-  "text": "Big B, small b, they are a family!",
+  "text": "You made the rabbit!",
   "months": [
    7
   ]
@@ -10181,7 +11311,19 @@
   ]
  },
  {
-  "text": "12 ducks!",
+  "text": "Big B!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Where is small b?",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Big B, small b!",
   "months": [
    7
   ]
@@ -10219,19 +11361,7 @@
   ]
  },
  {
-  "text": "They both say 'c-c'.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "This is small c.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Big C, small c, they are a family!",
+  "text": "They both say /c/.",
   "months": [
    7
   ]
@@ -10243,7 +11373,25 @@
   ]
  },
  {
-  "text": "It's a ladybird!",
+  "text": "Big C!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Where is small c?",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "Big C, small c!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "It's the ladybird!",
   "months": [
    7
   ]
@@ -10261,19 +11409,7 @@
   ]
  },
  {
-  "text": "They both say 'd-d'.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "This is small d.",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "Big D, small d, they are a family!",
+  "text": "They both say /d/.",
   "months": [
    7
   ]
@@ -10285,25 +11421,55 @@
   ]
  },
  {
+  "text": "A caterpillar is lovely!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "A caterpillar is colourful!",
+  "months": [
+   7
+  ]
+ },
+ {
   "text": "Take small d home to big D!",
   "months": [
    7
   ]
  },
  {
-  "text": "Find Y.",
+  "text": "Big D!",
   "months": [
    7
   ]
  },
  {
-  "text": "This is a ladybird!",
+  "text": "Where is small d?",
   "months": [
    7
   ]
  },
  {
-  "text": "grasshopper",
+  "text": "Big D, small d!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "How many grasshopper?",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "8 grasshopper!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "This is a grasshopper.",
   "months": [
    7
   ]
@@ -10321,19 +11487,7 @@
   ]
  },
  {
-  "text": "They both say 'e-e'.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is small e.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big E, small e, they are a family!",
+  "text": "They both say /e/.",
   "months": [
    8
   ]
@@ -10352,39 +11506,14 @@
   ]
  },
  {
-  "text": "10 in the box… and 6 more.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "11, 12, 13, 14, 15, 16!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "16",
+  "text": "This is a curd.",
   "months": [
    8,
    9
   ]
  },
  {
-  "text": "This is an egg!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "curd",
-  "months": [
-   8,
-   9
-  ]
- },
- {
-  "text": "biscuit",
+  "text": "This is a biscuit.",
   "months": [
    8,
    9
@@ -10392,6 +11521,24 @@
  },
  {
   "text": "Take small e home to big E!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big E!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Where is small e?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big E, small e!",
   "months": [
    8
   ]
@@ -10417,26 +11564,33 @@
   ]
  },
  {
-  "text": "A heart balloon is a heart!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "heart cookie",
+  "text": "This is a heart balloon.",
   "months": [
    8,
    9
   ]
  },
  {
-  "text": "What goes with the socks?",
+  "text": "A heart balloon is a heart!",
   "months": [
    8
   ]
  },
  {
+  "text": "This is a heart cookie.",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
   "text": "Socks and shoes go together!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "What goes with the socks?",
   "months": [
    8
   ]
@@ -10454,19 +11608,7 @@
   ]
  },
  {
-  "text": "They both say 'f-f'.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is small f.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big F, small f, they are a family!",
+  "text": "They both say /f/.",
   "months": [
    8
   ]
@@ -10478,20 +11620,60 @@
   ]
  },
  {
-  "text": "Does it go with things we eat or things we wear?",
+  "text": "Big F!",
   "months": [
    8
   ]
  },
  {
-  "text": "things we eat",
+  "text": "Where is small f?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big F, small f!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Sort them: things we eat or things we wear?",
   "months": [
    8,
    9
   ]
  },
  {
-  "text": "things we wear",
+  "text": "rice.",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
+  "text": "roti.",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
+  "text": "shirt.",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
+  "text": "things we eat!",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
+  "text": "things we wear!",
   "months": [
    8,
    9
@@ -10510,15 +11692,30 @@
   ]
  },
  {
+  "text": "Socks and shoes!",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
   "text": "Heart fits!",
   "months": [
    8
   ]
  },
  {
-  "text": "Socks and shoes!",
+  "text": "cup.",
   "months": [
-   8
+   8,
+   9
+  ]
+ },
+ {
+  "text": "cap.",
+  "months": [
+   8,
+   9
   ]
  },
  {
@@ -10534,19 +11731,13 @@
   ]
  },
  {
-  "text": "They both say 'g-g'.",
+  "text": "They both say /g/.",
   "months": [
    8
   ]
  },
  {
-  "text": "This is small g.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big G, small g, they are a family!",
+  "text": "Where is the long one?",
   "months": [
    8
   ]
@@ -10565,19 +11756,25 @@
   ]
  },
  {
-  "text": "Where is the long one?",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Long or short?",
-  "months": [
-   8
-  ]
- },
- {
   "text": "Take small g home to big G!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big G!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Where is small g?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big G, small g!",
   "months": [
    8
   ]
@@ -10596,26 +11793,44 @@
   ]
  },
  {
-  "text": "10 in the box… and 7 more.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "11, 12, 13, 14, 15, 16, 17!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "17",
+  "text": "It's the idli!",
   "months": [
    8,
    9
   ]
  },
  {
-  "text": "It's an idli!",
+  "text": "It is the roti.",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "It is the rice.",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "It is the dal.",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "It is the milk.",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Let's build the fish.",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "You made the fish!",
   "months": [
    8
   ]
@@ -10633,31 +11848,7 @@
   ]
  },
  {
-  "text": "They both say 'h-h'.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is small h.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big H, small h, they are a family!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "17 balloons!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "10 and 7 more.",
+  "text": "They both say /h/.",
   "months": [
    8
   ]
@@ -10665,13 +11856,60 @@
  {
   "text": "Let's colour the egg!",
   "months": [
-   8
+   8,
+   9
+  ]
+ },
+ {
+  "text": "A egg is lovely!",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
+  "text": "A egg is colourful!",
+  "months": [
+   8,
+   9
   ]
  },
  {
   "text": "Take small h home to big H!",
   "months": [
    8
+  ]
+ },
+ {
+  "text": "Big H!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Where is small h?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big H, small h!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "How many curd?",
+  "months": [
+   8,
+   9
+  ]
+ },
+ {
+  "text": "8 curd!",
+  "months": [
+   8,
+   9
   ]
  },
  {
@@ -10687,37 +11925,37 @@
   ]
  },
  {
-  "text": "They both say 'i-i'.",
+  "text": "They both say /i/.",
   "months": [
    8
   ]
  },
  {
-  "text": "This is small i.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big I, small i, they are a family!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is a curd!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "shirt",
+  "text": "This is a shirt.",
   "months": [
    8
   ]
  },
  {
   "text": "Take small i home to big I!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big I!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Where is small i?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big I, small i!",
   "months": [
    8
   ]
@@ -10736,32 +11974,13 @@
   ]
  },
  {
-  "text": "10 in the box… and 8 more.",
+  "text": "Cup and saucer go together!",
   "months": [
    8
-  ]
- },
- {
-  "text": "11, 12, 13, 14, 15, 16, 17, 18!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "18",
-  "months": [
-   8,
-   9
   ]
  },
  {
   "text": "What goes with the cup?",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Cup and saucer go together!",
   "months": [
    8
   ]
@@ -10779,19 +11998,7 @@
   ]
  },
  {
-  "text": "They both say 'j-j'.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is small j.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big J, small j, they are a family!",
+  "text": "They both say /j/.",
   "months": [
    8
   ]
@@ -10803,7 +12010,19 @@
   ]
  },
  {
-  "text": "10 mangoes!",
+  "text": "Big J!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Where is small j?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big J, small j!",
   "months": [
    8
   ]
@@ -10833,19 +12052,7 @@
   ]
  },
  {
-  "text": "They both say 'k-k'.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is small k.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big K, small k, they are a family!",
+  "text": "They both say /k/.",
   "months": [
    8
   ]
@@ -10857,7 +12064,25 @@
   ]
  },
  {
-  "text": "It's a shoes!",
+  "text": "Big K!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Where is small k?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "Big K, small k!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "It's the shoes!",
   "months": [
    8
   ]
@@ -10875,19 +12100,7 @@
   ]
  },
  {
-  "text": "They both say 'l-l'.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "This is small l.",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "Big L, small l, they are a family!",
+  "text": "They both say /l/.",
   "months": [
    8
   ]
@@ -10899,32 +12112,55 @@
   ]
  },
  {
+  "text": "A cap is lovely!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "A cap is colourful!",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "Take small l home to big L!",
   "months": [
    8
   ]
  },
  {
-  "text": "12 bananas!",
+  "text": "Big L!",
   "months": [
    8
   ]
  },
  {
-  "text": "10 apples!",
-  "months": [
-   8,
-   10
-  ]
- },
- {
-  "text": "This is a biscuit!",
+  "text": "Where is small l?",
   "months": [
    8
   ]
  },
  {
-  "text": "frock",
+  "text": "Big L, small l!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "How many sweater?",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "8 sweater!",
+  "months": [
+   8
+  ]
+ },
+ {
+  "text": "This is a frock.",
   "months": [
    8
   ]
@@ -10942,19 +12178,7 @@
   ]
  },
  {
-  "text": "They both say 'm-m'.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is small m.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big M, small m, they are a family!",
+  "text": "They both say /m/.",
   "months": [
    9
   ]
@@ -10973,39 +12197,20 @@
   ]
  },
  {
-  "text": "10 in the box… and 9 more.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "11, 12, 13, 14, 15, 16, 17, 18, 19!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "19",
-  "months": [
-   9,
-   10
-  ]
- },
- {
   "text": "This is a comb!",
   "months": [
    9
   ]
  },
  {
-  "text": "toothbrush",
+  "text": "This is a toothbrush.",
   "months": [
    9,
    10
   ]
  },
  {
-  "text": "soap",
+  "text": "This is a soap.",
   "months": [
    9,
    10
@@ -11013,6 +12218,24 @@
  },
  {
   "text": "Take small m home to big M!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big M!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Where is small m?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big M, small m!",
   "months": [
    9
   ]
@@ -11044,42 +12267,10 @@
   ]
  },
  {
-  "text": "road sign",
+  "text": "This is a road sign.",
   "months": [
    9,
    10
-  ]
- },
- {
-  "text": "LEFT the pond… now RIGHT the pond!",
-  "months": [
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "Put the duck LEFT the pond!",
-  "months": [
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "The duck is LEFT the pond!",
-  "months": [
-   9,
-   10,
-   12
-  ]
- },
- {
-  "text": "Now put it RIGHT the pond!",
-  "months": [
-   9,
-   10,
-   12
   ]
  },
  {
@@ -11099,16 +12290,35 @@
   ]
  },
  {
-  "text": "ding dong!",
+  "text": "Put the duck on the LEFT of the pond!",
   "months": [
    9,
-   10
+   10,
+   12
   ]
  },
  {
-  "text": "The doorbell says ding dong!",
+  "text": "LEFT!",
   "months": [
-   9
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "Now put it on the RIGHT of the pond!",
+  "months": [
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "RIGHT!",
+  "months": [
+   9,
+   10,
+   12
   ]
  },
  {
@@ -11118,7 +12328,13 @@
   ]
  },
  {
-  "text": "Who says 'ding dong'?",
+  "text": "Dingdong!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Who says dingdong?",
   "months": [
    9
   ]
@@ -11136,31 +12352,13 @@
   ]
  },
  {
-  "text": "They both say 'n-n'.",
+  "text": "They both say /n/.",
   "months": [
    9
   ]
  },
  {
-  "text": "This is small n.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big N, small n, they are a family!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "19 stars!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "10 and 9 more.",
+  "text": "10 stars!",
   "months": [
    9
   ]
@@ -11172,20 +12370,69 @@
   ]
  },
  {
-  "text": "Does it go with kitchen or bedroom?",
+  "text": "Big N!",
   "months": [
    9
   ]
  },
  {
-  "text": "kitchen",
+  "text": "Where is small n?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big N, small n!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Sort them: kitchen or bedroom?",
   "months": [
    9,
    10
   ]
  },
  {
-  "text": "bedroom",
+  "text": "spoon.",
+  "months": [
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "text": "blanket.",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
+  "text": "plate.",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
+  "text": "pillow.",
+  "months": [
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "text": "kitchen!",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
+  "text": "bedroom!",
   "months": [
    9,
    10
@@ -11210,9 +12457,18 @@
   ]
  },
  {
-  "text": "Toothbrush and toothpaste!",
+  "text": "comb.",
   "months": [
-   9
+   9,
+   10
+  ]
+ },
+ {
+  "text": "toothbrush.",
+  "months": [
+   9,
+   10,
+   11
   ]
  },
  {
@@ -11228,25 +12484,31 @@
   ]
  },
  {
-  "text": "They both say 'o-o'.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is small o.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big O, small o, they are a family!",
+  "text": "They both say /o/.",
   "months": [
    9
   ]
  },
  {
   "text": "Take small o home to big O!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big O!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Where is small o?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big O, small o!",
   "months": [
    9
   ]
@@ -11265,26 +12527,32 @@
   ]
  },
  {
-  "text": "10 in the box… and 10 more.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "11, 12, 13, 14, 15, 16, 17, 18, 19, 20!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "20",
+  "text": "It's the toothbrush!",
   "months": [
    9,
    10
   ]
  },
  {
-  "text": "It's a toothbrush!",
+  "text": "It is the cup.",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "It is the spoon.",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "It is the plate.",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "It is the comb.",
   "months": [
    9
   ]
@@ -11302,19 +12570,7 @@
   ]
  },
  {
-  "text": "They both say 'p-p'.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is small p.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big P, small p, they are a family!",
+  "text": "They both say /p/.",
   "months": [
    9
   ]
@@ -11328,13 +12584,60 @@
  {
   "text": "Let's colour the soap!",
   "months": [
-   9
+   9,
+   10
+  ]
+ },
+ {
+  "text": "A soap is lovely!",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
+  "text": "A soap is colourful!",
+  "months": [
+   9,
+   10
   ]
  },
  {
   "text": "Take small p home to big P!",
   "months": [
    9
+  ]
+ },
+ {
+  "text": "Big P!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Where is small p?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big P, small p!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "How many pillow?",
+  "months": [
+   9,
+   10
+  ]
+ },
+ {
+  "text": "8 pillow!",
+  "months": [
+   9,
+   10
   ]
  },
  {
@@ -11350,31 +12653,13 @@
   ]
  },
  {
-  "text": "They both say 'q-q'.",
+  "text": "They both say /q/.",
   "months": [
    9
   ]
  },
  {
-  "text": "This is small q.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big Q, small q, they are a family!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is a toothbrush!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "pillow",
+  "text": "This is a pillow.",
   "months": [
    9
   ]
@@ -11386,13 +12671,19 @@
   ]
  },
  {
-  "text": "ring ring!",
+  "text": "Big Q!",
   "months": [
    9
   ]
  },
  {
-  "text": "The phone says ring ring!",
+  "text": "Where is small q?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big Q, small q!",
   "months": [
    9
   ]
@@ -11404,7 +12695,13 @@
   ]
  },
  {
-  "text": "Who says 'ring ring'?",
+  "text": "Ringring!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Who says ringring?",
   "months": [
    9
   ]
@@ -11422,19 +12719,7 @@
   ]
  },
  {
-  "text": "They both say 'r-r'.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is small r.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big R, small r, they are a family!",
+  "text": "They both say /r/.",
   "months": [
    9
   ]
@@ -11446,7 +12731,19 @@
   ]
  },
  {
-  "text": "12 buttons!",
+  "text": "Big R!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Where is small r?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big R, small r!",
   "months": [
    9
   ]
@@ -11476,19 +12773,7 @@
   ]
  },
  {
-  "text": "They both say 's-s'.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is small s.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big S, small s, they are a family!",
+  "text": "They both say /s/.",
   "months": [
    9
   ]
@@ -11500,7 +12785,25 @@
   ]
  },
  {
-  "text": "It's a spoon!",
+  "text": "Big S!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Where is small s?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big S, small s!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "It's the spoon!",
   "months": [
    9
   ]
@@ -11518,19 +12821,7 @@
   ]
  },
  {
-  "text": "They both say 't-t'.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "This is small t.",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "Big T, small t, they are a family!",
+  "text": "They both say /t/.",
   "months": [
    9
   ]
@@ -11542,19 +12833,55 @@
   ]
  },
  {
+  "text": "A plate is lovely!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "A plate is colourful!",
+  "months": [
+   9
+  ]
+ },
+ {
   "text": "Take small t home to big T!",
   "months": [
    9
   ]
  },
  {
-  "text": "This is a soap!",
+  "text": "Big T!",
   "months": [
    9
   ]
  },
  {
-  "text": "chair",
+  "text": "Where is small t?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "Big T, small t!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "How many comb?",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "8 comb!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "This is a chair.",
   "months": [
    9
   ]
@@ -11572,19 +12899,7 @@
   ]
  },
  {
-  "text": "They both say 'u-u'.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "This is small u.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "Big U, small u, they are a family!",
+  "text": "They both say /u/.",
   "months": [
    10
   ]
@@ -11596,13 +12911,13 @@
   ]
  },
  {
-  "text": "scared",
+  "text": "This is a scared.",
   "months": [
    10
   ]
  },
  {
-  "text": "sleepy",
+  "text": "This is a sleepy.",
   "months": [
    10
   ]
@@ -11614,16 +12929,34 @@
   ]
  },
  {
-  "text": "What goes with the gift?",
+  "text": "Big U!",
   "months": [
-   10,
-   12
+   10
+  ]
+ },
+ {
+  "text": "Where is small u?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big U, small u!",
+  "months": [
+   10
   ]
  },
  {
   "text": "Gift and thank you go together!",
   "months": [
    10
+  ]
+ },
+ {
+  "text": "What goes with the gift?",
+  "months": [
+   10,
+   12
   ]
  },
  {
@@ -11639,19 +12972,7 @@
   ]
  },
  {
-  "text": "They both say 'v-v'.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "This is small v.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "Big V, small v, they are a family!",
+  "text": "They both say /v/.",
   "months": [
    10
   ]
@@ -11663,19 +12984,67 @@
   ]
  },
  {
-  "text": "Does it go with happy faces or sad faces?",
+  "text": "Big V!",
   "months": [
    10
   ]
  },
  {
-  "text": "happy faces",
+  "text": "Where is small v?",
   "months": [
    10
   ]
  },
  {
-  "text": "sad faces",
+  "text": "Big V, small v!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Sort them: happy faces or sad faces?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "crying.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "laughing.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "smiling.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "frowning.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "happy faces!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "sad faces!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Gift and thank you!",
   "months": [
    10
   ]
@@ -11693,7 +13062,20 @@
   ]
  },
  {
-  "text": "Gift and thank you!",
+  "text": "gift.",
+  "months": [
+   10,
+   12
+  ]
+ },
+ {
+  "text": "bump.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "asking.",
   "months": [
    10
   ]
@@ -11711,19 +13093,7 @@
   ]
  },
  {
-  "text": "They both say 'w-w'.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "This is small w.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "Big W, small w, they are a family!",
+  "text": "They both say /w/.",
   "months": [
    10
   ]
@@ -11735,7 +13105,49 @@
   ]
  },
  {
-  "text": "It's a sleepy!",
+  "text": "Big W!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Where is small w?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big W, small w!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "It's the sleepy!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "It is the happy.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "It is the sad.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "It is the angry.",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "It is the scared.",
   "months": [
    10
   ]
@@ -11759,25 +13171,55 @@
   ]
  },
  {
-  "text": "This is small x.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "Big X, small x, they are a family!",
-  "months": [
-   10
-  ]
- },
- {
   "text": "Let's colour the excited!",
   "months": [
    10
   ]
  },
  {
+  "text": "A excited is lovely!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "A excited is colourful!",
+  "months": [
+   10
+  ]
+ },
+ {
   "text": "Take small x home to big X!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big X!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Where is small x?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big X, small x!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "How many happy?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "8 happy!",
   "months": [
    10
   ]
@@ -11795,31 +13237,13 @@
   ]
  },
  {
-  "text": "They both say 'y-y'.",
+  "text": "They both say /y/.",
   "months": [
    10
   ]
  },
  {
-  "text": "This is small y.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "Big Y, small y, they are a family!",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "This is a scared!",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "excited",
+  "text": "This is an excited.",
   "months": [
    10
   ]
@@ -11831,13 +13255,31 @@
   ]
  },
  {
-  "text": "What goes with the bump?",
+  "text": "Big Y!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Where is small y?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big Y, small y!",
   "months": [
    10
   ]
  },
  {
   "text": "Bump and sorry go together!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "What goes with the bump?",
   "months": [
    10
   ]
@@ -11855,25 +13297,31 @@
   ]
  },
  {
-  "text": "They both say 'z-z'.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "This is small z.",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "Big Z, small z, they are a family!",
+  "text": "They both say /z/.",
   "months": [
    10
   ]
  },
  {
   "text": "Take small z home to big Z!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big Z!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Where is small z?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "Big Z, small z!",
   "months": [
    10
   ]
@@ -11891,7 +13339,7 @@
   ]
  },
  {
-  "text": "It's an excited!",
+  "text": "It's the excited!",
   "months": [
    10
   ]
@@ -11903,7 +13351,25 @@
   ]
  },
  {
-  "text": "This is a sleepy!",
+  "text": "A happy is lovely!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "A happy is colourful!",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "How many sad?",
+  "months": [
+   10
+  ]
+ },
+ {
+  "text": "8 sad!",
   "months": [
    10
   ]
@@ -11915,19 +13381,13 @@
   ]
  },
  {
-  "text": "tidying toys",
+  "text": "This is a tidying toys.",
   "months": [
    11
   ]
  },
  {
-  "text": "holding hands on the road",
-  "months": [
-   11
-  ]
- },
- {
-  "text": "What goes with the toothbrush?",
+  "text": "This is a holding hands on the road.",
   "months": [
    11
   ]
@@ -11939,19 +13399,43 @@
   ]
  },
  {
-  "text": "Does it go with healthy food or sometimes food?",
+  "text": "What goes with the toothbrush?",
   "months": [
    11
   ]
  },
  {
-  "text": "healthy food",
+  "text": "Sort them: healthy food or sometimes food?",
   "months": [
    11
   ]
  },
  {
-  "text": "sometimes food",
+  "text": "candy.",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "chips.",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "healthy food!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "sometimes food!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "Toothbrush and teeth!",
   "months": [
    11
   ]
@@ -11969,13 +13453,37 @@
   ]
  },
  {
-  "text": "Toothbrush and teeth!",
+  "text": "soap.",
   "months": [
    11
   ]
  },
  {
-  "text": "It's an eating fruit!",
+  "text": "It's the eating fruit!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "It is the brushing teeth.",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "It is the washing hands.",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "It is the bath time.",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "It is the drinking water.",
   "months": [
    11
   ]
@@ -11987,10 +13495,27 @@
   ]
  },
  {
-  "text": "Can you give the elephant 3?",
+  "text": "A sleeping is lovely!",
   "months": [
-   11,
-   12
+   11
+  ]
+ },
+ {
+  "text": "A sleeping is colourful!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "How many tidying toys?",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "8 tidying toys!",
+  "months": [
+   11
   ]
  },
  {
@@ -12001,19 +13526,13 @@
   ]
  },
  {
-  "text": "This is a tidying toys!",
+  "text": "Soap and hands go together!",
   "months": [
    11
   ]
  },
  {
   "text": "What goes with the soap?",
-  "months": [
-   11
-  ]
- },
- {
-  "text": "Soap and hands go together!",
   "months": [
    11
   ]
@@ -12031,7 +13550,7 @@
   ]
  },
  {
-  "text": "It's a drinking water!",
+  "text": "It's the drinking water!",
   "months": [
    11
   ]
@@ -12043,13 +13562,31 @@
   ]
  },
  {
-  "text": "4 balloons!",
+  "text": "A eating fruit is lovely!",
   "months": [
    11
   ]
  },
  {
-  "text": "This is a holding hands on the road!",
+  "text": "A eating fruit is colourful!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "How many sleeping?",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "8 sleeping!",
+  "months": [
+   11
+  ]
+ },
+ {
+  "text": "4 balloons!",
   "months": [
    11
   ]
@@ -12061,19 +13598,13 @@
   ]
  },
  {
-  "text": "cake",
+  "text": "This is a cake.",
   "months": [
    12
   ]
  },
  {
-  "text": "gift",
-  "months": [
-   12
-  ]
- },
- {
-  "text": "What goes with the cake?",
+  "text": "This is a gift.",
   "months": [
    12
   ]
@@ -12085,19 +13616,49 @@
   ]
  },
  {
-  "text": "Does it go with party things or everyday things?",
+  "text": "What goes with the cake?",
   "months": [
    12
   ]
  },
  {
-  "text": "party things",
+  "text": "Sort them: party things or everyday things?",
   "months": [
    12
   ]
  },
  {
-  "text": "everyday things",
+  "text": "cake.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "chair.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "balloon.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "party things!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "everyday things!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "Cake and candles!",
   "months": [
    12
   ]
@@ -12115,13 +13676,43 @@
   ]
  },
  {
-  "text": "Cake and candles!",
+  "text": "Let's build the cat.",
   "months": [
    12
   ]
  },
  {
-  "text": "It's a lights!",
+  "text": "You made the cat!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "It's the lights!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "It is the balloons.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "It is the cake.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "It is the gift.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "It is the candles.",
   "months": [
    12
   ]
@@ -12133,13 +13724,25 @@
   ]
  },
  {
-  "text": "This is a cake!",
+  "text": "A drum is lovely!",
   "months": [
    12
   ]
  },
  {
-  "text": "candles",
+  "text": "A drum is colourful!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "8 flowers!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "This is a candles.",
   "months": [
    12
   ]
@@ -12163,7 +13766,7 @@
   ]
  },
  {
-  "text": "It's a candles!",
+  "text": "It's the candles!",
   "months": [
    12
   ]
@@ -12175,13 +13778,43 @@
   ]
  },
  {
-  "text": "This is a gift!",
+  "text": "A lights is lovely!",
   "months": [
    12
   ]
  },
  {
-  "text": "lights",
+  "text": "A lights is colourful!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "Let's build the bus.",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "You made the bus!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "How many drum?",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "8 drum!",
+  "months": [
+   12
+  ]
+ },
+ {
+  "text": "This is a lights.",
   "months": [
    12
   ]

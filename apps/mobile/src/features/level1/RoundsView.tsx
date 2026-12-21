@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { lineSeconds } from '@/features/audio/voice';
-import { playSound } from '@/features/audio/sounds';
+import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
 import { GhostHand } from './Ghost';
 import { LOOK_AGAIN, PRAISE } from './howto';
@@ -29,6 +29,10 @@ export function useTimers() {
     [ids],
   );
 }
+
+/** Whether a line already names this letter or number ("A!", "Big A, small a!"). */
+const saysGlyph = (line: string, g: string): boolean =>
+  new RegExp(`(^|[^A-Za-z0-9])${g.replace(/[^A-Za-z0-9]/g, '')}($|[^A-Za-z0-9])`, 'i').test(line);
 
 /** The question and the "how to play" line, read as one. */
 export const fullPrompt = (question: string, howTo: string): string =>
@@ -64,7 +68,7 @@ function Tile({
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={option.word ?? option.glyph ?? 'choice'}
+        accessibilityLabel={option.label ?? option.glyph ?? option.word ?? 'choice'}
         onPress={() => {
           if (!onTap()) wobble();
         }}
@@ -82,13 +86,15 @@ function Tile({
 }
 
 /**
- * Rounds of tapping. Each round reads its question and the "how to play" line. A right tap is
- * celebrated out loud before the next round; a wrong tap wobbles and gets a gentle hint. After 8
- * seconds of nothing the question is read again and a ghost hand shows what to tap.
+ * Rounds of tapping. The activity reads the first question; later rounds read their own. A right
+ * tap is celebrated out loud before the next round; a wrong tap wobbles and gets a gentle hint. A
+ * tapped letter or number says its own name first. After 8 seconds of nothing the question is
+ * read again once and a ghost hand shows what to tap (one reminder per pause, never a loop).
  */
 export function RoundsView({
   rounds,
   say,
+  firstSaid,
   onAllDone,
   onPrompt,
   howTo = '',
@@ -98,6 +104,8 @@ export function RoundsView({
 }: {
   rounds: Round[];
   say: (t: string) => void;
+  /** The first question, already read by the activity. */
+  firstSaid?: string;
   onAllDone: () => void;
   /** Called with the question of each round, for the question bar. */
   onPrompt?: (question: string) => void;
@@ -115,29 +123,23 @@ export function RoundsView({
   const later = useTimers();
   const hint = hintFor === touches && !busy;
   const round = rounds[index];
-  const prompt = round ? fullPrompt(round.say, index === 0 ? howTo : '') : '';
   const reminder = round ? fullPrompt(round.say, howTo) : '';
 
   useEffect(() => {
     if (!round) return;
     onPrompt?.(round.say);
-    say(prompt);
+    if (index > 0 || round.say !== firstSaid) say(round.say);
     // spoken once per round
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
   useEffect(() => {
     if (busy) return;
-    let again: ReturnType<typeof setInterval> | undefined;
-    const first = setTimeout(() => {
+    const id = setTimeout(() => {
       setHintFor(touches);
       say(reminder);
-      again = setInterval(() => say(reminder), idleMs);
     }, idleMs);
-    return () => {
-      clearTimeout(first);
-      clearInterval(again);
-    };
+    return () => clearTimeout(id);
   }, [touches, index, idleMs, reminder, say, busy]);
 
   if (!round) return null;
@@ -157,16 +159,20 @@ export function RoundsView({
     const ok =
       round.right === 'any' ||
       (round.ordered ? round.right[hits.length] === o.id : round.right.includes(o.id));
+    const reply = ok ? (round.after ?? rightLine(index)) : wrongLine(index);
+    // A letter or number says its own name ("B") first, unless the next line already says it.
+    if (o.glyph && !saysGlyph(reply, o.glyph)) say(o.glyph.toUpperCase());
     if (!ok) {
-      say(wrongLine(index));
+      say(reply);
       return false;
     }
-    playSound('pop');
+    const sound = o.sound ? instrumentSound(o.sound) : null;
+    playSound(sound ?? 'pop');
     const next = [...hits, o.id];
     setHits(next);
     if (next.length < need) return true;
     // Round done: say the cheer (or the card's line for this picture), then move on.
-    const line = round.after ?? rightLine(index);
+    const line = reply;
     say(line);
     setBusy(true);
     later(() => {
@@ -181,7 +187,15 @@ export function RoundsView({
   };
 
   return (
-    <View style={styles.field}>
+    <View style={styles.column}>
+      {round.show && round.show.length > 0 ? (
+        <View style={[styles.field, styles.show]}>
+          {round.show.map((o) => (
+            <Picture key={o.id} option={o} size={round.show!.length > 2 ? 84 : 130} />
+          ))}
+        </View>
+      ) : null}
+      <View style={styles.field}>
       {round.options.map((o) => (
         <Tile
           key={o.id}
@@ -192,11 +206,14 @@ export function RoundsView({
           onTap={() => tap(o)}
         />
       ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  column: { alignItems: 'center', gap: spacing.xl },
+  show: { backgroundColor: '#FFF4E0', borderRadius: radius.lg, padding: spacing.md },
   field: {
     flexDirection: 'row',
     flexWrap: 'wrap',

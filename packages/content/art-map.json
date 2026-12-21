@@ -2868,7 +2868,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "mango",
-  "status": "missing",
+  "status": "drawn",
   "uses": 7
  },
  "img/map_moon.jpg": {
@@ -4364,7 +4364,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "soap",
-  "status": "missing",
+  "status": "drawn",
   "uses": 5
  },
  "img/sock.jpg": {

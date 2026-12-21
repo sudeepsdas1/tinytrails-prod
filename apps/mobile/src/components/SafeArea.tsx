@@ -6,7 +6,7 @@ import { recordError } from '@/features/analytics/analytics';
  * that cannot draw it) shows `fallback` instead of closing the app.
  */
 export class SafeArea extends Component<
-  { children: ReactNode; fallback: ReactNode; name: string; onError?: () => void },
+  { children: ReactNode; fallback: ReactNode; name: string; onError?: (error: Error) => void },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -17,7 +17,7 @@ export class SafeArea extends Component<
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
     recordError(error, `${this.props.name}: ${info.componentStack ?? ''}`.slice(0, 500));
-    this.props.onError?.();
+    this.props.onError?.(error);
   }
 
   render(): ReactNode {

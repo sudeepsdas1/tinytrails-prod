@@ -1,6 +1,6 @@
 import { Illustration } from '@tinytrails/art';
 import { level1Months, level1Outline } from '@tinytrails/content';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -54,12 +54,12 @@ export default function Home() {
   // The flat trail is used until this phone is known to draw the 3D one safely (see safety.ts).
   const [mode, setMode] = useState<'checking' | '3d' | 'flat'>('checking');
   const flat = mode !== '3d';
-  const setFlat = (v: boolean) => {
-    if (v) {
-      void markBroken();
-      setMode('flat');
-    }
+  const goFlat = (reason: string) => {
+    void markBroken(reason);
+    setMode('flat');
   };
+  // The 3D trail stops drawing while a day or another screen is open on top of home.
+  const focused = useIsFocused();
   useEffect(() => {
     let live = true;
     void (async () => {
@@ -67,7 +67,7 @@ export default function Home() {
       if (ok) {
         await markStarting();
         ok = loadTrail3D() !== null;
-        if (!ok) void markBroken();
+        if (!ok) void markBroken('The 3D code could not be loaded.');
       }
       if (live) setMode(ok ? '3d' : 'flat');
     })();
@@ -154,7 +154,11 @@ export default function Home() {
           onLocked={locked}
         />
       ) : (
-        <SafeArea name="trail3d" fallback={null} onError={() => setFlat(true)}>
+        <SafeArea
+          name="trail3d"
+          fallback={null}
+          onError={(e) => goFlat(`Screen error: ${e.message}`.slice(0, 200))}
+        >
           <Trail3DView
             key={active.id}
             outline={level1Outline}
@@ -168,7 +172,8 @@ export default function Home() {
             say={say}
             onOpen={open}
             onLocked={locked}
-            onFail={() => setFlat(true)}
+            paused={!focused}
+            onFail={() => setMode('flat')}
           />
         </SafeArea>
       )}

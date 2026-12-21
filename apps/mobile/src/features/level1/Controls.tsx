@@ -2,7 +2,7 @@ import { Illustration } from '@tinytrails/art';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { useMute } from '@/features/audio/mute';
-import { stopRecordedLine } from '@/features/audio/voice';
+import { hush } from '@/features/voice/speak';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
 
 /** Turns every sound in the app off and on. Remembered between visits. */
@@ -15,7 +15,7 @@ export function MuteButton({ size = touch.child }: { size?: number }) {
       accessibilityState={{ checked: !muted }}
       accessibilityLabel={muted ? 'Sound is off' : 'Sound is on'}
       onPress={() => {
-        if (!muted) stopRecordedLine();
+        if (!muted) hush();
         toggle();
       }}
       hitSlop={8}

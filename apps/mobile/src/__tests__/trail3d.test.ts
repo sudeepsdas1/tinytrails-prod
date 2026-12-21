@@ -1,11 +1,9 @@
 import { getLevel1Day, level1Outline } from '@tinytrails/content';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { derivePlan } from '@/features/level1/derive';
+import { HOW_TO_LINES, derivePlan } from '@/features/level1/derive';
 import {
-  HOW_TO,
   PRAISE,
-  howToFor,
   playable,
   quotedIn,
   rightLine,
@@ -85,8 +83,9 @@ describe('activities', () => {
   it('gives every activity a question and a clear "how to play" line', () => {
     for (let n = 1; n <= 360; n += 37)
       for (const a of playable(getLevel1Day(n)!)) {
-        expect(a.voice.length).toBeGreaterThan(0);
-        expect(Object.values(HOW_TO)).toContain(howToFor(a, derivePlan(a)));
+        const plan = derivePlan(a);
+        expect(plan.question.length).toBeGreaterThan(0);
+        expect(plan.howTo.length).toBeGreaterThan(0);
       }
   });
 
@@ -103,7 +102,7 @@ describe('activities', () => {
       readFileSync(join(__dirname, '../../../../tools/voice/h2/lines.json'), 'utf8'),
     ) as { text: string }[];
     const have = new Set(lines.map((l) => l.text));
-    for (const l of [...Object.values(HOW_TO), ...PRAISE, 'Look again.'])
+    for (const l of [...HOW_TO_LINES, ...PRAISE, 'Look again.'])
       for (const s of l.match(/[^.!?]+[.!?]+/g) ?? [l]) expect(have).toContain(s.trim());
   });
 });

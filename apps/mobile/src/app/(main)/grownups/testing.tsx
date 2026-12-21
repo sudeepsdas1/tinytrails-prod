@@ -1,9 +1,9 @@
 import { getLevel } from '@tinytrails/content';
 import { Redirect, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Banner, Button, Card, Screen, Text, TextField } from '@/components/ui';
-import { reset3d } from '@/features/trail3d/safety';
+import { describe3d, read3dState, reset3d } from '@/features/trail3d/safety';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
 import { courseDay } from '@/features/progress/unlock';
@@ -17,6 +17,10 @@ export default function TestingTools() {
   const { active } = useActiveChild();
   const [value, setValue] = useState('');
   const [message, setMessage] = useState<string | null>(null);
+  const [status3d, setStatus3d] = useState('Checking...');
+  useEffect(() => {
+    void read3dState().then((v) => setStatus3d(describe3d(v)));
+  }, [message]);
   const devDay = useProgressStore((s) => (active ? s.devCourseDay[active.id] : undefined));
   if (!isDevMenuEnabled || !active) return <Redirect href="/grownups" />;
 
@@ -71,8 +75,11 @@ export default function TestingTools() {
       <Card style={styles.card}>
         <Text variant="heading">3D trail</Text>
         <Text variant="body" color={colors.textSecondary}>
-          If the app closed while the 3D trail was starting, the flat trail is used from then on.
+          If the app closed twice in a row while the 3D trail was starting, or 3D failed, the flat trail is used.
           This lets the 3D trail be tried again on the next visit to the trail.
+        </Text>
+        <Text variant="body" accessibilityLabel={`3D trail status: ${status3d}`}>
+          {`Status: ${status3d}`}
         </Text>
         <Button
           label="Try the 3D trail again"

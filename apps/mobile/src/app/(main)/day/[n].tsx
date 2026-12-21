@@ -26,7 +26,7 @@ export default function DayRoute() {
   const router = useRouter();
   const { n } = useLocalSearchParams<{ n: string }>();
   const { active } = useActiveChild();
-  const { say } = useVoice();
+  const { say, sayNow } = useVoice();
   const dayNo = Number(n);
   const day = getLevel1Day(dayNo);
   const days = useLevel1Progress(selectDays(active?.id));
@@ -140,6 +140,7 @@ export default function DayRoute() {
             activity={activity}
             toffees={toffees}
             say={say}
+            sayNow={sayNow}
             onEarn={() => earn(activity.order)}
             onClose={close}
           />

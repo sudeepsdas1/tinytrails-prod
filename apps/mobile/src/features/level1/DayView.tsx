@@ -11,12 +11,36 @@ import { ToffeeJar } from './ToffeeJar';
 /** The picture on an activity's card: the first thing the child will tap, when there is one. */
 export function cardPicture(a: Level1Activity): Option | null {
   const plan = derivePlan(a);
-  if (plan.mode === 'rounds') return plan.rounds[0]?.options[0] ?? null;
-  if (plan.mode === 'count') return { id: 'c', word: plan.word };
-  if (plan.mode === 'speak')
-    return plan.glyph ? { id: 'g', glyph: plan.glyph } : { id: 'w', word: plan.word ?? a.title };
-  if (plan.mode === 'watch') return plan.options[0] ?? null;
-  return null;
+  switch (plan.mode) {
+    case 'rounds': {
+      const r = plan.rounds[0];
+      return r?.show?.[0] ?? r?.options[0] ?? null;
+    }
+    case 'count':
+      return { id: 'c', word: plan.word };
+    case 'speak':
+      return plan.glyph ? { id: 'g', glyph: plan.glyph } : { id: 'w', word: plan.word ?? a.title };
+    case 'sort':
+      return plan.items[0]?.option ?? null;
+    case 'paint':
+      return { id: 'p', word: plan.picture };
+    case 'feed':
+      return { id: 'f', word: plan.animal };
+    case 'position':
+      return { id: 'm', word: plan.mover };
+    case 'cups':
+      return { id: 'c', word: 'cup' };
+    case 'memory':
+      return plan.items[0] ? { id: 'm', word: plan.items[0] } : null;
+    case 'jigsaw':
+      return { id: 'j', word: plan.picture };
+    case 'timer':
+      return plan.steps[0]?.option ?? { id: 't', word: 'hands_clap' };
+    case 'clap':
+      return { id: 'c', word: 'hands_clap' };
+    case 'draw':
+      return plan.glyph ? { id: 'g', glyph: plan.glyph } : { id: 'd', word: 'crayon' };
+  }
 }
 
 const titleOf = (a: Level1Activity) => a.title.replace(/^Quick replay: /, '');

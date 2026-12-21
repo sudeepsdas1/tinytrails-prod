@@ -193,16 +193,26 @@ export function stopRecordedLine(): void {
   release();
 }
 
-function playFrom(urls: string[], index: number, rate: number, onFail: () => void): void {
+function playFrom(
+  urls: string[],
+  index: number,
+  rate: number,
+  onFail: () => void,
+  onEnd: () => void,
+): void {
   release();
   const url = urls[index];
-  if (!url) return;
+  if (!url) {
+    onEnd();
+    return;
+  }
   const mine = turn;
   const giveUp = () => {
     if (mine !== turn) return;
     release();
     // Only fall back before anything was heard, so a line is never said twice.
     if (index === 0) onFail();
+    onEnd();
   };
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -224,7 +234,7 @@ function playFrom(urls: string[], index: number, rate: number, onFail: () => voi
       } else if (status.didJustFinish) {
         // Leave the native callback before releasing this player.
         setTimeout(() => {
-          if (mine === turn && current === player) playFrom(urls, index + 1, rate, onFail);
+          if (mine === turn && current === player) playFrom(urls, index + 1, rate, onFail, onEnd);
         }, 0);
       }
     });
@@ -240,11 +250,11 @@ function playFrom(urls: string[], index: number, rate: number, onFail: () => voi
  */
 export function playRecordedLine(
   text: string,
-  options: { childName?: string; rate?: number; onFail: () => void },
+  options: { childName?: string; rate?: number; onFail: () => void; onEnd?: () => void },
 ): boolean {
   stopRecordedLine();
   const urls = clipUrls(text, options.childName);
   if (!urls) return false;
-  playFrom(urls, 0, options.rate ?? 1, options.onFail);
+  playFrom(urls, 0, options.rate ?? 1, options.onFail, options.onEnd ?? (() => undefined));
   return true;
 }
