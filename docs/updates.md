@@ -38,3 +38,12 @@ npx eas-cli@latest fingerprint:compare --build-id <build id>
 
 On opening, the app asks `u.expo.dev` for an update, sending the platform, app version, channel and a
 random install id. No child or parent data. Include this in the store data-safety answers.
+
+## Updates and the Firebase file
+
+`eas update` does not pass the EAS file variable `GOOGLE_SERVICES_JSON` to the app config. Without it,
+Firebase looks switched off and the update's runtime fingerprint differs from the installed build, so
+phones never receive the update. `scripts/publish-update.mjs` therefore uses the local
+`apps/mobile/google-services.json` (gitignored; the same file as the EAS variable). Keep that file on
+the PC that publishes updates. If the published "Runtime version" differs from the build's, compare
+with `npx eas-cli@latest fingerprint:compare --build-id <build id>`.

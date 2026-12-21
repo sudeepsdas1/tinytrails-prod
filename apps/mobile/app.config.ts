@@ -28,8 +28,9 @@ const withNotificationColourFix = (config: ExpoConfig): ExpoConfig =>
 export default ({ config }: ConfigContext): ExpoConfig => {
   const fromEnv = process.env.GOOGLE_SERVICES_JSON;
   const local = './google-services.json';
-  // EAS builds never receive the gitignored local file, so an over-the-air update prepared on a PC
-  // must ignore it too (scripts/publish-update.mjs), or it would not match the installed app.
+  // Cloud builds get the file from the EAS variable. `eas update` on a PC does not, so updates use
+  // the local copy (same file), which keeps the runtime fingerprint equal to the installed build.
+  // TT_CLOUD_CONFIG=1 ignores the local file (only for checking a build without Firebase).
   const useLocal = process.env.TT_CLOUD_CONFIG !== '1' && fs.existsSync(local);
   const googleServices = fromEnv && fromEnv.length > 0 ? fromEnv : useLocal ? local : null;
 

@@ -10,6 +10,9 @@ if (!message) {
 
 const result = spawnSync(
   `npx eas-cli@latest update --channel preview --environment preview --platform android --message "${message}"`,
-  { stdio: 'inherit', shell: true, env: { ...process.env, TT_CLOUD_CONFIG: '1' } },
+  // Uses the local google-services.json (gitignored, never opened here): `eas update` does not hand
+  // EAS file variables to the app config, and without the file the runtime fingerprint would not
+  // match the installed build, so phones would never receive the update.
+  { stdio: 'inherit', shell: true, env: { ...process.env } },
 );
 process.exit(result.status ?? 1);
