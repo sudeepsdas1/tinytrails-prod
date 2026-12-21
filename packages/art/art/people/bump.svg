@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 500 Q70 370 256 360 Q442 370 442 500 Z" fill="#5BC0EB"/>
+<rect x="216" y="320" width="80" height="60" rx="20" fill="#E0A982"/>
+<ellipse cx="256" cy="230" rx="102" ry="110" fill="#E0A982"/>
+<ellipse cx="154" cy="236" rx="18" ry="26" fill="#E0A982"/><ellipse cx="358" cy="236" rx="18" ry="26" fill="#E0A982"/>
+<path d="M158 190 Q150 80 256 76 Q362 80 354 190 Q320 140 256 146 Q192 140 158 190 Z" fill="#A9714B"/>
+<path d="M200 226 L228 238 M312 226 L284 238" fill="none" stroke-width="7"/>
+
+<path d="M230 290 Q256 276 282 290" fill="none" stroke-width="6"/>
+<circle cx="188" cy="270" r="12" fill="#FF6B6B" stroke="none"/><circle cx="324" cy="270" r="12" fill="#FF6B6B" stroke="none"/>
+
+<ellipse cx="300" cy="120" rx="30" ry="18" fill="#FF6B6B"/>
+<path d="M360 60 L370 80 L392 82 L376 96 L382 118 L360 106 L340 118 L346 96 L330 82 L352 80 Z" fill="#FFC93C" stroke-width="4"/>
+<path d="M420 120 L426 132 L440 134 L430 144 L434 158 L420 150 L406 158 L410 144 L400 134 L414 132 Z" fill="#FFC93C" stroke-width="4"/>
+<path d="M150 500 L110 380 L150 210" fill="none" stroke="#2B2D42" stroke-width="42"/><path d="M150 500 L110 380 L150 210" fill="none" stroke="#E0A982" stroke-width="30"/>
+<circle cx="162" cy="190" r="34" fill="#E0A982"/>
+</g>
+</svg>

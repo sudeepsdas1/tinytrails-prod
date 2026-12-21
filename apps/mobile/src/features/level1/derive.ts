@@ -127,12 +127,48 @@ export const wordSlug = (w: string): string =>
     .replace(/^_+|_+$/g, '');
 
 /** Candidate art names for a word, most specific first ("ducks" also tries "duck"). */
+/**
+ * Words the cards use for a thing that already has a picture under another name. Only true
+ * equivalents (and "insect" -> ladybird, a real insect), so a picture never teaches a wrong word.
+ */
+const WORD_ALIASES: Record<string, string> = {
+  aeroplane: 'plane',
+  bunny: 'rabbit',
+  teddy_bear: 'teddy',
+  chair: 'chairs',
+  button: 'buttons',
+  papa: 'daddy',
+  dadi: 'grandma',
+  mangoe: 'mango',
+  orange_the_fruit: 'orange',
+  lotus_flower: 'lotus',
+  bunch_of_grapes: 'grapes',
+  night_star: 'stars',
+  insect: 'ladybird',
+  hear: 'ears_hear',
+  see: 'eyes_see',
+  story: 'book',
+  roof: 'house',
+  blanket: 'quilt',
+  candy: 'sweets',
+  sleep: 'sleeping',
+  bath_time: 'bath',
+  washing_hands: 'rinse',
+  pond: 'trail_pond',
+  // Level 1 means the insect; Level 2's "cricket" is the sport and needs its own picture.
+  cricket: 'cricket_insect',
+};
+
 export function slugCandidates(word: string): string[] {
   const s = wordSlug(word);
   const out = [s];
   if (s.endsWith('ies')) out.push(`${s.slice(0, -3)}y`);
   if (s.endsWith('es')) out.push(s.slice(0, -2));
   if (s.endsWith('s')) out.push(s.slice(0, -1));
+  for (const c of [...out]) {
+    const alias = WORD_ALIASES[c];
+    if (alias) out.push(alias);
+  }
   return out;
 }
 

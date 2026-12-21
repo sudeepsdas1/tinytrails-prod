@@ -140,7 +140,7 @@
   "category": "vehicles",
   "kind": "illustration",
   "label": "ambulance",
-  "status": "missing",
+  "status": "drawn",
   "uses": 4
  },
  "img/angry.jpg": {
@@ -396,7 +396,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "bath",
-  "status": "missing",
+  "status": "drawn",
   "uses": 15
  },
  "img/bathroom.jpg": {
@@ -1508,7 +1508,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "door",
-  "status": "missing",
+  "status": "drawn",
   "uses": 7
  },
  "img/doorbell.jpg": {
@@ -2276,7 +2276,7 @@
   "category": "animals",
   "kind": "illustration",
   "label": "horse",
-  "status": "missing",
+  "status": "drawn",
   "uses": 8
  },
  "img/hose.jpg": {
@@ -2308,7 +2308,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "house",
-  "status": "missing",
+  "status": "drawn",
   "uses": 7
  },
  "img/house_square_triangle.jpg": {
@@ -3676,7 +3676,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "potato",
-  "status": "missing",
+  "status": "drawn",
   "uses": 9
  },
  "img/puddle.jpg": {
@@ -3748,7 +3748,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "pyjamas",
-  "status": "missing",
+  "status": "drawn",
   "uses": 5
  },
  "img/q_for_queen.jpg": {
@@ -3852,7 +3852,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "raincoat",
-  "status": "missing",
+  "status": "drawn",
   "uses": 16
  },
  "img/raindrops.jpg": {
@@ -4228,7 +4228,7 @@
   "category": "home",
   "kind": "illustration",
   "label": "shirt",
-  "status": "missing",
+  "status": "drawn",
   "uses": 8
  },
  "img/shoe.jpg": {
@@ -4860,7 +4860,7 @@
   "category": "food",
   "kind": "illustration",
   "label": "tomato",
-  "status": "missing",
+  "status": "drawn",
   "uses": 9
  },
  "img/tomorrow.jpg": {

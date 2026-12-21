@@ -220,3 +220,15 @@
 - **Detail.** Grass tufts, pebbles along the path edge, a stone rim under every stop and a red flag beside each finished day.
 - **Cost.** About 2,000 extra tiny instances and 4 extra draw calls. No new libraries, models or images.
 - **Checked** in a browser preview built from the same `world.ts` (esbuild bundle in a scratch folder, not in the repo), across months 1, 10 and 12: no shader errors.
+
+**Missing pictures filled (round 2b).**
+- **Result.** Every picture an activity shows now has a drawing. There were about 100 placeholder words.
+- **Test.** `artCoverage.test.ts` fails if a placeholder would appear again.
+- **New drawings (82)**, in `scripts/draw/batch7.py` and `batch8.py`:
+  - animals, food, clothes, household things and vehicles;
+  - routines (eating fruit, drinking water, brushing teeth, bath, sleeping, tidying toys, holding hands on the road, rub, rinse);
+  - manners (thank you, sorry, asking, bump);
+  - six more feelings faces.
+- **Aliases** (`WORD_ALIASES` in `derive.ts`) for words that already had a picture under another name: aeroplane, bunny, teddy bear, chair, papa, dadi, "orange (the fruit)" and others. "insect" shows the ladybird (a real insect), "hear"/"see" show the ears/eyes pictures, "story" shows a book, "roof" shows the house.
+- **"cricket"** in Level 1 is the insect (`animals/cricket_insect`). Level 2 uses "cricket" for the sport, which will need its own drawing; drop the alias for Level 2.
+- **Still open (content, not art).** The manners pairs on days 277/280 are played as "match the same picture". The card's text says they are partners (gift and thank you, bump and sorry, asking and please), but the params list only the three items. Some tap-to-hear lines read "This is a sleeping" / "This is an angry", which is the card text as written.
