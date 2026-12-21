@@ -12,6 +12,7 @@ import { useTrailWalk } from '@/features/trail/walk';
 import { colors, radius, spacing } from '@/theme/tokens';
 import { friendOf, makeProjector, useMonthFriends, type OnScreen } from './friends';
 import { PIXELS_PER_DAY, cameraFor, clamp, dayPoint, labelSide } from './path';
+import { markBroken, markWorking } from './safety';
 import { createWorld, type StopStatus, type World } from './world';
 
 /** What the drag handlers remember between events: the view position and the glide frame. */
@@ -358,7 +359,7 @@ export function Trail3D(props: Props) {
       const renderer = new THREE.WebGLRenderer({
         canvas,
         context: ctx as unknown as WebGLRenderingContext,
-        antialias: true,
+        antialias: false,
         powerPreference: 'low-power',
       });
       renderer.setPixelRatio(1);
@@ -378,31 +379,47 @@ export function Trail3D(props: Props) {
       let raf = 0;
       let dead = false;
       let frame = 0;
+      const shutDown = () => {
+        dead = true;
+        cancelAnimationFrame(raf);
+        gl.current = null;
+        try {
+          world.dispose();
+          renderer.dispose();
+        } catch {
+          // the GL context may already be gone
+        }
+      };
       const draw = (time: number) => {
         if (dead) return;
         raf = requestAnimationFrame(draw);
         frame += 1;
         if (frame % 2 === 1) return; // about 30 frames a second is plenty and saves battery
-        if (ctx.drawingBufferWidth !== width || ctx.drawingBufferHeight !== height) {
-          width = ctx.drawingBufferWidth;
-          height = ctx.drawingBufferHeight;
-          renderer.setSize(width, height, false);
+        try {
+          if (ctx.drawingBufferWidth !== width || ctx.drawingBufferHeight !== height) {
+            width = ctx.drawingBufferWidth;
+            height = ctx.drawingBufferHeight;
+            renderer.setSize(width, height, false);
+          }
+          poseCamera(camera, live.current.t, width / Math.max(1, height));
+          world.tick(time);
+          renderer.render(world.scene, camera);
+          ctx.endFrameEXP();
+          // About 3 seconds of drawing: 3D works on this phone.
+          if (frame === 180) void markWorking();
+        } catch (e) {
+          // Errors here are outside React, so nothing else would catch them: stop and go flat.
+          shutDown();
+          recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: draw');
+          void markBroken();
+          onFail();
         }
-        poseCamera(camera, live.current.t, width / Math.max(1, height));
-        world.tick(time);
-        renderer.render(world.scene, camera);
-        ctx.endFrameEXP();
       };
       raf = requestAnimationFrame(draw);
-      stop.current = () => {
-        dead = true;
-        cancelAnimationFrame(raf);
-        gl.current = null;
-        world.dispose();
-        renderer.dispose();
-      };
+      stop.current = shutDown;
     } catch (e) {
       recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: GL set-up');
+      void markBroken();
       onFail();
     }
   };
@@ -439,6 +456,7 @@ export function Trail3D(props: Props) {
 
   return (
     <View
+      testID="trail3d"
       style={styles.root}
       onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       {...pan.panHandlers}

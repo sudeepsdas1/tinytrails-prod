@@ -120,3 +120,4 @@ describe('toffees', () => {
     expect(totalToffees(days)).toBe(3);
   });
 });
+

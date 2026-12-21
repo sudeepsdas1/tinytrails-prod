@@ -3,6 +3,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Banner, Button, Card, Screen, Text, TextField } from '@/components/ui';
+import { reset3d } from '@/features/trail3d/safety';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
 import { courseDay } from '@/features/progress/unlock';
@@ -47,7 +48,7 @@ export default function TestingTools() {
         <Button
           label="Play this day now"
           disabled={!valid}
-          onPress={() => router.push(`/play/${n}?force=1`)}
+          onPress={() => router.push(`/day/${n}`)}
         />
         <Button
           label="Pretend it is this day"
@@ -68,9 +69,24 @@ export default function TestingTools() {
         />
       </Card>
       <Card style={styles.card}>
+        <Text variant="heading">3D trail</Text>
+        <Text variant="body" color={colors.textSecondary}>
+          If the app closed while the 3D trail was starting, the flat trail is used from then on.
+          This lets the 3D trail be tried again on the next visit to the trail.
+        </Text>
+        <Button
+          label="Try the 3D trail again"
+          variant="secondary"
+          onPress={() => {
+            void reset3d();
+            setMessage('The 3D trail will be tried again.');
+          }}
+        />
+      </Card>
+      <Card style={styles.card}>
         <Text variant="heading">Reset</Text>
         <Text variant="body" color={colors.textSecondary}>
-          Clears finished days and stars saved on this phone for {active.first_name}. Nothing on the
+          Clears finished days saved on this phone for {active.first_name}. Nothing on the
           server is deleted.
         </Text>
         <Button

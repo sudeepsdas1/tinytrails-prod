@@ -14,13 +14,30 @@ import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { BottomBar } from '@/features/nav/BottomBar';
 import { GrownUpsButton } from '@/features/nav/GrownUpsButton';
 import { ForestTrail } from '@/features/trail/ForestTrail';
-import { Trail3D } from '@/features/trail3d/Trail3D';
+import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
 import { useVoice } from '@/features/voice/useVoice';
 import { SafeArea } from '@/components/SafeArea';
 import { MuteButton } from '@/features/level1/Controls';
 import { clock } from '@/lib/clock';
 import { WEEKLY_UNLOCK } from '@/lib/env';
 import { colors, spacing, touch } from '@/theme/tokens';
+
+type Trail3DType = typeof import('@/features/trail3d/Trail3D').Trail3D;
+let trail3d: Trail3DType | null = null;
+/**
+ * The 3D trail (three.js, expo-gl and, through expo-gl, Reanimated) is loaded only after the
+ * crash-loop guard says this phone may try it, so a native problem there can never stop the app
+ * from opening.
+ */
+function loadTrail3D(): Trail3DType | null {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    trail3d ??= (require('@/features/trail3d/Trail3D') as typeof import('@/features/trail3d/Trail3D')).Trail3D;
+    return trail3d;
+  } catch {
+    return null;
+  }
+}
 
 const THEMES = Object.fromEntries(level1Months.map((m) => [m.month, m.theme]));
 /** With the weekly rule on, days 1 to 7 open on course day 1, 8 to 14 on day 8, and so on. */
@@ -34,8 +51,30 @@ export default function Home() {
   const devDay = useProgressStore((s) => (active ? s.devCourseDay[active.id] : undefined));
   const level1Days = useLevel1Progress(selectDays(active?.id));
   const [notice, setNotice] = useState<string | null>(null);
-  // The flat trail is used if this phone cannot draw the 3D one.
-  const [flat, setFlat] = useState(false);
+  // The flat trail is used until this phone is known to draw the 3D one safely (see safety.ts).
+  const [mode, setMode] = useState<'checking' | '3d' | 'flat'>('checking');
+  const flat = mode !== '3d';
+  const setFlat = (v: boolean) => {
+    if (v) {
+      void markBroken();
+      setMode('flat');
+    }
+  };
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      let ok = await canTry3d();
+      if (ok) {
+        await markStarting();
+        ok = loadTrail3D() !== null;
+        if (!ok) void markBroken();
+      }
+      if (live) setMode(ok ? '3d' : 'flat');
+    })();
+    return () => {
+      live = false;
+    };
+  }, []);
   const { say } = useVoice();
 
   const childId = active?.id;
@@ -63,6 +102,7 @@ export default function Home() {
   const streak = serverStreak?.today === today ? serverStreak.current : localStreak;
 
   if (!active) return null;
+  const Trail3DView = trail3d;
   const open = (d: number) => {
     setNotice(null);
     router.push(`/day/${d}`);
@@ -98,7 +138,9 @@ export default function Home() {
           <Banner tone="info" message={notice} />
         </View>
       ) : null}
-      {flat ? (
+      {mode === 'checking' ? (
+        <View style={styles.root} />
+      ) : flat || !Trail3DView ? (
         <ForestTrail
           key={active.id}
           outline={level1Outline}
@@ -113,7 +155,7 @@ export default function Home() {
         />
       ) : (
         <SafeArea name="trail3d" fallback={null} onError={() => setFlat(true)}>
-          <Trail3D
+          <Trail3DView
             key={active.id}
             outline={level1Outline}
             themes={THEMES}

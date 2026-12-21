@@ -46,8 +46,8 @@ export interface CameraPose {
 export function cameraFor(t: number, aspect: number): CameraPose {
   const fov = 55;
   const halfTan = Math.tan(((fov / 2) * Math.PI) / 180);
-  // Keep about 8 units each side of the path in view, whatever the screen shape.
-  const distance = Math.min(40, Math.max(14, 8 / (halfTan * Math.max(0.3, aspect))));
+  // Keep about 5.5 units each side of the path in view, whatever the screen shape.
+  const distance = Math.min(30, Math.max(13, 5.5 / (halfTan * Math.max(0.3, aspect))));
   const z = dayZ(t);
   const ahead = z - SPACING * 1.6;
   return {
