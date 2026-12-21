@@ -212,3 +212,11 @@
 - "/ks/" was not a sound the generator knows (now "/x/").
 
 **Art still missing.** These show a labelled placeholder (never an emoji). Most used: mango, parrot, soap, caterpillar, roti, crow, pillow, comb, ladybird, gloves, sparrow, insect, samosa, aeroplane, queen, zebra, butterfly, grasshopper, saucer, stove, iron, watermelon, pigeon, chair, table, van, idli, dal, potato. Full list: run the review in the art-gap step.
+
+**3D forest look (round 2b).**
+- **Path was invisible.** Its triangles faced down, so the GPU culled them and the stops sat on plain grass. The winding is fixed; the sandy path now shows.
+- **Sky.** A small gradient picture made in code (deeper at the top, the month's sky at the horizon) instead of one flat colour. The fog still matches the horizon.
+- **Movement, all on the GPU.** Tree tops, bushes, grass and flags sway through a small vertex-shader change (`sway()` in `world.ts`), with no per-frame JS work. Clouds drift. Six butterflies flap around the stretch of trail in view: the only instances moved each frame.
+- **Detail.** Grass tufts, pebbles along the path edge, a stone rim under every stop and a red flag beside each finished day.
+- **Cost.** About 2,000 extra tiny instances and 4 extra draw calls. No new libraries, models or images.
+- **Checked** in a browser preview built from the same `world.ts` (esbuild bundle in a scratch folder, not in the repo), across months 1, 10 and 12: no shader errors.

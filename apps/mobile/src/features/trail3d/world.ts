@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { PATH_HALF_WIDTH, SPACING, clamp, dayZ, pathX, seeded } from './path';
+import { PATH_HALF_WIDTH, SPACING, clamp, dayZ, labelSide, pathX, seeded } from './path';
 
 /**
  * The 3D forest, built only from simple shapes in code (no model files, no pictures), in the
@@ -88,10 +88,73 @@ class Batch {
   }
 }
 
-const smooth = (a: number, b: number, x: number) => {
+/**
+ * Makes leaves sway in the breeze on the graphics chip: the top of each shape moves a little,
+ * its base stays put, and every tree moves at its own phase. Costs nothing on the JS side.
+ */
+function sway(material: THREE.Material, time: { value: number }, amount: number) {
+  const a = amount.toFixed(3);
+  const b = (amount * 0.6).toFixed(3);
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = time;
+    shader.vertexShader =
+      'uniform float uTime;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        [
+          '#include <begin_vertex>',
+          '#ifdef USE_INSTANCING',
+          'float swayPhase = instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.23;',
+          '#else',
+          'float swayPhase = 0.0;',
+          '#endif',
+          'float swayLift = max(0.0, position.y + 0.5);',
+          `transformed.x += sin(uTime * 1.6 + swayPhase) * ${a} * swayLift;`,
+          `transformed.z += cos(uTime * 1.3 + swayPhase) * ${b} * swayLift;`,
+        ].join('\n'),
+      );
+  };
+  // Without this, materials with different amounts would share one compiled program.
+  material.customProgramCacheKey = () => `sway-${a}`;
+}
+
+/** A butterfly wing: a rounded flat shape lying in the XZ plane, reaching out along +x. */
+function wingGeometry() {
+  const geo = new THREE.BufferGeometry();
+  const v = [0, 0, 0, 0.5, 0, -0.55, 1, 0, -0.25, 0.85, 0, 0.35, 0.35, 0, 0.45];
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  geo.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4]);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** A little pennant flag: a triangle standing up, attached to its pole at x = 0. */
+function flagGeometry() {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0.5, 0, 0, -0.5, 0, 1, 0, 0], 3));
+  geo.setIndex([0, 1, 2]);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Sky colours for a month: deeper at the top, the month's pale sky at the horizon. */
+function paintSky(data: Uint8Array, rows: number, horizon: THREE.Color, top: THREE.Color, mix: THREE.Color) {
+  for (let r = 0; r < rows; r += 1) {
+    // Row 0 is the bottom of the screen. The horizon sits a little above the middle.
+    const f = smooth(0.45, 1, r / (rows - 1));
+    mix.copy(horizon).lerp(top, f);
+    const c = mix.clone().convertLinearToSRGB();
+    data[r * 4] = Math.round(c.r * 255);
+    data[r * 4 + 1] = Math.round(c.g * 255);
+    data[r * 4 + 2] = Math.round(c.b * 255);
+    data[r * 4 + 3] = 255;
+  }
+}
+
+function smooth(a: number, b: number, x: number) {
   const t = clamp((x - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
-};
+}
 
 /** Height of the ground: flat by the path, soft hills further out. */
 export const groundY = (x: number, z: number): number => {
@@ -106,8 +169,11 @@ export interface World {
   build: (from: number, to: number) => void;
   /** Recolours the day stops (after a day is finished). */
   paintStops: () => void;
-  /** Moves the glowing ring to the next stop and makes it pulse. */
-  tick: (timeMs: number) => void;
+  /**
+   * Animates the forest: the glowing ring on the next stop, swaying leaves, drifting clouds and
+   * butterflies around `focus` (the stop the view is centred on; defaults to the next stop).
+   */
+  tick: (timeMs: number, focus?: number) => void;
   dispose: () => void;
 }
 
@@ -125,9 +191,26 @@ export function createWorld(options: {
     return x;
   };
 
+  // The sky: a soft gradient, drawn behind everything as a tiny picture made in code.
+  const SKY_ROWS = 32;
+  const skyData = new Uint8Array(SKY_ROWS * 4);
+  const skyTexture = keep(new THREE.DataTexture(skyData, 1, SKY_ROWS, THREE.RGBAFormat));
+  skyTexture.colorSpace = THREE.SRGBColorSpace;
+  skyTexture.magFilter = THREE.LinearFilter;
+  skyTexture.minFilter = THREE.LinearFilter;
   const sky = new THREE.Color(MONTH_PALETTES[1]!.sky);
-  scene.background = sky;
+  const skyTop = new THREE.Color();
+  const skyMix = new THREE.Color();
+  const setSky = (hex: string) => {
+    sky.set(hex);
+    skyTop.copy(sky).offsetHSL(0.02, 0.25, -0.17);
+    paintSky(skyData, SKY_ROWS, sky, skyTop, skyMix);
+    skyTexture.needsUpdate = true;
+  };
+  setSky(MONTH_PALETTES[1]!.sky);
+  scene.background = skyTexture;
   scene.fog = new THREE.Fog(sky, 34, 92);
+  const time = { value: 0 };
 
   const hemi = new THREE.HemisphereLight('#FFFFFF', '#6E8B5A', 1.9);
   scene.add(hemi);
@@ -150,6 +233,11 @@ export function createWorld(options: {
     stop: keep(new THREE.CylinderGeometry(1.1, 1.25, 0.32, 28)),
     ring: keep(new THREE.TorusGeometry(1.55, 0.13, 8, 32)),
     cloud: keep(new THREE.IcosahedronGeometry(1, 1)),
+    tuft: keep(new THREE.ConeGeometry(1, 1, 3)),
+    rim: keep(new THREE.CylinderGeometry(1.42, 1.5, 0.2, 28)),
+    pole: keep(new THREE.CylinderGeometry(0.05, 0.06, 1, 5)),
+    flag: keep(flagGeometry()),
+    wing: keep(wingGeometry()),
   };
 
   const trunks = new Batch(instanced(g.trunk, TRUNK, MAX_ITEMS));
@@ -162,6 +250,28 @@ export function createWorld(options: {
   const caps = new Batch(instanced(g.cap, null, MAX_ITEMS / 4));
   const clouds = new Batch(instanced(g.cloud, '#FFFFFF', 400));
   const stops = new Batch(instanced(g.stop, null, 120));
+  const rims = new Batch(instanced(g.rim, '#E3D5B8', 120));
+  const tufts = new Batch(instanced(g.tuft, null, MAX_ITEMS * 2));
+  const poles = new Batch(instanced(g.pole, '#9A6B47', 120));
+  const flags = new Batch(instanced(g.flag, '#FF6B6B', 120));
+  (flags.mesh.material as THREE.MeshLambertMaterial).side = THREE.DoubleSide;
+  sway(cones.mesh.material as THREE.Material, time, 0.05);
+  sway(balls.mesh.material as THREE.Material, time, 0.035);
+  sway(bushes.mesh.material as THREE.Material, time, 0.04);
+  sway(tufts.mesh.material as THREE.Material, time, 0.12);
+  sway(flags.mesh.material as THREE.Material, time, 0.1);
+
+  // Butterflies near the view: two wings each, flapping. Moved every frame, so few of them.
+  const BUTTERFLIES = 6;
+  const wingMaterial = keep(new THREE.MeshLambertMaterial({ color: '#FFFFFF', side: THREE.DoubleSide }));
+  const wings = new THREE.InstancedMesh(g.wing, wingMaterial, BUTTERFLIES * 2);
+  wings.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  wings.frustumCulled = false;
+  const BUTTERFLY_COLOURS = ['#FFC93C', '#F15BB5', '#5BC0EB', '#FF9F1C', '#9B5DE5', '#FFFFFF'];
+  for (let k = 0; k < BUTTERFLIES * 2; k += 1)
+    wings.setColorAt(k, new THREE.Color(BUTTERFLY_COLOURS[Math.floor(k / 2) % BUTTERFLY_COLOURS.length]));
+  scene.add(wings);
+  const flyer = new THREE.Object3D();
   const shadowMaterial = keep(
     new THREE.MeshBasicMaterial({ color: '#2B2D42', transparent: true, opacity: 0.16, depthWrite: false }),
   );
@@ -169,7 +279,7 @@ export function createWorld(options: {
   shadowMesh.frustumCulled = false;
   shadowMesh.count = 0;
   const shadows = new Batch(shadowMesh);
-  for (const b of [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, stops, shadows]) {
+  for (const b of [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, stops, rims, tufts, poles, flags, shadows]) {
     scene.add(b.mesh);
     disposables.push(b.mesh.geometry, b.mesh.material as THREE.Material);
   }
@@ -256,7 +366,7 @@ export function createWorld(options: {
       if (r > 0) {
         const a = (r - 1) * 4;
         const b = r * 4;
-        for (let k = 0; k < 3; k += 1) idx.push(a + k, b + k, a + k + 1, a + k + 1, b + k, b + k + 1);
+        for (let k = 0; k < 3; k += 1) idx.push(a + k, a + k + 1, b + k, a + k + 1, b + k + 1, b + k); // counter-clockwise from above, so the path faces up
       }
     }
     const geo = new THREE.BufferGeometry();
@@ -311,9 +421,18 @@ export function createWorld(options: {
     const { from, to } = built;
     for (let i = from; i <= to; i += 1) {
       const z = dayZ(i);
-      stops.add(pathX(z), 0.18, z, 1, 1, 1, 0, colour.set(STOP_COLOUR[statusOf(i)]).clone());
+      const x = pathX(z);
+      const status = statusOf(i);
+      stops.add(x, 0.18, z, 1, 1, 1, 0, colour.set(STOP_COLOUR[status]).clone());
+      rims.add(x, 0.1, z, 1, 1, 1);
+      if (status === 'done') {
+        // A little flag beside every finished day, on the far side from the label.
+        const fx = x - labelSide(i) * 1.25;
+        poles.add(fx, 0.9, z - 0.2, 1, 1.8, 1);
+        flags.add(fx, 1.5, z - 0.2, 0.7, 0.55, 1, labelSide(i) > 0 ? Math.PI : 0);
+      }
     }
-    stops.flush();
+    for (const b of [stops, rims, poles, flags]) b.flush();
   }
 
   function build(fromIndex: number, toIndex: number) {
@@ -338,6 +457,19 @@ export function createWorld(options: {
           placeTree(px + side * out, z + r(), r, pal);
         }
         if (r() < 0.25) placeSmall(px + side * (6 + r() * 14), z + r(), r, pal);
+        // Grass tufts all over, thicker near the path.
+        const tuftColour = colour.set(pal.grass).offsetHSL(0, 0.04, -0.08).clone();
+        for (let k = 0; k < 3; k += 1) {
+          const tx = px + side * (PATH_HALF_WIDTH + 0.5 + Math.pow(r(), 1.6) * 20);
+          const tz = z + r();
+          const s = 0.16 + r() * 0.14;
+          tufts.add(tx, groundY(tx, tz) + s * 0.45, tz, s * 0.6, s * 1.6, s * 0.6, r() * 6, tuftColour);
+        }
+        // Pebbles lining the edge of the path.
+        if (r() < 0.45) {
+          const s = 0.1 + r() * 0.12;
+          rocks.add(px + side * (PATH_HALF_WIDTH + 0.3 + r() * 0.3), s * 0.3, z + r(), s, s * 0.6, s, r() * 6);
+        }
       }
       // Clouds, high and far.
       const rc = seeded(z * 13 + 5);
@@ -348,7 +480,7 @@ export function createWorld(options: {
           clouds.add(cx + k * 1.6 - 1.6, cy + (k === 1 ? 0.7 : 0), z, 1.6 + rc(), 1.1, 1.3);
       }
     }
-    for (const b of [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, shadows]) b.flush();
+    for (const b of [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, tufts, shadows]) b.flush();
     // Flat shadows: the circle is drawn in the XY plane, so turn each one to lie on the ground.
     const m = new THREE.Matrix4();
     const flat = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
@@ -361,11 +493,34 @@ export function createWorld(options: {
     paintStops();
     // The sky follows the month in the middle of the window.
     const mid = paletteAt(dayZ((from + to) / 2));
-    sky.set(mid.sky);
-    (scene.fog as THREE.Fog).color.set(mid.sky);
+    setSky(mid.sky);
+    (scene.fog as THREE.Fog).color.copy(sky);
   }
 
-  function tick(timeMs: number) {
+  function tick(timeMs: number, focus?: number) {
+    const seconds = timeMs / 1000;
+    time.value = seconds % 10000;
+    // Clouds drift slowly to one side and back.
+    clouds.mesh.position.x = Math.sin(seconds / 40) * 8;
+    // Butterflies loop around the path just ahead of the view.
+    const at = focus ?? nextIndex();
+    for (let k = 0; k < BUTTERFLIES; k += 1) {
+      const phase = k * 1.7;
+      const bz = dayZ(at + 0.6 + k * 0.55) + Math.sin(seconds * 0.35 + phase) * 2.2;
+      const side = k % 2 === 0 ? 1 : -1;
+      const bx = pathX(bz) + side * (2.4 + 1.6 * Math.sin(seconds * 0.5 + phase));
+      const by = 1.1 + 0.5 * Math.sin(seconds * 1.1 + phase) + groundY(bx, bz);
+      const heading = Math.atan2(Math.cos(seconds * 0.5 + phase) * side, Math.cos(seconds * 0.35 + phase));
+      const flap = 0.15 + 0.9 * Math.abs(Math.sin(seconds * 9 + phase));
+      for (const w of [1, -1]) {
+        flyer.position.set(bx, by, bz);
+        flyer.rotation.set(0, heading, w * flap, 'YXZ');
+        flyer.scale.set(w * 0.5, 0.5, 0.5);
+        flyer.updateMatrix();
+        wings.setMatrixAt(k * 2 + (w > 0 ? 0 : 1), flyer.matrix);
+      }
+    }
+    wings.instanceMatrix.needsUpdate = true;
     const i = nextIndex();
     const z = dayZ(i);
     ring.position.set(pathX(z), 0.4 + Math.sin(timeMs / 300) * 0.08, z);

@@ -477,7 +477,7 @@ export function Trail3D(props: Props) {
             renderer.setSize(width, height, false);
           }
           poseCamera(camera, live.current.t, width / Math.max(1, height));
-          world.tick(time);
+          world.tick(time, live.current.t);
           renderer.render(world.scene, camera);
           ctx.endFrameEXP();
           // About half a second of drawing: 3D works on this phone.
