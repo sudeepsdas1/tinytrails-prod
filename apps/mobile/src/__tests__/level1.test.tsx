@@ -1,7 +1,7 @@
 import { hasIllustration } from '@tinytrails/art';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { level1Outline, loadLevel1Month } from '@tinytrails/content';
-import { derivePlan, fixLine, slugCandidates, spokenLines } from '@/features/level1/derive';
+import { derivePlan, fixLine, isPlural, pluralOf, singularOf, slugCandidates, spokenLines } from '@/features/level1/derive';
 import { PaintView, SortView } from '@/features/level1/Games';
 import { RoundsView } from '@/features/level1/RoundsView';
 import { MONTH_SCENERY, SURPRISE_ANIMALS, propFor, surpriseAnimal } from '@/features/trail/scenery';
@@ -105,6 +105,41 @@ describe('letter sounds', () => {
       'This is D! D says /d/. Can you say /d/?',
     );
     expect(fixLine('b-b-ball')).toBe('/b/, ball');
+  });
+});
+
+describe('grammar of generated lines', () => {
+  it('says plurals, feelings and actions naturally', () => {
+    expect(fixLine('This is an eyes! Tap to hear more.')).toBe('These are eyes! Tap to hear more.');
+    expect(fixLine('This is an angry!')).toBe('This face is angry!');
+    expect(fixLine('This is a tidying toys.')).toBe('Look! Tidying toys.');
+    expect(fixLine('This is a apple.')).toBe('This is an apple.');
+    expect(fixLine('This is a bus!')).toBe('This is a bus!');
+    expect(fixLine('This is A!')).toBe('This is A!');
+  });
+
+  it('counts with the right word form', () => {
+    expect(pluralOf('horse')).toBe('horses');
+    expect(pluralOf('tummy')).toBe('tummies');
+    expect(pluralOf('tomato')).toBe('tomatoes');
+    expect(pluralOf('fish')).toBe('fish');
+    expect(pluralOf('ducks')).toBe('ducks');
+    expect(singularOf('ducks')).toBe('duck');
+    expect(singularOf('feet')).toBe('foot');
+    expect(isPlural('bunch of grapes')).toBe(false);
+    expect(isPlural('octopus')).toBe(false);
+  });
+
+  it('builds count, paint and size games with natural lines', () => {
+    const base = { id: 'x', journeyDay: 1, order: 1, type: 'solo', minutes: 3, topic: 't', title: 't', what: '', steps: [], voice: 'Count!', quotes: [] };
+    const count = derivePlan({ ...base, component: 'count_tap', params: { object: 'horse', total: 1 } } as never);
+    expect(count.mode === 'count' && [count.ask?.say, count.ask?.after]).toEqual(['How many horses? Tap the number!', 'Yes! 1 horse!']);
+    const faces = derivePlan({ ...base, component: 'count_tap', params: { object: 'happy', total: 8 } } as never);
+    expect(faces.mode === 'count' && faces.ask?.say).toBe('How many happy faces? Tap the number!');
+    const paint = derivePlan({ ...base, component: 'paint', params: { picture: 'apple', answerColour: 'red' } } as never);
+    expect(paint.question).toBe("What colour is an apple? Let's colour it!");
+    const sizes = derivePlan({ ...base, component: 'choice', params: { kind: 'sizes', subject: 'teddies' } } as never);
+    expect(sizes.mode === 'rounds' && sizes.rounds[0]!.options[0]!.word).toBe('teddy');
   });
 });
 

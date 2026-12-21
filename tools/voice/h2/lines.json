@@ -1637,7 +1637,7 @@
   ]
  },
  {
-  "text": "This is an eyes!",
+  "text": "These are eyes!",
   "months": [
    1
   ]
@@ -1668,7 +1668,7 @@
   ]
  },
  {
-  "text": "This is an ears.",
+  "text": "These are ears.",
   "months": [
    1,
    3,
@@ -2183,6 +2183,7 @@
   "months": [
    1,
    2,
+   4,
    6,
    7,
    11,
@@ -2207,7 +2208,7 @@
   ]
  },
  {
-  "text": "1 ducks!",
+  "text": "1 duck!",
   "months": [
    1
   ]
@@ -2284,7 +2285,7 @@
   ]
  },
  {
-  "text": "What colour is a apple?",
+  "text": "What colour is an apple?",
   "months": [
    1,
    7,
@@ -2459,7 +2460,7 @@
   ]
  },
  {
-  "text": "Where is the other eyes?",
+  "text": "Where are the other eyes?",
   "months": [
    1,
    3,
@@ -3591,7 +3592,7 @@
   ]
  },
  {
-  "text": "A feet is lovely!",
+  "text": "What lovely feet!",
   "months": [
    1,
    4,
@@ -3599,11 +3600,20 @@
   ]
  },
  {
-  "text": "A feet is colourful!",
+  "text": "Try another colour!",
   "months": [
    1,
+   2,
+   3,
    4,
-   11
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
   ]
  },
  {
@@ -3881,7 +3891,7 @@
   ]
  },
  {
-  "text": "How many tummy?",
+  "text": "How many tummies?",
   "months": [
    1,
    4,
@@ -3889,7 +3899,7 @@
   ]
  },
  {
-  "text": "3 tummy!",
+  "text": "3 tummies!",
   "months": [
    1,
    4,
@@ -4997,13 +5007,7 @@
   ]
  },
  {
-  "text": "A hands is lovely!",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "A hands is colourful!",
+  "text": "What lovely hands!",
   "months": [
    1
   ]
@@ -5256,7 +5260,7 @@
   ]
  },
  {
-  "text": "1 balloons!",
+  "text": "1 balloon!",
   "months": [
    1
   ]
@@ -5705,7 +5709,9 @@
    5,
    6,
    7,
-   9
+   8,
+   9,
+   10
   ]
  },
  {
@@ -5722,13 +5728,15 @@
  {
   "text": "Moo!",
   "months": [
-   2
+   2,
+   5
   ]
  },
  {
   "text": "Who says moo?",
   "months": [
-   2
+   2,
+   5
   ]
  },
  {
@@ -6349,16 +6357,7 @@
   ]
  },
  {
-  "text": "A duck is lovely!",
-  "months": [
-   2,
-   4,
-   5,
-   7
-  ]
- },
- {
-  "text": "A duck is colourful!",
+  "text": "What a lovely duck!",
   "months": [
    2,
    4,
@@ -6392,7 +6391,7 @@
   ]
  },
  {
-  "text": "What colour is a orange (the fruit)?",
+  "text": "What colour is an orange?",
   "months": [
    2,
    6
@@ -6433,14 +6432,14 @@
   ]
  },
  {
-  "text": "How many horse?",
+  "text": "How many horses?",
   "months": [
    2,
    5
   ]
  },
  {
-  "text": "3 horse!",
+  "text": "3 horses!",
   "months": [
    2,
    5
@@ -6860,13 +6859,7 @@
   ]
  },
  {
-  "text": "A cat is lovely!",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "A cat is colourful!",
+  "text": "What a lovely cat!",
   "months": [
    2
   ]
@@ -6917,13 +6910,13 @@
   ]
  },
  {
-  "text": "How many goat?",
+  "text": "How many goats?",
   "months": [
    2
   ]
  },
  {
-  "text": "3 goat!",
+  "text": "3 goats!",
   "months": [
    2
   ]
@@ -7741,14 +7734,7 @@
   ]
  },
  {
-  "text": "A watermelon is lovely!",
-  "months": [
-   3,
-   6
-  ]
- },
- {
-  "text": "A watermelon is colourful!",
+  "text": "What a lovely watermelon!",
   "months": [
    3,
    6
@@ -7827,14 +7813,14 @@
   ]
  },
  {
-  "text": "How many carrot?",
+  "text": "How many carrots?",
   "months": [
    3,
    6
   ]
  },
  {
-  "text": "3 carrot!",
+  "text": "3 carrots!",
   "months": [
    3,
    6
@@ -8212,13 +8198,7 @@
   ]
  },
  {
-  "text": "A apple is lovely!",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "A apple is colourful!",
+  "text": "What a lovely apple!",
   "months": [
    3
   ]
@@ -8282,13 +8262,7 @@
   ]
  },
  {
-  "text": "How many banana?",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "3 banana!",
+  "text": "3 bananas!",
   "months": [
    3
   ]
@@ -8345,7 +8319,7 @@
   ]
  },
  {
-  "text": "This is a peas.",
+  "text": "These are peas.",
   "months": [
    3
   ]
@@ -8575,13 +8549,15 @@
  {
   "text": "Cawcaw!",
   "months": [
-   4
+   4,
+   6
   ]
  },
  {
   "text": "Who says cawcaw?",
   "months": [
-   4
+   4,
+   6
   ]
  },
  {
@@ -9016,14 +8992,14 @@
   ]
  },
  {
-  "text": "How many owl?",
+  "text": "How many owls?",
   "months": [
    4,
    7
   ]
  },
  {
-  "text": "5 owl!",
+  "text": "5 owls!",
   "months": [
    4,
    7
@@ -9401,13 +9377,7 @@
   ]
  },
  {
-  "text": "A pigeon is lovely!",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "A pigeon is colourful!",
+  "text": "What a lovely pigeon!",
   "months": [
    4
   ]
@@ -9420,13 +9390,7 @@
   ]
  },
  {
-  "text": "How many duck?",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "5 duck!",
+  "text": "5 ducks!",
   "months": [
    4
   ]
@@ -9600,13 +9564,15 @@
  {
   "text": "Beepbeep!",
   "months": [
-   5
+   5,
+   7
   ]
  },
  {
   "text": "Who says beepbeep?",
   "months": [
-   5
+   5,
+   7
   ]
  },
  {
@@ -9659,7 +9625,7 @@
   ]
  },
  {
-  "text": "What colour is a elephant?",
+  "text": "What colour is an elephant?",
   "months": [
    5,
    9
@@ -9862,28 +9828,21 @@
   ]
  },
  {
-  "text": "A boat is lovely!",
+  "text": "What a lovely boat!",
   "months": [
    5,
    7
   ]
  },
  {
-  "text": "A boat is colourful!",
-  "months": [
-   5,
-   7
-  ]
- },
- {
-  "text": "How many auto-rickshaw?",
+  "text": "How many auto-rickshaws?",
   "months": [
    5,
    8
   ]
  },
  {
-  "text": "5 auto-rickshaw!",
+  "text": "5 auto-rickshaws!",
   "months": [
    5,
    8
@@ -10084,13 +10043,7 @@
   ]
  },
  {
-  "text": "A train is lovely!",
-  "months": [
-   5
-  ]
- },
- {
-  "text": "A train is colourful!",
+  "text": "What a lovely train!",
   "months": [
    5
   ]
@@ -10103,13 +10056,13 @@
   ]
  },
  {
-  "text": "How many aeroplane?",
+  "text": "How many aeroplanes?",
   "months": [
    5
   ]
  },
  {
-  "text": "5 aeroplane!",
+  "text": "5 aeroplanes!",
   "months": [
    5
   ]
@@ -10235,13 +10188,15 @@
  {
   "text": "Roar!",
   "months": [
-   6
+   6,
+   8
   ]
  },
  {
   "text": "Who says roar?",
   "months": [
-   6
+   6,
+   8
   ]
  },
  {
@@ -10519,28 +10474,21 @@
   ]
  },
  {
-  "text": "A zebra is lovely!",
+  "text": "What a lovely zebra!",
   "months": [
    6,
    8
   ]
  },
  {
-  "text": "A zebra is colourful!",
+  "text": "How many bears?",
   "months": [
    6,
    8
   ]
  },
  {
-  "text": "How many bear?",
-  "months": [
-   6,
-   8
-  ]
- },
- {
-  "text": "5 bear!",
+  "text": "5 bears!",
   "months": [
    6,
    8
@@ -10746,13 +10694,7 @@
   ]
  },
  {
-  "text": "A elephant is lovely!",
-  "months": [
-   6
-  ]
- },
- {
-  "text": "A elephant is colourful!",
+  "text": "What a lovely elephant!",
   "months": [
    6
   ]
@@ -10766,13 +10708,13 @@
   ]
  },
  {
-  "text": "How many monkey?",
+  "text": "How many monkeys?",
   "months": [
    6
   ]
  },
  {
-  "text": "5 monkey!",
+  "text": "5 monkeys!",
   "months": [
    6
   ]
@@ -10954,13 +10896,15 @@
  {
   "text": "Bzzz!",
   "months": [
-   7
+   7,
+   8
   ]
  },
  {
   "text": "Who says bzzz?",
   "months": [
-   7
+   7,
+   8
   ]
  },
  {
@@ -11174,14 +11118,7 @@
   ]
  },
  {
-  "text": "A grasshopper is lovely!",
-  "months": [
-   7,
-   9
-  ]
- },
- {
-  "text": "A grasshopper is colourful!",
+  "text": "What a lovely grasshopper!",
   "months": [
    7,
    9
@@ -11195,14 +11132,14 @@
   ]
  },
  {
-  "text": "How many dragonfly?",
+  "text": "How many dragonflies?",
   "months": [
    7,
    9
   ]
  },
  {
-  "text": "8 dragonfly!",
+  "text": "8 dragonflies!",
   "months": [
    7,
    9
@@ -11421,13 +11358,7 @@
   ]
  },
  {
-  "text": "A caterpillar is lovely!",
-  "months": [
-   7
-  ]
- },
- {
-  "text": "A caterpillar is colourful!",
+  "text": "What a lovely caterpillar!",
   "months": [
    7
   ]
@@ -11457,13 +11388,13 @@
   ]
  },
  {
-  "text": "How many grasshopper?",
+  "text": "How many grasshoppers?",
   "months": [
    7
   ]
  },
  {
-  "text": "8 grasshopper!",
+  "text": "8 grasshoppers!",
   "months": [
    7
   ]
@@ -11506,7 +11437,7 @@
   ]
  },
  {
-  "text": "This is a curd.",
+  "text": "This is curd.",
   "months": [
    8,
    9
@@ -11861,14 +11792,7 @@
   ]
  },
  {
-  "text": "A egg is lovely!",
-  "months": [
-   8,
-   9
-  ]
- },
- {
-  "text": "A egg is colourful!",
+  "text": "What a lovely egg!",
   "months": [
    8,
    9
@@ -11899,14 +11823,14 @@
   ]
  },
  {
-  "text": "How many curd?",
+  "text": "How many bowls of curd?",
   "months": [
    8,
    9
   ]
  },
  {
-  "text": "8 curd!",
+  "text": "8 bowls of curd!",
   "months": [
    8,
    9
@@ -12112,13 +12036,7 @@
   ]
  },
  {
-  "text": "A cap is lovely!",
-  "months": [
-   8
-  ]
- },
- {
-  "text": "A cap is colourful!",
+  "text": "What a lovely cap!",
   "months": [
    8
   ]
@@ -12148,13 +12066,13 @@
   ]
  },
  {
-  "text": "How many sweater?",
+  "text": "How many sweaters?",
   "months": [
    8
   ]
  },
  {
-  "text": "8 sweater!",
+  "text": "8 sweaters!",
   "months": [
    8
   ]
@@ -12210,7 +12128,7 @@
   ]
  },
  {
-  "text": "This is a soap.",
+  "text": "This is soap.",
   "months": [
    9,
    10
@@ -12330,13 +12248,15 @@
  {
   "text": "Dingdong!",
   "months": [
-   9
+   9,
+   10
   ]
  },
  {
   "text": "Who says dingdong?",
   "months": [
-   9
+   9,
+   10
   ]
  },
  {
@@ -12589,14 +12509,7 @@
   ]
  },
  {
-  "text": "A soap is lovely!",
-  "months": [
-   9,
-   10
-  ]
- },
- {
-  "text": "A soap is colourful!",
+  "text": "What lovely soap!",
   "months": [
    9,
    10
@@ -12627,14 +12540,14 @@
   ]
  },
  {
-  "text": "How many pillow?",
+  "text": "How many pillows?",
   "months": [
    9,
    10
   ]
  },
  {
-  "text": "8 pillow!",
+  "text": "8 pillows!",
   "months": [
    9,
    10
@@ -12833,13 +12746,7 @@
   ]
  },
  {
-  "text": "A plate is lovely!",
-  "months": [
-   9
-  ]
- },
- {
-  "text": "A plate is colourful!",
+  "text": "What a lovely plate!",
   "months": [
    9
   ]
@@ -12869,13 +12776,13 @@
   ]
  },
  {
-  "text": "How many comb?",
+  "text": "How many combs?",
   "months": [
    9
   ]
  },
  {
-  "text": "8 comb!",
+  "text": "8 combs!",
   "months": [
    9
   ]
@@ -12905,19 +12812,19 @@
   ]
  },
  {
-  "text": "This is an angry!",
+  "text": "This face is angry!",
   "months": [
    10
   ]
  },
  {
-  "text": "This is a scared.",
+  "text": "This face is scared.",
   "months": [
    10
   ]
  },
  {
-  "text": "This is a sleepy.",
+  "text": "This face is sleepy.",
   "months": [
    10
   ]
@@ -13171,19 +13078,13 @@
   ]
  },
  {
-  "text": "Let's colour the excited!",
+  "text": "Let's colour the excited face!",
   "months": [
    10
   ]
  },
  {
-  "text": "A excited is lovely!",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "A excited is colourful!",
+  "text": "What a lovely excited face!",
   "months": [
    10
   ]
@@ -13213,13 +13114,13 @@
   ]
  },
  {
-  "text": "How many happy?",
+  "text": "How many happy faces?",
   "months": [
    10
   ]
  },
  {
-  "text": "8 happy!",
+  "text": "8 happy faces!",
   "months": [
    10
   ]
@@ -13243,7 +13144,7 @@
   ]
  },
  {
-  "text": "This is an excited.",
+  "text": "This face is excited.",
   "months": [
    10
   ]
@@ -13345,49 +13246,43 @@
   ]
  },
  {
-  "text": "Let's colour the happy!",
+  "text": "Let's colour the happy face!",
   "months": [
    10
   ]
  },
  {
-  "text": "A happy is lovely!",
+  "text": "What a lovely happy face!",
   "months": [
    10
   ]
  },
  {
-  "text": "A happy is colourful!",
+  "text": "How many sad faces?",
   "months": [
    10
   ]
  },
  {
-  "text": "How many sad?",
+  "text": "8 sad faces!",
   "months": [
    10
   ]
  },
  {
-  "text": "8 sad!",
-  "months": [
-   10
-  ]
- },
- {
-  "text": "This is a sleeping!",
+  "text": "Sleeping!",
   "months": [
    11
   ]
  },
  {
-  "text": "This is a tidying toys.",
+  "text": "Tidying toys.",
   "months": [
    11
   ]
  },
  {
-  "text": "This is a holding hands on the road.",
+  "text": "Holding hands on the road.",
   "months": [
    11
   ]
@@ -13489,31 +13384,25 @@
   ]
  },
  {
-  "text": "Let's colour the sleeping!",
+  "text": "Let's colour the sleeping picture!",
   "months": [
    11
   ]
  },
  {
-  "text": "A sleeping is lovely!",
+  "text": "What a lovely sleeping picture!",
   "months": [
    11
   ]
  },
  {
-  "text": "A sleeping is colourful!",
+  "text": "How many pictures?",
   "months": [
    11
   ]
  },
  {
-  "text": "How many tidying toys?",
-  "months": [
-   11
-  ]
- },
- {
-  "text": "8 tidying toys!",
+  "text": "8 pictures!",
   "months": [
    11
   ]
@@ -13556,31 +13445,13 @@
   ]
  },
  {
-  "text": "Let's colour the eating fruit!",
+  "text": "Let's colour the eating fruit picture!",
   "months": [
    11
   ]
  },
  {
-  "text": "A eating fruit is lovely!",
-  "months": [
-   11
-  ]
- },
- {
-  "text": "A eating fruit is colourful!",
-  "months": [
-   11
-  ]
- },
- {
-  "text": "How many sleeping?",
-  "months": [
-   11
-  ]
- },
- {
-  "text": "8 sleeping!",
+  "text": "What a lovely eating fruit picture!",
   "months": [
    11
   ]
@@ -13592,7 +13463,7 @@
   ]
  },
  {
-  "text": "This is a balloons!",
+  "text": "These are balloons!",
   "months": [
    12
   ]
@@ -13664,7 +13535,7 @@
   ]
  },
  {
-  "text": "Where is the other flowers?",
+  "text": "Where are the other flowers?",
   "months": [
    12
   ]
@@ -13724,13 +13595,7 @@
   ]
  },
  {
-  "text": "A drum is lovely!",
-  "months": [
-   12
-  ]
- },
- {
-  "text": "A drum is colourful!",
+  "text": "What a lovely drum!",
   "months": [
    12
   ]
@@ -13742,7 +13607,7 @@
   ]
  },
  {
-  "text": "This is a candles.",
+  "text": "These are candles.",
   "months": [
    12
   ]
@@ -13754,7 +13619,7 @@
   ]
  },
  {
-  "text": "Where is the other sweets?",
+  "text": "Where are the other sweets?",
   "months": [
    12
   ]
@@ -13778,13 +13643,7 @@
   ]
  },
  {
-  "text": "A lights is lovely!",
-  "months": [
-   12
-  ]
- },
- {
-  "text": "A lights is colourful!",
+  "text": "What lovely lights!",
   "months": [
    12
   ]
@@ -13802,19 +13661,19 @@
   ]
  },
  {
-  "text": "How many drum?",
+  "text": "How many drums?",
   "months": [
    12
   ]
  },
  {
-  "text": "8 drum!",
+  "text": "8 drums!",
   "months": [
    12
   ]
  },
  {
-  "text": "This is a lights.",
+  "text": "These are lights.",
   "months": [
    12
   ]

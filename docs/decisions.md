@@ -232,3 +232,26 @@
 - **Aliases** (`WORD_ALIASES` in `derive.ts`) for words that already had a picture under another name: aeroplane, bunny, teddy bear, chair, papa, dadi, "orange (the fruit)" and others. "insect" shows the ladybird (a real insect), "hear"/"see" show the ears/eyes pictures, "story" shows a book, "roof" shows the house.
 - **"cricket"** in Level 1 is the insect (`animals/cricket_insect`). Level 2 uses "cricket" for the sport, which will need its own drawing; drop the alias for Level 2.
 - **Still open (content, not art).** The manners pairs on days 277/280 are played as "match the same picture". The card's text says they are partners (gift and thank you, bump and sorry, asking and please), but the params list only the three items. Some tap-to-hear lines read "This is a sleeping" / "This is an angry", which is the card text as written.
+
+## Activity review round 3 (2026-12-22)
+I checked all 2,145 playable activities with a script (`review3.ts`, scratch). It checks voice coverage, grammar, right answers shown, impossible targets, duplicate options and one-option rounds, and I read two examples of every kind by eye.
+
+**Fixed in `derive.ts`** (grammar helpers `isPlural`, `pluralOf`, `singularOf`, `thisIs`):
+- **"This is a/an X" lines**, including the curriculum's own voice text, now read naturally:
+  - "These are ears", "This face is angry", "Look! Tidying toys", "This is an apple".
+- **Counting:**
+  - "How many horses?" and "Yes! 1 horse!" (it was "How many horse?" and "1 ducks").
+  - Cards that count feelings or actions (the generator's "Count the happys", "Count the sleepings") are said as "happy faces" and "pictures"; curd is "bowls of curd".
+- **Painting:**
+  - "What colour is an apple?" (it was "a apple").
+  - "What lovely feet!" and "Let's colour the excited face!".
+  - "orange (the fruit)" is said as "orange".
+- **Same-picture:** "Where are the other eyes?"
+- **Big/small:** "teddies" is shown as one teddy at two sizes (the plural picture showed a group).
+- **Animal sounds:** the first round now says the sound ("Moo! Who says moo?"). Before, it asked only "Who makes this sound?", with no clue.
+- **New voice clips.** 86 clips were recorded for the changed lines (`out/h2/upload-4`). Every spoken line has a clip.
+
+**Not changed (content decisions for the owner):**
+- **"Match the partners" (13 cards).** Each card names one partner only (cow and calf, socks and shoes, gift and thank you). The other two partners are not in the curriculum, so the game stays "find the same picture".
+- **Manners card (day 22 and its replays).** It offers one answer ("Thank you"), so it is a tap-to-hear, not a choice.
+- **Repeated letter rounds.** "Where is A?" is asked 3 times with the same two letters, as the card says (positions shuffle).

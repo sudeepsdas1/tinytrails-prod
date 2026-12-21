@@ -229,11 +229,89 @@ const repeat = <T>(n: number, f: (i: number) => T): T[] =>
  * letter name twice. They become "/d/", which the voice generator turns into the real sound and
  * grown-ups know as a phonics sound.
  */
+// ---- Small grammar helpers, so generated lines read naturally ("These are ears", "2 horses").
+
+const FEELING_WORDS = new Set(['happy', 'sad', 'angry', 'scared', 'sleepy', 'excited', 'tired', 'hungry', 'calm', 'surprised', 'shy', 'proud', 'worried', 'silly', 'grumpy']);
+const MASS_NOUNS = new Set(['milk', 'water', 'rice', 'bread', 'dal', 'curd', 'soap', 'grass', 'sand', 'snow', 'rain', 'soup', 'juice', 'food', 'fruit', 'corn', 'wheat', 'air', 'mud', 'toast', 'cheese']);
+const ALWAYS_PLURAL = new Set(['pyjamas', 'glasses', 'scissors', 'trousers', 'pants', 'jeans', 'shorts', 'teeth', 'feet', 'mice', 'people', 'children']);
+const ING_NOUNS = /^(ring|king|swing|string|wing|spring|thing|ceiling|building|pudding|earring|morning|evening|ping)s?$/;
+const IRREGULAR: Record<string, string> = { fish: 'fish', sheep: 'sheep', deer: 'deer', mouse: 'mice', tooth: 'teeth', foot: 'feet', child: 'children', person: 'people' };
+
+/** The word that decides grammar: "bunch of grapes" -> "bunch", "red balls" -> "balls". */
+const lastWord = (w: string) => w.trim().toLowerCase().split(/\s+of\s+/)[0]!.split(/\s+/).pop() ?? '';
+
+export const isPlural = (w: string): boolean => {
+  const last = lastWord(w);
+  if (ALWAYS_PLURAL.has(last)) return true;
+  if (IRREGULAR[last] === last) return false;
+  return /s$/.test(last) && !/(ss|us|is)$/.test(last);
+};
+
+export const articleFor = (w: string): 'a' | 'an' =>
+  /^[aeiou]/i.test(w.trim()) && !/^(uni|use|eu|one)/i.test(w.trim()) ? 'an' : 'a';
+
+export function pluralOf(w: string): string {
+  if (isPlural(w)) return w;
+  const last = lastWord(w);
+  const head = w.trim().slice(0, w.trim().length - last.length);
+  const irregular = IRREGULAR[last];
+  if (irregular) return head + irregular;
+  if (/[^aeiou]y$/.test(last)) return `${head}${last.slice(0, -1)}ies`;
+  if (/(s|x|z|ch|sh|[^aeiou]o)$/.test(last)) return `${head}${last}es`;
+  return `${head}${last}s`;
+}
+
+export function singularOf(w: string): string {
+  if (!isPlural(w)) return w;
+  const last = lastWord(w);
+  const head = w.trim().slice(0, w.trim().length - last.length);
+  const irregular = Object.entries(IRREGULAR).find(([, many]) => many === last);
+  if (irregular) return head + irregular[0];
+  if (ALWAYS_PLURAL.has(last)) return w;
+  if (/ies$/.test(last)) return `${head}${last.slice(0, -3)}y`;
+  if (/(ches|shes|xes|sses|zes|[^aeiou]oes)$/.test(last)) return `${head}${last.slice(0, -2)}`;
+  return `${head}${last.slice(0, -1)}`;
+}
+
+/** "This is an apple" / "These are ears" / "This face is angry" / "Look! Tidying toys" (no end mark). */
+export function thisIs(w: string): string {
+  const s = w.trim();
+  const low = s.toLowerCase();
+  if (FEELING_WORDS.has(low)) return `This face is ${low}`;
+  if (low.split(/\s+/).some((x) => /ing$/.test(x) && !ING_NOUNS.test(x))) return `Look! ${cap(s)}`;
+  if (MASS_NOUNS.has(low)) return `This is ${s}`;
+  if (isPlural(s)) return `These are ${s}`;
+  return `This is ${articleFor(s)} ${s}`;
+}
+
+/**
+ * What to call the pictures in counting and colouring games. Some cards count feelings or actions
+ * ("Count the happys", "Count the sleepings"): those are said as faces and pictures instead.
+ */
+function nounFor(w: string, many: boolean): string {
+  const low = w.trim().toLowerCase();
+  if (FEELING_WORDS.has(low)) return `${low} ${many ? 'faces' : 'face'}`;
+  if (low.split(/\s+/).some((x) => /ing$/.test(x) && !ING_NOUNS.test(x))) return many ? 'pictures' : 'picture';
+  if (MASS_NOUNS.has(low)) return `${many ? 'bowls' : 'bowl'} of ${low}`;
+  return many ? pluralOf(w) : singularOf(w);
+}
+
+const paintName = (w: string): string => {
+  const low = w.trim().toLowerCase();
+  if (FEELING_WORDS.has(low)) return `${low} face`;
+  if (low.split(/\s+/).some((x) => /ing$/.test(x) && !ING_NOUNS.test(x))) return `${low} picture`;
+  return w;
+};
+
+/** "A banana is" / "Grapes are", for the paint lines. */
+const thingIs = (w: string) => (isPlural(w) ? `${cap(w)} are` : `${cap(articleFor(w))} ${w} is`);
+
 export function fixLine(text: string): string {
   return text
     .replace(/\b([a-z])-\1-([a-z]{2,})\b/g, '/$1/, $2')
     .replace(/'([a-z])-\1'/g, '/$1/')
     .replace(/\b([a-z])-\1\b/g, '/$1/')
+    .replace(/\bThis is (?:a|an) ([A-Za-z][A-Za-z -]*?)(?=[.!?])/g, (_m, w: string) => thisIs(w))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -379,7 +457,7 @@ function tapReveal(a: Level1Activity, p: P): Plan {
     repeat(Math.min(taps, 6), (i) => {
       const it = subjects[i % subjects.length]!;
       return {
-        say: i === 0 ? q : `This is ${/^[aeiou]/i.test(it) ? 'an' : 'a'} ${it}.`,
+        say: i === 0 ? q : `${thisIs(it)}.`,
         options: [pic(it, i)],
         right: 'any' as const,
         ...afterAt(i),
@@ -413,7 +491,8 @@ function choiceLetters(a: Level1Activity, p: P): Plan {
 }
 
 function choiceSizes(a: Level1Activity, p: P): Plan {
-  const subject = str(p, 'subject') ?? 'teddy';
+  // One thing at two sizes: "teddies" would show a group of teddies, so use the single one.
+  const subject = singularOf(str(p, 'subject') ?? 'teddy');
   const big = { ...pic(subject, 0), id: 'big', scale: 1 };
   const small = { ...pic(subject, 1), id: 'small', scale: 0.55 };
   return rounds(
@@ -628,7 +707,13 @@ function audioChoice(a: Level1Activity, p: P): Plan {
     repeat(n, (i) => {
       const opts = shuffle(choices.map((c, j) => pic(c, j * 10 + i)));
       return {
-        say: i === 0 && fixLine(a.voice).includes('?') ? fixLine(a.voice) : i === 0 ? `${fixLine(a.voice)} ${ask}` : ask,
+        // The first round must contain the clue too ("Moo!"), not only "Who makes this sound?".
+        say:
+          i === 0 && fixLine(a.voice).includes('?') && (kind !== 'animal-sound' || fixLine(a.voice).includes(ask))
+            ? fixLine(a.voice)
+            : i === 0
+              ? `${fixLine(a.voice)} ${ask}`
+              : ask,
         options: opts,
         right: opts.filter((o) => o.word === rightWord).map((o) => o.id),
         ...(yes ? { after: yes } : {}),
@@ -651,10 +736,10 @@ function countTap(a: Level1Activity, p: P): Plan {
     word: object,
     total,
     ask: {
-      say: `How many ${object}? Tap the number!`,
+      say: `How many ${nounFor(object, true)}? Tap the number!`,
       options: opts,
       right: [opts.find((o) => o.glyph === String(total))!.id],
-      after: `Yes! ${total} ${object}!`,
+      after: `Yes! ${total} ${nounFor(object, total !== 1)}!`,
     },
     question: questionOf(a, 'Tap and count with me!'),
     howTo: HOW.count,
@@ -664,11 +749,15 @@ function countTap(a: Level1Activity, p: P): Plan {
 
 function paint(a: Level1Activity, p: P): Plan {
   const picture = str(p, 'picture') ?? a.title.replace(/^.*colour the\s+/i, '');
+  // Spoken name: "orange (the fruit)" is said as "orange".
+  const said = picture.replace(/\s*\([^)]*\)/g, '').trim();
   const colours = list(p, 'colours');
   const answer = str(p, 'answerColour')?.toLowerCase() ?? null;
   const pots = (colours.length > 0 ? colours : ['red', 'yellow', 'blue']).map((c, i) => swatch(c.toLowerCase(), i));
-  const yes = cheer(a, /^yes/i) ?? `Yes! A ${picture} is ${answer ?? 'lovely'}!`;
-  const no = a.quotes.map(fixLine).find((q) => /try again/i.test(q)) ?? `Look again. A ${picture} is ${answer ?? 'colourful'}!`;
+  const name = paintName(said);
+  const lovely = isPlural(name) || MASS_NOUNS.has(name.toLowerCase()) ? `What lovely ${name}!` : `What a lovely ${name}!`;
+  const yes = cheer(a, /^yes/i) ?? (answer ? `Yes! ${thingIs(said)} ${answer}!` : lovely);
+  const no = a.quotes.map(fixLine).find((q) => /try again/i.test(q)) ?? (answer ? `Look again. ${thingIs(said)} ${answer}!` : 'Try another colour!');
   return {
     mode: 'paint',
     picture,
@@ -676,7 +765,9 @@ function paint(a: Level1Activity, p: P): Plan {
     answer,
     yes,
     no,
-    question: answer ? `What colour is a ${picture}? Let's colour it!` : `Let's colour the ${picture}!`,
+    question: answer
+      ? `What colour ${isPlural(said) ? `are ${said}` : `is ${articleFor(said)} ${said}`}? Let's colour ${isPlural(said) ? 'them' : 'it'}!`
+      : `Let's colour the ${name}!`,
     howTo: HOW.paint,
     guide: [...GUIDE.paint],
   };
@@ -812,7 +903,7 @@ function dragMatch(a: Level1Activity, p: P): Plan {
       repeat(n, (i) => {
         const opts = shuffle([pic(subject, i), ...others([subject], cards - 1, shuffle).map((w, j) => pic(w, 10 * (j + 1) + i))]);
         return {
-          say: `Find the same one! Where is the other ${subject}?`,
+          say: `Find the same one! Where ${isPlural(subject) ? 'are' : 'is'} the other ${subject}?`,
           show: [pic(subject, 99)],
           options: opts,
           right: opts.filter((o) => o.word === subject).map((o) => o.id),
