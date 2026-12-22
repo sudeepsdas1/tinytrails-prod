@@ -1,3 +1,4 @@
+import { hasIllustration } from '@tinytrails/art';
 import { level1Months } from '@tinytrails/content';
 import { SAMPLES, checkNickname, mergeBoard } from '@/features/leaderboard/api';
 import { TROPHIES, earnedTrophies, toysFrom } from '@/features/memories/trophies';
@@ -11,6 +12,10 @@ describe('toys', () => {
     ]);
     expect(toys[0]?.name).toBe('brown teddy bear');
     expect(toys[11]?.name).toBe('shiny gold racing car');
+  });
+
+  it('has a drawing for every toy (no placeholder boxes)', () => {
+    for (const t of toysFrom(level1Months)) expect(t.art.some((a) => hasIllustration(a))).toBe(true);
   });
 });
 

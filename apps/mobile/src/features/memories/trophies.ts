@@ -54,7 +54,7 @@ export interface Toy {
 const ART: string[][] = [
   ['teddy_bear', 'teddy', 'bear'],
   ['big_red_car', 'car'],
-  ['panda'],
+  ['panda_teddy', 'panda'],
   ['bus'],
   ['rabbit'],
   ['fire_engine'],

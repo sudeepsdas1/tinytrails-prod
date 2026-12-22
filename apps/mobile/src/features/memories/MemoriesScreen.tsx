@@ -8,7 +8,7 @@ import { useActiveChild } from '@/features/profiles/hooks';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
 import { clock } from '@/lib/clock';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { colors, spacing } from '@/theme/tokens';
 import { TROPHIES, toysFrom, type Stats } from './trophies';
 
 function ToyPicture({
@@ -32,7 +32,7 @@ function ToyPicture({
   );
 }
 
-/** The treehouse: the toffee jar, the toys won at the end of each month, and trophies. */
+/** The toys won at the end of each month, and trophies. (Toffees are counted in the top bar.) */
 export function MemoriesContent() {
   const { active } = useActiveChild();
   const progress = useProgressStore(selectChildProgress(active?.id));
@@ -55,16 +55,6 @@ export function MemoriesContent() {
 
   return (
     <View style={styles.root}>
-      <View style={styles.house}>
-        <Illustration slug="tab_memories" size={150} />
-        <View style={styles.jar}>
-          <Illustration slug="toffee_jar" size={72} />
-          <Text variant="heading" accessibilityLabel={`${stats.toffees} toffees`}>
-            {stats.toffees}
-          </Text>
-        </View>
-      </View>
-
       <Text variant="heading" accessibilityRole="header">
         My toys
       </Text>
@@ -114,14 +104,6 @@ export function MemoriesContent() {
 
 const styles = StyleSheet.create({
   root: { gap: spacing.lg, padding: spacing.xl },
-  house: {
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.peach,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-  },
-  jar: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, justifyContent: 'center' },
   cell: { width: 96, alignItems: 'center', gap: spacing.xs },
 });
