@@ -312,3 +312,13 @@ A test checks that no spoken Level 1 line still has a sound spelling. 75 new voi
 - **Voice downloads** run only while the day screen is open, never during a game. Each download opens a native audio player, which made games stutter.
 - **Speed meter.** Grown-ups > Testing tools shows the 3D trail's frames per second and its work per frame, so lag can be measured on the phone.
 - **Inside an activity:** the top bar replaces the sound button and jar. The big Play button is gone: the whole "How to play" card starts the game, with a small "Tap to play" label. The card is narrower (88%).
+
+**Lag root cause analysis (2026-12-22).** The speed meter on the emulator read: 29 frames a second, 7.2 ms of JavaScript work per frame, 6 slow frames, slowest 1.7 s (when the trail opens).
+1. **Structural cause.** expo-gl and three.js draw the trail on the JavaScript thread, the same thread that handles taps, React and voice callbacks. On the laptop emulator a frame costs about 7 ms. A phone CPU is often 2 to 4 times slower, so about 15 to 30 ms per frame, which is more than a 60 Hz frame (16.7 ms). Frames are then missed and taps wait.
+2. **One-time hitches.** Opening the trail compiles the 3D shaders and builds the nearby forest at once (the 1.7 s frame). The first present or piece of forest also costs a slow frame.
+3. **Fixed earlier.** Pictures parsed from text every time they appeared; voice downloads opening audio players during games; rebuilding the whole forest at once; React re-rendering on every drag frame; a buddy drawn as about 60 meshes.
+
+Next steps, pending the phone's speed reading:
+- Automatic quality: if frames take more than about 12 ms, draw at 30 frames a second while moving and plant fewer trees and tufts.
+- Warm the shaders up behind a short fade when the trail opens.
+- If the phone is still slow, move drawing off the JavaScript thread. That needs a different 3D library and a new APK.
