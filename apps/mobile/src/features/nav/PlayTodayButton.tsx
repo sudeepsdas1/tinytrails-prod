@@ -6,6 +6,9 @@ import { colors, fonts } from '@/theme/tokens';
 /** Size of the round button (well over the 88 dp a child's tap needs), and how high it stands. */
 const SIZE = 96;
 const DEPTH = 7;
+/** Width and full height of the button with its day tag (for laying out things around it). */
+export const PLAY_BUTTON_WIDTH = SIZE;
+export const PLAY_BUTTON_HEIGHT = SIZE + DEPTH + 14;
 
 /**
  * The big blue play button on the trail: one tap opens today's day. It stands up like the
@@ -38,7 +41,7 @@ export function PlayTodayButton({ day, onPress }: { day: number; onPress: () => 
 }
 
 const styles = StyleSheet.create({
-  root: { width: SIZE, height: SIZE + DEPTH + 14 },
+  root: { width: PLAY_BUTTON_WIDTH, height: PLAY_BUTTON_HEIGHT },
   // The darker blue "side" of the button, showing below the face.
   base: {
     position: 'absolute',

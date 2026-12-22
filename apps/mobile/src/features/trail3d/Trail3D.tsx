@@ -5,6 +5,7 @@ import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'reac
 import { Animated, AppState, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import * as THREE from 'three';
 import { Text } from '@/components/ui';
+import { PLAY_BUTTON_HEIGHT, PLAY_BUTTON_WIDTH } from '@/features/nav/PlayTodayButton';
 import { recordError } from '@/features/analytics/analytics';
 import { useTrailWalk } from '@/features/trail/walk';
 import { colors, fonts, spacing } from '@/theme/tokens';
@@ -683,10 +684,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   },
+  // Just above the blue play button (bottom right, drawn by the home screen), centred over it.
   today: {
     position: 'absolute',
-    right: spacing.lg,
-    bottom: spacing.lg,
+    right: spacing.lg + (PLAY_BUTTON_WIDTH - 88) / 2,
+    bottom: spacing.md + PLAY_BUTTON_HEIGHT + spacing.md,
     width: 88,
     height: 88,
     borderRadius: 44,

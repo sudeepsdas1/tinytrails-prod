@@ -167,7 +167,7 @@ export default function Home() {
             </View>
           ) : null}
         </View>
-        {/* One tap to today's day, in the corner away from the "back to today" button. */}
+        {/* One tap to today's day, bottom right (the "back to today" button sits just above it). */}
         {mode !== 'checking' ? (
           <View style={styles.play} pointerEvents="box-none">
             <PlayTodayButton day={next} onPress={() => open(next)} />
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   trail: { flex: 1 },
   top: { position: 'absolute', left: 0, right: 0, top: 0 },
-  play: { position: 'absolute', left: spacing.lg, bottom: spacing.md },
+  play: { position: 'absolute', right: spacing.lg, bottom: spacing.md },
   header: { paddingHorizontal: spacing.lg },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
 });
