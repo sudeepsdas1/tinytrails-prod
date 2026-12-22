@@ -11,9 +11,9 @@ import { colors, fonts, spacing } from '@/theme/tokens';
 import { createMascot, isMascotKind, type Mascot } from './mascot';
 import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, pathX } from './path';
 import type { ToyModel } from './presents';
-import { recordFrame } from './perf';
+import { recordFrame, recordStartup, setTrailLite, trailLite } from './perf';
 import { markBroken, markStopped, markWorking } from './safety';
-import { createWorld, type StopStatus } from './world';
+import { MONTH_PALETTES, createWorld, type StopStatus } from './world';
 
 /**
  * Performance notes. Dragging the trail never re-renders React: the view position lives in a
@@ -34,6 +34,31 @@ const FONT = 48;
 /** Height of the top of a day stone, and its radius (see world.ts). */
 const STONE_TOP = 0.34;
 const STONE_RADIUS = 1.1;
+/** Average drawing time (ms) above which the trail switches to light mode. */
+const LITE_ABOVE_MS = 12;
+
+/**
+ * expo-gl's bufferSubData ignores the "part of the source" arguments three.js passes for a
+ * partial upload, so it would send the wrong bytes. This passes a view of just that part instead
+ * (expo-gl honours a view's offset). Returns false if the context could not be patched; the
+ * world then uploads whole buffers, as before.
+ */
+function patchPartialUploads(ctx: ExpoWebGLRenderingContext): boolean {
+  type Upload = (target: number, offset: number, src: ArrayBufferView, srcOffset?: number, length?: number) => void;
+  try {
+    const gl = ctx as unknown as { bufferSubData: Upload };
+    const real: Upload = gl.bufferSubData.bind(gl);
+    const patched: Upload = (target, offset, src, srcOffset, length) => {
+      if (srcOffset === undefined || !(src instanceof Float32Array || src instanceof Uint16Array || src instanceof Uint32Array))
+        return real(target, offset, src);
+      return real(target, offset, length ? src.subarray(srcOffset, srcOffset + length) : src.subarray(srcOffset));
+    };
+    gl.bufferSubData = patched;
+    return gl.bufferSubData === patched;
+  } catch {
+    return false;
+  }
+}
 
 interface Props {
   outline: readonly OutlineEntry[];
@@ -304,8 +329,26 @@ export function Trail3D(props: Props) {
     [],
   );
 
+  // A sky-coloured cover while the forest is built and the first pictures drawn; it fades away
+  // once the trail is ready (so the child never sees the forest pop in).
+  const [cover] = useState(() => new Animated.Value(1));
+  const [covered, setCovered] = useState(true);
+  const reveal = () =>
+    Animated.timing(cover, { toValue: 0, duration: 280, useNativeDriver: true }).start(() => setCovered(false));
+  const coverColour = MONTH_PALETTES[outline[nextIndex]?.month ?? 1]?.sky ?? MONTH_PALETTES[1]!.sky;
+
   const onContextCreate = (ctx: ExpoWebGLRenderingContext) => {
+    // Opening is timed (Grown-ups > Testing tools): total, and the longest stretch the app froze.
+    const openedAt = Date.now();
+    const steps: string[] = [];
+    let stepAt = openedAt;
+    const step = (name: string) => {
+      const now = Date.now();
+      steps.push(`${name} ${now - stepAt}`);
+      stepAt = now;
+    };
     try {
+      const partial = patchPartialUploads(ctx);
       let width = ctx.drawingBufferWidth;
       let height = ctx.drawingBufferHeight;
       const canvas = {
@@ -324,26 +367,46 @@ export function Trail3D(props: Props) {
         antialias: false,
         powerPreference: 'low-power',
       });
+      // Reading shader logs makes the JS thread wait for the graphics thread; skip it.
+      renderer.debug.checkShaderErrors = false;
       renderer.setPixelRatio(1);
       renderer.setSize(width, height, false);
       const camera = new THREE.PerspectiveCamera(55, width / height, 0.5, 140);
+      step('renderer');
       const w = createWorld({
         total,
         monthAt: (i) => live.current.props.outline[i]?.month ?? 1,
         statusOf: (i) => statusFor(live.current.props, i),
         nextIndex: () => live.current.nextIndex,
         presentAt: (i) => live.current.props.presentAt?.(i) ?? null,
+        partialUploads: partial,
       });
       world.current = w;
-      w.focus(motion.t, true);
+      let lite = trailLite();
+      w.setLite(lite);
+      // Only the nearest piece now; the rest come one per frame behind the cover.
+      w.focus(motion.t);
+      step('forest');
+      // The buddy is built in the first frame after this, so set-up is split into two shorter
+      // pauses instead of one long one.
       let mascot: Mascot | null = null;
-      try {
-        mascot = createMascot(isMascotKind(buddy) ? buddy : 'bunny');
-        w.scene.add(mascot.group);
-      } catch (e) {
-        // The trail still works without the 3D buddy.
-        recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: buddy');
-      }
+      let mascotTried = false;
+      const addMascot = () => {
+        mascotTried = true;
+        try {
+          mascot = createMascot(isMascotKind(buddy) ? buddy : 'bunny');
+          w.scene.add(mascot.group);
+        } catch (e) {
+          // The trail still works without the 3D buddy.
+          recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: buddy');
+        }
+      };
+      // The first picture of each kind of thing compiles its shader, and the app waits for it.
+      // All at once that was a pause of more than half a second, so the scene is shown one part
+      // per frame behind the cover instead: each frame waits for one shader at most, and taps
+      // are answered in between. (Later pieces of forest and presents reuse these shaders.)
+      const toReveal = w.scene.children.filter((c) => !(c instanceof THREE.Light) && c.visible);
+      for (const c of toReveal) c.visible = false;
 
       const v = new THREE.Vector3();
       const project = (x: number, y: number, z: number) => {
@@ -381,7 +444,17 @@ export function Trail3D(props: Props) {
       let raf = 0;
       let dead = false;
       let frame = 0;
+      let painted = 0;
       let lastTime = 0;
+      let placedFor = '';
+      // Opening: building the forest behind the cover, until the first full pictures are drawn.
+      let warming = true;
+      let longest = Date.now() - openedAt;
+      let pictures = 0;
+      let slowestPicture = 0;
+      // Average drawing time, to switch to light mode on slow phones.
+      let average = 0;
+      let measured = 0;
       const shutDown = () => {
         dead = true;
         cancelAnimationFrame(raf);
@@ -394,6 +467,44 @@ export function Trail3D(props: Props) {
           // the GL context may already be gone
         }
       };
+
+      /** Draws one picture for the current view, and moves the numbers if the view moved. */
+      const paint = (time: number) => {
+        if (ctx.drawingBufferWidth !== width || ctx.drawingBufferHeight !== height) {
+          width = ctx.drawingBufferWidth;
+          height = ctx.drawingBufferHeight;
+          renderer.setSize(width, height, false);
+        }
+        poseCamera(camera, motion.t, width / Math.max(1, height));
+        w.tick(time, motion.t);
+        if (mascot) placeMascot(mascot, time, motion.buddyAt);
+        renderer.render(w.scene, camera);
+        ctx.endFrameEXP();
+        painted += 1;
+        // React state changes only when a stone is passed or "today" goes off screen.
+        const firstNow = Math.max(0, Math.floor(motion.t) - BEHIND);
+        if (firstNow !== live.current.first) {
+          live.current.first = firstNow;
+          setFirst(firstNow);
+        }
+        const far = Math.abs(motion.t - live.current.nextIndex) > 3;
+        if (far !== live.current.farFromToday) {
+          live.current.farFromToday = far;
+          setFarFromToday(far);
+        }
+        // The numbers need moving only when the view moved (not while the forest just sways).
+        const placeKey = `${motion.t}|${motion.w}|${motion.h}|${firstNow}|${live.current.props.topInset ?? 0}`;
+        if (motion.w > 0 && placeKey !== placedFor) {
+          placedFor = placeKey;
+          placeNumbers();
+        }
+        // About half a second of drawing: 3D works on this phone.
+        if (painted === 30) {
+          drew.current = true;
+          void markWorking();
+        }
+      };
+
       let asleep = false;
       const draw = (time: number) => {
         if (dead) return;
@@ -404,8 +515,33 @@ export function Trail3D(props: Props) {
         raf = requestAnimationFrame(draw);
         const dt = lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0;
         lastTime = time;
-        frame += 1;
         try {
+          const began = Date.now();
+          if (warming) {
+            // One piece of forest per frame, so the app keeps answering taps while it opens.
+            if (!mascotTried) {
+              addMascot();
+              steps.push(`buddy ${Date.now() - began}`);
+              longest = Math.max(longest, Date.now() - began);
+              return;
+            }
+            const more = w.focus(motion.t);
+            const part = toReveal.shift();
+            if (part) part.visible = true;
+            const p0 = Date.now();
+            paint(time);
+            pictures += 1;
+            slowestPicture = Math.max(slowestPicture, Date.now() - p0);
+            longest = Math.max(longest, Date.now() - began);
+            if (!more && toReveal.length === 0) {
+              warming = false;
+              steps.push(`${pictures} pictures, slowest ${slowestPicture}`);
+              recordStartup(Date.now() - openedAt, longest, steps.join(', '));
+              reveal();
+            }
+            return;
+          }
+          frame += 1;
           // Glide after a fling, or towards "today".
           if (!motion.dragging) {
             if (motion.goal !== null) {
@@ -432,37 +568,25 @@ export function Trail3D(props: Props) {
           const moving = Date.now() - motion.movedAt < 250 || motion.walk !== null;
           // Load the forest around the view: one new piece per frame at most.
           w.focus(motion.t);
-          // Smooth while moving; about 30 frames a second when still, to save battery.
-          if (!moving && frame % 2 === 1) return;
-          const began = Date.now();
-          if (ctx.drawingBufferWidth !== width || ctx.drawingBufferHeight !== height) {
-            width = ctx.drawingBufferWidth;
-            height = ctx.drawingBufferHeight;
-            renderer.setSize(width, height, false);
+          // Every frame while moving (every other one in light mode). While still, the forest
+          // only sways, so 20 frames a second (15 in light mode) is plenty and leaves the JS
+          // thread free for taps.
+          const every = moving ? (lite ? 2 : 1) : lite ? 4 : 3;
+          if (frame % every !== 0) return;
+          const drawFrom = Date.now();
+          paint(time);
+          const ms = Date.now() - drawFrom;
+          // Slow phone: switch to light mode once the average is clearly over budget.
+          if (!lite) {
+            average = measured === 0 ? ms : average * 0.92 + ms * 0.08;
+            measured += 1;
+            if (measured > 60 && average > LITE_ABOVE_MS) {
+              lite = true;
+              setTrailLite(true);
+              w.setLite(true);
+            }
           }
-          poseCamera(camera, motion.t, width / Math.max(1, height));
-          w.tick(time, motion.t);
-          if (mascot) placeMascot(mascot, time, motion.buddyAt);
-          renderer.render(w.scene, camera);
-          ctx.endFrameEXP();
-          // React state changes only when a stone is passed or "today" goes off screen.
-          const firstNow = Math.max(0, Math.floor(motion.t) - BEHIND);
-          if (firstNow !== live.current.first) {
-            live.current.first = firstNow;
-            setFirst(firstNow);
-          }
-          const far = Math.abs(motion.t - live.current.nextIndex) > 3;
-          if (far !== live.current.farFromToday) {
-            live.current.farFromToday = far;
-            setFarFromToday(far);
-          }
-          if (motion.w > 0) placeNumbers();
           recordFrame(time, Date.now() - began);
-          // About half a second of drawing: 3D works on this phone.
-          if (frame === 30) {
-            drew.current = true;
-            void markWorking();
-          }
         } catch (e) {
           // Errors here are outside React, so nothing else would catch them: stop and go flat.
           shutDown();
@@ -522,6 +646,12 @@ export function Trail3D(props: Props) {
       <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
         {numbers}
       </View>
+      {covered ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[StyleSheet.absoluteFill, { backgroundColor: coverColour, opacity: cover }]}
+        />
+      ) : null}
       {header ? (
         <View style={styles.header} pointerEvents="box-none">
           {header}

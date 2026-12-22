@@ -21,6 +21,8 @@ const SLOTS = 7;
 /** Stops kept loaded behind and ahead of the view (fog hides everything past about 15). */
 const KEEP_BEHIND = 3;
 const KEEP_AHEAD = 16;
+/** In light mode the fog comes closer, so less is needed ahead. */
+const KEEP_AHEAD_LITE = 12;
 /** Top (nearest the viewer) z of chunk `c`. Chunk -1 is the meadow in front of day 1. */
 const chunkTop = (c: number) => SPACING / 2 - c * CHUNK_LENGTH;
 
@@ -82,23 +84,31 @@ const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
 /**
  * One kind of shape, drawn with one instanced mesh. The mesh is split into equal slots, one per
  * loaded chunk: `begin(slot)`, `add(...)` as many times as needed, then `end()`, which hides the
- * unused rest of the slot. Writes only go to the CPU copy; `flush()` sends changes to the GPU.
+ * unused rest of the slot. Writes only go to the CPU copy; `flush()` sends changes to the GPU:
+ * only the slots that changed when `partial` is on (a new chunk then uploads about a seventh of
+ * the buffer instead of all of it), or the whole buffer otherwise.
  */
 class Batch {
   private n = 0;
+  private start = 0;
   private stop = 0;
-  private changed = false;
+  /** Instances changed since the last flush: [lo, hi). */
+  private lo = Infinity;
+  private hi = -Infinity;
   constructor(
     public mesh: THREE.InstancedMesh,
     public perSlot: number,
+    private partial = false,
   ) {}
   begin(slot: number) {
     this.n = slot * this.perSlot;
+    this.start = this.n;
     this.stop = this.n + this.perSlot;
   }
   end() {
     for (; this.n < this.stop; this.n += 1) this.mesh.setMatrixAt(this.n, HIDDEN);
-    this.changed = true;
+    this.lo = Math.min(this.lo, this.start);
+    this.hi = Math.max(this.hi, this.stop);
   }
   /** Hides a whole slot (its chunk was thrown away). */
   clear(slot: number) {
@@ -122,24 +132,31 @@ class Batch {
     this.n += 1;
   }
   flush() {
-    if (!this.changed) return;
-    this.changed = false;
-    this.mesh.instanceMatrix.needsUpdate = true;
-    if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
+    if (this.hi <= this.lo) return;
+    const { instanceMatrix, instanceColor } = this.mesh;
+    if (this.partial && this.hi - this.lo < this.mesh.count) {
+      instanceMatrix.addUpdateRange(this.lo * 16, (this.hi - this.lo) * 16);
+      instanceColor?.addUpdateRange(this.lo * 3, (this.hi - this.lo) * 3);
+    }
+    this.lo = Infinity;
+    this.hi = -Infinity;
+    instanceMatrix.needsUpdate = true;
+    if (instanceColor) instanceColor.needsUpdate = true;
   }
 }
 
 /**
  * Makes leaves sway in the breeze on the graphics chip: the top of each shape moves a little,
  * its base stays put, and every tree moves at its own phase. Costs nothing on the JS side.
+ * The amount is a uniform, so every swaying material shares one compiled program (each program
+ * compiled is a pause when the trail opens).
  */
 function sway(material: THREE.Material, time: { value: number }, amount: number) {
-  const a = amount.toFixed(3);
-  const b = (amount * 0.6).toFixed(3);
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = time;
+    shader.uniforms.uSway = { value: amount };
     shader.vertexShader =
-      'uniform float uTime;\n' +
+      'uniform float uTime;\nuniform float uSway;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         [
@@ -150,13 +167,13 @@ function sway(material: THREE.Material, time: { value: number }, amount: number)
           'float swayPhase = 0.0;',
           '#endif',
           'float swayLift = max(0.0, position.y + 0.5);',
-          `transformed.x += sin(uTime * 1.6 + swayPhase) * ${a} * swayLift;`,
-          `transformed.z += cos(uTime * 1.3 + swayPhase) * ${b} * swayLift;`,
+          'transformed.x += sin(uTime * 1.6 + swayPhase) * uSway * swayLift;',
+          'transformed.z += cos(uTime * 1.3 + swayPhase) * uSway * 0.6 * swayLift;',
         ].join('\n'),
       );
   };
-  // Without this, materials with different amounts would share one compiled program.
-  material.customProgramCacheKey = () => `sway-${a}`;
+  // Marks the program as different from plain (non-swaying) materials.
+  material.customProgramCacheKey = () => 'sway';
 }
 
 /** A butterfly wing: a rounded flat shape lying in the XZ plane, reaching out along +x. */
@@ -219,6 +236,13 @@ export interface World {
    * butterflies around `focus` (the stop the view is centred on; defaults to the next stop).
    */
   tick: (timeMs: number, focus?: number) => void;
+  /**
+   * Light mode, for slower phones: no butterflies or grass tufts, and the forest loaded less far
+   * ahead (fewer pieces to draw). Turned on by the trail when frames take too long.
+   */
+  setLite: (on: boolean) => void;
+  /** The sky colour at the horizon, as a CSS colour (for the cover shown while opening). */
+  skyColour: () => string;
   dispose: () => void;
 }
 
@@ -229,8 +253,15 @@ export function createWorld(options: {
   nextIndex: () => number;
   /** The month present waiting at stop `index`, if any (the last day of each month). */
   presentAt?: (index: number) => ToyModel | null;
+  /**
+   * The GL context uploads part of a buffer correctly (see `patchPartialUploads` in Trail3D):
+   * a new piece of forest then sends only its own slots to the GPU.
+   */
+  partialUploads?: boolean;
 }): World {
-  const { total, monthAt, statusOf, nextIndex, presentAt } = options;
+  const { total, monthAt, statusOf, nextIndex, presentAt, partialUploads = false } = options;
+  let lite = false;
+  let keepAhead = KEEP_AHEAD;
   const scene = new THREE.Scene();
   const disposables: { dispose: () => void }[] = [];
   const keep = <T extends { dispose: () => void }>(x: T) => {
@@ -290,7 +321,7 @@ export function createWorld(options: {
 
   // Per-chunk room for each kind of shape (a chunk has 24 rows of forest on each side).
   const batch = (geo: THREE.BufferGeometry, color: string | null, perSlot: number) =>
-    new Batch(instanced(geo, color, perSlot * SLOTS), perSlot);
+    new Batch(instanced(geo, color, perSlot * SLOTS), perSlot, partialUploads);
   const trunks = batch(g.trunk, TRUNK, 150);
   const cones = batch(g.cone, null, 290);
   const balls = batch(g.ball, null, 150);
@@ -330,7 +361,7 @@ export function createWorld(options: {
   const shadowMesh = new THREE.InstancedMesh(g.shadow, shadowMaterial, 240 * SLOTS);
   shadowMesh.frustumCulled = false;
   for (let k = 0; k < shadowMesh.count; k += 1) shadowMesh.setMatrixAt(k, HIDDEN);
-  const shadows = new Batch(shadowMesh, 240);
+  const shadows = new Batch(shadowMesh, 240, partialUploads);
   const forest = [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, tufts, shadows];
   const markers = [stops, rims, poles, flags];
   for (const b of [...forest, ...markers]) {
@@ -343,7 +374,7 @@ export function createWorld(options: {
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);
 
-  /** A loaded piece of forest: its ground, its stretch of path and its present, if any. */
+  /** A loaded piece of forest: its slot (trees, ground and path) and its present, if any. */
   interface Chunk {
     c: number;
     slot: number;
@@ -354,13 +385,59 @@ export function createWorld(options: {
   const freeSlots = Array.from({ length: SLOTS }, (_, k) => k);
   const firstChunk = -1;
   const lastChunk = Math.floor((total - 1) / CHUNK_STOPS) + 1;
-  // Ground and path share one material each across chunks.
-  const groundMaterial = keep(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
-  const pathMaterial = keep(new THREE.MeshLambertMaterial({ vertexColors: true }));
+
+  // The ground and path of every loaded chunk are one mesh (one draw call instead of two per
+  // chunk), split into a slot per chunk like the trees. Every chunk has the same number of
+  // points, so the triangles are set up once; loading a chunk rewrites only its slot.
+  const GROUND_COLS = 33; // 96 wide, in steps of 3
+  const GROUND_ROWS = CHUNK_LENGTH / 2 + 1;
+  const PATH_ROWS = CHUNK_LENGTH / 0.5 + 1;
+  const GROUND_POINTS = GROUND_COLS * GROUND_ROWS;
+  const LAND_POINTS = GROUND_POINTS + PATH_ROWS * 4;
+  const landPositions = new Float32Array(LAND_POINTS * SLOTS * 3);
+  const landColours = new Float32Array(LAND_POINTS * SLOTS * 3);
+  const landIndex: number[] = [];
+  for (let s = 0; s < SLOTS; s += 1) {
+    const base = s * LAND_POINTS;
+    // Ground rows run from the far end towards the viewer; each quad faces up.
+    for (let r = 0; r < GROUND_ROWS - 1; r += 1)
+      for (let ix = 0; ix < GROUND_COLS - 1; ix += 1) {
+        const a = base + r * GROUND_COLS + ix;
+        const b = a + GROUND_COLS;
+        landIndex.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    // The path: a ribbon of four points across (edge, sand, sand, edge) per row.
+    const p = base + GROUND_POINTS;
+    for (let r = 1; r < PATH_ROWS; r += 1) {
+      const a = p + (r - 1) * 4;
+      const b = p + r * 4;
+      for (let k = 0; k < 3; k += 1) landIndex.push(a + k, a + k + 1, b + k, a + k + 1, b + k + 1, b + k);
+    }
+  }
+  const landGeometry = keep(new THREE.BufferGeometry());
+  const landPos = new THREE.BufferAttribute(landPositions, 3).setUsage(THREE.DynamicDrawUsage);
+  const landCol = new THREE.BufferAttribute(landColours, 3).setUsage(THREE.DynamicDrawUsage);
+  landGeometry.setAttribute('position', landPos);
+  landGeometry.setAttribute('color', landCol);
+  landGeometry.setIndex(landIndex);
+  // Flat shading works out each face's light on the graphics chip, so no normals are needed.
+  const landMaterial = keep(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  const land = new THREE.Mesh(landGeometry, landMaterial);
+  land.frustumCulled = false;
+  scene.add(land);
   let skyMonth = 0;
 
   const colour = new THREE.Color();
-  const tmp = new THREE.Color();
+  // Colours by hex, parsed once: parsing a colour string is slow, and a chunk needs thousands.
+  const parsed = new Map<string, THREE.Color>();
+  const hexColour = (hex: string) => {
+    let c = parsed.get(hex);
+    if (!c) {
+      c = new THREE.Color(hex);
+      parsed.set(hex, c);
+    }
+    return c;
+  };
   const pick = <T,>(list: readonly T[], r: number): T => list[Math.floor(r * list.length) % list.length]!;
   const paletteAt = (z: number) => MONTH_PALETTES[monthAt(clamp(Math.round(-z / SPACING), 0, total - 1))] ?? MONTH_PALETTES[1]!;
 
@@ -370,68 +447,64 @@ export function createWorld(options: {
     const a = MONTH_PALETTES[monthAt(clamp(Math.floor(i), 0, total - 1))] ?? MONTH_PALETTES[1]!;
     const b = MONTH_PALETTES[monthAt(clamp(Math.floor(i) + 1, 0, total - 1))] ?? a;
     const f = i - Math.floor(i);
-    out.set(a.ground).lerp(tmp.set(b.ground), f);
-    return out.lerp(tmp.set(a.grass), grassy);
+    out.copy(hexColour(a.ground)).lerp(hexColour(b.ground), f);
+    return out.lerp(hexColour(a.grass), grassy);
   };
 
-  function buildGround(z0: number, z1: number): THREE.Mesh {
-    const length = z0 - z1;
-    const geo = new THREE.PlaneGeometry(96, length, 32, Math.ceil(length / 2));
-    geo.rotateX(-Math.PI / 2);
-    geo.translate(0, 0, (z0 + z1) / 2);
-    const pos = geo.attributes.position!;
-    const cols = new Float32Array(pos.count * 3);
-    for (let v = 0; v < pos.count; v += 1) {
-      const x = pos.getX(v);
-      const z = pos.getZ(v);
-      pos.setY(v, groundY(x, z));
-      const grassy = 0.5 + 0.5 * Math.sin(x * 0.9 + z * 1.3) * Math.sin(z * 0.4 - x * 0.2);
-      groundColour(z, colour, grassy * 0.8);
-      cols[v * 3] = colour.r;
-      cols[v * 3 + 1] = colour.g;
-      cols[v * 3 + 2] = colour.b;
+  /** Marks a land slot for upload (only that slot, when the context can do partial uploads). */
+  function markLand(slot: number, colours: boolean) {
+    const from = slot * LAND_POINTS * 3;
+    if (partialUploads) {
+      landPos.addUpdateRange(from, LAND_POINTS * 3);
+      if (colours) landCol.addUpdateRange(from, LAND_POINTS * 3);
     }
-    geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-    geo.computeVertexNormals();
-    return new THREE.Mesh(geo, groundMaterial);
+    landPos.needsUpdate = true;
+    if (colours) landCol.needsUpdate = true;
   }
 
-  function buildPath(z0: number, z1: number): THREE.Mesh {
-    // A ribbon of quads along the wavy line: an edge strip, the sandy middle, an edge strip.
+  /** Writes the ground (soft hills, flat by the path) and the path of chunk slot `slot`. */
+  function writeLand(slot: number, z0: number) {
+    const z1 = z0 - CHUNK_LENGTH;
+    let v = slot * LAND_POINTS * 3;
+    const put = (x: number, y: number, z: number, c: THREE.Color) => {
+      landPositions[v] = x;
+      landPositions[v + 1] = y;
+      landPositions[v + 2] = z;
+      landColours[v] = c.r;
+      landColours[v + 1] = c.g;
+      landColours[v + 2] = c.b;
+      v += 3;
+    };
+    for (let r = 0; r < GROUND_ROWS; r += 1) {
+      const z = z1 + r * 2;
+      for (let ix = 0; ix < GROUND_COLS; ix += 1) {
+        const x = -48 + ix * 3;
+        const grassy = 0.5 + 0.5 * Math.sin(x * 0.9 + z * 1.3) * Math.sin(z * 0.4 - x * 0.2);
+        put(x, groundY(x, z), z, groundColour(z, colour, grassy * 0.8));
+      }
+    }
     const across = [-PATH_HALF_WIDTH - 0.25, -PATH_HALF_WIDTH, PATH_HALF_WIDTH, PATH_HALF_WIDTH + 0.25];
-    const rows = Math.round((z0 - z1) / 0.5) + 1;
-    const verts: number[] = [];
-    const cols: number[] = [];
-    const idx: number[] = [];
-    for (let r = 0; r < rows; r += 1) {
+    for (let r = 0; r < PATH_ROWS; r += 1) {
       const z = z0 - r * 0.5;
       const x = pathX(z);
       const dx = (pathX(z - 0.1) - pathX(z + 0.1)) / 0.2; // slope, to keep the width even on bends
       const nx = 1 / Math.sqrt(1 + dx * dx);
       const nz = dx * nx;
-      across.forEach((w, k) => {
-        verts.push(x + w * nx, 0.05, z + w * nz);
-        const c = k === 0 || k === 3 ? PATH_EDGE : PATH_COLOUR;
-        cols.push(c.r, c.g, c.b);
-      });
-      if (r > 0) {
-        const a = (r - 1) * 4;
-        const b = r * 4;
-        for (let k = 0; k < 3; k += 1) idx.push(a + k, a + k + 1, b + k, a + k + 1, b + k + 1, b + k); // counter-clockwise from above, so the path faces up
-      }
+      across.forEach((w, k) => put(x + w * nx, 0.05, z + w * nz, k === 0 || k === 3 ? PATH_EDGE : PATH_COLOUR));
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-    geo.setIndex(idx);
-    geo.computeVertexNormals();
-    return new THREE.Mesh(geo, pathMaterial);
+    markLand(slot, true);
+  }
+
+  /** Hides a land slot: all its points at one spot, so its triangles have no size. */
+  function clearLand(slot: number) {
+    landPositions.fill(0, slot * LAND_POINTS * 3, (slot + 1) * LAND_POINTS * 3);
+    markLand(slot, false);
   }
 
   function placeTree(x: number, z: number, r: () => number, pal: Palette) {
     const y = groundY(x, z);
     const h = 2.2 + r() * 2.6;
-    const leaf = colour.set(pick(pal.leaves, r())).offsetHSL(0, 0, (r() - 0.5) * 0.08).clone();
+    const leaf = colour.copy(hexColour(pick(pal.leaves, r()))).offsetHSL(0, 0, (r() - 0.5) * 0.08).clone();
     if (r() < 0.55) {
       // Pine: a trunk and two cones.
       trunks.add(x, y + h * 0.18, z, 1.4, h * 0.36, 1.4);
@@ -450,11 +523,11 @@ export function createWorld(options: {
     const kind = r();
     if (kind < 0.36) {
       const s = 0.5 + r() * 0.6;
-      bushes.add(x, y + s * 0.5, z, s * 1.2, s, s * 1.2, r() * 6, colour.set(pick(pal.leaves, r())).offsetHSL(0, 0.05, 0.04).clone());
+      bushes.add(x, y + s * 0.5, z, s * 1.2, s, s * 1.2, r() * 6, colour.copy(hexColour(pick(pal.leaves, r()))).offsetHSL(0, 0.05, 0.04).clone());
       shadows.add(x, y + 0.03, z, s * 1.2, 1, s * 1.2);
     } else if (kind < 0.72) {
       // A little clump of three flowers.
-      const c = colour.set(pick(pal.flowers, r())).clone();
+      const c = colour.copy(hexColour(pick(pal.flowers, r()))).clone();
       for (let k = 0; k < 3; k += 1)
         petals.add(x + (r() - 0.5) * 0.7, y + 0.22, z + (r() - 0.5) * 0.7, 0.16, 0.16, 0.16, r() * 6, c);
     } else if (kind < 0.88) {
@@ -463,7 +536,7 @@ export function createWorld(options: {
     } else {
       const s = 0.25 + r() * 0.2;
       stems.add(x, y + s * 0.6, z, s * 0.5, s * 1.2, s * 0.5);
-      caps.add(x, y + s * 1.15, z, s * 1.1, s * 0.8, s * 1.1, 0, colour.set(r() < 0.6 ? '#FF6B6B' : '#FF9F1C').clone());
+      caps.add(x, y + s * 1.15, z, s * 1.1, s * 0.8, s * 1.1, 0, colour.copy(hexColour(r() < 0.6 ? '#FF6B6B' : '#FF9F1C')).clone());
     }
   }
 
@@ -476,7 +549,7 @@ export function createWorld(options: {
         const z = dayZ(i);
         const x = pathX(z);
         const status = statusOf(i);
-        stops.add(x, 0.18, z, 1, 1, 1, 0, colour.set(STOP_COLOUR[status]).clone());
+        stops.add(x, 0.18, z, 1, 1, 1, 0, colour.copy(hexColour(STOP_COLOUR[status])).clone());
         rims.add(x, 0.1, z, 1, 1, 1);
         if (status === 'done') {
           const fx = x - labelSide(i) * 1.25;
@@ -500,7 +573,7 @@ export function createWorld(options: {
     const z0 = chunkTop(c);
     const z1 = z0 - CHUNK_LENGTH;
     const group = new THREE.Group();
-    group.add(buildGround(z0, z1), buildPath(z0, z1));
+    writeLand(slot, z0);
     for (const b of forest) b.begin(slot);
     for (let z = z0; z > z1; z -= 1) {
       const pal = paletteAt(z);
@@ -518,7 +591,7 @@ export function createWorld(options: {
         }
         if (r() < 0.25) placeSmall(px + side * (6 + r() * 14), z + r(), r, pal);
         // Grass tufts all over, thicker near the path.
-        const tuftColour = colour.set(pal.grass).offsetHSL(0, 0.04, -0.08).clone();
+        const tuftColour = colour.copy(hexColour(pal.grass)).offsetHSL(0, 0.04, -0.08).clone();
         for (let k = 0; k < 3; k += 1) {
           const tx = px + side * (PATH_HALF_WIDTH + 0.5 + Math.pow(r(), 1.6) * 20);
           const tz = z + r();
@@ -560,9 +633,7 @@ export function createWorld(options: {
 
   function unloadChunk(chunk: Chunk) {
     scene.remove(chunk.group);
-    for (const child of chunk.group.children)
-      if (child instanceof THREE.Mesh && (child.material === groundMaterial || child.material === pathMaterial))
-        child.geometry.dispose();
+    clearLand(chunk.slot);
     chunk.present?.present.dispose();
     for (const b of forest) {
       b.clear(chunk.slot);
@@ -574,7 +645,7 @@ export function createWorld(options: {
 
   function focus(t: number, all = false): boolean {
     const from = clamp(Math.floor((t - KEEP_BEHIND) / CHUNK_STOPS), firstChunk, lastChunk);
-    const to = clamp(Math.floor((t + KEEP_AHEAD) / CHUNK_STOPS), firstChunk, lastChunk);
+    const to = clamp(Math.floor((t + keepAhead) / CHUNK_STOPS), firstChunk, lastChunk);
     let changed = false;
     for (const chunk of [...chunks.values()])
       if (chunk.c < from || chunk.c > to) {
@@ -607,7 +678,7 @@ export function createWorld(options: {
     clouds.mesh.position.x = Math.sin(seconds / 40) * 8;
     // Butterflies loop around the path just ahead of the view.
     const at = focus ?? nextIndex();
-    for (let k = 0; k < BUTTERFLIES; k += 1) {
+    for (let k = 0; k < (lite ? 0 : BUTTERFLIES); k += 1) {
       const phase = k * 1.7;
       const bz = dayZ(at + 0.6 + k * 0.55) + Math.sin(seconds * 0.35 + phase) * 2.2;
       const side = k % 2 === 0 ? 1 : -1;
@@ -623,7 +694,7 @@ export function createWorld(options: {
         wings.setMatrixAt(k * 2 + (w > 0 ? 0 : 1), flyer.matrix);
       }
     }
-    wings.instanceMatrix.needsUpdate = true;
+    if (!lite) wings.instanceMatrix.needsUpdate = true;
     const i = nextIndex();
     const z = dayZ(i);
     ring.position.set(pathX(z), 0.4 + Math.sin(timeMs / 300) * 0.08, z);
@@ -638,6 +709,16 @@ export function createWorld(options: {
     focus,
     paintStops,
     tick,
+    setLite: (on: boolean) => {
+      lite = on;
+      wings.visible = !on;
+      tufts.mesh.visible = !on;
+      keepAhead = on ? KEEP_AHEAD_LITE : KEEP_AHEAD;
+      const fog = scene.fog as THREE.Fog;
+      fog.near = on ? 26 : 34;
+      fog.far = on ? 70 : 92;
+    },
+    skyColour: () => `#${sky.getHexString()}`,
     dispose: () => {
       for (const chunk of [...chunks.values()]) unloadChunk(chunk);
       disposables.forEach((d) => d.dispose());

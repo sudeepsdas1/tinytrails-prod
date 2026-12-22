@@ -322,3 +322,14 @@ Next steps, pending the phone's speed reading:
 - Automatic quality: if frames take more than about 12 ms, draw at 30 frames a second while moving and plant fewer trees and tufts.
 - Warm the shaders up behind a short fade when the trail opens.
 - If the phone is still slow, move drawing off the JavaScript thread. That needs a different 3D library and a new APK.
+
+**Trail lag fixes (2026-12-22).** Emulator measurements, before and after: work per frame went from 7.2 ms to 3.7 ms, the slowest frame while scrolling from 1718 ms to 37 ms, and the longest pause when the trail opens from about 1.7 s to about 250 ms (now hidden behind a fade).
+- **Fewer draw calls.** The ground and path of every loaded piece are now one shared mesh with a slot per piece. That is 1 draw call instead of 14.
+- **Fewer shaders.** The swaying materials share one shader, with the sway amount passed as a value instead of being built into each shader.
+- **Smaller uploads.** expo-gl's `bufferSubData` ignores the source-offset arguments three.js passes, so partial uploads would send the wrong bytes. Trail3D wraps it to pass a subarray view, which expo-gl handles correctly. If the wrap fails, uploads fall back to whole buffers.
+- **Opening.** Only the nearest piece is built at first. The buddy gets its own frame. The scene is then shown one part per frame behind a sky-coloured cover, so each frame waits for at most one shader compile. Shader error logs are not read, because reading them makes the JS thread wait for the graphics thread.
+- **Frame pacing.** The trail draws every frame while moving and at 20 frames a second while still. The numbers move only when the view moves.
+- **Light mode.** If the average drawing time goes over 12 ms, the trail draws every other frame while moving and at 15 frames a second while still. It also hides butterflies and grass tufts and brings the fog closer. Light mode stays on for the session.
+- **Faster forest loading.** Colours are parsed once and cached, which makes each piece load about 2.5 times faster.
+- Grown-ups > Testing tools now shows the opening time broken down by step, and the quality mode.
+- Not done: drawing the trail off the JavaScript thread. That would need three.js running in a worklet runtime, which is experimental, plus a new APK. Revisit it only if a real phone still shows more than 12 ms of work per frame in light mode.

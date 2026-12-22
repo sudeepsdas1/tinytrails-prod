@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { getLevel1Day, level1Months, level1Outline } from '@tinytrails/content';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -65,8 +66,16 @@ describe('the 3D trail', () => {
     expect(frames).toBeGreaterThan(2);
     expect(pieces()).toBeLessThanOrEqual(7);
     // Day 30's present is loaded with its piece of trail.
-    const hasPresent = world.scene.children.some((c) => c.type === 'Group' && c.children.length > 2);
+    const hasPresent = world.scene.children.some((c) => c.type === 'Group' && c.children.length > 0);
     expect(hasPresent).toBe(true);
+    // The ground and path of every loaded piece are one mesh (one draw call), not two per piece.
+    const flatMeshes = world.scene.children.filter((c) => c instanceof THREE.Mesh && !(c instanceof THREE.InstancedMesh));
+    expect(flatMeshes.length).toBeLessThanOrEqual(2); // the land and the ring on the next stone
+    // Light mode: no butterflies or grass tufts, and less forest kept ahead.
+    world.setLite(true);
+    while (world.focus(26)) frames += 1;
+    expect(pieces()).toBeLessThanOrEqual(6);
+    expect(world.skyColour()).toMatch(/^#[0-9a-f]{6}$/);
     world.tick(1000, 26);
     world.dispose();
     expect(pieces()).toBe(0);

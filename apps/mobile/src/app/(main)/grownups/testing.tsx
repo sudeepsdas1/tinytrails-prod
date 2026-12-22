@@ -3,7 +3,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Banner, Button, Card, Screen, Text, TextField } from '@/components/ui';
-import { describeSpeed, trailSpeed } from '@/features/trail3d/perf';
+import { describeSpeed, describeStartup, trailLite, trailSpeed } from '@/features/trail3d/perf';
 import { describe3d, read3dState, reset3d } from '@/features/trail3d/safety';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
@@ -83,6 +83,8 @@ export default function TestingTools() {
           {`Status: ${status3d}`}
         </Text>
         <Text variant="body">{`Speed: ${describeSpeed(trailSpeed())}`}</Text>
+        <Text variant="body">{`Opening: ${describeStartup()}`}</Text>
+        <Text variant="body">{`Quality: ${trailLite() ? 'light (this phone is slower, so less is drawn)' : 'full'}`}</Text>
         <Button
           label="Try the 3D trail again"
           variant="secondary"
