@@ -281,3 +281,5 @@ The owner reported the 3D trail lagging. There were three causes, all fixed:
 - Six are toy vehicles: red car, blue bus, fire engine, green train, yellow auto-rickshaw and gold racing car, built in `trail3d/presents.ts`.
 
 The owner asked for "an animal". The curriculum's toys are half teddies and half vehicles, so I followed Memories. A present is built only when its piece of trail loads, and it disappears once its day is finished (the toy is then in Memories).
+
+- **Scroll direction (owner request).** Dragging down moves forward along the trail (later days come towards the child); dragging up goes back towards day 1. Numbers are hidden on stones whose top is under 14 px across, so far numbers no longer float over the trees.

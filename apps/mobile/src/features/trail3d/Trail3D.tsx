@@ -250,7 +250,8 @@ export function Trail3D(props: Props) {
     world.current?.paintStops();
   }, [doneKey]);
 
-  // Dragging walks along the trail, with a gentle glide after letting go.
+  // Dragging walks along the trail, with a gentle glide after letting go. Pulling down brings
+  // the path towards the child (forward, to later days); pushing up goes back towards day 1.
   const [pan] = useState(() => {
     let startT = 0;
     return PanResponder.create({
@@ -262,12 +263,12 @@ export function Trail3D(props: Props) {
         startT = motion.t;
       },
       onPanResponderMove: (_e, g) => {
-        motion.t = clamp(startT - g.dy / PIXELS_PER_DAY, 0, total - 1);
+        motion.t = clamp(startT + g.dy / PIXELS_PER_DAY, 0, total - 1);
         motion.movedAt = Date.now();
       },
       onPanResponderRelease: (_e, g) => {
         motion.dragging = false;
-        motion.v = (-g.vy * 1000) / PIXELS_PER_DAY;
+        motion.v = (g.vy * 1000) / PIXELS_PER_DAY;
       },
       onPanResponderTerminate: () => {
         motion.dragging = false;
@@ -361,7 +362,7 @@ export function Trail3D(props: Props) {
           const c = project(x, STONE_TOP, z + 0.2);
           const r = Math.abs(project(x + STONE_RADIUS, STONE_TOP, z + 0.2).x - c.x);
           // Off screen, under the header, or too far away to read.
-          if (!c.front || c.y < top || c.y > motion.h + 60 || r < 9) continue;
+          if (!c.front || c.y < top || c.y > motion.h + 60 || r < 14) continue;
           const squash = clamp(
             Math.abs(project(x, STONE_TOP, z + STONE_RADIUS).y - project(x, STONE_TOP, z - STONE_RADIUS).y) / (2 * r),
             0.35,
