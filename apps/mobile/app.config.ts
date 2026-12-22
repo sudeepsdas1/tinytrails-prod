@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import { withAndroidManifest } from 'expo/config-plugins';
+import path from 'node:path';
+import { withAndroidManifest, withDangerousMod } from 'expo/config-plugins';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
@@ -19,6 +20,26 @@ const withNotificationColourFix = (config: ExpoConfig): ExpoConfig =>
     }
     return c;
   });
+
+/**
+ * Release builds shrink and rename Java/Kotlin code (R8). expo-gl's 3D view is created by
+ * reflection, so R8 removed its constructor and the app closed when the 3D trail opened
+ * ("Didn't find a correct constructor"). Keep expo-gl's classes as they are.
+ */
+const GL_KEEP_RULES = `
+# expo-gl: GLView is created by reflection (Context, AppContext) and EXGL uses JNI.
+-keep class expo.modules.gl.** { *; }
+`;
+const withGlKeepRules = (config: ExpoConfig): ExpoConfig =>
+  withDangerousMod(config, [
+    'android',
+    (c) => {
+      const file = path.join(c.modRequest.platformProjectRoot, 'app', 'proguard-rules.pro');
+      const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      if (!current.includes('expo.modules.gl')) fs.writeFileSync(file, current + GL_KEEP_RULES);
+      return Promise.resolve(c);
+    },
+  ]);
 
 /**
  * Extends app.json. Firebase is switched on only when a google-services.json is available, either
@@ -45,7 +66,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     plugins.push('@react-native-firebase/app', '@react-native-firebase/crashlytics');
   }
 
-  return withNotificationColourFix({
+  return withGlKeepRules(withNotificationColourFix({
     ...config,
     name: config.name ?? 'Tiny Trails',
     slug: config.slug ?? 'udeedas',
@@ -57,5 +78,5 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       blockedPermissions: ['com.google.android.gms.permission.AD_ID'],
     },
     extra: { ...config.extra, firebaseEnabled: Boolean(googleServices) },
-  });
+  }));
 };
