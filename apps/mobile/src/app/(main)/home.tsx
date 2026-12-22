@@ -9,6 +9,7 @@ import { dayKey, selectChildProgress, useProgressStore } from '@/features/progre
 import { syncProgress } from '@/features/progress/sync';
 import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { BottomBar } from '@/features/nav/BottomBar';
+import { PlayTodayButton } from '@/features/nav/PlayTodayButton';
 import { TOP_BAR_HEIGHT, TopBar } from '@/features/nav/TopBar';
 import { ForestTrail } from '@/features/trail/ForestTrail';
 import { toyModelFor, type ToyModel } from '@/features/trail3d/presents';
@@ -29,8 +30,10 @@ let Trail3DComponent: Trail3DType | null = null;
  */
 function loadTrail3D(): Trail3DType | null {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    Trail3DComponent ??= (require('@/features/trail3d/Trail3D') as typeof import('@/features/trail3d/Trail3D')).Trail3D;
+    Trail3DComponent ??= (
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('@/features/trail3d/Trail3D') as typeof import('@/features/trail3d/Trail3D')
+    ).Trail3D;
     return Trail3DComponent;
   } catch {
     return null;
@@ -42,7 +45,9 @@ const THEMES = Object.fromEntries(level1Months.map((m) => [m.month, m.theme]));
  * The month toys (the same ones as in Memories) wait on the trail as 3D presents on the last day
  * of each month: day 30, 60, ...
  */
-const PRESENTS = new Map<number, ToyModel>(level1Months.map((m) => [m.month * 30 - 1, toyModelFor(m.toy)]));
+const PRESENTS = new Map<number, ToyModel>(
+  level1Months.map((m) => [m.month * 30 - 1, toyModelFor(m.toy)]),
+);
 const presentAt = (index: number) => PRESENTS.get(index) ?? null;
 /** With the weekly rule on, days 1 to 7 open on course day 1, 8 to 14 on day 8, and so on. */
 const opensOnDay = (day: number) => Math.floor((day - 1) / 7) * 7 + 1;
@@ -114,50 +119,58 @@ export default function Home() {
 
   return (
     <View style={styles.root}>
-      {mode === 'checking' ? (
-        <View style={styles.root} />
-      ) : flat || !Trail3DView ? (
-        <ForestTrail
-          key={active.id}
-          outline={level1Outline}
-          themes={THEMES}
-          buddy={active.buddy}
-          nextDay={next}
-          isDone={done}
-          isOpen={isOpen}
-          header={<View style={{ height: headerBottom }} />}
-          onOpen={open}
-          onLocked={locked}
-        />
-      ) : (
-        <SafeArea
-          name="trail3d"
-          fallback={null}
-          onError={(e) => goFlat(`Screen error: ${e.message}`.slice(0, 200))}
-        >
-          <Trail3DView
+      <View style={styles.trail}>
+        {mode === 'checking' ? (
+          <View style={styles.root} />
+        ) : flat || !Trail3DView ? (
+          <ForestTrail
             key={active.id}
             outline={level1Outline}
             themes={THEMES}
             buddy={active.buddy}
-            childId={active.id}
             nextDay={next}
             isDone={done}
             isOpen={isOpen}
-            topInset={headerBottom}
-            presentAt={presentAt}
+            header={<View style={{ height: headerBottom }} />}
             onOpen={open}
             onLocked={locked}
-            paused={!focused}
-            onFail={() => setMode('flat')}
           />
-        </SafeArea>
-      )}
-      <View style={styles.top} pointerEvents="box-none">
-        {header}
-        {notice ? (
-          <View style={styles.notice}>
-            <Banner tone="info" message={notice} />
+        ) : (
+          <SafeArea
+            name="trail3d"
+            fallback={null}
+            onError={(e) => goFlat(`Screen error: ${e.message}`.slice(0, 200))}
+          >
+            <Trail3DView
+              key={active.id}
+              outline={level1Outline}
+              themes={THEMES}
+              buddy={active.buddy}
+              childId={active.id}
+              nextDay={next}
+              isDone={done}
+              isOpen={isOpen}
+              topInset={headerBottom}
+              presentAt={presentAt}
+              onOpen={open}
+              onLocked={locked}
+              paused={!focused}
+              onFail={() => setMode('flat')}
+            />
+          </SafeArea>
+        )}
+        <View style={styles.top} pointerEvents="box-none">
+          {header}
+          {notice ? (
+            <View style={styles.notice}>
+              <Banner tone="info" message={notice} />
+            </View>
+          ) : null}
+        </View>
+        {/* One tap to today's day, in the corner away from the "back to today" button. */}
+        {mode !== 'checking' ? (
+          <View style={styles.play} pointerEvents="box-none">
+            <PlayTodayButton day={next} onPress={() => open(next)} />
           </View>
         ) : null}
       </View>
@@ -168,7 +181,9 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
+  trail: { flex: 1 },
   top: { position: 'absolute', left: 0, right: 0, top: 0 },
+  play: { position: 'absolute', left: spacing.lg, bottom: spacing.md },
   header: { paddingHorizontal: spacing.lg },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
 });

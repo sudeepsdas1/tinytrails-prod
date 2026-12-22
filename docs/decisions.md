@@ -333,3 +333,5 @@ Next steps, pending the phone's speed reading:
 - **Faster forest loading.** Colours are parsed once and cached, which makes each piece load about 2.5 times faster.
 - Grown-ups > Testing tools now shows the opening time broken down by step, and the quality mode.
 - Not done: drawing the trail off the JavaScript thread. That would need three.js running in a worklet runtime, which is experimental, plus a new APK. Revisit it only if a real phone still shows more than 12 ms of work per frame in light mode.
+
+**Blue play button on the trail (2026-12-22).** A raised round blue button with a "Day N" tag sits in the bottom-left corner of the trail. One tap opens the next day to play (the same day the buddy stands on). It is bottom-left so it doesn't clash with the "back to today" button on the right, and it shows on both the 3D and flat trails. The icon is a new SVG, `art/ui/play_blue.svg`, which uses the palette blue (#5BC0EB, shaded #3A9BC9).
