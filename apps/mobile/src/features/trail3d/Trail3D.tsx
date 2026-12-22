@@ -11,6 +11,7 @@ import { colors, fonts, spacing } from '@/theme/tokens';
 import { createMascot, isMascotKind, type Mascot } from './mascot';
 import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, pathX } from './path';
 import type { ToyModel } from './presents';
+import { recordFrame } from './perf';
 import { markBroken, markStopped, markWorking } from './safety';
 import { createWorld, type StopStatus } from './world';
 
@@ -433,6 +434,7 @@ export function Trail3D(props: Props) {
           w.focus(motion.t);
           // Smooth while moving; about 30 frames a second when still, to save battery.
           if (!moving && frame % 2 === 1) return;
+          const began = Date.now();
           if (ctx.drawingBufferWidth !== width || ctx.drawingBufferHeight !== height) {
             width = ctx.drawingBufferWidth;
             height = ctx.drawingBufferHeight;
@@ -455,6 +457,7 @@ export function Trail3D(props: Props) {
             setFarFromToday(far);
           }
           if (motion.w > 0) placeNumbers();
+          recordFrame(time, Date.now() - began);
           // About half a second of drawing: 3D works on this phone.
           if (frame === 30) {
             drew.current = true;

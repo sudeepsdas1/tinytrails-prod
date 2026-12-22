@@ -1570,27 +1570,13 @@
   ]
  },
  {
-  "text": "A says /a/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /a/?",
+  "text": "Repeat after me: A!",
   "months": [
    1
   ]
  },
  {
   "text": "A for apple!",
-  "months": [
-   1,
-   7,
-   10
-  ]
- },
- {
-  "text": "/a/, apple.",
   "months": [
    1,
    4,
@@ -2091,27 +2077,13 @@
   ]
  },
  {
-  "text": "B says /b/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /b/?",
+  "text": "Repeat after me: B!",
   "months": [
    1
   ]
  },
  {
   "text": "B for ball!",
-  "months": [
-   1,
-   7,
-   10
-  ]
- },
- {
-  "text": "/b/, ball.",
   "months": [
    1,
    4,
@@ -2905,27 +2877,13 @@
   ]
  },
  {
-  "text": "C says /c/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /c/?",
+  "text": "Repeat after me: C!",
   "months": [
    1
   ]
  },
  {
   "text": "C for cat!",
-  "months": [
-   1,
-   7,
-   11
-  ]
- },
- {
-  "text": "/c/, cat.",
   "months": [
    1,
    4,
@@ -3524,27 +3482,13 @@
   ]
  },
  {
-  "text": "D says /d/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /d/?",
+  "text": "Repeat after me: D!",
   "months": [
    1
   ]
  },
  {
   "text": "D for dog!",
-  "months": [
-   1,
-   7,
-   11
-  ]
- },
- {
-  "text": "/d/, dog.",
   "months": [
    1,
    4,
@@ -4009,27 +3953,13 @@
   ]
  },
  {
-  "text": "E says /e/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /e/?",
+  "text": "Repeat after me: E!",
   "months": [
    1
   ]
  },
  {
   "text": "E for egg!",
-  "months": [
-   1,
-   8,
-   11
-  ]
- },
- {
-  "text": "/e/, egg.",
   "months": [
    1,
    4,
@@ -4332,27 +4262,13 @@
   ]
  },
  {
-  "text": "F says /f/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /f/?",
+  "text": "Repeat after me: F!",
   "months": [
    1
   ]
  },
  {
   "text": "F for fish!",
-  "months": [
-   1,
-   8,
-   11
-  ]
- },
- {
-  "text": "/f/, fish.",
   "months": [
    1,
    4,
@@ -4717,27 +4633,13 @@
   ]
  },
  {
-  "text": "G says /g/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /g/?",
+  "text": "Repeat after me: G!",
   "months": [
    1
   ]
  },
  {
   "text": "G for goat!",
-  "months": [
-   1,
-   8,
-   11
-  ]
- },
- {
-  "text": "/g/, goat.",
   "months": [
    1,
    5,
@@ -4964,27 +4866,13 @@
   ]
  },
  {
-  "text": "H says /h/.",
-  "months": [
-   1
-  ]
- },
- {
-  "text": "Can you say /h/?",
+  "text": "Repeat after me: H!",
   "months": [
    1
   ]
  },
  {
   "text": "H for hat!",
-  "months": [
-   1,
-   8,
-   11
-  ]
- },
- {
-  "text": "/h/, hat.",
   "months": [
    1,
    5,
@@ -5404,27 +5292,13 @@
   ]
  },
  {
-  "text": "I says /i/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /i/?",
+  "text": "Repeat after me: I!",
   "months": [
    2
   ]
  },
  {
   "text": "I for insect!",
-  "months": [
-   2,
-   8,
-   11
-  ]
- },
- {
-  "text": "/i/, insect.",
   "months": [
    2,
    5,
@@ -5746,27 +5620,13 @@
   ]
  },
  {
-  "text": "J says /j/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /j/?",
+  "text": "Repeat after me: J!",
   "months": [
    2
   ]
  },
  {
   "text": "J for jug!",
-  "months": [
-   2,
-   8,
-   11
-  ]
- },
- {
-  "text": "/j/, jug.",
   "months": [
    2,
    5,
@@ -6064,27 +5924,13 @@
   ]
  },
  {
-  "text": "K says /k/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /k/?",
+  "text": "Repeat after me: K!",
   "months": [
    2
   ]
  },
  {
   "text": "K for kite!",
-  "months": [
-   2,
-   8,
-   12
-  ]
- },
- {
-  "text": "/k/, kite.",
   "months": [
    2,
    5,
@@ -6293,27 +6139,13 @@
   ]
  },
  {
-  "text": "L says /l/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /l/?",
+  "text": "Repeat after me: L!",
   "months": [
    2
   ]
  },
  {
   "text": "L for lion!",
-  "months": [
-   2,
-   8,
-   12
-  ]
- },
- {
-  "text": "/l/, lion.",
   "months": [
    2,
    5,
@@ -6472,27 +6304,13 @@
   ]
  },
  {
-  "text": "M says /m/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /m/?",
+  "text": "Repeat after me: M!",
   "months": [
    2
   ]
  },
  {
   "text": "M for mango!",
-  "months": [
-   2,
-   9,
-   12
-  ]
- },
- {
-  "text": "/m/, mango.",
   "months": [
    2,
    5,
@@ -6584,27 +6402,13 @@
   ]
  },
  {
-  "text": "N says /n/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /n/?",
+  "text": "Repeat after me: N!",
   "months": [
    2
   ]
  },
  {
   "text": "N for nest!",
-  "months": [
-   2,
-   9,
-   12
-  ]
- },
- {
-  "text": "/n/, nest.",
   "months": [
    2,
    5,
@@ -6701,27 +6505,13 @@
   ]
  },
  {
-  "text": "O says /o/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /o/?",
+  "text": "Repeat after me: O!",
   "months": [
    2
   ]
  },
  {
   "text": "O for octopus!",
-  "months": [
-   2,
-   9,
-   12
-  ]
- },
- {
-  "text": "/o/, octopus.",
   "months": [
    2,
    6,
@@ -6814,27 +6604,13 @@
   ]
  },
  {
-  "text": "P says /p/.",
-  "months": [
-   2
-  ]
- },
- {
-  "text": "Can you say /p/?",
+  "text": "Repeat after me: P!",
   "months": [
    2
   ]
  },
  {
   "text": "P for parrot!",
-  "months": [
-   2,
-   9,
-   12
-  ]
- },
- {
-  "text": "/p/, parrot.",
   "months": [
    2,
    6,
@@ -6968,27 +6744,13 @@
   ]
  },
  {
-  "text": "Q says /q/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /q/?",
+  "text": "Repeat after me: Q!",
   "months": [
    3
   ]
  },
  {
   "text": "Q for queen!",
-  "months": [
-   3,
-   9,
-   12
-  ]
- },
- {
-  "text": "/q/, queen.",
   "months": [
    3,
    6,
@@ -7265,27 +7027,13 @@
   ]
  },
  {
-  "text": "R says /r/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /r/?",
+  "text": "Repeat after me: R!",
   "months": [
    3
   ]
  },
  {
   "text": "R for rabbit!",
-  "months": [
-   3,
-   9,
-   12
-  ]
- },
- {
-  "text": "/r/, rabbit.",
   "months": [
    3,
    6,
@@ -7499,26 +7247,13 @@
   ]
  },
  {
-  "text": "S says /s/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /s/?",
+  "text": "Repeat after me: S!",
   "months": [
    3
   ]
  },
  {
   "text": "S for sun!",
-  "months": [
-   3,
-   9
-  ]
- },
- {
-  "text": "/s/, sun.",
   "months": [
    3,
    6,
@@ -7687,26 +7422,13 @@
   ]
  },
  {
-  "text": "T says /t/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /t/?",
+  "text": "Repeat after me: T!",
   "months": [
    3
   ]
  },
  {
   "text": "T for tiger!",
-  "months": [
-   3,
-   9
-  ]
- },
- {
-  "text": "/t/, tiger.",
   "months": [
    3,
    6,
@@ -7845,26 +7567,13 @@
   ]
  },
  {
-  "text": "U says /u/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /u/?",
+  "text": "Repeat after me: U!",
   "months": [
    3
   ]
  },
  {
   "text": "U for umbrella!",
-  "months": [
-   3,
-   10
-  ]
- },
- {
-  "text": "/u/, umbrella.",
   "months": [
    3,
    6,
@@ -7973,26 +7682,13 @@
   ]
  },
  {
-  "text": "V says /v/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /v/?",
+  "text": "Repeat after me: V!",
   "months": [
    3
   ]
  },
  {
   "text": "V for van!",
-  "months": [
-   3,
-   10
-  ]
- },
- {
-  "text": "/v/, van.",
   "months": [
    3,
    6,
@@ -8072,26 +7768,13 @@
   ]
  },
  {
-  "text": "W says /w/.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say /w/?",
+  "text": "Repeat after me: W!",
   "months": [
    3
   ]
  },
  {
   "text": "W for watch!",
-  "months": [
-   3,
-   10
-  ]
- },
- {
-  "text": "/w/, watch.",
   "months": [
    3,
    7,
@@ -8331,26 +8014,13 @@
   ]
  },
  {
-  "text": "Y says /y/.",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "Can you say /y/?",
+  "text": "Repeat after me: Y!",
   "months": [
    4
   ]
  },
  {
   "text": "Y for yak!",
-  "months": [
-   4,
-   10
-  ]
- },
- {
-  "text": "/y/, yak.",
   "months": [
    4,
    7,
@@ -8567,26 +8237,13 @@
   ]
  },
  {
-  "text": "Z says /z/.",
-  "months": [
-   4
-  ]
- },
- {
-  "text": "Can you say /z/?",
+  "text": "Repeat after me: Z!",
   "months": [
    4
   ]
  },
  {
   "text": "Z for zebra!",
-  "months": [
-   4,
-   10
-  ]
- },
- {
-  "text": "/z/, zebra.",
   "months": [
    4,
    7,
@@ -8797,7 +8454,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /a/, /a/, /a/!",
+  "text": "Say it with me: A, A, A!",
   "months": [
    4
   ]
@@ -8810,14 +8467,14 @@
   ]
  },
  {
-  "text": "Listen: /a/.",
+  "text": "Listen: A.",
   "months": [
    4,
    10
   ]
  },
  {
-  "text": "Which one starts with /a/?",
+  "text": "Which one starts with A?",
   "months": [
    4,
    10
@@ -8938,7 +8595,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /b/, /b/, /b/!",
+  "text": "Say it with me: B, B, B!",
   "months": [
    4
   ]
@@ -8951,14 +8608,14 @@
   ]
  },
  {
-  "text": "Listen: /b/.",
+  "text": "Listen: B.",
   "months": [
    4,
    10
   ]
  },
  {
-  "text": "Which one starts with /b/?",
+  "text": "Which one starts with B?",
   "months": [
    4,
    10
@@ -9050,7 +8707,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /c/, /c/, /c/!",
+  "text": "Say it with me: C, C, C!",
   "months": [
    4
   ]
@@ -9065,14 +8722,14 @@
   ]
  },
  {
-  "text": "Listen: /c/.",
+  "text": "Listen: C.",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "Which one starts with /c/?",
+  "text": "Which one starts with C?",
   "months": [
    4,
    11
@@ -9202,7 +8859,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /d/, /d/, /d/!",
+  "text": "Say it with me: D, D, D!",
   "months": [
    4
   ]
@@ -9215,14 +8872,14 @@
   ]
  },
  {
-  "text": "Listen: /d/.",
+  "text": "Listen: D.",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "Which one starts with /d/?",
+  "text": "Which one starts with D?",
   "months": [
    4,
    11
@@ -9297,7 +8954,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /e/, /e/, /e/!",
+  "text": "Say it with me: E, E, E!",
   "months": [
    4
   ]
@@ -9310,14 +8967,14 @@
   ]
  },
  {
-  "text": "Listen: /e/.",
+  "text": "Listen: E.",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "Which one starts with /e/?",
+  "text": "Which one starts with E?",
   "months": [
    4,
    11
@@ -9344,7 +9001,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /f/, /f/, /f/!",
+  "text": "Say it with me: F, F, F!",
   "months": [
    4
   ]
@@ -9357,14 +9014,14 @@
   ]
  },
  {
-  "text": "Listen: /f/.",
+  "text": "Listen: F.",
   "months": [
    4,
    11
   ]
  },
  {
-  "text": "Which one starts with /f/?",
+  "text": "Which one starts with F?",
   "months": [
    4,
    11
@@ -9427,7 +9084,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /g/, /g/, /g/!",
+  "text": "Say it with me: G, G, G!",
   "months": [
    5
   ]
@@ -9440,14 +9097,14 @@
   ]
  },
  {
-  "text": "Listen: /g/.",
+  "text": "Listen: G.",
   "months": [
    5,
    11
   ]
  },
  {
-  "text": "Which one starts with /g/?",
+  "text": "Which one starts with G?",
   "months": [
    5,
    11
@@ -9582,7 +9239,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /h/, /h/, /h/!",
+  "text": "Say it with me: H, H, H!",
   "months": [
    5
   ]
@@ -9596,14 +9253,14 @@
   ]
  },
  {
-  "text": "Listen: /h/.",
+  "text": "Listen: H.",
   "months": [
    5,
    11
   ]
  },
  {
-  "text": "Which one starts with /h/?",
+  "text": "Which one starts with H?",
   "months": [
    5,
    11
@@ -9737,7 +9394,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /i/, /i/, /i/!",
+  "text": "Say it with me: I, I, I!",
   "months": [
    5
   ]
@@ -9750,14 +9407,14 @@
   ]
  },
  {
-  "text": "Listen: /i/.",
+  "text": "Listen: I.",
   "months": [
    5,
    11
   ]
  },
  {
-  "text": "Which one starts with /i/?",
+  "text": "Which one starts with I?",
   "months": [
    5,
    11
@@ -9795,20 +9452,20 @@
   ]
  },
  {
-  "text": "Listen to its sound: /j/, /j/, /j/!",
+  "text": "Say it with me: J, J, J!",
   "months": [
    5
   ]
  },
  {
-  "text": "Listen: /j/.",
+  "text": "Listen: J.",
   "months": [
    5,
    11
   ]
  },
  {
-  "text": "Which one starts with /j/?",
+  "text": "Which one starts with J?",
   "months": [
    5,
    11
@@ -9855,7 +9512,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /k/, /k/, /k/!",
+  "text": "Say it with me: K, K, K!",
   "months": [
    5
   ]
@@ -9868,14 +9525,14 @@
   ]
  },
  {
-  "text": "Listen: /k/.",
+  "text": "Listen: K.",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "Which one starts with /k/?",
+  "text": "Which one starts with K?",
   "months": [
    5,
    12
@@ -9912,7 +9569,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /l/, /l/, /l/!",
+  "text": "Say it with me: L, L, L!",
   "months": [
    5
   ]
@@ -9926,14 +9583,14 @@
   ]
  },
  {
-  "text": "Listen: /l/.",
+  "text": "Listen: L.",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "Which one starts with /l/?",
+  "text": "Which one starts with L?",
   "months": [
    5,
    12
@@ -9965,20 +9622,20 @@
   ]
  },
  {
-  "text": "Listen to its sound: /m/, /m/, /m/!",
+  "text": "Say it with me: M, M, M!",
   "months": [
    5
   ]
  },
  {
-  "text": "Listen: /m/.",
+  "text": "Listen: M.",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "Which one starts with /m/?",
+  "text": "Which one starts with M?",
   "months": [
    5,
    12
@@ -10009,7 +9666,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /n/, /n/, /n/!",
+  "text": "Say it with me: N, N, N!",
   "months": [
    5
   ]
@@ -10023,14 +9680,14 @@
   ]
  },
  {
-  "text": "Listen: /n/.",
+  "text": "Listen: N.",
   "months": [
    5,
    12
   ]
  },
  {
-  "text": "Which one starts with /n/?",
+  "text": "Which one starts with N?",
   "months": [
    5,
    12
@@ -10087,7 +9744,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /o/, /o/, /o/!",
+  "text": "Say it with me: O, O, O!",
   "months": [
    6
   ]
@@ -10100,14 +9757,14 @@
   ]
  },
  {
-  "text": "Listen: /o/.",
+  "text": "Listen: O.",
   "months": [
    6,
    12
   ]
  },
  {
-  "text": "Which one starts with /o/?",
+  "text": "Which one starts with O?",
   "months": [
    6,
    12
@@ -10206,7 +9863,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /p/, /p/, /p/!",
+  "text": "Say it with me: P, P, P!",
   "months": [
    6
   ]
@@ -10219,14 +9876,14 @@
   ]
  },
  {
-  "text": "Listen: /p/.",
+  "text": "Listen: P.",
   "months": [
    6,
    12
   ]
  },
  {
-  "text": "Which one starts with /p/?",
+  "text": "Which one starts with P?",
   "months": [
    6,
    12
@@ -10327,20 +9984,20 @@
   ]
  },
  {
-  "text": "Listen to its sound: /q/, /q/, /q/!",
+  "text": "Say it with me: Q, Q, Q!",
   "months": [
    6
   ]
  },
  {
-  "text": "Listen: /q/.",
+  "text": "Listen: Q.",
   "months": [
    6,
    12
   ]
  },
  {
-  "text": "Which one starts with /q/?",
+  "text": "Which one starts with Q?",
   "months": [
    6,
    12
@@ -10425,7 +10082,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /r/, /r/, /r/!",
+  "text": "Say it with me: R, R, R!",
   "months": [
    6
   ]
@@ -10438,14 +10095,14 @@
   ]
  },
  {
-  "text": "Listen: /r/.",
+  "text": "Listen: R.",
   "months": [
    6,
    12
   ]
  },
  {
-  "text": "Which one starts with /r/?",
+  "text": "Which one starts with R?",
   "months": [
    6,
    12
@@ -10501,7 +10158,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /s/, /s/, /s/!",
+  "text": "Say it with me: S, S, S!",
   "months": [
    6
   ]
@@ -10513,13 +10170,13 @@
   ]
  },
  {
-  "text": "Listen: /s/.",
+  "text": "Listen: S.",
   "months": [
    6
   ]
  },
  {
-  "text": "Which one starts with /s/?",
+  "text": "Which one starts with S?",
   "months": [
    6
   ]
@@ -10568,19 +10225,19 @@
   ]
  },
  {
-  "text": "Listen to its sound: /t/, /t/, /t/!",
+  "text": "Say it with me: T, T, T!",
   "months": [
    6
   ]
  },
  {
-  "text": "Listen: /t/.",
+  "text": "Listen: T.",
   "months": [
    6
   ]
  },
  {
-  "text": "Which one starts with /t/?",
+  "text": "Which one starts with T?",
   "months": [
    6
   ]
@@ -10627,7 +10284,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /u/, /u/, /u/!",
+  "text": "Say it with me: U, U, U!",
   "months": [
    6
   ]
@@ -10640,13 +10297,13 @@
   ]
  },
  {
-  "text": "Listen: /u/.",
+  "text": "Listen: U.",
   "months": [
    6
   ]
  },
  {
-  "text": "Which one starts with /u/?",
+  "text": "Which one starts with U?",
   "months": [
    6
   ]
@@ -10664,7 +10321,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /v/, /v/, /v/!",
+  "text": "Say it with me: V, V, V!",
   "months": [
    6
   ]
@@ -10676,13 +10333,13 @@
   ]
  },
  {
-  "text": "Listen: /v/.",
+  "text": "Listen: V.",
   "months": [
    6
   ]
  },
  {
-  "text": "Which one starts with /v/?",
+  "text": "Which one starts with V?",
   "months": [
    6
   ]
@@ -10753,19 +10410,19 @@
   ]
  },
  {
-  "text": "Listen to its sound: /w/, /w/, /w/!",
+  "text": "Say it with me: W, W, W!",
   "months": [
    7
   ]
  },
  {
-  "text": "Listen: /w/.",
+  "text": "Listen: W.",
   "months": [
    7
   ]
  },
  {
-  "text": "Which one starts with /w/?",
+  "text": "Which one starts with W?",
   "months": [
    7
   ]
@@ -10926,7 +10583,7 @@
   ]
  },
  {
-  "text": "Which one ends with /x/, like box?",
+  "text": "Which one ends with X, like box?",
   "months": [
    7
   ]
@@ -11012,19 +10669,19 @@
   ]
  },
  {
-  "text": "Listen to its sound: /y/, /y/, /y/!",
+  "text": "Say it with me: Y, Y, Y!",
   "months": [
    7
   ]
  },
  {
-  "text": "Listen: /y/.",
+  "text": "Listen: Y.",
   "months": [
    7
   ]
  },
  {
-  "text": "Which one starts with /y/?",
+  "text": "Which one starts with Y?",
   "months": [
    7
   ]
@@ -11080,7 +10737,7 @@
   ]
  },
  {
-  "text": "Listen to its sound: /z/, /z/, /z/!",
+  "text": "Say it with me: Z, Z, Z!",
   "months": [
    7
   ]
@@ -11092,13 +10749,13 @@
   ]
  },
  {
-  "text": "Listen: /z/.",
+  "text": "Listen: Z.",
   "months": [
    7
   ]
  },
  {
-  "text": "Which one starts with /z/?",
+  "text": "Which one starts with Z?",
   "months": [
    7
   ]
@@ -11158,7 +10815,7 @@
   ]
  },
  {
-  "text": "They both say /a/.",
+  "text": "They are both A!",
   "months": [
    7
   ]
@@ -11224,7 +10881,7 @@
   ]
  },
  {
-  "text": "They both say /b/.",
+  "text": "They are both B!",
   "months": [
    7
   ]
@@ -11298,7 +10955,7 @@
   ]
  },
  {
-  "text": "They both say /c/.",
+  "text": "They are both C!",
   "months": [
    7
   ]
@@ -11346,7 +11003,7 @@
   ]
  },
  {
-  "text": "They both say /d/.",
+  "text": "They are both D!",
   "months": [
    7
   ]
@@ -11418,7 +11075,7 @@
   ]
  },
  {
-  "text": "They both say /e/.",
+  "text": "They are both E!",
   "months": [
    8
   ]
@@ -11539,7 +11196,7 @@
   ]
  },
  {
-  "text": "They both say /f/.",
+  "text": "They are both F!",
   "months": [
    8
   ]
@@ -11662,7 +11319,7 @@
   ]
  },
  {
-  "text": "They both say /g/.",
+  "text": "They are both G!",
   "months": [
    8
   ]
@@ -11779,7 +11436,7 @@
   ]
  },
  {
-  "text": "They both say /h/.",
+  "text": "They are both H!",
   "months": [
    8
   ]
@@ -11849,7 +11506,7 @@
   ]
  },
  {
-  "text": "They both say /i/.",
+  "text": "They are both I!",
   "months": [
    8
   ]
@@ -11922,7 +11579,7 @@
   ]
  },
  {
-  "text": "They both say /j/.",
+  "text": "They are both J!",
   "months": [
    8
   ]
@@ -11976,7 +11633,7 @@
   ]
  },
  {
-  "text": "They both say /k/.",
+  "text": "They are both K!",
   "months": [
    8
   ]
@@ -12024,7 +11681,7 @@
   ]
  },
  {
-  "text": "They both say /l/.",
+  "text": "They are both L!",
   "months": [
    8
   ]
@@ -12096,7 +11753,7 @@
   ]
  },
  {
-  "text": "They both say /m/.",
+  "text": "They are both M!",
   "months": [
    9
   ]
@@ -12272,7 +11929,7 @@
   ]
  },
  {
-  "text": "They both say /n/.",
+  "text": "They are both N!",
   "months": [
    9
   ]
@@ -12404,7 +12061,7 @@
   ]
  },
  {
-  "text": "They both say /o/.",
+  "text": "They are both O!",
   "months": [
    9
   ]
@@ -12490,7 +12147,7 @@
   ]
  },
  {
-  "text": "They both say /p/.",
+  "text": "They are both P!",
   "months": [
    9
   ]
@@ -12566,7 +12223,7 @@
   ]
  },
  {
-  "text": "They both say /q/.",
+  "text": "They are both Q!",
   "months": [
    9
   ]
@@ -12632,7 +12289,7 @@
   ]
  },
  {
-  "text": "They both say /r/.",
+  "text": "They are both R!",
   "months": [
    9
   ]
@@ -12686,7 +12343,7 @@
   ]
  },
  {
-  "text": "They both say /s/.",
+  "text": "They are both S!",
   "months": [
    9
   ]
@@ -12734,7 +12391,7 @@
   ]
  },
  {
-  "text": "They both say /t/.",
+  "text": "They are both T!",
   "months": [
    9
   ]
@@ -12806,7 +12463,7 @@
   ]
  },
  {
-  "text": "They both say /u/.",
+  "text": "They are both U!",
   "months": [
    10
   ]
@@ -12879,7 +12536,7 @@
   ]
  },
  {
-  "text": "They both say /v/.",
+  "text": "They are both V!",
   "months": [
    10
   ]
@@ -13000,7 +12657,7 @@
   ]
  },
  {
-  "text": "They both say /w/.",
+  "text": "They are both W!",
   "months": [
    10
   ]
@@ -13138,7 +12795,7 @@
   ]
  },
  {
-  "text": "They both say /y/.",
+  "text": "They are both Y!",
   "months": [
    10
   ]
@@ -13198,7 +12855,7 @@
   ]
  },
  {
-  "text": "They both say /z/.",
+  "text": "They are both Z!",
   "months": [
    10
   ]

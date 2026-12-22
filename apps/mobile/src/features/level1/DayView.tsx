@@ -3,7 +3,8 @@ import type { Level1Activity, Level1Day } from '@tinytrails/content';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
-import { MuteButton } from './Controls';
+import { TopBar } from '@/features/nav/TopBar';
+import { BuddyFace } from './BuddyFace';
 import { derivePlan, type Option } from './derive';
 import { Picture } from './Picture';
 import { ToffeeJar } from './ToffeeJar';
@@ -46,9 +47,9 @@ export function cardPicture(a: Level1Activity): Option | null {
 const titleOf = (a: Level1Activity) => a.title.replace(/^Quick replay: /, '');
 
 /**
- * The start of a day: the buddy, then one wide card per activity stacked down the screen (tap any,
- * in any order), and a big Start button for the next one not done yet. The day ends when all are
- * done.
+ * The start of a day: the top bar (name, streak, all toffees), the day's own toffee jar, the
+ * buddy's face, then one card per activity stacked down the screen (tap any, in any order). The
+ * day ends when all are done; its jar's toffees are then part of the total in the top bar.
  */
 export function DayView({
   day,
@@ -56,40 +57,36 @@ export function DayView({
   buddy,
   done,
   toffees,
-  onStart,
   onPick,
 }: {
   day: Level1Day;
   activities: Level1Activity[];
   buddy: string;
   done: number[];
+  /** Toffees in this day's jar (the top bar shows the total of every day). */
   toffees: number;
-  onStart: () => void;
   onPick: (order: number) => void;
 }) {
   return (
     <View style={styles.root}>
+      <TopBar />
       <View style={styles.top}>
-        <MuteButton />
         <View style={styles.dayTag}>
           <Text variant="heading">{`Day ${day.journeyDay}`}</Text>
         </View>
-        <ToffeeJar count={toffees} />
+        <View style={styles.jar} accessibilityLabel={`${toffees} toffees today`}>
+          <ToffeeJar count={toffees} size={52} />
+          <Text variant="caption" color={colors.textSecondary}>
+            Today
+          </Text>
+        </View>
       </View>
       <View style={styles.buddy}>
-        <Illustration slug={`buddy_${buddy}`} size={140} />
+        <BuddyFace buddy={buddy} size={150} background={colors.background} />
         <Text variant="title" center accessibilityRole="header">
           {day.title}
         </Text>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Start"
-        onPress={onStart}
-        style={styles.start}
-      >
-        <Illustration slug="play" size={56} />
-      </Pressable>
       <View style={styles.cards}>
         {activities.map((a, i) => {
           const isDone = done.includes(a.order);
@@ -115,7 +112,7 @@ export function DayView({
               <Text variant="bodyStrong" style={styles.cardTitle} numberOfLines={2}>
                 {titleOf(a)}
               </Text>
-              <Illustration slug={isDone ? 'toffee' : 'toffee_jar'} size={44} />
+              {isDone ? <Illustration slug="check" size={32} /> : null}
             </Pressable>
           );
         })}
@@ -126,7 +123,8 @@ export function DayView({
 
 const styles = StyleSheet.create({
   root: { gap: spacing.lg, paddingBottom: spacing.xl },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  top: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.lg },
+  jar: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   dayTag: {
     backgroundColor: colors.peach,
     borderRadius: radius.pill,
@@ -134,16 +132,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   buddy: { alignItems: 'center', gap: spacing.sm },
-  start: {
-    alignSelf: 'center',
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cards: { gap: spacing.md },
+  // A little narrower than the screen, centred.
+  cards: { gap: spacing.md, alignSelf: 'center', width: '88%' },
   card: {
     flexDirection: 'row',
     alignItems: 'center',

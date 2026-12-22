@@ -285,3 +285,29 @@ The owner asked for "an animal". The curriculum's toys are half teddies and half
 - **Scroll direction (owner request).** Dragging down moves forward along the trail (later days come towards the child); dragging up goes back towards day 1. Numbers are hidden on stones whose top is under 14 px across, so far numbers no longer float over the trees.
 
 - **Bottom menu in the trail style.** Four raised stepping stones on a strip of grass: cream stones with a sandy edge under them, and the open place as the orange "today" stone. A stone sinks when pressed. Plain views only (no GL, no running animations), so it adds nothing to the trail's load.
+
+## Day screen, letter names and lag round 2 (2026-12-22)
+**Day screen (the list of a day's activities):**
+- The trail's top bar (sound button, name, streak, all toffees) is now at the top. It is a shared component, `nav/TopBar.tsx`.
+- The big orange Start button is gone.
+- The jar icons on the activity cards are gone; a finished card shows a tick. The cards are a little narrower (88% of the width, centred).
+- The buddy's face is in 3D (`trail3d/BuddyFace3D.tsx`): the trail figure, head only, turning gently, drawn about 24 times a second and only while it is on screen. Phones where 3D is turned off get the flat picture.
+- One small jar shows **today's** toffees, beside "Day N". The top bar shows the total of all days, and finished toffees add to it. The end-of-day screen shows the day's jar (+N), with the total in the top bar. It used to show the total in the jar.
+- In games, the sound button and the jar are smaller (56 instead of 88 and 72).
+
+**Letters by name, not by sound (owner request).** The curriculum teaches letters by sound ("This is A! A says 'a-a'. Can you say a-a?"), and the app showed this as "/a/". Every sound form is now rewritten to the letter name in `letterNames()` (`derive.ts`), for both the screen and the voice. The curriculum file itself is unchanged.
+
+| Curriculum line | Now shown and said |
+| --- | --- |
+| "This is A! A says 'a-a'. Can you say a-a?" | "This is A! Repeat after me: A!" |
+| "They both say 'a-a'." | "They are both A!" |
+| "Listen to its sound: a-a, a-a, a-a!" | "Say it with me: A, A, A!" |
+| "Which one starts with b-b?" | "Which one starts with B?" |
+| "b-b, ball" | "B for ball" |
+
+A test checks that no spoken Level 1 line still has a sound spelling. 75 new voice clips are in `tools/voice/out/h2/upload-5`.
+
+**Lag, round 2:**
+- **Pictures** are parsed once per app run (`packages/art` `Illustration`), instead of from text every time one appears on screen. That parse took a few milliseconds each, and screens show many pictures at once.
+- **Voice downloads** run only while the day screen is open, never during a game. Each download opens a native audio player, which made games stutter.
+- **Speed meter.** Grown-ups > Testing tools shows the 3D trail's frames per second and its work per frame, so lag can be measured on the phone.

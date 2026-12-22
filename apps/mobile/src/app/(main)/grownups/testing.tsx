@@ -3,6 +3,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Banner, Button, Card, Screen, Text, TextField } from '@/components/ui';
+import { describeSpeed, trailSpeed } from '@/features/trail3d/perf';
 import { describe3d, read3dState, reset3d } from '@/features/trail3d/safety';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
@@ -81,6 +82,7 @@ export default function TestingTools() {
         <Text variant="body" accessibilityLabel={`3D trail status: ${status3d}`}>
           {`Status: ${status3d}`}
         </Text>
+        <Text variant="body">{`Speed: ${describeSpeed(trailSpeed())}`}</Text>
         <Button
           label="Try the 3D trail again"
           variant="secondary"

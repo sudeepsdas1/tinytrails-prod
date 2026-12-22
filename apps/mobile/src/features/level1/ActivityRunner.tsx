@@ -218,8 +218,8 @@ export function ActivityRunner({
   return (
     <View style={styles.root}>
       <View style={styles.top}>
-        <MuteButton />
-        <ToffeeJar count={toffees} />
+        <MuteButton size={56} />
+        <ToffeeJar count={toffees} size={56} />
       </View>
       {!started && !finished ? (
         <GuideCard plan={plan} onPlay={play} />

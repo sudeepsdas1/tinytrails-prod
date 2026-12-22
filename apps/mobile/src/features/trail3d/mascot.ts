@@ -66,7 +66,7 @@ export interface Mascot {
   dispose: () => void;
 }
 
-export function createMascot(kind: MascotKind, options: { wave?: boolean } = {}): Mascot {
+export function createMascot(kind: MascotKind, options: { wave?: boolean; faceOnly?: boolean } = {}): Mascot {
   const wave = options.wave ?? true;
   const look = LOOKS[kind];
   const { ball, cone, tube, box, disc } = unitShapes();
@@ -210,6 +210,13 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean } = {})
   tail.position.set(0, 0.45, -0.42);
   if (!tailPiece.empty) tail.add(mesh(tailPiece));
   figure.add(tail);
+  // Just the head (the buddy's face on the day screen).
+  if (options.faceOnly) {
+    for (const o of [shadow, armL, armR, tail]) o.visible = false;
+    figure.children.forEach((o) => {
+      if (o !== head) o.visible = false;
+    });
+  }
 
   const update = (timeMs: number, x: number, y: number, z: number, walking: number, facing: number) => {
     const t = timeMs / 1000;

@@ -99,12 +99,27 @@ describe('plans for every activity', () => {
   });
 });
 
-describe('letter sounds', () => {
-  it('turns "D says d-d" into a sound the voice can make', () => {
-    expect(fixLine("This is D! D says 'd-d'. Can you say d-d?")).toBe(
-      'This is D! D says /d/. Can you say /d/?',
+describe('letters by name', () => {
+  it('says the letter, not its sound', () => {
+    expect(fixLine("This is D! D says 'd-d'. Can you say d-d?")).toBe('This is D! Repeat after me: D!');
+    expect(fixLine("This is big A. And this is small a. They both say 'a-a'.")).toBe(
+      'This is big A. And this is small a. They are both A!',
     );
-    expect(fixLine('b-b-ball')).toBe('/b/, ball');
+    expect(fixLine('Remember B? Listen to its sound: b-b, b-b, b-b!')).toBe('Remember B? Say it with me: B, B, B!');
+    expect(fixLine("Say the sound of M together: 'm-m'.")).toBe('Say it together: M!');
+    expect(fixLine('Which one starts with c-c?')).toBe('Which one starts with C?');
+    expect(fixLine('A for apple! a-a.')).toBe('A for apple!');
+    expect(fixLine('a-a, apple')).toBe('A for apple');
+    expect(fixLine('b-b\u2026 ball! Now you say it!')).toBe('B for ball! Now you say it!');
+    expect(fixLine('b-b-ball')).toBe('B for ball');
+  });
+
+  it('leaves no sound spellings in any Level 1 line', () => {
+    for (const a of allActivities()) {
+      const plan = derivePlan(a);
+      const lines = [plan.question, plan.howTo, ...a.quotes.map(fixLine)];
+      for (const line of lines) expect(line).not.toMatch(/\b([a-z])-\1\b|\/[a-z]\//);
+    }
   });
 });
 

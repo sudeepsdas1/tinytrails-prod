@@ -13,6 +13,7 @@ import { DayView } from '@/features/level1/DayView';
 import { ALL_DONE, playable } from '@/features/level1/howto';
 import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/progress';
 import { ToffeeJar } from '@/features/level1/ToffeeJar';
+import { TopBar } from '@/features/nav/TopBar';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
@@ -35,14 +36,16 @@ export default function DayRoute() {
   const saved = useRef(false);
 
   useEffect(() => {
-    if (!day) return;
-    // Start fetching the month's voice a little later, so the first lines play first.
+    // Fetch the month's voice only while the child is on the day screen, never during a game:
+    // each download opens a native audio player, and doing that while a game plays made it
+    // stutter on slower phones. Already-fetched clips are skipped, so it resumes where it stopped.
+    if (!day || running !== null) return;
     const id = setTimeout(() => void prefetchMonth(day.month), 4000);
     return () => {
       clearTimeout(id);
       stopPrefetch();
     };
-  }, [day]);
+  }, [day, running]);
 
   if (!active || !day) return <Redirect href="/home" />;
   const activities = playable(day);
@@ -95,19 +98,15 @@ export default function DayRoute() {
     }
   };
 
-  const firstNotDone = activities.find((a) => !done.includes(a.order)) ?? activities[0];
-
   if (celebrate) {
     return (
       <Screen footer={<Button label="Back to the trail" onPress={() => router.replace('/home')} />}>
+        <TopBar />
         <View style={styles.center}>
-          <Illustration slug="toffee_golden" size={220} />
-          <View style={styles.row}>
-            <ToffeeJar count={allToffees} size={96} />
-            <View style={styles.row} accessibilityLabel={`${celebrate.streak} day streak`}>
-              <Illustration slug="flame" size={44} />
-              <Text variant="heading">{celebrate.streak}</Text>
-            </View>
+          <Illustration slug="toffee_golden" size={200} />
+          <View style={styles.row} accessibilityLabel={`${toffees} toffees today, ${allToffees} in all`}>
+            <ToffeeJar count={toffees} size={88} />
+            <Text variant="heading">{`+${toffees}`}</Text>
           </View>
           <Text variant="body" color={colors.textSecondary} center>
             {day.dayComplete.replace(/\*\*/g, '')}
@@ -161,7 +160,6 @@ export default function DayRoute() {
         buddy={active.buddy}
         done={done}
         toffees={toffees}
-        onStart={() => firstNotDone && setRunning(firstNotDone.order)}
         onPick={setRunning}
       />
     </Screen>

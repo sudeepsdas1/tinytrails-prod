@@ -306,11 +306,29 @@ const paintName = (w: string): string => {
 /** "A banana is" / "Grapes are", for the paint lines. */
 const thingIs = (w: string) => (isPlural(w) ? `${cap(w)} are` : `${cap(articleFor(w))} ${w} is`);
 
-export function fixLine(text: string): string {
+/** "a" -> "A": letters are said and shown by name, never as a sound ("a-a", "/a/"). */
+const L = (x: string) => x.toUpperCase();
+
+/**
+ * The curriculum teaches letters by their sound ("This is A! A says 'a-a'. Can you say a-a?").
+ * The owner asked for letter names instead ("This is A! Repeat after me: A!"), so every sound
+ * form is rewritten to the letter's name here, for both the screen and the voice.
+ */
+export function letterNames(text: string): string {
   return text
-    .replace(/\b([a-z])-\1-([a-z]{2,})\b/g, '/$1/, $2')
-    .replace(/'([a-z])-\1'/g, '/$1/')
-    .replace(/\b([a-z])-\1\b/g, '/$1/')
+    .replace(/This is ([A-Z])! \1 says '([a-z])-\2'\. Can you say \2-\2\?/g, 'This is $1! Repeat after me: $1!')
+    .replace(/They both say '([a-z])-\1'\./g, (_m, x: string) => `They are both ${L(x)}!`)
+    .replace(/Listen to its sound: ([a-z])-\1, \1-\1, \1-\1!/g, (_m, x: string) => `Say it with me: ${L(x)}, ${L(x)}, ${L(x)}!`)
+    .replace(/Say the sound of ([A-Z]) together: '([a-z])-\2'\./g, 'Say it together: $1!')
+    .replace(/\b([A-Z]) for ([a-z]+)! ([a-z])-\3\./g, '$1 for $2!')
+    .replace(/\b([a-z])-\1(?:-|, ?|\u2026 ?|\.\.\. ?)([a-z]{2,})\b/g, (_m, x: string, w: string) => `${L(x)} for ${w}`)
+    .replace(/'([a-z])-\1'/g, (_m, x: string) => L(x))
+    .replace(/\b([a-z])-\1\b/g, (_m, x: string) => L(x))
+    .replace(/\/([a-z])\//g, (_m, x: string) => L(x));
+}
+
+export function fixLine(text: string): string {
+  return letterNames(text)
     .replace(/\bThis is (?:a|an) ([A-Za-z][A-Za-z -]*?)(?=[.!?])/g, (_m, w: string) => thisIs(w))
     .replace(/\s+/g, ' ')
     .trim();
@@ -690,14 +708,14 @@ function audioChoice(a: Level1Activity, p: P): Plan {
   if (kind === 'first-sound') {
     const sound = (str(p, 'sound') ?? '').toLowerCase();
     rightWord = choices.find((c) => c.toLowerCase().startsWith(sound));
-    ask = `Which one starts with /${sound}/?`;
+    ask = `Which one starts with ${sound.toUpperCase()}?`;
   } else if (kind === 'animal-sound') {
     const sound = (str(p, 'sound') ?? '').toLowerCase().replace(/[^a-z]/g, '');
     rightWord = choices.find((c) => ANIMAL_SOUNDS[sound] === c.toLowerCase()) ?? choices[0];
     ask = `Listen! ${cap(sound)}! Who says ${sound}?`;
   } else if (kind === 'special-sound') {
     rightWord = choices.find((c) => /x$/i.test(c)) ?? choices[0];
-    ask = 'Which one ends with /x/, like box?';
+    ask = 'Which one ends with X, like box?';
   }
   if (!rightWord || choices.length < 2)
     return rounds(a, [{ say: fixLine(a.voice), options: choices.map((c, i) => pic(c, i)), right: 'any' }], HOW.listen, GUIDE.choose(1));

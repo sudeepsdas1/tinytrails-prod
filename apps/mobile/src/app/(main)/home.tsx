@@ -1,25 +1,22 @@
-import { Illustration } from '@tinytrails/art';
 import { level1Months, level1Outline } from '@tinytrails/content';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Banner, Text } from '@/components/ui';
-import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/progress';
+import { Banner } from '@/components/ui';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
-import { computeStreak } from '@/features/progress/streak';
 import { syncProgress } from '@/features/progress/sync';
 import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { BottomBar } from '@/features/nav/BottomBar';
+import { TOP_BAR_HEIGHT, TopBar } from '@/features/nav/TopBar';
 import { ForestTrail } from '@/features/trail/ForestTrail';
 import { toyModelFor, type ToyModel } from '@/features/trail3d/presents';
 import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
 import { SafeArea } from '@/components/SafeArea';
-import { MuteButton } from '@/features/level1/Controls';
 import { clock } from '@/lib/clock';
 import { WEEKLY_UNLOCK } from '@/lib/env';
-import { colors, fonts, radius, shadows, spacing } from '@/theme/tokens';
+import { colors, spacing } from '@/theme/tokens';
 
 type Trail3DType = typeof import('@/features/trail3d/Trail3D').Trail3D;
 // Capitalised on purpose: the React Compiler may inline this into JSX, and a lower-case JSX tag
@@ -40,9 +37,6 @@ function loadTrail3D(): Trail3DType | null {
   }
 }
 
-/** Height of the slim bar at the top of the trail. */
-const HEADER_HEIGHT = 52;
-
 const THEMES = Object.fromEntries(level1Months.map((m) => [m.month, m.theme]));
 /**
  * The month toys (the same ones as in Memories) wait on the trail as 3D presents on the last day
@@ -59,7 +53,6 @@ export default function Home() {
   const { active } = useActiveChild();
   const progress = useProgressStore(selectChildProgress(active?.id));
   const devDay = useProgressStore((s) => (active ? s.devCourseDay[active.id] : undefined));
-  const level1Days = useLevel1Progress(selectDays(active?.id));
   const [notice, setNotice] = useState<string | null>(null);
   // The flat trail is used until this phone is known to draw the 3D one safely (see safety.ts).
   const [mode, setMode] = useState<'checking' | '3d' | 'flat'>('checking');
@@ -102,13 +95,6 @@ export default function Home() {
   const total = level1Outline.length;
   const openUpTo = WEEKLY_UNLOCK ? Math.min(total, Math.ceil(current / 7) * 7) : total;
   const next = nextDayToPlay(openUpTo, done, total);
-  const toffees = totalToffees(level1Days);
-  const localStreak = computeStreak(
-    Object.values(progress.days).map((d) => d.completedOn),
-    today,
-  ).current;
-  const serverStreak = useProgressStore((s) => (active ? s.serverStreak[active.id] : undefined));
-  const streak = serverStreak?.today === today ? serverStreak.current : localStreak;
 
   if (!active) return null;
   const Trail3DView = Trail3DComponent;
@@ -120,24 +106,11 @@ export default function Home() {
 
   // One slim bar along the top: sound on the left, then the name, streak and toffees.
   const header = (
-    <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]} pointerEvents="box-none">
-      <MuteButton size={HEADER_HEIGHT} />
-      <View style={styles.bar}>
-        <Text style={styles.hello} accessibilityRole="header" numberOfLines={1}>
-          Hi, {active.first_name}!
-        </Text>
-        <View style={[styles.chip, styles.chipStreak]} accessibilityLabel={`${streak} day streak`}>
-          <Illustration slug="flame" size={24} />
-          <Text style={styles.chipText}>{streak}</Text>
-        </View>
-        <View style={[styles.chip, styles.chipToffee]} accessibilityLabel={`${toffees} toffees`}>
-          <Illustration slug="toffee" size={26} />
-          <Text style={styles.chipText}>{toffees}</Text>
-        </View>
-      </View>
+    <View style={styles.header} pointerEvents="box-none">
+      <TopBar paddingTop={insets.top + spacing.sm} />
     </View>
   );
-  const headerBottom = insets.top + spacing.sm + HEADER_HEIGHT + spacing.sm;
+  const headerBottom = insets.top + spacing.sm + TOP_BAR_HEIGHT + spacing.sm;
 
   return (
     <View style={styles.root}>
@@ -196,36 +169,6 @@ export default function Home() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   top: { position: 'absolute', left: 0, right: 0, top: 0 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingHorizontal: spacing.lg,
-  },
-  bar: {
-    flex: 1,
-    height: HEADER_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingLeft: spacing.lg,
-    paddingRight: spacing.xs + 2,
-    borderRadius: radius.pill,
-    backgroundColor: '#FFFFFFF0',
-    ...shadows.card,
-  },
-  hello: { flex: 1, fontFamily: fonts.extrabold, fontSize: 19, lineHeight: 24, color: colors.text },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 3,
-    height: 40,
-    paddingLeft: 6,
-    paddingRight: 10,
-    borderRadius: radius.pill,
-  },
-  chipStreak: { backgroundColor: '#FFEBD6' },
-  chipToffee: { backgroundColor: '#F3E6DA' },
-  chipText: { fontFamily: fonts.extrabold, fontSize: 17, lineHeight: 22, color: colors.text },
+  header: { paddingHorizontal: spacing.lg },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
 });
