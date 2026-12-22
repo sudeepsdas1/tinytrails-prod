@@ -1,14 +1,12 @@
-import { Illustration } from '@tinytrails/art';
 import type { OutlineEntry } from '@tinytrails/content';
 import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, AppState, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import * as THREE from 'three';
 import { Text } from '@/components/ui';
-import { PLAY_BUTTON_HEIGHT, PLAY_BUTTON_WIDTH } from '@/features/nav/PlayTodayButton';
 import { recordError } from '@/features/analytics/analytics';
 import { useTrailWalk } from '@/features/trail/walk';
-import { colors, fonts, spacing } from '@/theme/tokens';
+import { colors, fonts } from '@/theme/tokens';
 import { createMascot, isMascotKind, type Mascot } from './mascot';
 import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, pathX } from './path';
 import type { ToyModel } from './presents';
@@ -209,8 +207,6 @@ class Motion {
   /** Glide speed after a fling, in stops per second. */
   v = 0;
   dragging = false;
-  /** A stop to glide to (the "back to today" button), or null. */
-  goal: number | null = null;
   /** When the view last moved, for drawing faster while moving. */
   movedAt = 0;
   /** The buddy's walk from a finished day to the next one. */
@@ -222,11 +218,6 @@ class Motion {
   resize(w: number, h: number) {
     this.w = w;
     this.h = h;
-  }
-  /** Glides back to stop `goal` (the "back to today" button). */
-  glideTo(goal: number) {
-    this.v = 0;
-    this.goal = goal;
   }
 }
 
@@ -255,12 +246,11 @@ export function Trail3D(props: Props) {
   const [slots] = useState(() => Array.from({ length: SLOT_COUNT }, () => new Slot()));
   // The first numbered stop; the numbered window moves when the view passes a stone.
   const [first, setFirst] = useState(() => Math.max(0, Math.floor(motion.t) - BEHIND));
-  const [farFromToday, setFarFromToday] = useState(false);
 
   // Latest values for the GL loop (it runs outside React).
-  const live = useRef({ props, nextIndex, sleeping: false, first, farFromToday });
+  const live = useRef({ props, nextIndex, sleeping: false, first });
   useEffect(() => {
-    live.current = { ...live.current, props, nextIndex, first, farFromToday };
+    live.current = { ...live.current, props, nextIndex, first };
   });
   const world = useRef<ReturnType<typeof createWorld> | null>(null);
   useEffect(() => {
@@ -286,7 +276,6 @@ export function Trail3D(props: Props) {
       onPanResponderGrant: () => {
         motion.dragging = true;
         motion.v = 0;
-        motion.goal = null;
         startT = motion.t;
       },
       onPanResponderMove: (_e, g) => {
@@ -488,11 +477,6 @@ export function Trail3D(props: Props) {
           live.current.first = firstNow;
           setFirst(firstNow);
         }
-        const far = Math.abs(motion.t - live.current.nextIndex) > 3;
-        if (far !== live.current.farFromToday) {
-          live.current.farFromToday = far;
-          setFarFromToday(far);
-        }
         // The numbers need moving only when the view moved (not while the forest just sways).
         const placeKey = `${motion.t}|${motion.w}|${motion.h}|${firstNow}|${live.current.props.topInset ?? 0}`;
         if (motion.w > 0 && placeKey !== placedFor) {
@@ -543,17 +527,11 @@ export function Trail3D(props: Props) {
             return;
           }
           frame += 1;
-          // Glide after a fling, or towards "today".
-          if (!motion.dragging) {
-            if (motion.goal !== null) {
-              motion.t += (motion.goal - motion.t) * Math.min(1, dt * 6);
-              motion.movedAt = Date.now();
-              if (Math.abs(motion.goal - motion.t) < 0.01) motion.goal = null;
-            } else if (Math.abs(motion.v) > 0.05) {
-              motion.t = clamp(motion.t + motion.v * dt, 0, total - 1);
-              motion.v *= Math.pow(0.08, dt);
-              motion.movedAt = Date.now();
-            }
+          // Glide after a fling.
+          if (!motion.dragging && Math.abs(motion.v) > 0.05) {
+            motion.t = clamp(motion.t + motion.v * dt, 0, total - 1);
+            motion.v *= Math.pow(0.08, dt);
+            motion.movedAt = Date.now();
           }
           // The buddy's walk to the next day after finishing one.
           const walk = motion.walk;
@@ -658,16 +636,6 @@ export function Trail3D(props: Props) {
           {header}
         </View>
       ) : null}
-      {farFromToday ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Back to today"
-          onPress={() => motion.glideTo(Math.max(0, live.current.nextIndex - 1.2))}
-          style={styles.today}
-        >
-          <Illustration slug={`buddy_${buddy}`} size={56} />
-        </Pressable>
-      ) : null}
     </View>
   );
 }
@@ -683,19 +651,5 @@ const styles = StyleSheet.create({
     lineHeight: Math.round(FONT * 1.2),
     textAlign: 'center',
     includeFontPadding: false,
-  },
-  // Just above the blue play button (bottom right, drawn by the home screen), centred over it.
-  today: {
-    position: 'absolute',
-    right: spacing.lg + (PLAY_BUTTON_WIDTH - 88) / 2,
-    bottom: spacing.md + PLAY_BUTTON_HEIGHT + spacing.md,
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: colors.surface,
-    borderWidth: 3,
-    borderColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
