@@ -5,7 +5,7 @@ import { Banner, Button, Card, Chip, Text, TextField } from '@/components/ui';
 import type { ChildProfile } from '@/features/profiles/api';
 import { friendlyError } from '@/lib/supabase';
 import { colors, spacing } from '@/theme/tokens';
-import { checkNickname, getMyNickname, joinBoard, leaveBoard } from './api';
+import { NicknameTaken, checkNickname, getMyNickname, joinBoard, leaveBoard } from './api';
 
 /** Grown-ups switch the leaderboard on or off for the active child. Off unless they choose a nickname. */
 export function LeaderboardSettings({ child }: { child: ChildProfile }) {
@@ -25,7 +25,7 @@ export function LeaderboardSettings({ child }: { child: ChildProfile }) {
   const join = useMutation({
     mutationFn: () => joinBoard(child.id, nickname),
     onSuccess: done,
-    onError: (e) => setError(friendlyError(e)),
+    onError: (e) => setError(e instanceof NicknameTaken ? e.message : friendlyError(e)),
   });
   const leave = useMutation({
     mutationFn: () => leaveBoard(child.id),

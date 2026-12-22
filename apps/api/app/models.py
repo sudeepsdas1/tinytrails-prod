@@ -78,6 +78,10 @@ class ExplorerOut(BaseModel):
     sample: bool = False
 
 
+class ExplorerMine(BaseModel):
+    nickname: str | None = None
+
+
 class ExplorerOptIn(Strict):
     nickname: str = Field(pattern=r"^[A-Za-z0-9 _-]{2,20}$")
 

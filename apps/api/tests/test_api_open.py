@@ -25,6 +25,7 @@ def test_content_version_lists_both_levels():
         ("get", "/v1/profiles"),
         ("post", "/v1/profiles/00000000-0000-0000-0000-000000000000/progress"),
         ("get", "/v1/explorers"),
+        ("get", "/v1/profiles/00000000-0000-0000-0000-000000000000/explorer"),
         ("put", "/v1/push-tokens"),
         ("delete", "/v1/account"),
     ],

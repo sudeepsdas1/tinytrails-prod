@@ -20,11 +20,16 @@ export function LeaderboardContent() {
 
   return (
     <View style={styles.root}>
-      <Illustration slug="tab_leaderboard" size={120} />
+      <View style={styles.top}>
+        <Illustration slug="tab_leaderboard" size={96} />
+        <Text variant="title" center accessibilityRole="header">
+          Leaderboard
+        </Text>
+      </View>
       {me === null && !mine.isPending ? (
         <Card tone="peach" style={styles.ask}>
-          <Illustration slug="parent" size={56} />
-          <Text variant="body" center>
+          <Illustration slug="parent" size={44} />
+          <Text variant="body" style={styles.grow}>
             A grown-up can switch on the leaderboard in the grown-ups area.
           </Text>
         </Card>
@@ -41,22 +46,27 @@ export function LeaderboardContent() {
           accessibilityLabel={`${i + 1}. ${e.nickname}, ${e.days_done} days${e.sample ? ', sample' : ''}`}
           style={[styles.row, me && e.nickname === me && !e.sample && styles.me]}
         >
-          <Text variant="heading" style={styles.rank}>
+          <Text variant="bodyStrong" style={styles.rank}>
             {i + 1}
           </Text>
-          <Illustration slug={`buddy_${e.buddy}`} size={56} />
+          <Illustration slug={`buddy_${e.buddy}`} size={40} />
           <View style={styles.grow}>
             <Text variant="bodyStrong" numberOfLines={1}>
               {e.nickname}
             </Text>
             {e.sample ? (
-              <Text variant="caption" color={colors.textSecondary}>
+              <Text variant="caption" color={colors.textSecondary} style={styles.sample}>
                 Sample
               </Text>
             ) : null}
           </View>
-          <Illustration slug="toffee_golden" size={28} />
-          <Text variant="heading">{e.days_done}</Text>
+          {/* Fixed width, so the toffees and numbers line up down the list. */}
+          <View style={styles.score}>
+            <Illustration slug="toffee_golden" size={22} />
+            <Text variant="bodyStrong" style={styles.count}>
+              {e.days_done}
+            </Text>
+          </View>
         </View>
       ))}
     </View>
@@ -64,20 +74,31 @@ export function LeaderboardContent() {
 }
 
 const styles = StyleSheet.create({
-  root: { gap: spacing.md, padding: spacing.xl, alignItems: 'stretch' },
-  ask: { alignItems: 'center', gap: spacing.sm },
+  root: { gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.lg },
+  top: { alignItems: 'center', gap: spacing.xs, marginBottom: spacing.sm },
+  ask: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: spacing.sm,
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 3,
+    borderRadius: radius.md,
+    borderWidth: 2,
     borderColor: colors.border,
-    padding: spacing.sm,
-    minHeight: 88,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.md,
+    minHeight: 56,
   },
   me: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-  rank: { width: 32, textAlign: 'center' },
+  rank: { width: 26, textAlign: 'center' },
   grow: { flex: 1 },
+  sample: { fontSize: 13, lineHeight: 16 },
+  score: {
+    width: 72,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: spacing.xs,
+  },
+  count: { minWidth: 36, textAlign: 'right' },
 });

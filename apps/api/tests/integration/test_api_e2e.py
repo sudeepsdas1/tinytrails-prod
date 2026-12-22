@@ -182,6 +182,7 @@ def test_explorers_board_shows_nicknames_and_marks_samples(me):
         ).status_code
         == 204
     )
+    assert client.get(f"/v1/profiles/{cid}/explorer", headers=h).json() == {"nickname": "Mia Real"}
     board = client.get("/v1/explorers", headers=h).json()
     mine = [e for e in board if e["nickname"] == "Mia Real"]
     assert len(mine) == 1 and mine[0]["sample"] is False
@@ -189,6 +190,7 @@ def test_explorers_board_shows_nicknames_and_marks_samples(me):
     assert any(e["sample"] for e in board)
     assert client.delete(f"/v1/profiles/{cid}/explorer", headers=h).status_code == 204
     assert all(e["nickname"] != "Mia Real" for e in client.get("/v1/explorers", headers=h).json())
+    assert client.get(f"/v1/profiles/{cid}/explorer", headers=h).json() == {"nickname": None}
 
 
 def test_push_token_register_and_remove(me):

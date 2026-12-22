@@ -1,4 +1,39 @@
+import { apiFetch } from '@/lib/api';
+import { env } from '@/lib/env';
 import { getSupabase } from '@/lib/supabase';
+
+/** Another family already uses this nickname (nicknames are unique on the board). */
+export class NicknameTaken extends Error {
+  constructor() {
+    super('That nickname is already taken. Please pick another one.');
+    this.name = 'NicknameTaken';
+  }
+}
+
+/**
+ * The board goes through the Tiny Trails API (the `explorers` router) when this build has one,
+ * and straight to Supabase otherwise, or when the server cannot be reached. Both read the same
+ * `explorers_view` and write the same `explorer_optin` table, under the same rules.
+ */
+async function viaServer<T>(server: () => Promise<T>, direct: () => Promise<T>): Promise<T> {
+  if (!env.apiBaseUrl) return direct();
+  try {
+    return await server();
+  } catch (e) {
+    if (e instanceof NicknameTaken) throw e;
+    return direct();
+  }
+}
+
+async function serverJson<T>(path: string, init?: RequestInit): Promise<T | null> {
+  const res = await apiFetch(path, init);
+  if (res.status === 409) throw new NicknameTaken();
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  return res.status === 204 ? null : ((await res.json()) as T);
+}
+
+/** Postgres unique violation: the nickname is used by another child. */
+const isTaken = (e: { code?: string } | null) => e?.code === '23505';
 
 export interface BoardEntry {
   nickname: string;
@@ -41,34 +76,70 @@ export function mergeBoard(real: BoardEntry[]): BoardEntry[] {
 
 /** Nicknames, buddies and counts only: the view has no names, photos or contact details. */
 export async function fetchBoard(): Promise<BoardEntry[]> {
-  const { data, error } = await getSupabase()
-    .from('explorers_view')
-    .select('nickname, buddy, days_done, streak')
-    .limit(100);
-  if (error) throw error;
-  return mergeBoard(
-    ((data ?? []) as Omit<BoardEntry, 'sample'>[]).map((e) => ({ ...e, sample: false })),
+  const real = await viaServer(
+    async () => {
+      const rows = (await serverJson<BoardEntry[]>('/v1/explorers')) ?? [];
+      // The server adds its own samples; the app's are used instead so both paths look the same.
+      return rows.filter((e) => !e.sample);
+    },
+    async () => {
+      const { data, error } = await getSupabase()
+        .from('explorers_view')
+        .select('nickname, buddy, days_done, streak')
+        .limit(100);
+      if (error) throw error;
+      return ((data ?? []) as Omit<BoardEntry, 'sample'>[]).map((e) => ({ ...e, sample: false }));
+    },
   );
+  return mergeBoard(real);
 }
 
 export async function getMyNickname(profileId: string): Promise<string | null> {
-  const { data, error } = await getSupabase()
-    .from('explorer_optin')
-    .select('nickname')
-    .eq('profile_id', profileId)
-    .maybeSingle();
-  if (error) throw error;
-  return (data as { nickname: string } | null)?.nickname ?? null;
+  return viaServer(
+    async () =>
+      (await serverJson<{ nickname: string | null }>(`/v1/profiles/${profileId}/explorer`))
+        ?.nickname ?? null,
+    async () => {
+      const { data, error } = await getSupabase()
+        .from('explorer_optin')
+        .select('nickname')
+        .eq('profile_id', profileId)
+        .maybeSingle();
+      if (error) throw error;
+      return (data as { nickname: string } | null)?.nickname ?? null;
+    },
+  );
 }
 
 export async function joinBoard(profileId: string, nickname: string): Promise<void> {
-  const { error } = await getSupabase()
-    .from('explorer_optin')
-    .upsert({ profile_id: profileId, nickname: nickname.trim() });
-  if (error) throw error;
+  await viaServer(
+    async () => {
+      await serverJson(`/v1/profiles/${profileId}/explorer`, {
+        method: 'PUT',
+        body: JSON.stringify({ nickname: nickname.trim() }),
+      });
+    },
+    async () => {
+      const { error } = await getSupabase()
+        .from('explorer_optin')
+        .upsert({ profile_id: profileId, nickname: nickname.trim() });
+      if (isTaken(error)) throw new NicknameTaken();
+      if (error) throw error;
+    },
+  );
 }
 
 export async function leaveBoard(profileId: string): Promise<void> {
-  const { error } = await getSupabase().from('explorer_optin').delete().eq('profile_id', profileId);
-  if (error) throw error;
+  await viaServer(
+    async () => {
+      await serverJson(`/v1/profiles/${profileId}/explorer`, { method: 'DELETE' });
+    },
+    async () => {
+      const { error } = await getSupabase()
+        .from('explorer_optin')
+        .delete()
+        .eq('profile_id', profileId);
+      if (error) throw error;
+    },
+  );
 }
