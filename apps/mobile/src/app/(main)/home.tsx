@@ -13,6 +13,7 @@ import { syncProgress } from '@/features/progress/sync';
 import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { BottomBar } from '@/features/nav/BottomBar';
 import { ForestTrail } from '@/features/trail/ForestTrail';
+import { toyModelFor, type ToyModel } from '@/features/trail3d/presents';
 import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
 import { SafeArea } from '@/components/SafeArea';
 import { MuteButton } from '@/features/level1/Controls';
@@ -43,6 +44,12 @@ function loadTrail3D(): Trail3DType | null {
 const HEADER_HEIGHT = 52;
 
 const THEMES = Object.fromEntries(level1Months.map((m) => [m.month, m.theme]));
+/**
+ * The month toys (the same ones as in Memories) wait on the trail as 3D presents on the last day
+ * of each month: day 30, 60, ...
+ */
+const PRESENTS = new Map<number, ToyModel>(level1Months.map((m) => [m.month * 30 - 1, toyModelFor(m.toy)]));
+const presentAt = (index: number) => PRESENTS.get(index) ?? null;
 /** With the weekly rule on, days 1 to 7 open on course day 1, 8 to 14 on day 8, and so on. */
 const opensOnDay = (day: number) => Math.floor((day - 1) / 7) * 7 + 1;
 
@@ -165,6 +172,7 @@ export default function Home() {
             isDone={done}
             isOpen={isOpen}
             topInset={headerBottom}
+            presentAt={presentAt}
             onOpen={open}
             onLocked={locked}
             paused={!focused}

@@ -264,3 +264,20 @@ The owner's feedback after seeing the 3D trail on a phone:
 - **Less clutter by the path.** Fewer bushes, flowers and rocks right beside the path (45% of path cells instead of 75%), set a little further out.
 - **Header.** One slim bar at the top: the sound button, then "Hi, name!" with small streak and toffee chips. It stays fixed over both the 3D and the flat trail.
 - **Grown-ups** moved from the top-right corner to a fourth tab in the bottom menu (Trail, Memories, Leaderboard, Grown-ups). It opens the parental gate as before. `GrownUpsButton` was removed.
+
+## Trail speed and month presents (2026-12-22)
+The owner reported the 3D trail lagging. There were three causes, all fixed:
+- **The whole window was rebuilt at once.** About 47 days of ground, path and trees were rebuilt every 12 stops, which froze the screen for a moment. The forest now loads in **pieces of 4 days**, as the child scrolls:
+  - Only the pieces around the view exist: 3 days behind to 16 ahead. Fog hides everything past about 15.
+  - At most one new piece is built per frame, nearest first.
+  - Pieces left behind are thrown away.
+  - Each piece writes its trees into its own slot of shared instanced meshes, so the number of draw calls never grows.
+  - Fewer trees are drawn at any time, because the window is about 20 days instead of 47.
+- **React re-rendered the screen on every drag frame.** The view position and the buddy's walk now live in a plain object that the GL loop reads. The day numbers are moved by setting native animated values from that loop. React renders only when a stone is passed or progress changes. The loop draws about 60 frames a second while the trail moves and 30 when it is still.
+- **The 3D buddy was about 60 separate meshes.** Its shapes are merged into 6 meshes with vertex colours (`trail3d/models.ts`).
+
+**Month presents.** On the last day of each month (day 30, 60, … 360), that month's toy waits beside the stone on a pink gift box, bobbing and turning. It is the same toy as in Memories (`level1Months[].toy`), so no new content was invented:
+- Six months are teddies: brown bear, panda, bunny, elephant, lion and polar bear, built from the buddy figures.
+- Six are toy vehicles: red car, blue bus, fire engine, green train, yellow auto-rickshaw and gold racing car, built in `trail3d/presents.ts`.
+
+The owner asked for "an animal". The curriculum's toys are half teddies and half vehicles, so I followed Memories. A present is built only when its piece of trail loads, and it disappears once its day is finished (the toy is then in Memories).

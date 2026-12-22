@@ -1,4 +1,4 @@
-import { getLevel1Day, level1Outline } from '@tinytrails/content';
+import { getLevel1Day, level1Months, level1Outline } from '@tinytrails/content';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { HOW_TO_LINES, derivePlan } from '@/features/level1/derive';
@@ -13,6 +13,8 @@ import { totalToffees, useLevel1Progress } from '@/features/level1/progress';
 import { friendOf, makeProjector, MONTH_FRIENDS } from '@/features/trail3d/friends';
 import { cameraFor, dayPoint, labelSide, pathX, seeded, SPACING } from '@/features/trail3d/path';
 import { createWorld, groundY } from '@/features/trail3d/world';
+import { createMascot } from '@/features/trail3d/mascot';
+import { createPresent, toyModelFor } from '@/features/trail3d/presents';
 
 describe('the 3D trail', () => {
   it('winds left and right instead of running straight', () => {
@@ -42,21 +44,56 @@ describe('the 3D trail', () => {
     expect(near.scale).toBeGreaterThan(far.scale);
   });
 
-  it('builds a full forest window without errors', () => {
+  it('loads the forest piece by piece as the view moves, one piece per frame', () => {
     const world = createWorld({
       total: 360,
       monthAt: (i) => level1Outline[i]?.month ?? 1,
       statusOf: (i) => (i < 3 ? 'done' : i === 3 ? 'next' : 'open'),
       nextIndex: () => 3,
+      presentAt: (i) => (i === 29 ? toyModelFor('a brown teddy bear') : null),
     });
-    world.build(0, 40);
-    const counts = world.scene.children
-      .filter((c): c is import('three').InstancedMesh => 'isInstancedMesh' in c)
-      .map((m) => m.count);
-    expect(counts.reduce((a, b) => a + b, 0)).toBeGreaterThan(500);
-    world.build(100, 140); // moving the window
-    world.tick(1000);
+    const pieces = () => world.scene.children.filter((c) => c.type === 'Group').length;
+    // The first picture: everything around the view at once.
+    expect(world.focus(2, true)).toBe(false);
+    const around = pieces();
+    expect(around).toBeGreaterThanOrEqual(5);
+    expect(around).toBeLessThanOrEqual(7);
+    // Far along the trail: old pieces go at once, new ones come one per frame.
+    expect(world.focus(26)).toBe(true);
+    let frames = 1;
+    while (world.focus(26)) frames += 1;
+    expect(frames).toBeGreaterThan(2);
+    expect(pieces()).toBeLessThanOrEqual(7);
+    // Day 30's present is loaded with its piece of trail.
+    const hasPresent = world.scene.children.some((c) => c.type === 'Group' && c.children.length > 2);
+    expect(hasPresent).toBe(true);
+    world.tick(1000, 26);
     world.dispose();
+    expect(pieces()).toBe(0);
+  });
+
+  it('turns every month toy from the curriculum into a 3D present', () => {
+    for (const m of level1Months) expect(toyModelFor(m.toy).kind).not.toBe('box');
+    expect(toyModelFor('a panda teddy')).toEqual({ kind: 'teddy', animal: 'panda' });
+    expect(toyModelFor('a polar bear teddy')).toEqual({ kind: 'teddy', animal: 'polar' });
+    expect(toyModelFor('a little red car')).toMatchObject({ kind: 'car' });
+    expect(toyModelFor('a shiny gold racing car')).toMatchObject({ kind: 'racer' });
+    const p = createPresent(toyModelFor('a green train'), 0, 0);
+    p.update(500);
+    p.dispose();
+  });
+
+  it('builds every buddy as a handful of meshes (few draw calls)', () => {
+    for (const kind of ['lion', 'bunny', 'panda', 'fox', 'owl', 'elephant', 'koala', 'tiger', 'bear', 'polar'] as const) {
+      const m = createMascot(kind);
+      let meshes = 0;
+      m.group.traverse((o) => {
+        if ((o as import('three').Mesh).isMesh) meshes += 1;
+      });
+      expect(meshes).toBeLessThanOrEqual(6);
+      m.update(1000, 0, 0, 0, 0.5, 0);
+      m.dispose();
+    }
   });
 
   it('gives every month its own animal friend', () => {

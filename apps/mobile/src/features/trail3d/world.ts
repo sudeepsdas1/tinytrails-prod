@@ -1,11 +1,28 @@
 import * as THREE from 'three';
 import { PATH_HALF_WIDTH, SPACING, clamp, dayZ, labelSide, pathX, seeded } from './path';
+import { createPresent, type Present, type ToyModel } from './presents';
 
 /**
  * The 3D forest, built only from simple shapes in code (no model files, no pictures), in the
- * flat-shaded, rounded, friendly style of docs/ART_STYLE.md. Only a window of days around the
- * camera is built at a time; `build` moves the window as the child walks.
+ * flat-shaded, rounded, friendly style of docs/ART_STYLE.md.
+ *
+ * The forest is loaded in pieces ("chunks") of four days as the child scrolls: only the pieces
+ * around the view exist, at most one new piece is built per frame (so scrolling never stalls on
+ * a big rebuild), and pieces left behind are thrown away. Every chunk writes its trees into its
+ * own slot of shared instanced meshes, so the number of draw calls stays the same however far
+ * the child walks.
  */
+
+/** Days in one chunk, and the stretch of z it covers. */
+const CHUNK_STOPS = 4;
+const CHUNK_LENGTH = CHUNK_STOPS * SPACING;
+/** Chunks that can be loaded at once (the view needs at most six). */
+const SLOTS = 7;
+/** Stops kept loaded behind and ahead of the view (fog hides everything past about 15). */
+const KEEP_BEHIND = 3;
+const KEEP_AHEAD = 16;
+/** Top (nearest the viewer) z of chunk `c`. Chunk -1 is the meadow in front of day 1. */
+const chunkTop = (c: number) => SPACING / 2 - c * CHUNK_LENGTH;
 
 export type StopStatus = 'done' | 'next' | 'open' | 'locked';
 
@@ -45,8 +62,6 @@ const PATH_EDGE = new THREE.Color('#C9A46B');
 const TRUNK = '#9A6B47';
 const ROCK = '#A7ADB5';
 
-const MAX_ITEMS = 2600;
-
 function instanced(geometry: THREE.BufferGeometry, color: string | null, count: number) {
   const material = new THREE.MeshLambertMaterial({
     color: color ?? '#FFFFFF',
@@ -55,22 +70,48 @@ function instanced(geometry: THREE.BufferGeometry, color: string | null, count: 
   const mesh = new THREE.InstancedMesh(geometry, material, count);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   if (!color) mesh.setColorAt(0, new THREE.Color('#FFFFFF'));
-  mesh.count = 0;
+  mesh.count = count;
   mesh.frustumCulled = false;
+  const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
+  for (let k = 0; k < count; k += 1) mesh.setMatrixAt(k, hidden);
   return mesh;
 }
 
-/** Collects instance transforms, then writes them to a mesh in one go. */
+const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
+
+/**
+ * One kind of shape, drawn with one instanced mesh. The mesh is split into equal slots, one per
+ * loaded chunk: `begin(slot)`, `add(...)` as many times as needed, then `end()`, which hides the
+ * unused rest of the slot. Writes only go to the CPU copy; `flush()` sends changes to the GPU.
+ */
 class Batch {
-  n = 0;
-  constructor(public mesh: THREE.InstancedMesh) {}
+  private n = 0;
+  private stop = 0;
+  private changed = false;
+  constructor(
+    public mesh: THREE.InstancedMesh,
+    public perSlot: number,
+  ) {}
+  begin(slot: number) {
+    this.n = slot * this.perSlot;
+    this.stop = this.n + this.perSlot;
+  }
+  end() {
+    for (; this.n < this.stop; this.n += 1) this.mesh.setMatrixAt(this.n, HIDDEN);
+    this.changed = true;
+  }
+  /** Hides a whole slot (its chunk was thrown away). */
+  clear(slot: number) {
+    this.begin(slot);
+    this.end();
+  }
   private m = new THREE.Matrix4();
   private q = new THREE.Quaternion();
   private e = new THREE.Euler();
   private p = new THREE.Vector3();
   private s = new THREE.Vector3();
   add(x: number, y: number, z: number, sx: number, sy: number, sz: number, rotY = 0, color?: THREE.Color) {
-    if (this.n >= this.mesh.instanceMatrix.count) return;
+    if (this.n >= this.stop) return;
     this.e.set(0, rotY, 0);
     this.q.setFromEuler(this.e);
     this.p.set(x, y, z);
@@ -81,10 +122,10 @@ class Batch {
     this.n += 1;
   }
   flush() {
-    this.mesh.count = this.n;
+    if (!this.changed) return;
+    this.changed = false;
     this.mesh.instanceMatrix.needsUpdate = true;
     if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
-    this.n = 0;
   }
 }
 
@@ -165,8 +206,12 @@ export const groundY = (x: number, z: number): number => {
 
 export interface World {
   scene: THREE.Scene;
-  /** Rebuilds the forest for stops `from` to `to` (indexes, 0 = day 1). */
-  build: (from: number, to: number) => void;
+  /**
+   * Loads the forest around stop `t` and drops pieces far behind or ahead. Builds at most one
+   * new piece per call, nearest first, unless `all` (used once, before the first picture).
+   * Returns true while pieces are still missing.
+   */
+  focus: (t: number, all?: boolean) => boolean;
   /** Recolours the day stops (after a day is finished). */
   paintStops: () => void;
   /**
@@ -182,8 +227,10 @@ export function createWorld(options: {
   monthAt: (index: number) => number;
   statusOf: (index: number) => StopStatus;
   nextIndex: () => number;
+  /** The month present waiting at stop `index`, if any (the last day of each month). */
+  presentAt?: (index: number) => ToyModel | null;
 }): World {
-  const { total, monthAt, statusOf, nextIndex } = options;
+  const { total, monthAt, statusOf, nextIndex, presentAt } = options;
   const scene = new THREE.Scene();
   const disposables: { dispose: () => void }[] = [];
   const keep = <T extends { dispose: () => void }>(x: T) => {
@@ -229,7 +276,8 @@ export function createWorld(options: {
     petal: keep(new THREE.OctahedronGeometry(1, 0)),
     stem: keep(new THREE.CylinderGeometry(0.5, 0.6, 1, 6)),
     cap: keep(new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2)),
-    shadow: keep(new THREE.CircleGeometry(1, 12)),
+    // Lying flat on the ground already, so each shadow needs only a position and a size.
+    shadow: keep(new THREE.CircleGeometry(1, 12).rotateX(-Math.PI / 2)),
     stop: keep(new THREE.CylinderGeometry(1.1, 1.25, 0.32, 28)),
     ring: keep(new THREE.TorusGeometry(1.55, 0.13, 8, 32)),
     cloud: keep(new THREE.IcosahedronGeometry(1, 1)),
@@ -240,20 +288,24 @@ export function createWorld(options: {
     wing: keep(wingGeometry()),
   };
 
-  const trunks = new Batch(instanced(g.trunk, TRUNK, MAX_ITEMS));
-  const cones = new Batch(instanced(g.cone, null, MAX_ITEMS * 2));
-  const balls = new Batch(instanced(g.ball, null, MAX_ITEMS));
-  const bushes = new Batch(instanced(g.bush, null, MAX_ITEMS));
-  const rocks = new Batch(instanced(g.rock, ROCK, MAX_ITEMS / 2));
-  const petals = new Batch(instanced(g.petal, null, MAX_ITEMS));
-  const stems = new Batch(instanced(g.stem, '#FFF4E0', MAX_ITEMS / 4));
-  const caps = new Batch(instanced(g.cap, null, MAX_ITEMS / 4));
-  const clouds = new Batch(instanced(g.cloud, '#FFFFFF', 400));
-  const stops = new Batch(instanced(g.stop, null, 120));
-  const rims = new Batch(instanced(g.rim, '#E3D5B8', 120));
-  const tufts = new Batch(instanced(g.tuft, null, MAX_ITEMS * 2));
-  const poles = new Batch(instanced(g.pole, '#9A6B47', 120));
-  const flags = new Batch(instanced(g.flag, '#FF6B6B', 120));
+  // Per-chunk room for each kind of shape (a chunk has 24 rows of forest on each side).
+  const batch = (geo: THREE.BufferGeometry, color: string | null, perSlot: number) =>
+    new Batch(instanced(geo, color, perSlot * SLOTS), perSlot);
+  const trunks = batch(g.trunk, TRUNK, 150);
+  const cones = batch(g.cone, null, 290);
+  const balls = batch(g.ball, null, 150);
+  const bushes = batch(g.bush, null, 100);
+  const rocks = batch(g.rock, ROCK, 150);
+  const petals = batch(g.petal, null, 290);
+  const stems = batch(g.stem, '#FFF4E0', 100);
+  const caps = batch(g.cap, null, 100);
+  const clouds = batch(g.cloud, '#FFFFFF', 30);
+  const tufts = batch(g.tuft, null, 150);
+  // Stops and their decorations are few: one slot holds all the loaded ones.
+  const stops = new Batch(instanced(g.stop, null, 40), 40);
+  const rims = new Batch(instanced(g.rim, '#E3D5B8', 40), 40);
+  const poles = new Batch(instanced(g.pole, '#9A6B47', 40), 40);
+  const flags = new Batch(instanced(g.flag, '#FF6B6B', 40), 40);
   (flags.mesh.material as THREE.MeshLambertMaterial).side = THREE.DoubleSide;
   sway(cones.mesh.material as THREE.Material, time, 0.05);
   sway(balls.mesh.material as THREE.Material, time, 0.035);
@@ -275,24 +327,37 @@ export function createWorld(options: {
   const shadowMaterial = keep(
     new THREE.MeshBasicMaterial({ color: '#2B2D42', transparent: true, opacity: 0.16, depthWrite: false }),
   );
-  const shadowMesh = new THREE.InstancedMesh(g.shadow, shadowMaterial, MAX_ITEMS);
+  const shadowMesh = new THREE.InstancedMesh(g.shadow, shadowMaterial, 240 * SLOTS);
   shadowMesh.frustumCulled = false;
-  shadowMesh.count = 0;
-  const shadows = new Batch(shadowMesh);
-  for (const b of [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, stops, rims, tufts, poles, flags, shadows]) {
+  for (let k = 0; k < shadowMesh.count; k += 1) shadowMesh.setMatrixAt(k, HIDDEN);
+  const shadows = new Batch(shadowMesh, 240);
+  const forest = [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, tufts, shadows];
+  const markers = [stops, rims, poles, flags];
+  for (const b of [...forest, ...markers]) {
     scene.add(b.mesh);
     disposables.push(b.mesh.geometry, b.mesh.material as THREE.Material);
   }
-  shadowMesh.rotation.x = 0; // shadows are laid flat per instance below
 
   const ringMaterial = keep(new THREE.MeshBasicMaterial({ color: '#FFFFFF' }));
   const ring = new THREE.Mesh(g.ring, ringMaterial);
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);
 
-  let ground: THREE.Mesh | null = null;
-  let path: THREE.Mesh | null = null;
-  let built = { from: 0, to: -1 };
+  /** A loaded piece of forest: its ground, its stretch of path and its present, if any. */
+  interface Chunk {
+    c: number;
+    slot: number;
+    group: THREE.Group;
+    present: { index: number; present: Present } | null;
+  }
+  const chunks = new Map<number, Chunk>();
+  const freeSlots = Array.from({ length: SLOTS }, (_, k) => k);
+  const firstChunk = -1;
+  const lastChunk = Math.floor((total - 1) / CHUNK_STOPS) + 1;
+  // Ground and path share one material each across chunks.
+  const groundMaterial = keep(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  const pathMaterial = keep(new THREE.MeshLambertMaterial({ vertexColors: true }));
+  let skyMonth = 0;
 
   const colour = new THREE.Color();
   const tmp = new THREE.Color();
@@ -309,14 +374,9 @@ export function createWorld(options: {
     return out.lerp(tmp.set(a.grass), grassy);
   };
 
-  function buildGround(z0: number, z1: number) {
-    if (ground) {
-      scene.remove(ground);
-      ground.geometry.dispose();
-      (ground.material as THREE.Material).dispose();
-    }
+  function buildGround(z0: number, z1: number): THREE.Mesh {
     const length = z0 - z1;
-    const geo = new THREE.PlaneGeometry(120, length, 48, Math.ceil(length / 2));
+    const geo = new THREE.PlaneGeometry(96, length, 32, Math.ceil(length / 2));
     geo.rotateX(-Math.PI / 2);
     geo.translate(0, 0, (z0 + z1) / 2);
     const pos = geo.attributes.position!;
@@ -333,22 +393,13 @@ export function createWorld(options: {
     }
     geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
     geo.computeVertexNormals();
-    ground = new THREE.Mesh(
-      geo,
-      new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }),
-    );
-    scene.add(ground);
+    return new THREE.Mesh(geo, groundMaterial);
   }
 
-  function buildPath(z0: number, z1: number) {
-    if (path) {
-      scene.remove(path);
-      path.geometry.dispose();
-      (path.material as THREE.Material).dispose();
-    }
+  function buildPath(z0: number, z1: number): THREE.Mesh {
     // A ribbon of quads along the wavy line: an edge strip, the sandy middle, an edge strip.
     const across = [-PATH_HALF_WIDTH - 0.25, -PATH_HALF_WIDTH, PATH_HALF_WIDTH, PATH_HALF_WIDTH + 0.25];
-    const rows = Math.ceil((z0 - z1) / 0.5) + 1;
+    const rows = Math.round((z0 - z1) / 0.5) + 1;
     const verts: number[] = [];
     const cols: number[] = [];
     const idx: number[] = [];
@@ -374,8 +425,7 @@ export function createWorld(options: {
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     geo.setIndex(idx);
     geo.computeVertexNormals();
-    path = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
-    scene.add(path);
+    return new THREE.Mesh(geo, pathMaterial);
   }
 
   function placeTree(x: number, z: number, r: () => number, pal: Palette) {
@@ -417,39 +467,48 @@ export function createWorld(options: {
     }
   }
 
+  /** Paints the stones of every loaded chunk, with a flag beside each finished day. */
   function paintStops() {
-    const { from, to } = built;
-    for (let i = from; i <= to; i += 1) {
-      const z = dayZ(i);
-      const x = pathX(z);
-      const status = statusOf(i);
-      stops.add(x, 0.18, z, 1, 1, 1, 0, colour.set(STOP_COLOUR[status]).clone());
-      rims.add(x, 0.1, z, 1, 1, 1);
-      if (status === 'done') {
-        // A little flag beside every finished day, on the far side from the label.
-        const fx = x - labelSide(i) * 1.25;
-        poles.add(fx, 0.9, z - 0.2, 1, 1.8, 1);
-        flags.add(fx, 1.5, z - 0.2, 0.7, 0.55, 1, labelSide(i) > 0 ? Math.PI : 0);
+    for (const b of markers) b.begin(0);
+    for (const chunk of chunks.values()) {
+      for (let i = chunk.c * CHUNK_STOPS; i < (chunk.c + 1) * CHUNK_STOPS; i += 1) {
+        if (i < 0 || i >= total) continue;
+        const z = dayZ(i);
+        const x = pathX(z);
+        const status = statusOf(i);
+        stops.add(x, 0.18, z, 1, 1, 1, 0, colour.set(STOP_COLOUR[status]).clone());
+        rims.add(x, 0.1, z, 1, 1, 1);
+        if (status === 'done') {
+          const fx = x - labelSide(i) * 1.25;
+          poles.add(fx, 0.9, z - 0.2, 1, 1.8, 1);
+          flags.add(fx, 1.5, z - 0.2, 0.7, 0.55, 1, labelSide(i) > 0 ? Math.PI : 0);
+        }
       }
+      // The present goes once its day is finished: the toy is in Memories now.
+      if (chunk.present) chunk.present.present.group.visible = statusOf(chunk.present.index) !== 'done';
     }
-    for (const b of [stops, rims, poles, flags]) b.flush();
+    for (const b of markers) {
+      b.end();
+      b.flush();
+    }
   }
 
-  function build(fromIndex: number, toIndex: number) {
-    const from = clamp(Math.floor(fromIndex), 0, total - 1);
-    const to = clamp(Math.ceil(toIndex), 0, total - 1);
-    built = { from, to };
-    const z0 = dayZ(from) + SPACING * 3;
-    const z1 = dayZ(to) - SPACING * 6;
-    buildGround(z0, z1);
-    buildPath(z0, z1);
-    for (let z = Math.floor(z0); z > z1; z -= 1) {
+  /** Builds chunk `c` into a free slot: ground, path, trees, flowers, clouds and the present. */
+  function loadChunk(c: number) {
+    const slot = freeSlots.pop();
+    if (slot === undefined) return;
+    const z0 = chunkTop(c);
+    const z1 = z0 - CHUNK_LENGTH;
+    const group = new THREE.Group();
+    group.add(buildGround(z0, z1), buildPath(z0, z1));
+    for (const b of forest) b.begin(slot);
+    for (let z = z0; z > z1; z -= 1) {
       const pal = paletteAt(z);
       for (const side of [-1, 1] as const) {
         const r = seeded(z * 7 + (side > 0 ? 3 : 0) + 100000);
         const px = pathX(z);
-        // Near the path: bushes, flowers, rocks and mushrooms.
-        // (Kept sparse so the stones and the buddy stand out.)
+        // Near the path: a few bushes, flowers, rocks and mushrooms (kept sparse so the stones
+        // and the buddy stand out).
         if (r() < 0.45) placeSmall(px + side * (PATH_HALF_WIDTH + 1.2 + r() * 3), z + r(), r, pal);
         // A thick wood further out, thinning towards the hills.
         const trees = 2 + Math.floor(r() * 2);
@@ -481,21 +540,64 @@ export function createWorld(options: {
           clouds.add(cx + k * 1.6 - 1.6, cy + (k === 1 ? 0.7 : 0), z, 1.6 + rc(), 1.1, 1.3);
       }
     }
-    for (const b of [trunks, cones, balls, bushes, rocks, petals, stems, caps, clouds, tufts, shadows]) b.flush();
-    // Flat shadows: the circle is drawn in the XY plane, so turn each one to lie on the ground.
-    const m = new THREE.Matrix4();
-    const flat = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
-    for (let k = 0; k < shadowMesh.count; k += 1) {
-      shadowMesh.getMatrixAt(k, m);
-      m.multiply(flat);
-      shadowMesh.setMatrixAt(k, m);
+    for (const b of forest) {
+      b.end();
+      b.flush();
     }
-    shadowMesh.instanceMatrix.needsUpdate = true;
-    paintStops();
-    // The sky follows the month in the middle of the window.
-    const mid = paletteAt(dayZ((from + to) / 2));
-    setSky(mid.sky);
-    (scene.fog as THREE.Fog).color.copy(sky);
+    // The month present, on the last day of a month.
+    let present: Chunk['present'] = null;
+    for (let i = c * CHUNK_STOPS; i < (c + 1) * CHUNK_STOPS && presentAt; i += 1) {
+      const model = i >= 0 && i < total ? presentAt(i) : null;
+      if (!model) continue;
+      const z = dayZ(i);
+      const made = createPresent(model, pathX(z) + labelSide(i) * 2.7, z + 0.3);
+      group.add(made.group);
+      present = { index: i, present: made };
+    }
+    scene.add(group);
+    chunks.set(c, { c, slot, group, present });
+  }
+
+  function unloadChunk(chunk: Chunk) {
+    scene.remove(chunk.group);
+    for (const child of chunk.group.children)
+      if (child instanceof THREE.Mesh && (child.material === groundMaterial || child.material === pathMaterial))
+        child.geometry.dispose();
+    chunk.present?.present.dispose();
+    for (const b of forest) {
+      b.clear(chunk.slot);
+      b.flush();
+    }
+    freeSlots.push(chunk.slot);
+    chunks.delete(chunk.c);
+  }
+
+  function focus(t: number, all = false): boolean {
+    const from = clamp(Math.floor((t - KEEP_BEHIND) / CHUNK_STOPS), firstChunk, lastChunk);
+    const to = clamp(Math.floor((t + KEEP_AHEAD) / CHUNK_STOPS), firstChunk, lastChunk);
+    let changed = false;
+    for (const chunk of [...chunks.values()])
+      if (chunk.c < from || chunk.c > to) {
+        unloadChunk(chunk);
+        changed = true;
+      }
+    const missing: number[] = [];
+    for (let c = from; c <= to; c += 1) if (!chunks.has(c)) missing.push(c);
+    // Nearest first, so the part on screen is never the one still waiting.
+    missing.sort((a, b) => Math.abs(a * CHUNK_STOPS + 2 - t) - Math.abs(b * CHUNK_STOPS + 2 - t));
+    for (const c of all ? missing : missing.slice(0, 1)) {
+      loadChunk(c);
+      changed = true;
+    }
+    if (changed) paintStops();
+    // The sky follows the month the child is looking at.
+    const month = monthAt(clamp(Math.round(t), 0, total - 1));
+    if (month !== skyMonth) {
+      skyMonth = month;
+      setSky((MONTH_PALETTES[month] ?? MONTH_PALETTES[1]!).sky);
+      (scene.fog as THREE.Fog).color.copy(sky);
+    }
+    return missing.length > (all ? missing.length : 1);
   }
 
   function tick(timeMs: number, focus?: number) {
@@ -528,16 +630,16 @@ export function createWorld(options: {
     const s = 1 + Math.sin(timeMs / 400) * 0.06;
     ring.scale.set(s, s, s);
     ring.visible = i >= 0 && i < total;
+    for (const chunk of chunks.values()) chunk.present?.present.update(timeMs);
   }
 
   return {
     scene,
-    build,
+    focus,
     paintStops,
     tick,
     dispose: () => {
-      if (ground) ground.geometry.dispose();
-      if (path) path.geometry.dispose();
+      for (const chunk of [...chunks.values()]) unloadChunk(chunk);
       disposables.forEach((d) => d.dispose());
     },
   };

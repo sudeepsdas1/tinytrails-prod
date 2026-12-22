@@ -2,35 +2,37 @@ import { Illustration } from '@tinytrails/art';
 import type { OutlineEntry } from '@tinytrails/content';
 import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AppState, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, AppState, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import * as THREE from 'three';
 import { Text } from '@/components/ui';
 import { recordError } from '@/features/analytics/analytics';
 import { useTrailWalk } from '@/features/trail/walk';
 import { colors, fonts, spacing } from '@/theme/tokens';
-import { makeProjector } from './friends';
 import { createMascot, isMascotKind, type Mascot } from './mascot';
 import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, pathX } from './path';
+import type { ToyModel } from './presents';
 import { markBroken, markStopped, markWorking } from './safety';
-import { createWorld, type StopStatus, type World } from './world';
+import { createWorld, type StopStatus } from './world';
 
-/** What the drag handlers remember between events: the view position and the glide frame. */
-class Motion {
-  t = 0;
-  glide = 0;
-  /** The drag position waiting for the next frame, and that frame. */
-  pending = 0;
-  moveFrame = 0;
-  follow(t: number) {
-    this.t = t;
-  }
-}
+/**
+ * Performance notes. Dragging the trail never re-renders React: the view position lives in a
+ * plain object read by the GL loop, and the day numbers are moved by setting native animated
+ * values from that loop. React renders only when the set of numbered stones changes (about once
+ * per stone scrolled past) or progress changes. The forest itself is loaded piece by piece as
+ * the child scrolls (see world.ts).
+ */
 
-/** Stops drawn behind and ahead of the view centre. */
+/** Stops with a number drawn, behind and ahead of the view centre. */
 const BEHIND = 2;
-const AHEAD = 11;
-/** The forest is rebuilt when the view moves this many stops from where it was last built. */
-const REBUILD_EVERY = 12;
+const AHEAD = 13;
+/** Number slots, reused round-robin (more than BEHIND + AHEAD + 2, so neighbours never clash). */
+const SLOT_COUNT = 20;
+/** Size of a number slot before scaling, and its font size. */
+const BOX = 100;
+const FONT = 48;
+/** Height of the top of a day stone, and its radius (see world.ts). */
+const STONE_TOP = 0.34;
+const STONE_RADIUS = 1.1;
 
 interface Props {
   outline: readonly OutlineEntry[];
@@ -40,6 +42,8 @@ interface Props {
   nextDay: number;
   isDone: (day: number) => boolean;
   isOpen: (day: number) => boolean;
+  /** The month present waiting at a stop (index, 0 = day 1), if any. */
+  presentAt?: (index: number) => ToyModel | null;
   header?: ReactNode;
   /** Pixels at the top covered by the header: no day numbers are drawn there. */
   topInset?: number;
@@ -65,6 +69,7 @@ function poseCamera(camera: THREE.PerspectiveCamera, t: number, aspect: number) 
   camera.position.set(pose.position.x, pose.position.y, pose.position.z);
   camera.lookAt(pose.target.x, pose.target.y, pose.target.z);
   camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
 }
 
 /** Text colour of the day number for each kind of stone. */
@@ -75,63 +80,85 @@ const NUMBER_COLOUR: Record<StopStatus, string> = {
   locked: '#6B7179',
 };
 
+/** The animated values of one number slot, and what was last sent (to skip repeats). */
+class Slot {
+  x = new Animated.Value(-2000);
+  y = new Animated.Value(-2000);
+  sx = new Animated.Value(1);
+  sy = new Animated.Value(1);
+  last = [-2000, -2000, 1, 1];
+  set(x: number, y: number, sx: number, sy: number) {
+    const l = this.last;
+    if (Math.abs(l[0]! - x) > 0.3 || Math.abs(l[1]! - y) > 0.3) {
+      this.x.setValue(x);
+      this.y.setValue(y);
+      l[0] = x;
+      l[1] = y;
+    }
+    if (Math.abs(l[2]! - sx) > 0.004 || Math.abs(l[3]! - sy) > 0.004) {
+      this.sx.setValue(sx);
+      this.sy.setValue(sy);
+      l[2] = sx;
+      l[3] = sy;
+    }
+  }
+  hide() {
+    if (this.last[0] !== -2000) this.set(-2000, -2000, this.last[2]!, this.last[3]!);
+  }
+  /**
+   * Hands the values to the native animation driver (a one-frame native animation does that).
+   * After this, `setValue` goes straight to the native view: no React render, no JS layout.
+   */
+  makeNative() {
+    [this.x, this.y, this.sx, this.sy].forEach((v, k) =>
+      Animated.timing(v, { toValue: this.last[k]!, duration: 1, useNativeDriver: true }).start(),
+    );
+  }
+}
+
 /**
- * One day stone's number, painted flat on the top of the stone (squashed to match the stone's
- * perspective), and the tap area over the stone. Every prop is a rounded number or a string, so
- * `memo` skips numbers that have not moved.
+ * One day stone's number, painted flat on the stone, with the tap area over the stone. Its place
+ * and size come from animated values set by the GL loop (no React render); it re-renders only
+ * when the day it shows changes.
  */
 const StopNumber = memo(function StopNumber({
+  slot,
   day,
   status,
-  x,
-  y,
-  radius: r,
-  squash,
   onPick,
 }: {
+  slot: Slot;
   day: number;
   status: StopStatus;
-  x: number;
-  y: number;
-  /** The stone's radius on screen, in pixels (rounded). */
-  radius: number;
-  /** Height over width of the stone's top as seen by the camera, in steps of 0.05. */
-  squash: number;
   onPick: (day: number) => void;
 }) {
-  const digits = String(day).length;
-  const fontSize = Math.round(r * (digits >= 3 ? 0.82 : 1.05));
-  const hitW = Math.max(72, r * 2.4);
-  const hitH = Math.max(72, r * 2.4 * squash);
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Day ${day}${status === 'done' ? ', done' : status === 'locked' ? ', locked' : ''}`}
-      onPress={() => onPick(day)}
-      hitSlop={6}
-      style={[styles.abs, styles.stone, { left: x - hitW / 2, top: y - hitH / 2, width: hitW, height: hitH }]}
+    <Animated.View
+      style={[
+        styles.slot,
+        {
+          transform: [
+            { translateX: slot.x },
+            { translateY: slot.y },
+            { scaleX: slot.sx },
+            { scaleY: slot.sy },
+          ],
+        },
+      ]}
     >
-      <Text
-        style={[
-          styles.number,
-          {
-            color: NUMBER_COLOUR[status],
-            fontSize,
-            lineHeight: Math.round(fontSize * 1.2),
-            transform: [{ scaleY: squash }],
-          },
-        ]}
-        numberOfLines={1}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Day ${day}${status === 'done' ? ', done' : status === 'locked' ? ', locked' : ''}`}
+        onPress={() => onPick(day)}
+        style={styles.slotPress}
       >
-        {String(day)}
-      </Text>
-    </Pressable>
+        <Text style={[styles.number, { color: NUMBER_COLOUR[status] }]} numberOfLines={1}>
+          {String(day)}
+        </Text>
+      </Pressable>
+    </Animated.View>
   );
 });
-
-/** Height of the top of a day stone, and its radius (see world.ts). */
-const STONE_TOP = 0.34;
-const STONE_RADIUS = 1.1;
 
 /**
  * Stands the 3D buddy at `at` (a stop index; fractions while walking). On a stop it stands on the
@@ -148,6 +175,34 @@ function placeMascot(mascot: Mascot, time: number, at: number) {
   mascot.update(time, x, 0.05 + (STONE_TOP - 0.05) * onStone, z, walking, -slope * 0.5 * walking);
 }
 
+/** Everything the GL loop and the touch handlers share. Never read while rendering. */
+class Motion {
+  /** The view position, as a stop index. */
+  t = 0;
+  /** Glide speed after a fling, in stops per second. */
+  v = 0;
+  dragging = false;
+  /** A stop to glide to (the "back to today" button), or null. */
+  goal: number | null = null;
+  /** When the view last moved, for drawing faster while moving. */
+  movedAt = 0;
+  /** The buddy's walk from a finished day to the next one. */
+  walk: { from: number; to: number; began: number } | null = null;
+  buddyAt = 0;
+  /** Layout size of the view, in screen points. */
+  w = 0;
+  h = 0;
+  resize(w: number, h: number) {
+    this.w = w;
+    this.h = h;
+  }
+  /** Glides back to stop `goal` (the "back to today" button). */
+  glideTo(goal: number) {
+    this.v = 0;
+    this.goal = goal;
+  }
+}
+
 /**
  * The trail in 3D: a wavy sandy path through a low-poly forest, a stone for every day with its
  * number on top, and the child's buddy, in 3D, standing on the next day's stone. Drag up and down
@@ -155,117 +210,70 @@ function placeMascot(mascot: Mascot, time: number, at: number) {
  */
 export function Trail3D(props: Props) {
   const { outline, buddy, nextDay, header, onFail } = props;
-  const topInset = props.topInset ?? 0;
   const total = outline.length;
   const nextIndex = clamp(outline.findIndex((e) => e.day === nextDay), 0, total - 1);
   const walkFrom = useTrailWalk((s) => s.from);
-  const clearWalk = useTrailWalk((s) => s.clear);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const [t, setT] = useState(() => Math.max(0, nextIndex - 1.2));
-  // Where the buddy stands, as a stop index (fractions while walking to the next day).
-  const [buddyAt, setBuddyAt] = useState(() => {
+
+  const [motion] = useState(() => {
+    const m = new Motion();
+    m.t = Math.max(0, nextIndex - 1.2);
     const from = walkFrom ? outline.findIndex((e) => e.day === walkFrom) : -1;
-    return from >= 0 && from < nextIndex ? from : nextIndex;
+    m.buddyAt = nextIndex;
+    if (from >= 0 && from < nextIndex) {
+      m.buddyAt = from;
+      m.walk = { from, to: nextIndex, began: Date.now() + 600 };
+    }
+    return m;
   });
+  const [slots] = useState(() => Array.from({ length: SLOT_COUNT }, () => new Slot()));
+  // The first numbered stop; the numbered window moves when the view passes a stone.
+  const [first, setFirst] = useState(() => Math.max(0, Math.floor(motion.t) - BEHIND));
+  const [farFromToday, setFarFromToday] = useState(false);
 
   // Latest values for the GL loop (it runs outside React).
-  const live = useRef({ t, props, nextIndex, buddyAt, sleeping: false });
+  const live = useRef({ props, nextIndex, sleeping: false, first, farFromToday });
   useEffect(() => {
-    live.current = { ...live.current, t, props, nextIndex, buddyAt };
+    live.current = { ...live.current, props, nextIndex, first, farFromToday };
   });
-  const gl = useRef<{ world: World; dirty: boolean } | null>(null);
-  const builtAround = useRef(-1000);
-
-  // Walk the buddy from the day just finished to the next one.
+  const world = useRef<ReturnType<typeof createWorld> | null>(null);
   useEffect(() => {
-    if (buddyAt >= nextIndex) {
-      if (walkFrom) clearWalk();
-      return;
-    }
-    const start = buddyAt;
-    const began = Date.now();
-    let raf = 0;
-    const step = () => {
-      const f = clamp((Date.now() - began) / 1600, 0, 1);
-      const eased = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-      setBuddyAt(start + (nextIndex - start) * eased);
-      if (f < 1) raf = requestAnimationFrame(step);
-    };
-    const wait = setTimeout(() => (raf = requestAnimationFrame(step)), 600);
-    return () => {
-      clearTimeout(wait);
-      cancelAnimationFrame(raf);
-    };
-    // once, when the trail opens after a finished day
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    slots.forEach((s) => s.makeNative());
+  }, [slots]);
 
-  // Rebuild the forest when the view has moved far enough; recolour stops when progress changes.
-  useEffect(() => {
-    const world = gl.current?.world;
-    if (!world) return;
-    const centre = Math.round(t / REBUILD_EVERY) * REBUILD_EVERY;
-    if (centre !== builtAround.current) {
-      builtAround.current = centre;
-      world.build(centre - REBUILD_EVERY - 4, centre + REBUILD_EVERY + AHEAD + 8);
-    }
-    gl.current!.dirty = true;
-  }, [t]);
+  // Recolour the stones when progress changes.
   const doneKey = useMemo(
     () => outline.map((e, i) => statusFor(props, i)[0]).join(''),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [outline, props.isDone, props.isOpen, nextDay],
   );
   useEffect(() => {
-    gl.current?.world.paintStops();
+    world.current?.paintStops();
   }, [doneKey]);
 
   // Dragging walks along the trail, with a gentle glide after letting go.
-  // A plain box (not a ref) the gesture handlers share; it is never read while rendering.
-  const [motion] = useState(() => new Motion());
-  useEffect(() => {
-    motion.follow(t);
-  }, [motion, t]);
   const [pan] = useState(() => {
     let startT = 0;
     return PanResponder.create({
       onMoveShouldSetPanResponder: (_e, g) => Math.abs(g.dy) > 8 && Math.abs(g.dy) > Math.abs(g.dx),
       onPanResponderGrant: () => {
-        cancelAnimationFrame(motion.glide);
+        motion.dragging = true;
+        motion.v = 0;
+        motion.goal = null;
         startT = motion.t;
       },
       onPanResponderMove: (_e, g) => {
-        // At most one update per screen frame, however fast the touch events come.
-        motion.pending = clamp(startT - g.dy / PIXELS_PER_DAY, 0, total - 1);
-        if (motion.moveFrame) return;
-        motion.moveFrame = requestAnimationFrame(() => {
-          motion.moveFrame = 0;
-          setT(motion.pending);
-        });
+        motion.t = clamp(startT - g.dy / PIXELS_PER_DAY, 0, total - 1);
+        motion.movedAt = Date.now();
       },
       onPanResponderRelease: (_e, g) => {
-        let v = (-g.vy * 1000) / PIXELS_PER_DAY; // stops per second
-        let last = Date.now();
-        const step = () => {
-          const now = Date.now();
-          const dt = (now - last) / 1000;
-          last = now;
-          v *= Math.pow(0.08, dt);
-          if (Math.abs(v) < 0.05) return;
-          setT((x) => clamp(x + v * dt, 0, total - 1));
-          motion.glide = requestAnimationFrame(step);
-        };
-        motion.glide = requestAnimationFrame(step);
+        motion.dragging = false;
+        motion.v = (-g.vy * 1000) / PIXELS_PER_DAY;
+      },
+      onPanResponderTerminate: () => {
+        motion.dragging = false;
       },
     });
   });
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(motion.glide);
-      cancelAnimationFrame(motion.moveFrame);
-    },
-    [motion],
-  );
 
   // GL set-up and the draw loop. The loop sleeps while another screen is on top or the app is in
   // the background, and wakes when the trail is seen again.
@@ -293,6 +301,7 @@ export function Trail3D(props: Props) {
     },
     [],
   );
+
   const onContextCreate = (ctx: ExpoWebGLRenderingContext) => {
     try {
       let width = ctx.drawingBufferWidth;
@@ -316,34 +325,67 @@ export function Trail3D(props: Props) {
       renderer.setPixelRatio(1);
       renderer.setSize(width, height, false);
       const camera = new THREE.PerspectiveCamera(55, width / height, 0.5, 140);
-      const world = createWorld({
+      const w = createWorld({
         total,
         monthAt: (i) => live.current.props.outline[i]?.month ?? 1,
         statusOf: (i) => statusFor(live.current.props, i),
         nextIndex: () => live.current.nextIndex,
+        presentAt: (i) => live.current.props.presentAt?.(i) ?? null,
       });
+      world.current = w;
+      w.focus(motion.t, true);
       let mascot: Mascot | null = null;
       try {
         mascot = createMascot(isMascotKind(buddy) ? buddy : 'bunny');
-        world.scene.add(mascot.group);
+        w.scene.add(mascot.group);
       } catch (e) {
         // The trail still works without the 3D buddy.
         recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: buddy');
       }
-      gl.current = { world, dirty: true };
-      const centre = Math.round(live.current.t / REBUILD_EVERY) * REBUILD_EVERY;
-      builtAround.current = centre;
-      world.build(centre - REBUILD_EVERY - 4, centre + REBUILD_EVERY + AHEAD + 8);
+
+      const v = new THREE.Vector3();
+      const project = (x: number, y: number, z: number) => {
+        v.set(x, y, z).project(camera);
+        return { x: ((v.x + 1) / 2) * motion.w, y: ((1 - v.y) / 2) * motion.h, front: v.z < 1 };
+      };
+      /** Moves every number onto its stone for the current camera. */
+      const placeNumbers = () => {
+        const { first: from, props: p } = live.current;
+        const top = (p.topInset ?? 0) + 12;
+        const to = Math.min(total - 1, from + BEHIND + AHEAD);
+        const shown = new Set<number>();
+        for (let i = from; i <= to; i += 1) {
+          const slot = slots[i % SLOT_COUNT]!;
+          const z = dayZ(i);
+          const x = pathX(z);
+          const c = project(x, STONE_TOP, z + 0.2);
+          const r = Math.abs(project(x + STONE_RADIUS, STONE_TOP, z + 0.2).x - c.x);
+          // Off screen, under the header, or too far away to read.
+          if (!c.front || c.y < top || c.y > motion.h + 60 || r < 9) continue;
+          const squash = clamp(
+            Math.abs(project(x, STONE_TOP, z + STONE_RADIUS).y - project(x, STONE_TOP, z - STONE_RADIUS).y) / (2 * r),
+            0.35,
+            1,
+          );
+          const s = (r * (String(i + 1).length >= 3 ? 0.82 : 1.05)) / FONT;
+          slot.set(c.x - BOX / 2, c.y - BOX / 2, s, s * squash);
+          shown.add(i % SLOT_COUNT);
+        }
+        slots.forEach((slot, k) => {
+          if (!shown.has(k)) slot.hide();
+        });
+      };
 
       let raf = 0;
       let dead = false;
       let frame = 0;
+      let lastTime = 0;
       const shutDown = () => {
         dead = true;
         cancelAnimationFrame(raf);
-        gl.current = null;
+        world.current = null;
         try {
-          world.dispose();
+          w.dispose();
           mascot?.dispose();
           renderer.dispose();
         } catch {
@@ -358,19 +400,60 @@ export function Trail3D(props: Props) {
           return;
         }
         raf = requestAnimationFrame(draw);
+        const dt = lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0;
+        lastTime = time;
         frame += 1;
-        if (frame % 2 === 1) return; // about 30 frames a second is plenty and saves battery
         try {
+          // Glide after a fling, or towards "today".
+          if (!motion.dragging) {
+            if (motion.goal !== null) {
+              motion.t += (motion.goal - motion.t) * Math.min(1, dt * 6);
+              motion.movedAt = Date.now();
+              if (Math.abs(motion.goal - motion.t) < 0.01) motion.goal = null;
+            } else if (Math.abs(motion.v) > 0.05) {
+              motion.t = clamp(motion.t + motion.v * dt, 0, total - 1);
+              motion.v *= Math.pow(0.08, dt);
+              motion.movedAt = Date.now();
+            }
+          }
+          // The buddy's walk to the next day after finishing one.
+          const walk = motion.walk;
+          if (walk) {
+            const f = clamp((Date.now() - walk.began) / 1600, 0, 1);
+            const eased = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+            motion.buddyAt = walk.from + (walk.to - walk.from) * eased;
+            if (f >= 1) {
+              motion.walk = null;
+              useTrailWalk.getState().clear();
+            }
+          } else motion.buddyAt = live.current.nextIndex;
+          const moving = Date.now() - motion.movedAt < 250 || motion.walk !== null;
+          // Load the forest around the view: one new piece per frame at most.
+          w.focus(motion.t);
+          // Smooth while moving; about 30 frames a second when still, to save battery.
+          if (!moving && frame % 2 === 1) return;
           if (ctx.drawingBufferWidth !== width || ctx.drawingBufferHeight !== height) {
             width = ctx.drawingBufferWidth;
             height = ctx.drawingBufferHeight;
             renderer.setSize(width, height, false);
           }
-          poseCamera(camera, live.current.t, width / Math.max(1, height));
-          world.tick(time, live.current.t);
-          if (mascot) placeMascot(mascot, time, live.current.buddyAt);
-          renderer.render(world.scene, camera);
+          poseCamera(camera, motion.t, width / Math.max(1, height));
+          w.tick(time, motion.t);
+          if (mascot) placeMascot(mascot, time, motion.buddyAt);
+          renderer.render(w.scene, camera);
           ctx.endFrameEXP();
+          // React state changes only when a stone is passed or "today" goes off screen.
+          const firstNow = Math.max(0, Math.floor(motion.t) - BEHIND);
+          if (firstNow !== live.current.first) {
+            live.current.first = firstNow;
+            setFirst(firstNow);
+          }
+          const far = Math.abs(motion.t - live.current.nextIndex) > 3;
+          if (far !== live.current.farFromToday) {
+            live.current.farFromToday = far;
+            setFarFromToday(far);
+          }
+          if (motion.w > 0) placeNumbers();
           // About half a second of drawing: 3D works on this phone.
           if (frame === 30) {
             drew.current = true;
@@ -390,7 +473,7 @@ export function Trail3D(props: Props) {
       wake.current = () => {
         if (dead || !asleep) return;
         asleep = false;
-        if (gl.current) gl.current.dirty = true;
+        lastTime = 0;
         raf = requestAnimationFrame(draw);
       };
     } catch (e) {
@@ -401,53 +484,34 @@ export function Trail3D(props: Props) {
     }
   };
 
-  // One tap handler for every label, so the labels' props stay the same between frames.
+  // One tap handler for every number, so the numbers' props stay the same between renders.
   const [pick] = useState(() => (day: number) => {
     const p = live.current.props;
     if (p.isOpen(day)) p.onOpen(day);
     else p.onLocked(day);
   });
 
-  // Day numbers drawn on the stones, over the 3D picture.
-  const project = size.w > 0 ? makeProjector(t, size.w, size.h) : null;
+  // The numbered stones: one slot each, reused as the view moves.
   const numbers: ReactNode[] = [];
-  if (project) {
-    const first = Math.max(0, Math.floor(t) - BEHIND);
-    const last = Math.min(total - 1, Math.ceil(t) + AHEAD);
-    // Far ones first, so near ones sit on top.
-    for (let i = last; i >= first; i -= 1) {
-      const entry = outline[i];
-      if (!entry) continue;
-      const z = dayZ(i);
-      const x = pathX(z);
-      const centre = project({ x, y: STONE_TOP, z: z + 0.2 });
-      if (!centre.visible || centre.y < topInset + 12) continue;
-      const side = project({ x: x + STONE_RADIUS, y: STONE_TOP, z: z + 0.2 });
-      const front = project({ x, y: STONE_TOP, z: z + STONE_RADIUS });
-      const back = project({ x, y: STONE_TOP, z: z - STONE_RADIUS });
-      const r = Math.abs(side.x - centre.x);
-      if (r < 7) continue; // too far away to read
-      const squash = clamp(Math.round((Math.abs(front.y - back.y) / (2 * r)) * 20) / 20, 0.35, 1);
-      numbers.push(
-        <StopNumber
-          key={entry.day}
-          day={entry.day}
-          status={statusFor(props, i)}
-          x={Math.round(centre.x)}
-          y={Math.round(centre.y)}
-          radius={Math.round(r)}
-          squash={squash}
-          onPick={pick}
-        />,
-      );
-    }
+  for (let i = first; i <= Math.min(total - 1, first + BEHIND + AHEAD); i += 1) {
+    const entry = outline[i];
+    if (!entry) continue;
+    numbers.push(
+      <StopNumber
+        key={i % SLOT_COUNT}
+        slot={slots[i % SLOT_COUNT]!}
+        day={entry.day}
+        status={statusFor(props, i)}
+        onPick={pick}
+      />,
+    );
   }
 
   return (
     <View
       testID="trail3d"
       style={styles.root}
-      onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+      onLayout={(e) => motion.resize(e.nativeEvent.layout.width, e.nativeEvent.layout.height)}
       {...pan.panHandlers}
     >
       <GLView style={StyleSheet.absoluteFill} onContextCreate={onContextCreate} />
@@ -459,11 +523,11 @@ export function Trail3D(props: Props) {
           {header}
         </View>
       ) : null}
-      {Math.abs(t - nextIndex) > 3 ? (
+      {farFromToday ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Back to today"
-          onPress={() => setT(Math.max(0, nextIndex - 1.2))}
+          onPress={() => motion.glideTo(Math.max(0, live.current.nextIndex - 1.2))}
           style={styles.today}
         >
           <Illustration slug={`buddy_${buddy}`} size={56} />
@@ -475,10 +539,16 @@ export function Trail3D(props: Props) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
-  abs: { position: 'absolute' },
   header: { position: 'absolute', left: 0, right: 0, top: 0 },
-  stone: { alignItems: 'center', justifyContent: 'center' },
-  number: { fontFamily: fonts.extrabold, textAlign: 'center', includeFontPadding: false },
+  slot: { position: 'absolute', left: 0, top: 0, width: BOX, height: BOX },
+  slotPress: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  number: {
+    fontFamily: fonts.extrabold,
+    fontSize: FONT,
+    lineHeight: Math.round(FONT * 1.2),
+    textAlign: 'center',
+    includeFontPadding: false,
+  },
   today: {
     position: 'absolute',
     right: spacing.lg,
