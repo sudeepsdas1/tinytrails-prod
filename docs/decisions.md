@@ -311,3 +311,4 @@ A test checks that no spoken Level 1 line still has a sound spelling. 75 new voi
 - **Pictures** are parsed once per app run (`packages/art` `Illustration`), instead of from text every time one appears on screen. That parse took a few milliseconds each, and screens show many pictures at once.
 - **Voice downloads** run only while the day screen is open, never during a game. Each download opens a native audio player, which made games stutter.
 - **Speed meter.** Grown-ups > Testing tools shows the 3D trail's frames per second and its work per frame, so lag can be measured on the phone.
+- **Inside an activity:** the top bar replaces the sound button and jar. The big Play button is gone: the whole "How to play" card starts the game, with a small "Tap to play" label. The card is narrower (88%).

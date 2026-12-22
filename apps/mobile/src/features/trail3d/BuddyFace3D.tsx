@@ -57,8 +57,8 @@ export function BuddyFace3D({
       scene.add(face.group);
       // Framed on the head; tall ears (the bunny's) still fit.
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 20);
-      camera.position.set(0, 1.95, 3.4);
-      camera.lookAt(0, 1.62, -0.2);
+      camera.position.set(0, 1.9, 3.7);
+      camera.lookAt(0, 1.55, -0.2);
 
       let raf = 0;
       let last = 0;

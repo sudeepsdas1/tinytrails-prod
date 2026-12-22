@@ -137,7 +137,6 @@ export default function DayRoute() {
         >
           <ActivityRunner
             activity={activity}
-            toffees={toffees}
             say={say}
             sayNow={sayNow}
             onEarn={() => earn(activity.order)}

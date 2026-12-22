@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
-import { colors, radius, spacing, touch } from '@/theme/tokens';
-import { MuteButton, QuestionBar } from './Controls';
+import { colors, radius, spacing } from '@/theme/tokens';
+import { TopBar } from '@/features/nav/TopBar';
+import { QuestionBar } from './Controls';
 import { derivePlan, type Plan } from './derive';
 import {
   ClapView,
@@ -22,64 +23,63 @@ import {
 import { TOFFEE_LINE, rightLine, wrongLine } from './howto';
 import { CountView, SpeakView } from './OtherViews';
 import { RoundsView, fullPrompt, pauseAfter } from './RoundsView';
-import { ToffeeJar } from './ToffeeJar';
 
 /**
- * The "How to play" card shown before each activity: the question, the numbered steps and a big
- * Play button. Grown-ups can read the steps; the child just taps Play.
+ * The "How to play" card shown before each activity: the question and the numbered steps for the
+ * grown-up. The whole card is the start button: a tap anywhere on it starts the game.
  */
 function GuideCard({ plan, onPlay }: { plan: Plan; onPlay: () => void }) {
   return (
-    <ScrollView contentContainerStyle={styles.guide}>
-      <Text variant="caption" color={colors.textSecondary}>
-        How to play
-      </Text>
-      <Text variant="heading" center accessibilityRole="header">
-        {plan.question}
-      </Text>
-      <View style={styles.steps}>
-        {plan.guide.map((step, i) => (
-          <View key={step} style={styles.step}>
-            <View style={styles.stepNo}>
-              <Text variant="body" color={colors.white}>
-                {String(i + 1)}
-              </Text>
-            </View>
-            <Text variant="body" style={styles.stepText}>
-              {step}
-            </Text>
-          </View>
-        ))}
-      </View>
+    <ScrollView contentContainerStyle={styles.guideWrap}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Play"
+        accessibilityLabel={`Play: ${plan.question}`}
         onPress={onPlay}
-        style={({ pressed }) => [styles.play, pressed && { opacity: 0.85 }]}
+        style={({ pressed }) => [styles.guide, pressed && { opacity: 0.85 }]}
       >
-        <Illustration slug="play" size={72} />
+        <Text variant="caption" color={colors.textSecondary}>
+          How to play
+        </Text>
+        <Text variant="heading" center accessibilityRole="header">
+          {plan.question}
+        </Text>
+        <View style={styles.steps}>
+          {plan.guide.map((step, i) => (
+            <View key={step} style={styles.step}>
+              <View style={styles.stepNo}>
+                <Text variant="body" color={colors.white}>
+                  {String(i + 1)}
+                </Text>
+              </View>
+              <Text variant="body" style={styles.stepText}>
+                {step}
+              </Text>
+            </View>
+          ))}
+        </View>
+        <View style={styles.tapHint}>
+          <Text variant="bodyStrong" color={colors.white}>
+            Tap to play
+          </Text>
+        </View>
       </Pressable>
     </ScrollView>
   );
 }
 
 /**
- * Runs one activity: first the "How to play" card, then the question on top (read aloud once,
- * with the "how to play" line and an ear button to hear it again), the game below, and the toffee
- * jar. When the game ends, `onEarn` is called at once (so the toffee is saved even if the child
+ * Runs one activity: the top bar, first the "How to play" card, then the question on top (read
+ * aloud once, with the "how to play" line and an ear button to hear it again) and the game below. When the game ends, `onEarn` is called at once (so the toffee is saved even if the child
  * leaves straight away), then `onClose` after the toffee has dropped.
  */
 export function ActivityRunner({
   activity,
-  toffees,
   say,
   sayNow,
   onEarn,
   onClose,
 }: {
   activity: Level1Activity;
-  /** Toffees in the jar right now (from the saved progress). */
-  toffees: number;
   say: (t: string) => void;
   sayNow: (t: string) => void;
   onEarn: () => void;
@@ -217,10 +217,7 @@ export function ActivityRunner({
 
   return (
     <View style={styles.root}>
-      <View style={styles.top}>
-        <MuteButton size={56} />
-        <ToffeeJar count={toffees} size={56} />
-      </View>
+      <TopBar />
       {!started && !finished ? (
         <GuideCard plan={plan} onPlay={play} />
       ) : (
@@ -241,9 +238,10 @@ export function ActivityRunner({
 
 const styles = StyleSheet.create({
   root: { flex: 1, gap: spacing.md },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   body: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  guideWrap: { alignItems: 'center' },
   guide: {
+    width: '88%',
     alignItems: 'center',
     gap: spacing.lg,
     padding: spacing.lg,
@@ -263,14 +261,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stepText: { flex: 1 },
-  play: {
-    width: touch.child * 1.4,
-    height: touch.child * 1.4,
-    borderRadius: touch.child * 0.7,
-    backgroundColor: colors.primaryLight,
-    borderWidth: 4,
-    borderColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+  tapHint: {
+    backgroundColor: colors.primary,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.sm,
   },
 });
