@@ -283,3 +283,5 @@ The owner reported the 3D trail lagging. There were three causes, all fixed:
 The owner asked for "an animal". The curriculum's toys are half teddies and half vehicles, so I followed Memories. A present is built only when its piece of trail loads, and it disappears once its day is finished (the toy is then in Memories).
 
 - **Scroll direction (owner request).** Dragging down moves forward along the trail (later days come towards the child); dragging up goes back towards day 1. Numbers are hidden on stones whose top is under 14 px across, so far numbers no longer float over the trees.
+
+- **Bottom menu in the trail style.** Four raised stepping stones on a strip of grass: cream stones with a sandy edge under them, and the open place as the orange "today" stone. A stone sinks when pressed. Plain views only (no GL, no running animations), so it adds nothing to the trail's load.
