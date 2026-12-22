@@ -14,7 +14,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  *
  * v2: phones that the first guard (v1) left on the flat trail try 3D again.
  */
-const KEY = 'tinytrails-trail3d-v2';
+// v3: builds up to da84d07 recorded a false "off" (the lower-case JSX tag bug in home.tsx), so start fresh.
+const KEY = 'tinytrails-trail3d-v3';
 const CRASHES_BEFORE_OFF = 2;
 
 export interface Trail3dState {

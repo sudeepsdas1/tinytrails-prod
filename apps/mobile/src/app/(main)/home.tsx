@@ -23,7 +23,9 @@ import { WEEKLY_UNLOCK } from '@/lib/env';
 import { colors, spacing, touch } from '@/theme/tokens';
 
 type Trail3DType = typeof import('@/features/trail3d/Trail3D').Trail3D;
-let trail3d: Trail3DType | null = null;
+// Capitalised on purpose: the React Compiler may inline this into JSX, and a lower-case JSX tag
+// is treated as a native element ("trail3d"), which crashed the 3D trail in release builds.
+let Trail3DComponent: Trail3DType | null = null;
 /**
  * The 3D trail (three.js, expo-gl and, through expo-gl, Reanimated) is loaded only after the
  * crash-loop guard says this phone may try it, so a native problem there can never stop the app
@@ -32,8 +34,8 @@ let trail3d: Trail3DType | null = null;
 function loadTrail3D(): Trail3DType | null {
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    trail3d ??= (require('@/features/trail3d/Trail3D') as typeof import('@/features/trail3d/Trail3D')).Trail3D;
-    return trail3d;
+    Trail3DComponent ??= (require('@/features/trail3d/Trail3D') as typeof import('@/features/trail3d/Trail3D')).Trail3D;
+    return Trail3DComponent;
   } catch {
     return null;
   }
@@ -102,7 +104,7 @@ export default function Home() {
   const streak = serverStreak?.today === today ? serverStreak.current : localStreak;
 
   if (!active) return null;
-  const Trail3DView = trail3d;
+  const Trail3DView = Trail3DComponent;
   const open = (d: number) => {
     setNotice(null);
     router.push(`/day/${d}`);
