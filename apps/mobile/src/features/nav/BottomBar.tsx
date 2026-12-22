@@ -9,9 +9,14 @@ const TABS = [
   { path: '/home', label: 'Trail', icon: 'tab_trail' },
   { path: '/memories', label: 'Memories', icon: 'tab_memories' },
   { path: '/leaderboard', label: 'Leaderboard', icon: 'tab_leaderboard' },
+  // Opens on top of the current screen; the parental gate is shown before anything else.
+  { path: '/grownups', label: 'Grown-ups', icon: 'parent' },
 ] as const;
 
-/** The three places a child can go. Sits at the bottom of Trail, Memories and Leaderboard. */
+/**
+ * The bottom menu on Trail, Memories and Leaderboard: the three places a child can go, then the
+ * grown-ups area (behind the parental gate).
+ */
 export function BottomBar() {
   const router = useRouter();
   const here = usePathname();
@@ -30,12 +35,13 @@ export function BottomBar() {
             accessibilityLabel={t.label}
             accessibilityState={{ selected: on }}
             onPress={() => {
-              if (!on) router.replace(t.path);
+              if (t.path === '/grownups') router.push(t.path);
+              else if (!on) router.replace(t.path);
             }}
             style={[styles.tab, on && styles.tabOn]}
           >
-            <Illustration slug={t.icon} size={44} />
-            <Text variant="caption" color={on ? colors.text : colors.textSecondary}>
+            <Illustration slug={t.icon} size={40} />
+            <Text variant="caption" color={on ? colors.text : colors.textSecondary} numberOfLines={1}>
               {t.label}
             </Text>
           </Pressable>
@@ -53,7 +59,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 3,
     borderTopColor: colors.border,
     paddingTop: spacing.sm,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
   },
   tab: {
     flex: 1,

@@ -8,7 +8,7 @@ jest.mock('expo-gl', () => {
   return { GLView: View };
 });
 
-it('renders the 3D trail screen: day labels beside the stops, taps open a day', async () => {
+it('renders the 3D trail screen: bold numbers on the stones, taps open a day', async () => {
   const onOpen = jest.fn();
   await render(
     <Trail3D
@@ -20,7 +20,6 @@ it('renders the 3D trail screen: day labels beside the stops, taps open a day', 
       isDone={(d) => d < 4}
       isOpen={() => true}
       header={<Text>Hello</Text>}
-      say={jest.fn()}
       onOpen={onOpen}
       onLocked={jest.fn()}
       onFail={jest.fn()}
@@ -31,7 +30,10 @@ it('renders the 3D trail screen: day labels beside the stops, taps open a day', 
     root.props.onLayout({ nativeEvent: { layout: { width: 400, height: 800 } } });
   });
   expect(screen.getByLabelText('Day 3, done')).toBeTruthy();
-  expect(screen.getAllByText(/^Day \d+$/, { includeHiddenElements: true }).length).toBeGreaterThan(5);
+  // Only the number on each stone: no "Day N" chips, no month signs.
+  expect(screen.getAllByText(/^\d+$/).length).toBeGreaterThan(5);
+  expect(screen.queryByText(/^Day \d+$/)).toBeNull();
+  expect(screen.queryByText(/^Month /)).toBeNull();
   await fireEvent.press(screen.getByLabelText('Day 5'));
   expect(onOpen).toHaveBeenCalledWith(5);
 });

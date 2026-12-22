@@ -449,7 +449,8 @@ export function createWorld(options: {
         const r = seeded(z * 7 + (side > 0 ? 3 : 0) + 100000);
         const px = pathX(z);
         // Near the path: bushes, flowers, rocks and mushrooms.
-        if (r() < 0.75) placeSmall(px + side * (PATH_HALF_WIDTH + 0.9 + r() * 3), z + r(), r, pal);
+        // (Kept sparse so the stones and the buddy stand out.)
+        if (r() < 0.45) placeSmall(px + side * (PATH_HALF_WIDTH + 1.2 + r() * 3), z + r(), r, pal);
         // A thick wood further out, thinning towards the hills.
         const trees = 2 + Math.floor(r() * 2);
         for (let k = 0; k < trees; k += 1) {

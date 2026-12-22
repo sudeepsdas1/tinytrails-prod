@@ -2,16 +2,15 @@ import { Illustration } from '@tinytrails/art';
 import type { OutlineEntry } from '@tinytrails/content';
 import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Animated, AppState, Easing, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { AppState, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import * as THREE from 'three';
 import { Text } from '@/components/ui';
 import { recordError } from '@/features/analytics/analytics';
-import { LETS_GO, NEW_FRIEND } from '@/features/level1/howto';
-import { surpriseAnimal } from '@/features/trail/scenery';
 import { useTrailWalk } from '@/features/trail/walk';
-import { colors, radius, spacing } from '@/theme/tokens';
-import { friendOf, makeProjector, useMonthFriends, type OnScreen } from './friends';
-import { PIXELS_PER_DAY, cameraFor, clamp, dayPoint, labelSide } from './path';
+import { colors, fonts, spacing } from '@/theme/tokens';
+import { makeProjector } from './friends';
+import { createMascot, isMascotKind, type Mascot } from './mascot';
+import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, pathX } from './path';
 import { markBroken, markStopped, markWorking } from './safety';
 import { createWorld, type StopStatus, type World } from './world';
 
@@ -42,7 +41,8 @@ interface Props {
   isDone: (day: number) => boolean;
   isOpen: (day: number) => boolean;
   header?: ReactNode;
-  say: (text: string) => void;
+  /** Pixels at the top covered by the header: no day numbers are drawn there. */
+  topInset?: number;
   onOpen: (day: number) => void;
   onLocked: (day: number) => void;
   /** The phone cannot draw 3D: the caller shows the flat trail instead. */
@@ -67,203 +67,95 @@ function poseCamera(camera: THREE.PerspectiveCamera, t: number, aspect: number) 
   camera.updateProjectionMatrix();
 }
 
-/** The pill's contents. Memoised on a coarse size step, so dragging only moves it. */
-const PillContent = memo(function PillContent({
-  day,
-  status,
-  step,
-}: {
-  day: number;
-  status: StopStatus;
-  step: number;
-}) {
-  const s = step / 20;
-  return (
-    <>
-      {status === 'done' ? <Illustration slug="check" size={26 * s} /> : null}
-      {status === 'locked' ? <Illustration slug="lock" size={24 * s} /> : null}
-      <Text
-        variant="bodyStrong"
-        color={status === 'next' ? colors.surface : colors.ink}
-        style={{ fontSize: 17 * s, lineHeight: 22 * s }}
-        numberOfLines={1}
-      >
-        {`Day ${day}`}
-      </Text>
-    </>
-  );
-});
-
-/** An animal beside a stop; redrawn only when its size changes by a few pixels. */
-const StopAnimal = memo(function StopAnimal({ slug, size }: { slug: string; size: number }) {
-  return <Illustration slug={slug} size={size} />;
-});
+/** Text colour of the day number for each kind of stone. */
+const NUMBER_COLOUR: Record<StopStatus, string> = {
+  done: '#1F6E43',
+  next: colors.white,
+  open: colors.ink,
+  locked: '#6B7179',
+};
 
 /**
- * One day stop's tappable label: "Day 12" beside the stop, with a tick or a lock. Every prop is a
- * plain number or string (positions rounded to whole pixels) so `memo` skips labels that have not
- * moved, and those that did move only change their position.
+ * One day stone's number, painted flat on the top of the stone (squashed to match the stone's
+ * perspective), and the tap area over the stone. Every prop is a rounded number or a string, so
+ * `memo` skips numbers that have not moved.
  */
-const StopLabel = memo(function StopLabel({
+const StopNumber = memo(function StopNumber({
   day,
   status,
   x,
   y,
-  scale,
-  side,
-  monthSign,
-  animal,
+  radius: r,
+  squash,
   onPick,
 }: {
   day: number;
   status: StopStatus;
   x: number;
   y: number;
-  /** Pixels per world unit, rounded to half a pixel. */
-  scale: number;
-  side: -1 | 1;
-  monthSign?: string;
-  animal?: string;
+  /** The stone's radius on screen, in pixels (rounded). */
+  radius: number;
+  /** Height over width of the stone's top as seen by the camera, in steps of 0.05. */
+  squash: number;
   onPick: (day: number) => void;
 }) {
-  // Sizes move in steps of 5%, so the pill's insides are redrawn rarely while dragging.
-  const step = Math.round(clamp(scale / 34, 0.55, 1.15) * 20);
-  const s = step / 20;
-  const disc = Math.max(56, scale * 2.6);
-  const pillWidth = 108 * s;
-  const gap = scale * 1.5 + 6;
-  const left = side > 0 ? x + gap : x - gap - pillWidth;
-  const animalSize = Math.round((scale * 2.8) / 4) * 4;
-  const onPress = () => onPick(day);
+  const digits = String(day).length;
+  const fontSize = Math.round(r * (digits >= 3 ? 0.82 : 1.05));
+  const hitW = Math.max(72, r * 2.4);
+  const hitH = Math.max(72, r * 2.4 * squash);
   return (
-    <>
-      {animal ? (
-        <View
-          pointerEvents="none"
-          style={[
-            styles.abs,
-            { left: x - side * (gap + scale * 2.4) - animalSize / 2, top: y - scale * 2.6 },
-          ]}
-        >
-          <StopAnimal slug={animal} size={animalSize} />
-        </View>
-      ) : null}
-      {monthSign ? (
-        <View
-          pointerEvents="none"
-          style={[styles.abs, styles.sign, { left: left - 10 * s, top: y - 54 * s, transform: [{ scale: s }] }]}
-        >
-          <Text variant="caption" color={colors.ink} numberOfLines={1}>
-            {monthSign}
-          </Text>
-        </View>
-      ) : null}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Day ${day}${status === 'done' ? ', done' : status === 'locked' ? ', locked' : ''}`}
-        onPress={onPress}
-        hitSlop={10}
-        style={[styles.abs, { left: x - disc / 2, top: y - disc / 2, width: disc, height: disc }]}
-      />
-      <Pressable
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        onPress={onPress}
-        hitSlop={8}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Day ${day}${status === 'done' ? ', done' : status === 'locked' ? ', locked' : ''}`}
+      onPress={() => onPick(day)}
+      hitSlop={6}
+      style={[styles.abs, styles.stone, { left: x - hitW / 2, top: y - hitH / 2, width: hitW, height: hitH }]}
+    >
+      <Text
         style={[
-          styles.abs,
-          styles.pill,
-          status === 'next' && styles.pillNext,
-          status === 'done' && styles.pillDone,
-          status === 'locked' && styles.pillLocked,
-          { left, top: y - 22 * s, width: pillWidth, height: 44 * s, borderRadius: 22 * s },
+          styles.number,
+          {
+            color: NUMBER_COLOUR[status],
+            fontSize,
+            lineHeight: Math.round(fontSize * 1.2),
+            transform: [{ scaleY: squash }],
+          },
         ]}
+        numberOfLines={1}
       >
-        <PillContent day={day} status={status} step={step} />
-      </Pressable>
-    </>
+        {String(day)}
+      </Text>
+    </Pressable>
   );
 });
 
-/** The buddy, bobbing as it walks, with this month's animal friend beside it. */
-function Walkers({
-  buddy,
-  friend,
-  at,
-  meeting,
-  onMet,
-}: {
-  buddy: string;
-  friend: string;
-  at: OnScreen;
-  meeting: boolean;
-  onMet: () => void;
-}) {
-  const [bob] = useState(() => new Animated.Value(0));
-  const [arrive] = useState(() => new Animated.Value(meeting ? 1 : 0));
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(bob, { toValue: 1, duration: 420, useNativeDriver: true }),
-        Animated.timing(bob, { toValue: 0, duration: 420, useNativeDriver: true }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [bob]);
-  useEffect(() => {
-    if (!meeting) return;
-    arrive.setValue(1);
-    const run = Animated.timing(arrive, {
-      toValue: 0,
-      duration: 2200,
-      delay: 500,
-      easing: Easing.out(Easing.back(1.4)),
-      useNativeDriver: true,
-    });
-    run.start(({ finished }) => {
-      if (finished) onMet();
-    });
-    return () => run.stop();
-    // once per meeting
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [meeting]);
-  const size = clamp(at.scale * 3.4, 90, 190);
-  const hop = bob.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.08] });
-  return (
-    <View pointerEvents="none" style={[styles.abs, { left: at.x - size * 0.95, top: at.y - size * 0.92 }]}>
-      <View style={styles.row}>
-        <Animated.View style={{ transform: [{ translateY: hop }] }}>
-          <Illustration slug={`buddy_${buddy}`} size={size} />
-        </Animated.View>
-        <Animated.View
-          style={{
-            marginLeft: -size * 0.18,
-            transform: [
-              { translateX: arrive.interpolate({ inputRange: [0, 1], outputRange: [0, size * 3] }) },
-              {
-                translateY: Animated.add(
-                  bob.interpolate({ inputRange: [0, 1], outputRange: [-size * 0.06, 0] }),
-                  arrive.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, -size * 0.3, 0] }),
-                ),
-              },
-            ],
-          }}
-        >
-          <Illustration slug={friend} size={size * 0.72} />
-        </Animated.View>
-      </View>
-    </View>
-  );
+/** Height of the top of a day stone, and its radius (see world.ts). */
+const STONE_TOP = 0.34;
+const STONE_RADIUS = 1.1;
+
+/**
+ * Stands the 3D buddy at `at` (a stop index; fractions while walking). On a stop it stands on the
+ * back half of the stone, so the day number in front stays readable; between stops it hops along
+ * the path.
+ */
+function placeMascot(mascot: Mascot, time: number, at: number) {
+  const off = Math.abs(at - Math.round(at));
+  const onStone = 1 - clamp((off - 0.08) / 0.12, 0, 1);
+  const walking = clamp(off * 8, 0, 1);
+  const z = dayZ(at) - 0.6 * onStone;
+  const x = pathX(z);
+  const slope = (pathX(z - 0.1) - pathX(z + 0.1)) / 0.2;
+  mascot.update(time, x, 0.05 + (STONE_TOP - 0.05) * onStone, z, walking, -slope * 0.5 * walking);
 }
 
 /**
- * The trail in 3D: a wavy sandy path through a low-poly forest, a stop for every day with its
- * "Day N" label beside it, the buddy and this month's animal friend walking together. Drag up and
- * down to walk along it; tap a stop to open the day.
+ * The trail in 3D: a wavy sandy path through a low-poly forest, a stone for every day with its
+ * number on top, and the child's buddy, in 3D, standing on the next day's stone. Drag up and down
+ * to walk along it; tap a stone to open the day.
  */
 export function Trail3D(props: Props) {
-  const { outline, themes, buddy, childId, nextDay, header, say, onFail } = props;
+  const { outline, buddy, nextDay, header, onFail } = props;
+  const topInset = props.topInset ?? 0;
   const total = outline.length;
   const nextIndex = clamp(outline.findIndex((e) => e.day === nextDay), 0, total - 1);
   const walkFrom = useTrailWalk((s) => s.from);
@@ -276,15 +168,10 @@ export function Trail3D(props: Props) {
     return from >= 0 && from < nextIndex ? from : nextIndex;
   });
 
-  const month = outline[nextIndex]?.month ?? 1;
-  const friend = friendOf(month);
-  const hasMet = useMonthFriends((s) => (s.met[childId] ?? []).includes(month));
-  const meet = useMonthFriends((s) => s.meet);
-
   // Latest values for the GL loop (it runs outside React).
-  const live = useRef({ t, props, nextIndex, sleeping: false });
+  const live = useRef({ t, props, nextIndex, buddyAt, sleeping: false });
   useEffect(() => {
-    live.current = { ...live.current, t, props, nextIndex };
+    live.current = { ...live.current, t, props, nextIndex, buddyAt };
   });
   const gl = useRef<{ world: World; dirty: boolean } | null>(null);
   const builtAround = useRef(-1000);
@@ -312,12 +199,6 @@ export function Trail3D(props: Props) {
     // once, when the trail opens after a finished day
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // The month friend says hello the first time this month is reached.
-  const meeting = !hasMet && buddyAt >= nextIndex;
-  useEffect(() => {
-    if (meeting) say(`${NEW_FRIEND} ${LETS_GO}`);
-  }, [meeting, say]);
 
   // Rebuild the forest when the view has moved far enough; recolour stops when progress changes.
   useEffect(() => {
@@ -441,6 +322,14 @@ export function Trail3D(props: Props) {
         statusOf: (i) => statusFor(live.current.props, i),
         nextIndex: () => live.current.nextIndex,
       });
+      let mascot: Mascot | null = null;
+      try {
+        mascot = createMascot(isMascotKind(buddy) ? buddy : 'bunny');
+        world.scene.add(mascot.group);
+      } catch (e) {
+        // The trail still works without the 3D buddy.
+        recordError(e instanceof Error ? e : new Error(String(e)), 'trail3d: buddy');
+      }
       gl.current = { world, dirty: true };
       const centre = Math.round(live.current.t / REBUILD_EVERY) * REBUILD_EVERY;
       builtAround.current = centre;
@@ -455,6 +344,7 @@ export function Trail3D(props: Props) {
         gl.current = null;
         try {
           world.dispose();
+          mascot?.dispose();
           renderer.dispose();
         } catch {
           // the GL context may already be gone
@@ -478,6 +368,7 @@ export function Trail3D(props: Props) {
           }
           poseCamera(camera, live.current.t, width / Math.max(1, height));
           world.tick(time, live.current.t);
+          if (mascot) placeMascot(mascot, time, live.current.buddyAt);
           renderer.render(world.scene, camera);
           ctx.endFrameEXP();
           // About half a second of drawing: 3D works on this phone.
@@ -517,9 +408,9 @@ export function Trail3D(props: Props) {
     else p.onLocked(day);
   });
 
-  // Labels, buddy and animals drawn over the 3D picture.
+  // Day numbers drawn on the stones, over the 3D picture.
   const project = size.w > 0 ? makeProjector(t, size.w, size.h) : null;
-  const labels: ReactNode[] = [];
+  const numbers: ReactNode[] = [];
   if (project) {
     const first = Math.max(0, Math.floor(t) - BEHIND);
     const last = Math.min(total - 1, Math.ceil(t) + AHEAD);
@@ -527,27 +418,30 @@ export function Trail3D(props: Props) {
     for (let i = last; i >= first; i -= 1) {
       const entry = outline[i];
       if (!entry) continue;
-      const at = project(dayPoint(i));
-      if (!at.visible) continue;
-      const startsMonth = i === 0 || outline[i - 1]?.month !== entry.month;
-      const animal = surpriseAnimal(entry.day);
-      labels.push(
-        <StopLabel
+      const z = dayZ(i);
+      const x = pathX(z);
+      const centre = project({ x, y: STONE_TOP, z: z + 0.2 });
+      if (!centre.visible || centre.y < topInset + 12) continue;
+      const side = project({ x: x + STONE_RADIUS, y: STONE_TOP, z: z + 0.2 });
+      const front = project({ x, y: STONE_TOP, z: z + STONE_RADIUS });
+      const back = project({ x, y: STONE_TOP, z: z - STONE_RADIUS });
+      const r = Math.abs(side.x - centre.x);
+      if (r < 7) continue; // too far away to read
+      const squash = clamp(Math.round((Math.abs(front.y - back.y) / (2 * r)) * 20) / 20, 0.35, 1);
+      numbers.push(
+        <StopNumber
           key={entry.day}
           day={entry.day}
           status={statusFor(props, i)}
-          x={Math.round(at.x)}
-          y={Math.round(at.y)}
-          scale={Math.round(at.scale * 2) / 2}
-          side={labelSide(i)}
-          monthSign={startsMonth ? `Month ${entry.month}: ${themes[entry.month] ?? ''}` : undefined}
-          animal={animal}
+          x={Math.round(centre.x)}
+          y={Math.round(centre.y)}
+          radius={Math.round(r)}
+          squash={squash}
           onPick={pick}
         />,
       );
     }
   }
-  const buddyPoint = project ? project(dayPoint(buddyAt)) : null;
 
   return (
     <View
@@ -558,16 +452,7 @@ export function Trail3D(props: Props) {
     >
       <GLView style={StyleSheet.absoluteFill} onContextCreate={onContextCreate} />
       <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
-        {labels}
-        {buddyPoint?.visible ? (
-          <Walkers
-            buddy={buddy}
-            friend={friend}
-            at={buddyPoint}
-            meeting={meeting}
-            onMet={() => meet(childId, month)}
-          />
-        ) : null}
+        {numbers}
       </View>
       {header ? (
         <View style={styles.header} pointerEvents="box-none">
@@ -591,29 +476,9 @@ export function Trail3D(props: Props) {
 const styles = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
   abs: { position: 'absolute' },
-  row: { flexDirection: 'row', alignItems: 'flex-end' },
   header: { position: 'absolute', left: 0, right: 0, top: 0 },
-  pill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.xs,
-    backgroundColor: colors.surface,
-    borderWidth: 3,
-    borderColor: colors.ink,
-  },
-  pillNext: { backgroundColor: colors.primary },
-  pillDone: { backgroundColor: '#E6F7EF', borderColor: colors.success },
-  pillLocked: { backgroundColor: '#ECEEF1', borderColor: '#9AA0A6' },
-  sign: {
-    backgroundColor: '#FFE8B8',
-    borderRadius: radius.md,
-    borderWidth: 3,
-    borderColor: '#A9714B',
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    maxWidth: 220,
-  },
+  stone: { alignItems: 'center', justifyContent: 'center' },
+  number: { fontFamily: fonts.extrabold, textAlign: 'center', includeFontPadding: false },
   today: {
     position: 'absolute',
     right: spacing.lg,

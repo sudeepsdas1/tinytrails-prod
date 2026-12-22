@@ -12,15 +12,13 @@ import { computeStreak } from '@/features/progress/streak';
 import { syncProgress } from '@/features/progress/sync';
 import { courseDay, nextDayToPlay } from '@/features/progress/unlock';
 import { BottomBar } from '@/features/nav/BottomBar';
-import { GrownUpsButton } from '@/features/nav/GrownUpsButton';
 import { ForestTrail } from '@/features/trail/ForestTrail';
 import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
-import { useVoice } from '@/features/voice/useVoice';
 import { SafeArea } from '@/components/SafeArea';
 import { MuteButton } from '@/features/level1/Controls';
 import { clock } from '@/lib/clock';
 import { WEEKLY_UNLOCK } from '@/lib/env';
-import { colors, spacing, touch } from '@/theme/tokens';
+import { colors, fonts, radius, shadows, spacing } from '@/theme/tokens';
 
 type Trail3DType = typeof import('@/features/trail3d/Trail3D').Trail3D;
 // Capitalised on purpose: the React Compiler may inline this into JSX, and a lower-case JSX tag
@@ -40,6 +38,9 @@ function loadTrail3D(): Trail3DType | null {
     return null;
   }
 }
+
+/** Height of the slim bar at the top of the trail. */
+const HEADER_HEIGHT = 52;
 
 const THEMES = Object.fromEntries(level1Months.map((m) => [m.month, m.theme]));
 /** With the weekly rule on, days 1 to 7 open on course day 1, 8 to 14 on day 8, and so on. */
@@ -77,7 +78,6 @@ export default function Home() {
       live = false;
     };
   }, []);
-  const { say } = useVoice();
 
   const childId = active?.id;
   useEffect(() => {
@@ -111,35 +111,29 @@ export default function Home() {
   };
   const locked = (d: number) => setNotice(`Day ${d} opens soon. Come back then!`);
 
+  // One slim bar along the top: sound on the left, then the name, streak and toffees.
   const header = (
-    <View style={[styles.header, !flat && styles.headerOver3d]}>
-      <View style={styles.stat} accessibilityLabel={`${streak} day streak`}>
-        <Illustration slug="flame" size={36} />
-        <Text variant="heading">{streak}</Text>
-      </View>
-      <View style={styles.hello}>
-        <Text variant="heading" center accessibilityRole="header" numberOfLines={1}>
+    <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]} pointerEvents="box-none">
+      <MuteButton size={HEADER_HEIGHT} />
+      <View style={styles.bar}>
+        <Text style={styles.hello} accessibilityRole="header" numberOfLines={1}>
           Hi, {active.first_name}!
         </Text>
-      </View>
-      <View style={styles.stat} accessibilityLabel={`${toffees} toffees`}>
-        <Illustration slug="toffee" size={36} />
-        <Text variant="heading">{toffees}</Text>
+        <View style={[styles.chip, styles.chipStreak]} accessibilityLabel={`${streak} day streak`}>
+          <Illustration slug="flame" size={24} />
+          <Text style={styles.chipText}>{streak}</Text>
+        </View>
+        <View style={[styles.chip, styles.chipToffee]} accessibilityLabel={`${toffees} toffees`}>
+          <Illustration slug="toffee" size={26} />
+          <Text style={styles.chipText}>{toffees}</Text>
+        </View>
       </View>
     </View>
   );
+  const headerBottom = insets.top + spacing.sm + HEADER_HEIGHT + spacing.sm;
 
   return (
-    <View style={[styles.root, { paddingTop: insets.top }]}>
-      <GrownUpsButton />
-      <View style={[styles.mute, { top: insets.top + spacing.sm }]}>
-        <MuteButton size={64} />
-      </View>
-      {notice ? (
-        <View style={styles.notice}>
-          <Banner tone="info" message={notice} />
-        </View>
-      ) : null}
+    <View style={styles.root}>
       {mode === 'checking' ? (
         <View style={styles.root} />
       ) : flat || !Trail3DView ? (
@@ -151,7 +145,7 @@ export default function Home() {
           nextDay={next}
           isDone={done}
           isOpen={isOpen}
-          header={header}
+          header={<View style={{ height: headerBottom }} />}
           onOpen={open}
           onLocked={locked}
         />
@@ -170,8 +164,7 @@ export default function Home() {
             nextDay={next}
             isDone={done}
             isOpen={isOpen}
-            header={header}
-            say={say}
+            topInset={headerBottom}
             onOpen={open}
             onLocked={locked}
             paused={!focused}
@@ -179,6 +172,14 @@ export default function Home() {
           />
         </SafeArea>
       )}
+      <View style={styles.top} pointerEvents="box-none">
+        {header}
+        {notice ? (
+          <View style={styles.notice}>
+            <Banner tone="info" message={notice} />
+          </View>
+        ) : null}
+      </View>
       <BottomBar />
     </View>
   );
@@ -186,23 +187,37 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
+  top: { position: 'absolute', left: 0, right: 0, top: 0 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.xl,
-    paddingTop: touch.parent + spacing.md,
-    paddingBottom: spacing.sm,
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
   },
-  headerOver3d: {
-    marginHorizontal: spacing.lg,
-    marginTop: touch.parent + spacing.xl,
-    paddingTop: spacing.sm,
-    borderRadius: 24,
-    backgroundColor: '#FFFFFFD9',
+  bar: {
+    flex: 1,
+    height: HEADER_HEIGHT,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.xs + 2,
+    borderRadius: radius.pill,
+    backgroundColor: '#FFFFFFF0',
+    ...shadows.card,
   },
-  mute: { position: 'absolute', left: spacing.lg, zIndex: 10 },
-  stat: { alignItems: 'center', minWidth: 64, gap: spacing.xs },
-  hello: { flex: 1, alignItems: 'center' },
+  hello: { flex: 1, fontFamily: fonts.extrabold, fontSize: 19, lineHeight: 24, color: colors.text },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    height: 40,
+    paddingLeft: 6,
+    paddingRight: 10,
+    borderRadius: radius.pill,
+  },
+  chipStreak: { backgroundColor: '#FFEBD6' },
+  chipToffee: { backgroundColor: '#F3E6DA' },
+  chipText: { fontFamily: fonts.extrabold, fontSize: 17, lineHeight: 22, color: colors.text },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
 });

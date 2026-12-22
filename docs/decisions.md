@@ -255,3 +255,12 @@ I checked all 2,145 playable activities with a script (`review3.ts`, scratch). I
 - **"Match the partners" (13 cards).** Each card names one partner only (cow and calf, socks and shoes, gift and thank you). The other two partners are not in the curriculum, so the game stays "find the same picture".
 - **Manners card (day 22 and its replays).** It offers one answer ("Thank you"), so it is a tap-to-hear, not a choice.
 - **Repeated letter rounds.** "Where is A?" is asked 3 times with the same two letters, as the card says (positions shuffle).
+
+## Trail clean-up and 3D buddy (2026-12-22)
+The owner's feedback after seeing the 3D trail on a phone:
+- **One mascot.** Only the child's buddy is on the trail. The month friend that walked beside it, the surprise animal at each stop and the "new friend" greeting are gone from the 3D trail. The flat (fallback) trail is unchanged.
+- **3D buddy** (`trail3d/mascot.ts`). All eight buddies are built in code from simple rounded shapes, in the colours of their pictures (no model files). The buddy stands on the back half of the next day's stone, so the number in front stays readable. It breathes, sways and waves while waiting, and hops along the path after a finished day. If the buddy cannot be built, the trail still shows without it.
+- **No chips.** The "Day N" pills and the "Month N" signs are gone. Each stone shows only its number in extra-bold, squashed to lie flat on the stone. Far stones too small to read show no number, and no number is drawn under the header. The colours are dark green on done, white on next, ink on open and grey on locked. Screen readers still hear "Day N, done/locked".
+- **Less clutter by the path.** Fewer bushes, flowers and rocks right beside the path (45% of path cells instead of 75%), set a little further out.
+- **Header.** One slim bar at the top: the sound button, then "Hi, name!" with small streak and toffee chips. It stays fixed over both the 3D and the flat trail.
+- **Grown-ups** moved from the top-right corner to a fourth tab in the bottom menu (Trail, Memories, Leaderboard, Grown-ups). It opens the parental gate as before. `GrownUpsButton` was removed.
