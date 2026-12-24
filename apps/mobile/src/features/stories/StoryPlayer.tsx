@@ -277,10 +277,13 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
   if (phase.kind === 'question' || phase.kind === 'won') {
     const order = choiceOrder(item, round);
     const tile = Math.min(170, (width - spacing.lg * 3) / 2);
+    // The story's picture above the question, so the child remembers who was in it.
+    const cover = Math.round(Math.min(190, height * 0.22));
     return (
       <View style={styles.root}>
         {header}
         <View style={styles.ask}>
+          <Image source={art.cover} style={[styles.askCover, { width: cover, height: cover }]} contentFit="cover" />
           <View style={styles.prompt}>
             <Text style={styles.promptText}>{item.question.prompt}</Text>
             <RoundIcon icon="speaker" label="Say it again" size={64} onPress={() => sayNow(item.question.prompt)} />
@@ -392,7 +395,8 @@ const styles = StyleSheet.create({
   wordLit: { color: colors.text },
   together: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: colors.textSecondary, textAlign: 'center' },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', paddingTop: spacing.sm },
-  ask: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xl, paddingHorizontal: spacing.lg },
+  ask: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, paddingHorizontal: spacing.lg },
+  askCover: { borderRadius: radius.xl, borderWidth: 5, borderColor: colors.white },
   prompt: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.white, borderRadius: radius.xl, paddingVertical: spacing.md, paddingLeft: spacing.xl, paddingRight: spacing.md, ...shadows.card },
   promptText: { flex: 1, fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 34, color: colors.text },
   choices: { flexDirection: 'row', gap: spacing.lg },

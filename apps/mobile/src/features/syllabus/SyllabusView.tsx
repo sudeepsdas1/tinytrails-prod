@@ -50,6 +50,17 @@ function ToyRow({ plan }: { plan: MonthPlan }) {
 export function MonthCard({ plan, state = 'later', detail = false }: { plan: MonthPlan; state?: MonthState; detail?: boolean }) {
   const done = state === 'done';
   const now = state === 'now';
+  const badge = (
+    <View style={[styles.badge, done && styles.badgeDone, now && styles.badgeNow]}>
+      {done ? <Illustration slug="check" size={22} /> : <Text style={[styles.badgeText, now && styles.badgeTextNow]}>{plan.month}</Text>}
+    </View>
+  );
+  const kicker = (
+    <Text style={styles.kicker}>
+      Month {plan.month} · days {plan.firstDay} to {plan.lastDay}
+    </Text>
+  );
+  const theme = <Text style={styles.theme}>{plan.theme}</Text>;
   return (
     <Card
       tone={TONES[(plan.month - 1) % TONES.length]}
@@ -57,18 +68,27 @@ export function MonthCard({ plan, state = 'later', detail = false }: { plan: Mon
       testID={`month-${plan.month}`}
       accessibilityLabel={`Month ${plan.month}: ${plan.theme}${done ? ', finished' : now ? ', this month' : ''}`}
     >
-      <View style={styles.monthHead}>
-        <View style={[styles.badge, done && styles.badgeDone, now && styles.badgeNow]}>
-          {done ? <Illustration slug="check" size={22} /> : <Text style={[styles.badgeText, now && styles.badgeTextNow]}>{plan.month}</Text>}
+      {detail ? (
+        <View style={styles.monthHead}>
+          {badge}
+          <View style={styles.flex}>
+            {kicker}
+            {theme}
+          </View>
+          <Illustration slug={plan.picture} size={76} />
         </View>
-        <View style={styles.flex}>
-          <Text style={styles.kicker}>
-            Month {plan.month} · days {plan.firstDay} to {plan.lastDay}
-          </Text>
-          <Text style={styles.theme}>{plan.theme}</Text>
-        </View>
-        <Illustration slug={plan.picture} size={detail ? 76 : 64} />
-      </View>
+      ) : (
+        <>
+          <View style={styles.monthTop}>
+            {badge}
+            <Illustration slug={plan.picture} size={72} />
+          </View>
+          <View>
+            {kicker}
+            {theme}
+          </View>
+        </>
+      )}
       {now ? (
         <View style={[styles.pill, styles.pillNow]} testID={`month-${plan.month}-now`}>
           <Text style={styles.pillText}>This month</Text>
@@ -161,6 +181,7 @@ const styles = StyleSheet.create({
   monthWide: {},
   monthNow: { borderWidth: 3, borderColor: colors.primary },
   monthHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  monthTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   badge: {
     width: 36,
     height: 36,
@@ -187,7 +208,17 @@ const styles = StyleSheet.create({
   row: { gap: 0 },
   rowLabel: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 18, color: colors.textSecondary },
   rowText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 21, color: colors.text },
-  toyRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, backgroundColor: 'rgba(255,255,255,0.7)', borderRadius: radius.md, padding: 6 },
-  toy: { width: 48, height: 48 },
+  toyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: '#FFF4D6',
+    borderWidth: 2,
+    borderColor: '#F6D58B',
+    borderRadius: radius.md,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+  },
+  toy: { width: 72, height: 72 },
   toyText: { flex: 1, fontFamily: fonts.bold, fontSize: 14, lineHeight: 19, color: colors.text },
 });
