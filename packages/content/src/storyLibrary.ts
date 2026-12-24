@@ -110,3 +110,14 @@ export function validateStoryLibrary(raw: unknown): string[] {
   }
   return problems;
 }
+
+// The compiled library (checked by validateStoryLibrary in the content tests).
+const library = require('../stories/library.json') as StoryLibrary;
+
+/** Every rhyme and story, in the order written. */
+export const storyItems: readonly StoryItem[] = library.items;
+
+/** One rhyme or story by id, or null. */
+export function getStoryItem(id: string): StoryItem | null {
+  return library.items.find((i) => i.id === id) ?? null;
+}

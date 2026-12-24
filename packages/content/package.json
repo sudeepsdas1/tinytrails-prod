@@ -12,7 +12,8 @@
     "import-level1": "tsx scripts/import-level1.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "story-library": "tsx scripts/build-story-library.ts"
+    "story-library": "tsx scripts/build-story-library.ts",
+    "skills": "tsx scripts/build-skills.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"
