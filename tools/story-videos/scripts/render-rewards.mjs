@@ -27,7 +27,7 @@ const TOFFEE_DP = 96;
 const GOLD_DP = 200; // the golden toffee is shown large at the end of a day
 const JAR_DP = 88;
 const JAR_MAX = 9;
-const SPIN_PX = { strawberry: 240, mango: 240, mint: 240, gold: 480 };
+const SPIN_PX = { strawberry: 240, mango: 240, mint: 240, gold: 360 };
 const SPIN_FRAMES = 24;
 
 mkdirSync(out, { recursive: true });
