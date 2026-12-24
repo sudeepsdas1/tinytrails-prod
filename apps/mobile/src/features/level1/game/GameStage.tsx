@@ -3,9 +3,7 @@ import { Image } from 'expo-image';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { colors, radius, spacing } from '@/theme/tokens';
-import { STAGE_ART, STAGE_SKY } from './art';
-
-const FRONT_RATIO = 140 / 360;
+import { STAGE_ART, STAGE_RATIO } from './art';
 
 /** A butterfly that drifts across the meadow now and then, flapping. */
 function Butterfly({ width, bottom }: { width: number; bottom: number }) {
@@ -56,20 +54,27 @@ function Butterfly({ width, bottom }: { width: number; bottom: number }) {
   );
 }
 
-/** The front grass, swaying slowly from its roots. */
+/**
+ * The front grass, swaying from its roots in a gust of breeze every few seconds. Still in between:
+ * a screen where nothing moves costs nothing to draw, which matters on slow phones.
+ */
 function FrontGrass({ width }: { width: number }) {
   const [sway] = useState(() => new Animated.Value(0));
   useEffect(() => {
+    const ease = Easing.inOut(Easing.sin);
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(sway, { toValue: 1, duration: 2600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-        Animated.timing(sway, { toValue: 0, duration: 2600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+        Animated.delay(6500),
+        Animated.timing(sway, { toValue: 1, duration: 1100, easing: ease, useNativeDriver: true }),
+        Animated.timing(sway, { toValue: -0.6, duration: 1100, easing: ease, useNativeDriver: true }),
+        Animated.timing(sway, { toValue: 0.25, duration: 900, easing: ease, useNativeDriver: true }),
+        Animated.timing(sway, { toValue: 0, duration: 800, easing: ease, useNativeDriver: true }),
       ]),
     );
     loop.start();
     return () => loop.stop();
   }, [sway]);
-  const height = width * FRONT_RATIO;
+  const height = width * STAGE_RATIO.front;
   return (
     <Animated.View
       pointerEvents="none"
@@ -78,7 +83,7 @@ function FrontGrass({ width }: { width: number }) {
         {
           height,
           transformOrigin: '50% 100%',
-          transform: [{ skewX: sway.interpolate({ inputRange: [0, 1], outputRange: ['-2.5deg', '2.5deg'] }) }],
+          transform: [{ skewX: sway.interpolate({ inputRange: [-1, 1], outputRange: ['-3deg', '3deg'] }) }],
         },
       ]}
     >
@@ -88,22 +93,25 @@ function FrontGrass({ width }: { width: number }) {
 }
 
 /**
- * The forest behind every game: one soft picture in depth (sky, far trees, middle bushes and the
- * meadow), the front grass swaying on its own and a butterfly passing now and then. Laid behind
- * the whole screen; touches go through.
+ * The forest around every game: the sky with far trees at the top, bushes and a flowery meadow at
+ * the bottom with the front grass swaying in the breeze, and a butterfly passing now and then.
+ * Behind the board (the middle) it is the screen's plain colour (STAGE_MID): pictures there would be
+ * hidden yet still cost drawing time on every animated frame. Touches go through.
  */
 export function StageBackdrop() {
   const { width } = useWindowDimensions();
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: STAGE_SKY }]}>
-      <Image source={STAGE_ART.back} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="bottom" />
+    // The screen behind is already painted STAGE_MID (Screen's background), so no second fill here.
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Image source={STAGE_ART.top} style={[styles.strip, { top: 0, height: width * STAGE_RATIO.top }]} contentFit="fill" />
+      <Image source={STAGE_ART.bottom} style={[styles.strip, { bottom: 0, height: width * STAGE_RATIO.bottom }]} contentFit="fill" />
       <FrontGrass width={width} />
-      <Butterfly width={width} bottom={width * FRONT_RATIO * 0.55} />
+      <Butterfly width={width} bottom={width * STAGE_RATIO.front * 0.7} />
     </View>
   );
 }
 
-/** The play area: a wooden-framed board, a little see-through so the forest shows behind it. */
+/** The play area: a cream board in a wooden frame, deeper along the bottom edge. */
 export function GameBoard({ children, corner }: { children: ReactNode; corner?: ReactNode }) {
   return (
     <View style={styles.boardFrame}>
@@ -126,9 +134,9 @@ export function RoundDots({ total, current }: { total: number; current: number }
 }
 
 const styles = StyleSheet.create({
+  strip: { position: 'absolute', left: 0, right: 0 },
   butterfly: { position: 'absolute', left: 0 },
   front: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-  // A wooden frame, deeper along the bottom edge; no fill, so the forest shows through the board.
   boardFrame: {
     flex: 1,
     borderRadius: radius.xl,
@@ -140,13 +148,12 @@ const styles = StyleSheet.create({
   board: {
     flex: 1,
     borderRadius: radius.xl - 6,
-    backgroundColor: 'rgba(255, 251, 242, 0.86)',
+    backgroundColor: '#FFFBF2',
     borderWidth: 2,
     borderColor: '#F6D3A4',
     paddingHorizontal: spacing.md,
     paddingTop: spacing.md,
     paddingBottom: spacing.lg,
-    overflow: 'hidden',
   },
   dots: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, height: 18 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#EADBC6' },

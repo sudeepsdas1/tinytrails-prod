@@ -7,25 +7,14 @@ import { useGameFeel } from './feel';
 
 /**
  * The buddy peeking over the corner of the game board. A right answer makes it jump and cheer;
- * a wrong one gets a puzzled head tilt and a little "?" bubble. Idle, it breathes gently.
+ * a wrong one gets a puzzled head tilt and a little "?" bubble. Otherwise it keeps still (a still
+ * screen costs nothing to draw).
  */
 export function CornerBuddy({ buddy, size = 76 }: { buddy: string; size?: number }) {
   const mood = useGameFeel((s) => s.mood);
   const beat = useGameFeel((s) => s.beat);
   const [jump] = useState(() => new Animated.Value(0));
   const [tilt] = useState(() => new Animated.Value(0));
-  const [breath] = useState(() => new Animated.Value(0));
-
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(breath, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-        Animated.timing(breath, { toValue: 0, duration: 1400, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [breath]);
 
   useEffect(() => {
     if (beat === 0) return;
@@ -46,7 +35,7 @@ export function CornerBuddy({ buddy, size = 76 }: { buddy: string; size?: number
           transform: [
             { translateY: jump.interpolate({ inputRange: [0, 0.3, 0.5, 0.7, 1], outputRange: [0, -30, 0, -12, 0] }) },
             { rotate: tilt.interpolate({ inputRange: [0, 0.15, 0.8, 1], outputRange: ['0deg', '-14deg', '-14deg', '0deg'] }) },
-            { scaleY: Animated.add(breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] }), jump.interpolate({ inputRange: [0, 0.12, 0.3, 0.5, 0.56, 1], outputRange: [0, -0.12, 0.08, -0.08, 0, 0] })) },
+            { scaleY: jump.interpolate({ inputRange: [0, 0.12, 0.3, 0.5, 0.56, 1], outputRange: [1, 0.88, 1.08, 0.92, 1, 1] }) },
             { scaleX: jump.interpolate({ inputRange: [0, 0.12, 0.3, 0.5, 0.56, 1], outputRange: [1, 1.1, 0.94, 1.08, 1, 1] }) },
           ],
         }}

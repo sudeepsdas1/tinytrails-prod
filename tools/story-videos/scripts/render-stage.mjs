@@ -1,5 +1,7 @@
-// The game stage behind every activity: a soft forest in depth (sky, far trees, middle bushes,
-// meadow) as one picture, and the front grass as a separate strip so it can sway on its own.
+// The game stage behind every activity: a sky strip with far trees at the top, a meadow strip with
+// bushes at the bottom, and the front grass as its own strip so it can sway. Only the parts that
+// show around the game board are pictures; the middle (behind the board) is a plain colour, because
+// big pictures redrawn on every animated frame were slow on low-end phones.
 // Hand-written SVG, rasterised with sharp to WebP in apps/mobile/assets/stage.
 // Usage: node scripts/render-stage.mjs [--preview]   (--preview also writes out/stage-preview.png)
 import { mkdirSync } from 'node:fs';
@@ -73,55 +75,61 @@ function flower(x, y, r, petal, centre) {
   return s + `<circle cx="${x}" cy="${y}" r="${r * 0.7}" fill="${centre}"/>`;
 }
 
-function back() {
+/** The top strip: sky, sun, clouds and a pale row of far trees along its bottom edge (360 × 250). */
+const TOP_H = 250;
+function top() {
   const r = rng(7);
   let far = '';
-  // far trees: pale and bluish, a row across the back
-  for (let x = -10; x < W + 20; x += 26 + r() * 14) {
-    const y = 268 + r() * 26;
-    far += r() < 0.35 ? pine(x, y + 30, 70 + r() * 30, '#A9D7C0', '#C3E6D3') : tree(x, y, 20 + r() * 9, '#ADDBC0', '#C6E9D4', '#C2B6A4');
+  for (let x = -10; x < W + 20; x += 24 + r() * 12) {
+    const y = 214 + r() * 18;
+    far += r() < 0.35 ? pine(x, y + 34, 62 + r() * 26, '#A9D7C0', '#C3E6D3') : tree(x, y, 17 + r() * 8, '#ADDBC0', '#C6E9D4', '#C2B6A4');
   }
-  let mid = '';
-  // middle bushes and trees: richer greens
-  for (let x = -20; x < W + 30; x += 44 + r() * 20) mid += bush(x, 452 + r() * 18, 20 + r() * 8, '#8CCF8E', '#A6DCA3');
-  mid += tree(28, 360, 44, '#79C47E', '#95D493', '#A9714B');
-  mid += tree(338, 372, 40, '#79C47E', '#95D493', '#A9714B');
-  mid += pine(70, 470, 120, '#6DBB7A', '#8ED19A');
-  mid += pine(300, 480, 110, '#6DBB7A', '#8ED19A');
-  let flowers = '';
-  const petals = ['#FFFFFF', '#FFD1E3', '#FFF1A8', '#D9CCFF'];
-  for (let i = 0; i < 46; i++) {
-    const x = r() * W;
-    const y = 540 + r() * 230;
-    flowers += flower(x, y, 2.2 + r() * 1.8, petals[i % petals.length], '#FFC93C');
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * SCALE}" height="${H * SCALE}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${TOP_H}" width="${W * SCALE}" height="${TOP_H * SCALE}">
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#BDE7FF"/><stop offset="0.38" stop-color="#E3F6F1"/><stop offset="1" stop-color="#E3F6F1"/>
+    <stop offset="0" stop-color="#BDE7FF"/><stop offset="1" stop-color="#E3F6F1"/>
   </linearGradient>
-  <radialGradient id="sun" cx="0.85" cy="0.06" r="0.42">
+  <radialGradient id="sun" cx="0.85" cy="0.12" r="0.6">
     <stop offset="0" stop-color="#FFF6CF"/><stop offset="1" stop-color="#FFF6CF" stop-opacity="0"/>
   </radialGradient>
+</defs>
+<rect width="${W}" height="${TOP_H}" fill="url(#sky)"/>
+<rect width="${W}" height="${TOP_H}" fill="url(#sun)"/>
+${cloud(70, 92, 1)}${cloud(272, 128, 0.8)}${cloud(190, 52, 0.6)}
+<path d="M0 222 C60 206 120 214 180 220 C240 226 300 208 360 214 L360 ${TOP_H} L0 ${TOP_H}Z" fill="${MID}"/>
+${far}
+<rect y="${TOP_H - 8}" width="${W}" height="8" fill="${MID}"/>
+</svg>`;
+}
+
+/** The colour between the strips, behind the board (only its edges show). */
+const MID = '#C4E7C9';
+
+/** The bottom strip: bushes along its top edge, then the meadow with flowers and the path (360 × 170). */
+const BOTTOM_H = 170;
+function bottom() {
+  const r = rng(9);
+  let bushes = '';
+  for (let x = -20; x < W + 30; x += 40 + r() * 18) bushes += bush(x, 30 + r() * 8, 18 + r() * 6, '#8CCF8E', '#A6DCA3');
+  let flowers = '';
+  const petals = ['#FFFFFF', '#FFD1E3', '#FFF1A8', '#D9CCFF'];
+  for (let i = 0; i < 30; i++) flowers += flower(r() * W, 60 + r() * 105, 2.2 + r() * 1.8, petals[i % petals.length], '#FFC93C');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${BOTTOM_H}" width="${W * SCALE}" height="${BOTTOM_H * SCALE}">
+<defs>
   <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#C8EAA5"/><stop offset="1" stop-color="#A3D883"/>
   </linearGradient>
 </defs>
-<rect width="${W}" height="${H}" fill="url(#sky)"/>
-<rect width="${W}" height="${H}" fill="url(#sun)"/>
-${cloud(70, 92, 1)}${cloud(268, 150, 0.8)}${cloud(190, 58, 0.6)}
-<path d="M0 300 C60 276 120 286 180 296 C240 306 300 280 360 290 L360 ${H} L0 ${H}Z" fill="#CBEAD7"/>
-${far}
-<path d="M0 410 C80 384 160 402 220 396 C280 390 320 376 360 386 L360 ${H} L0 ${H}Z" fill="#B6E19F"/>
-${mid}
-<path d="M0 500 C70 486 140 496 200 492 C260 488 310 478 360 484 L360 ${H} L0 ${H}Z" fill="url(#meadow)"/>
-<path d="M150 ${H} C160 700 210 660 190 600 C178 560 200 530 214 506" stroke="#EBD3A0" stroke-width="30" stroke-linecap="round" fill="none" opacity="0.8"/>
-<path d="M150 ${H} C160 700 210 660 190 600 C178 560 200 530 214 506" stroke="#F4E2B8" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.9"/>
+<rect width="${W}" height="${BOTTOM_H}" fill="${MID}"/>
+${bushes}
+<path d="M0 44 C70 34 140 42 200 40 C260 38 310 30 360 34 L360 ${BOTTOM_H} L0 ${BOTTOM_H}Z" fill="url(#meadow)"/>
+<path d="M150 ${BOTTOM_H} C160 140 196 110 188 80 C182 62 196 50 206 42" stroke="#EBD3A0" stroke-width="26" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M150 ${BOTTOM_H} C160 140 196 110 188 80 C182 62 196 50 206 42" stroke="#F4E2B8" stroke-width="17" stroke-linecap="round" fill="none" opacity="0.9"/>
 ${flowers}
 </svg>`;
 }
 
-const FRONT_H = 140;
+const FRONT_H = 110;
 
 function front() {
   const r = rng(11);
@@ -153,22 +161,23 @@ function front() {
 }
 
 mkdirSync(out, { recursive: true });
-const backSvg = Buffer.from(back());
+const topSvg = Buffer.from(top());
+const bottomSvg = Buffer.from(bottom());
 const frontSvg = Buffer.from(front());
-await sharp(backSvg).webp({ quality: 82, effort: 6 }).toFile(path.join(out, 'forest.webp'));
+await sharp(topSvg).webp({ quality: 82, effort: 6 }).toFile(path.join(out, 'top.webp'));
+await sharp(bottomSvg).webp({ quality: 82, effort: 6 }).toFile(path.join(out, 'bottom.webp'));
 await sharp(frontSvg).webp({ quality: 86, alphaQuality: 90, effort: 6 }).toFile(path.join(out, 'front.webp'));
-console.log('wrote forest.webp and front.webp to', out);
+console.log(`wrote top.webp, bottom.webp and front.webp to ${out} (middle colour ${MID})`);
 
 if (preview) {
-  const backPng = await sharp(backSvg).png().toBuffer();
-  const frontPng = await sharp(frontSvg).png().toBuffer();
-  const hand = await sharp(path.resolve(here, '../../../packages/art/art/ui/hand_point.svg'), { density: 72 }).resize(160, 160).png().toBuffer();
-  await sharp(backPng)
+  // the strips as the app lays them out on a 360 x 780 screen, with a stand-in board
+  const px = (n) => Math.round(n * SCALE);
+  await sharp({ create: { width: px(W), height: px(H), channels: 4, background: MID } })
     .composite([
-      { input: frontPng, top: (H - FRONT_H) * SCALE, left: 0 },
-      // a stand-in for the board, to judge how much of the forest shows around it
-      { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W * SCALE}" height="${H * SCALE}"><rect x="${16 * SCALE}" y="${190 * SCALE}" width="${(W - 32) * SCALE}" height="${470 * SCALE}" rx="${28 * SCALE}" fill="#FFFBF2" fill-opacity="0.86" stroke="#E3A65F" stroke-width="${6 * SCALE}"/><rect x="${16 * SCALE}" y="${80 * SCALE}" width="${(W - 32) * SCALE}" height="${96 * SCALE}" rx="${24 * SCALE}" fill="#FFFFFF"/></svg>`), top: 0, left: 0 },
-      { input: hand, top: 400, left: 300 },
+      { input: await sharp(topSvg).png().toBuffer(), top: 0, left: 0 },
+      { input: await sharp(bottomSvg).png().toBuffer(), top: px(H - BOTTOM_H), left: 0 },
+      { input: await sharp(frontSvg).png().toBuffer(), top: px(H - FRONT_H), left: 0 },
+      { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px(W)}" height="${px(H)}"><rect x="${px(12)}" y="${px(84)}" width="${px(W - 24)}" height="${px(26)}" rx="${px(12)}" fill="#FFFFFF"/><rect x="${px(14)}" y="${px(196)}" width="${px(W - 28)}" height="${px(470)}" rx="${px(28)}" fill="#FFFBF2" stroke="#E3A65F" stroke-width="${px(6)}"/><rect x="${px(14)}" y="${px(100)}" width="${px(W - 28)}" height="${px(86)}" rx="${px(24)}" fill="#FFFFFF"/></svg>`), top: 0, left: 0 },
     ])
     .png()
     .toFile(path.resolve(here, '../out/stage-preview.png'));

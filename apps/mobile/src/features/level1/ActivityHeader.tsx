@@ -82,22 +82,28 @@ function Glow({ size }: { size: number }) {
 }
 
 /**
- * Stepping stones, one per game of the day: finished ones carry a star, the one being played glows
- * and gently bobs. `currentDone` puts the star on the current stone (with a little pop).
+ * Stepping stones, one per game of the day: finished ones carry a star, the one being played
+ * pulses a few times, then glows. `currentDone` puts the star on the current stone (with a little pop).
  */
 export function SteppingStones({ orders, done, current, currentDone }: { orders: number[]; done: number[]; current: number; currentDone: boolean }) {
   const [width, setWidth] = useState(0);
   const [pulse] = useState(() => new Animated.Value(0));
   const [pop] = useState(() => new Animated.Value(currentDone ? 1 : 0));
   useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 0, duration: 900, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
+    // A few pulses to catch the eye, then a steady glow (nothing moving costs nothing to draw).
+    const ease = Easing.inOut(Easing.sin);
+    const run = Animated.sequence([
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(pulse, { toValue: 1, duration: 900, easing: ease, useNativeDriver: true }),
+          Animated.timing(pulse, { toValue: 0, duration: 900, easing: ease, useNativeDriver: true }),
+        ]),
+        { iterations: 3 },
+      ),
+      Animated.timing(pulse, { toValue: 1, duration: 900, easing: ease, useNativeDriver: true }),
+    ]);
+    run.start();
+    return () => run.stop();
   }, [pulse]);
   useEffect(() => {
     if (currentDone) Animated.spring(pop, { toValue: 1, friction: 4, tension: 120, useNativeDriver: true }).start();

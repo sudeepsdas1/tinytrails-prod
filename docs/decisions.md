@@ -396,3 +396,33 @@ Next steps, pending the phone's speed reading:
   - New synthesised sounds: squeak, squeeze, clack, xylophone, whoosh, siren, toot, trumpet, guitar, rustle and tada. The older sound files are byte-identical.
   - 47 new voice clips are recorded with the same voice (`upload-6`, human-intervention 28).
 - **Trail presents.** The 3D trail still shows a present on days 30, 60 … 360 only. Adding one every 10 days would put more objects on the trail, which is the most expensive screen on slow phones.
+
+**Gift polish (2026-12-25).** After reviewing all 36 gifts side by side, nine were rebuilt to look like toys a toddler would want:
+- the xylophone became a pull-along xylophone on a red cart, with mallets;
+- the shape sorter became a bright cube with coloured holes and chunky pieces;
+- the watering can became pink and round, with a smile, flowers and water drops;
+- the bubble wand became a bottle with big tinted bubbles;
+- the puzzle box became a peg puzzle with knobs;
+- the plane became a fat cartoon plane;
+- the tea set became a tea-party tray with a cupcake;
+- the auto-rickshaw became recognisable: one front wheel and a canopy;
+- the gold car became the grand prize: a racing car with a driver, a spoiler and a number 1.
+Every teddy got rosy cheeks, the bunny holds a carrot and the polar bear wears a scarf. `node scripts/preview-gifts.mjs <ids>` (tools/story-videos) renders a side-by-side check without touching the app's art.
+
+**Activity header (Task 3, 2026-12-25).** 64 dp:
+- a wooden day sign on the left;
+- the day's games as stepping stones in the middle (the current one glows and bobs, finished ones carry a gold star);
+- today's toffee jar on the right.
+The star lands on the current stone when its toffee reaches the jar. The sound button and the "Hi, name" bar are no longer on the game screen; they stay on the day screen and the trail.
+
+**Games feel like games (Task 4, 2026-12-25).** No new packages. Skia is not installed, and adding it would need a new APK. Everything moves with React Native's native-driver animations and pre-drawn pictures.
+- **Stage.** One pre-drawn forest picture: sky, pale far trees, middle bushes and a meadow with a path, drawn as SVG by `tools/story-videos/scripts/render-stage.mjs`. The front grass is a separate strip that sways, and a butterfly crosses every 20 seconds or so. One picture rather than three layers keeps the drawing cost low on slow phones.
+- **Board.** The game sits on a wooden-framed board that is slightly see-through, so the forest shows behind it. The buddy peeks over its corner.
+- **Hand.** A new pointing hand (`ui/hand_point.svg`) taps twice with a ripple, or for drawing slides along a dotted path. It shows soon after a game starts and again after 5 seconds without a touch, and any touch hides it. In games with several rounds it shows straight away only in the first round: it points at the answer, so later rounds give the child a real try first. It never shows in the cups game, where it would give the ball away; there the right cup glows after two misses. The spoken reminder still comes once after 8 seconds.
+- **Feel.**
+  - Every tile is a springy 3D button: it squashes the moment it is touched and springs back with a stretch.
+  - A right answer sparkles, plays a pop and makes the buddy jump. A finished round adds a chime.
+  - A wrong answer wobbles, plays a soft boop, and the buddy tilts its head with a "?". After two misses the right answer glows.
+- **Toffees.** The toffee still flies to the jar once per finished game, not once per right answer, so the toffee count keeps its meaning (one per game).
+- **Rounds and win.** Dots show the rounds. A finished game shows a 1.5-second burst of confetti and stars while the buddy dances and the toffee flies.
+- **What happens next.** After a new win the next game not yet played starts straight away; after a replay, the child goes back to the day. The "back to the day" control is now a round icon button (72 dp, bottom left).

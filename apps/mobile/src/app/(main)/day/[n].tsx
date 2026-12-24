@@ -14,7 +14,7 @@ import { giftForDay } from '@/features/gifts/gifts';
 import { useGiftStore } from '@/features/gifts/store';
 import { Unboxing } from '@/features/gifts/Unboxing';
 import { GoldenFinish } from '@/features/level1/GoldenFinish';
-import { STAGE_SKY } from '@/features/level1/game/art';
+import { STAGE_MID } from '@/features/level1/game/art';
 import { StageBackdrop } from '@/features/level1/game/GameStage';
 import { Squishy } from '@/features/level1/game/Squishy';
 import { ALL_DONE, playable } from '@/features/level1/howto';
@@ -160,7 +160,7 @@ export default function DayRoute() {
     return (
       <Screen
         backdrop={<StageBackdrop />}
-        background={STAGE_SKY}
+        background={STAGE_MID}
         footer={
           <View style={styles.backRow}>
             <Squishy accessibilityLabel="Back to the day" onPress={() => setRunning(null)} rounded={36} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.back}>
