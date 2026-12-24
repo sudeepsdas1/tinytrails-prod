@@ -2,7 +2,8 @@
 //   toffee_<colour>.webp (+ @2x, @3x)  stills with a soft shadow, for chips, shelves and icons
 //   toffee_spin_<colour>.webp          animated, one full turn, for the toffee flying to the jar
 //   jar_<0..9>.webp (+ @2x, @3x)       the glass jar holding 0 to 9 toffees
-// Usage: node scripts/render-rewards.mjs [--only toffee|spin|jar] [--out <dir>]
+//   sparkle.webp (+ @2x, @3x)          a golden star for the golden toffee's trail
+// Usage: node scripts/render-rewards.mjs [--only toffee|spin|jar|sparkle] [--out <dir>]
 // Uses the Chrome already installed on this computer (nothing is downloaded).
 import { bundle } from '@remotion/bundler';
 import { openBrowser, renderFrames, renderStill, selectComposition } from '@remotion/renderer';
@@ -27,6 +28,7 @@ const TOFFEE_DP = 96;
 const GOLD_DP = 200; // the golden toffee is shown large at the end of a day
 const JAR_DP = 88;
 const JAR_MAX = 9;
+const SPARKLE_DP = 28;
 const SPIN_PX = { strawberry: 240, mango: 240, mint: 240, gold: 360 };
 const SPIN_FRAMES = 24;
 
@@ -69,6 +71,12 @@ if (!only || only === 'jar')
     await writeScaled(png, `jar_${fill}`, JAR_DP);
     console.log(`jar_${fill}`);
   }
+
+if (!only || only === 'sparkle') {
+  const png = await still('SparkleStill', {}, SPARKLE_DP * 6);
+  await writeScaled(png, 'sparkle', SPARKLE_DP);
+  console.log('sparkle');
+}
 
 if (!only || only === 'spin')
   for (const colour of COLOURS) {

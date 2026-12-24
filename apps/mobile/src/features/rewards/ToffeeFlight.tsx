@@ -1,9 +1,9 @@
-import { Illustration } from '@tinytrails/art';
+import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { playSound } from '@/features/audio/sounds';
 import { ToffeeArt } from './ToffeeArt';
-import type { ToffeeColour } from './art';
+import { SPARKLE, type ToffeeColour } from './art';
 
 export type Point = { x: number; y: number };
 
@@ -49,7 +49,7 @@ export function ToffeeFlight({
   const golden = colour === 'gold';
   const [pop] = useState(() => new Animated.Value(0));
   const [fly] = useState(() => new Animated.Value(0));
-  const [trail] = useState(() => (golden ? Array.from({ length: 7 }, () => new Animated.Value(0)) : []));
+  const [trail] = useState(() => (golden ? Array.from({ length: 6 }, () => new Animated.Value(0)) : []));
   const [path] = useState(() => arcPoints(from, to, golden ? 120 : 160));
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export function ToffeeFlight({
               },
             ]}
           >
-            <Illustration slug="star" size={24} />
+            <Image source={SPARKLE} style={styles.sparkle} accessible={false} />
           </Animated.View>
         );
       })}
@@ -129,4 +129,5 @@ export function ToffeeFlight({
 
 const styles = StyleSheet.create({
   abs: { position: 'absolute', left: 0, top: 0 },
+  sparkle: { width: 24, height: 24 },
 });

@@ -25,6 +25,9 @@ export const TOFFEE_SPIN: Record<ToffeeColour, Asset> = {
   gold: require('../../../assets/rewards/toffee_spin_gold.webp'),
 };
 
+/** A puffy golden star, for the golden toffee's sparkle trail. */
+export const SPARKLE: Asset = require('../../../assets/rewards/sparkle.webp');
+
 /** The glass jar holding 0 to 9 toffees (a day has at most 8 activities plus the golden toffee). */
 const JAR: Asset[] = [
   require('../../../assets/rewards/jar_0.webp'),

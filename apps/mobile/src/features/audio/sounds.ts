@@ -40,6 +40,30 @@ export function instrumentSound(label: string): SoundName | null {
   return key in FILES ? (key as SoundName) : null;
 }
 
+function playerFor(name: SoundName): AudioPlayer {
+  let player = players.get(name);
+  if (!player) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { createAudioPlayer } = require('expo-audio') as typeof import('expo-audio');
+    player = createAudioPlayer(FILES[name]);
+    players.set(name, player);
+  }
+  return player;
+}
+
+/**
+ * Gets sounds ready before they are needed. Creating a native player takes a moment on slower
+ * phones, and doing it in the middle of an animation makes it stutter, so screens call this
+ * shortly after they open (for example, the reward sounds when a day opens).
+ */
+export function warmSounds(names: readonly SoundName[]): void {
+  try {
+    for (const n of names) playerFor(n);
+  } catch {
+    // audio is optional
+  }
+}
+
 /**
  * Plays a bundled sound. Never throws: if audio is unavailable (tests, web, an
  * unsupported device) the caller still has the visual and haptic feedback.
@@ -47,13 +71,7 @@ export function instrumentSound(label: string): SoundName | null {
 export function playSound(name: SoundName): void {
   if (isMuted()) return;
   try {
-    let player = players.get(name);
-    if (!player) {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { createAudioPlayer } = require('expo-audio') as typeof import('expo-audio');
-      player = createAudioPlayer(FILES[name]);
-      players.set(name, player);
-    }
+    const player = playerFor(name);
     void player.seekTo(0);
     player.play();
   } catch {

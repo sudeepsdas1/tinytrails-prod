@@ -1,7 +1,8 @@
 import { Redirect, useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Screen, Text } from '@/components/ui';
+import { warmSounds } from '@/features/audio/sounds';
 import { GoldenFinish } from '@/features/level1/GoldenFinish';
 import { ToffeeJar } from '@/features/level1/ToffeeJar';
 import { TopBar } from '@/features/nav/TopBar';
@@ -21,6 +22,10 @@ export default function RewardsPreview() {
   const [count, setCount] = useState(2);
   const [flights, setFlights] = useState<{ id: number; from: Point; to: Point; colour: ToffeeColour }[]>([]);
   const [golden, setGolden] = useState(0);
+  useEffect(() => {
+    const id = setTimeout(() => warmSounds(['pop', 'plink', 'golden', 'chime']), 1200);
+    return () => clearTimeout(id);
+  }, []);
   if (!isDevMenuEnabled) return <Redirect href="/grownups" />;
 
   const earn = async () => {

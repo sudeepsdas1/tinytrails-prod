@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button, Screen, Text } from '@/components/ui';
 import { SafeArea } from '@/components/SafeArea';
 import { track } from '@/features/analytics/analytics';
+import { warmSounds } from '@/features/audio/sounds';
 import { prefetchMonth, stopPrefetch } from '@/features/audio/voice';
 import { ActivityRunner } from '@/features/level1/ActivityRunner';
 import { DayView } from '@/features/level1/DayView';
@@ -22,6 +23,8 @@ import { useVoice } from '@/features/voice/useVoice';
 import { clock } from '@/lib/clock';
 import { spacing } from '@/theme/tokens';
 
+const REWARD_SOUNDS = ['pop', 'plink', 'golden', 'chime'] as const;
+
 export default function DayRoute() {
   const router = useRouter();
   const { n } = useLocalSearchParams<{ n: string }>();
@@ -33,6 +36,12 @@ export default function DayRoute() {
   const [running, setRunning] = useState<number | null>(null);
   const [celebrate, setCelebrate] = useState<{ streak: number } | null>(null);
   const saved = useRef(false);
+
+  useEffect(() => {
+    // Get the reward sounds ready while the day screen is quiet, not mid-animation.
+    const id = setTimeout(() => warmSounds(REWARD_SOUNDS), 1200);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     // Fetch the month's voice only while the child is on the day screen, never during a game:
