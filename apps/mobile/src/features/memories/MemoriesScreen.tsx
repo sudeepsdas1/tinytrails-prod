@@ -1,14 +1,13 @@
 import { Image } from 'expo-image';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, FlatList, ImageBackground, Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Animated, Easing, FlatList, ImageBackground, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/ui';
 import { playSound, warmSounds } from '@/features/audio/sounds';
 import { BOX_ART, GIFT_ART, ROOM_ART, TROPHY_ART } from '@/features/gifts/art.generated';
-import { GiftViewer } from '@/features/gifts/GiftViewer';
 import { GIFT_LINES, GIFTS, giftSound, isGoldenGiftDay, type Gift } from '@/features/gifts/gifts';
 import { useGiftMotion } from '@/features/gifts/motion';
 import { selectOpened, useGiftStore } from '@/features/gifts/store';
-import { Unboxing } from '@/features/gifts/Unboxing';
 import { selectDays, useLevel1Progress } from '@/features/level1/progress';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
@@ -21,11 +20,11 @@ import { TROPHIES, type Trophy, type TrophyStats } from './trophies';
 
 const PER_SHELF = 3;
 const SPOT = 92;
-const SPOT_H = 128;
+const SPOT_H = 144;
 const SHELF_H = 44;
 const ROW_H = SPOT_H + SHELF_H;
 const TROPHY = 72;
-const TROPHY_H = 104;
+const TROPHY_H = 124;
 const INK = '#5A3A1E';
 
 /** Where a gift is: still to win, won but in its box, or opened and on the shelf. */
@@ -48,8 +47,7 @@ export function MemoriesRoom() {
   const progress = useProgressStore(selectChildProgress(active?.id));
   const level1 = useLevel1Progress(selectDays(active?.id));
   const opened = useGiftStore(selectOpened(active?.id));
-  const [viewing, setViewing] = useState<Gift | null>(null);
-  const [unboxing, setUnboxing] = useState<Gift | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const id = setTimeout(() => warmSounds(['pop', 'boop', 'squeeze', 'ball', 'car_horn']), 800);
@@ -94,11 +92,11 @@ export function MemoriesRoom() {
 
   const onSpot = useCallback(
     (s: Spot) => {
-      if (s.status === 'boxed') setUnboxing(s.gift);
-      else if (s.status === 'open') setViewing(s.gift);
+      if (s.status === 'boxed') router.push(`/gift/${s.gift.day}?open=1`);
+      else if (s.status === 'open') router.push(`/gift/${s.gift.day}`);
       else say(GIFT_LINES.later);
     },
-    [say],
+    [say, router],
   );
 
   const header = (
@@ -115,7 +113,7 @@ export function MemoriesRoom() {
   );
 
   return (
-    <ImageBackground source={ROOM_ART.wall} resizeMode="repeat" style={styles.root} imageStyle={styles.wall}>
+    <ImageBackground source={ROOM_ART.wall} resizeMode="repeat" style={styles.root}>
       <FlatList
         data={rows}
         keyExtractor={(r) => String(r[0]?.gift.day)}
@@ -130,23 +128,6 @@ export function MemoriesRoom() {
         contentContainerStyle={styles.list}
       />
 
-      <Modal visible={viewing !== null} animationType="fade" onRequestClose={() => setViewing(null)}>
-        <View style={styles.modal}>{viewing ? <GiftViewer gift={viewing} onClose={() => setViewing(null)} /> : null}</View>
-      </Modal>
-
-      <Modal visible={unboxing !== null} animationType="fade" onRequestClose={() => setUnboxing(null)}>
-        <View style={[styles.modal, styles.unboxing]}>
-          {unboxing && active ? (
-            <Unboxing
-              gift={unboxing}
-              say={say}
-              doneLabel="Back to my shelf"
-              onOpened={() => useGiftStore.getState().open(active.id, unboxing.day)}
-              onDone={() => setUnboxing(null)}
-            />
-          ) : null}
-        </View>
-      </Modal>
     </ImageBackground>
   );
 }
@@ -203,8 +184,8 @@ function Header({
                   {art ? (
                     <Image source={earned ? art.still : art.soon} style={styles.trophyImage} contentFit="contain" accessible={false} />
                   ) : null}
-                  <View style={[styles.tag, earned ? null : styles.tagSoft]}>
-                    <Text variant="caption" color={INK} center numberOfLines={1}>
+                  <View style={[styles.tag, styles.trophyTag, earned ? null : styles.tagSoft]}>
+                    <Text variant="caption" color={INK} center numberOfLines={2} style={styles.trophyText}>
                       {trophy.label}
                     </Text>
                   </View>
@@ -300,7 +281,7 @@ const GiftSpot = memo(function GiftSpot({ spot, onPress }: { spot: Spot; onPress
         </Animated.View>
       </Animated.View>
       <View style={[styles.tag, status === 'open' ? null : styles.tagSoft]}>
-        <Text variant="caption" color={INK} center numberOfLines={1}>
+        <Text variant="caption" color={INK} center numberOfLines={2} style={styles.trophyText}>
           {label}
         </Text>
       </View>
@@ -310,7 +291,6 @@ const GiftSpot = memo(function GiftSpot({ spot, onPress }: { spot: Spot; onPress
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#F2C49A' },
-  wall: { width: 180, height: 180 },
   list: { paddingBottom: spacing.xl },
   titleRow: {
     position: 'absolute',
@@ -331,8 +311,10 @@ const styles = StyleSheet.create({
   },
   toffees: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   trophyRow: { height: TROPHY_H, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'flex-end', paddingHorizontal: spacing.sm },
-  trophy: { width: 108, height: TROPHY_H, alignItems: 'center', justifyContent: 'flex-end' },
+  trophy: { width: 116, height: TROPHY_H, alignItems: 'center', justifyContent: 'flex-end' },
   trophyImage: { width: TROPHY, height: TROPHY },
+  trophyTag: { maxWidth: 116 },
+  trophyText: { fontSize: 14, lineHeight: 17 },
   spots: { height: SPOT_H, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'flex-end', paddingHorizontal: spacing.sm },
   spot: { width: 108, height: SPOT_H, alignItems: 'center', justifyContent: 'flex-end' },
   spotImage: { width: SPOT, height: SPOT },
@@ -346,6 +328,4 @@ const styles = StyleSheet.create({
     maxWidth: 108,
   },
   tagSoft: { backgroundColor: 'rgba(255, 246, 228, 0.6)' },
-  modal: { flex: 1, backgroundColor: '#FFF6E3' },
-  unboxing: { justifyContent: 'center' },
 });

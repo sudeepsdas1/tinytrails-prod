@@ -10,18 +10,23 @@ import { Confetti } from './Confetti';
 import { GIFT_LINES, giftLine, giftSound, isGoldenGiftDay, type Gift } from './gifts';
 
 const TITLE_H = 72;
-const STAGE = 320;
+const STAGE = 360;
 const SHELF_AREA = 130;
-const BOX = 200;
+const BOX = 240;
 const GIFT = 220;
 const SHELF_W = 340;
 const SHELF_H = (SHELF_W * 50) / 360;
 const TAPS = 3;
 /** Where the gift's centre sits, measured from the stage centre: in the box, risen, on the shelf. */
-const IN_BOX_Y = 40;
-const RISEN_Y = -40;
-const SHELF_Y = STAGE / 2 + SHELF_AREA - SHELF_H + 10 - 29;
-const ON_SHELF_SCALE = 0.5;
+const BOX_BOTTOM = 20;
+const IN_BOX_Y = STAGE / 2 - BOX_BOTTOM - BOX / 2;
+/** High enough that the gift floats clear above the open box. */
+const RISEN_Y = -90;
+const ON_SHELF_SCALE = 0.7;
+/** The model stands about a quarter of the picture below its centre; this puts it on the shelf top. */
+const SHELF_Y = STAGE / 2 + SHELF_AREA - SHELF_H + 10 - 0.26 * GIFT * ON_SHELF_SCALE;
+/** Confetti bursts from the top of the box. */
+const BURST_Y = STAGE - BOX_BOTTOM - BOX * 0.7;
 const NUDGE_MS = 3500;
 
 type Phase = 'arrive' | 'taps' | 'opening' | 'reveal' | 'shelf' | 'done';
@@ -225,7 +230,9 @@ export function Unboxing({
             accessible={false}
           />
         </Animated.View>
-        <Confetti fire={confetti} count={kind === 'gold' ? 30 : 22} spread={kind === 'gold' ? 170 : 150} />
+        <View pointerEvents="none" style={styles.burst}>
+          <Confetti fire={confetti} count={kind === 'gold' ? 30 : 22} spread={kind === 'gold' ? 170 : 150} />
+        </View>
         {!opening ? <TapDots taps={ribbon} /> : null}
       </Pressable>
 
@@ -272,7 +279,8 @@ const styles = StyleSheet.create({
   root: { alignSelf: 'stretch', alignItems: 'center' },
   title: { height: TITLE_H, justifyContent: 'center', paddingHorizontal: spacing.lg },
   stage: { height: STAGE, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' },
-  box: { width: BOX, height: BOX, marginBottom: 20 },
+  box: { width: BOX, height: BOX, marginBottom: BOX_BOTTOM },
+  burst: { position: 'absolute', left: 0, right: 0, top: BURST_Y - 1, height: 2 },
   boxImage: { ...StyleSheet.absoluteFill },
   shelfArea: { height: SHELF_AREA, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' },
   shelf: { width: SHELF_W, height: SHELF_H },
