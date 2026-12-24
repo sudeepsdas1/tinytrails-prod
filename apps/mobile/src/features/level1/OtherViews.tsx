@@ -1,9 +1,13 @@
 import { Illustration } from '@tinytrails/art';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
-import { GhostHand } from './Ghost';
+import { gameFeel } from './game/feel';
+import { RoundDots } from './game/GameStage';
+import { PointerHand } from './game/PointerHand';
+import { Squishy } from './game/Squishy';
+import { useHandCue } from './game/useHandCue';
 import { NUMBER_WORDS, PRAISE } from './howto';
 import { Picture } from './Picture';
 import { IDLE_REPEAT_MS, RoundsView, pauseAfter, useTimers } from './RoundsView';
@@ -25,9 +29,34 @@ function useIdleReminder(line: string, say: (t: string) => void, bump: unknown, 
   return hintFor === bump;
 }
 
+/** One thing to count: a springy tile that sparkles when it is counted. */
+function CountTile({ word, n, size, counted, hand, onHandDone, onTap }: { word: string; n: number; size: number; counted: boolean; hand: boolean; onHandDone: () => void; onTap: () => void }) {
+  const [sparkle, setSparkle] = useState(0);
+  const inner = Math.max(touch.child, size);
+  return (
+    <View>
+      <Squishy
+        accessibilityLabel={`${word} ${n}`}
+        done={counted}
+        sparkle={sparkle}
+        onPress={() => {
+          if (counted) return;
+          setSparkle((k) => k + 1);
+          onTap();
+        }}
+        faceStyle={[styles.countFace, { minWidth: inner, minHeight: inner }]}
+      >
+        <Picture option={{ id: `o${n}`, word }} size={size} />
+      </Squishy>
+      {hand ? <PointerHand onDone={onHandDone} /> : null}
+    </View>
+  );
+}
+
 /**
  * Tap each thing while the voice counts: "one", "two", "three"… Then the question "How many?"
- * with the right number and one other to tap.
+ * with the right number and one other to tap. Dots on top show the two parts; a pointing hand
+ * shows the next thing to tap at the start and after 5 seconds without a touch.
  */
 export function CountView({
   word,
@@ -53,13 +82,16 @@ export function CountView({
   const [asking, setAsking] = useState(false);
   const counted = tapped.length >= total;
   const later = useTimers();
-  const hint = useIdleReminder(reminder, say, counted ? -1 : tapped.length, counted ? 1e9 : idleMs);
+  useIdleReminder(reminder, say, counted ? -1 : tapped.length, counted ? 1e9 : idleMs);
+  const cue = useHandCue(tapped.length, counted);
   const next = Array.from({ length: total }, (_, i) => i).find((i) => !tapped.includes(i));
   const size = total > 8 ? 72 : total > 4 ? 90 : 116;
+  const parts = ask ? 2 : 1;
 
   if (asking && ask) {
     return (
       <View style={styles.column}>
+        <RoundDots total={parts} current={1} />
         <View style={[styles.field, styles.counted]}>
           {Array.from({ length: total }, (_, i) => (
             <Picture key={i} option={{ id: `s${i}`, word }} size={total > 6 ? 40 : 56} />
@@ -70,32 +102,33 @@ export function CountView({
     );
   }
   return (
-    <View style={styles.field}>
-      {Array.from({ length: total }, (_, i) => (
-        <Pressable
-          key={i}
-          accessibilityRole="button"
-          accessibilityLabel={`${word} ${i + 1}`}
-          onPress={() => {
-            if (counted || tapped.includes(i)) return;
-            playSound('pop');
-            const n = tapped.length + 1;
-            setTapped([...tapped, i]);
-            const line = `${NUMBER_WORDS[n] ?? String(n)}!`;
-            say(line);
-            if (n < total) return;
-            later(() => (ask ? setAsking(true) : onAllDone()), pauseAfter(line) + 300);
-          }}
-          style={[
-            styles.tile,
-            { minWidth: Math.max(touch.child, size), minHeight: Math.max(touch.child, size) },
-            tapped.includes(i) && styles.hit,
-          ]}
-        >
-          <Picture option={{ id: `o${i}`, word }} size={size} />
-          {hint && i === next ? <GhostHand /> : null}
-        </Pressable>
-      ))}
+    <View style={styles.column}>
+      <RoundDots total={parts} current={0} />
+      <View style={styles.field}>
+        {Array.from({ length: total }, (_, i) => (
+          <CountTile
+            key={i}
+            word={word}
+            n={i + 1}
+            size={size}
+            counted={tapped.includes(i)}
+            hand={cue.show && i === next}
+            onHandDone={cue.done}
+            onTap={() => {
+              if (counted || tapped.includes(i)) return;
+              playSound('pop');
+              const n = tapped.length + 1;
+              setTapped([...tapped, i]);
+              const line = `${NUMBER_WORDS[n] ?? String(n)}!`;
+              say(line);
+              if (n < total) return;
+              gameFeel.cheer();
+              playSound('chime');
+              later(() => (ask ? setAsking(true) : onAllDone()), pauseAfter(line) + 300);
+            }}
+          />
+        ))}
+      </View>
     </View>
   );
 }
@@ -162,7 +195,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.sm,
   },
-  hit: { borderColor: colors.success, opacity: 0.6 },
+  countFace: { padding: spacing.sm },
   ear: { padding: spacing.sm, borderRadius: radius.pill, opacity: 0.35 },
   earOn: { opacity: 1, backgroundColor: colors.primaryLight },
 });

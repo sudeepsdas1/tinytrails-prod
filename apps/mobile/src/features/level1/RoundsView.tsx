@@ -1,14 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { lineSeconds } from '@/features/audio/voice';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
-import { colors, radius, spacing, touch } from '@/theme/tokens';
-import { GhostHand } from './Ghost';
+import { radius, spacing, touch } from '@/theme/tokens';
+import { gameFeel } from './game/feel';
+import { RoundDots } from './game/GameStage';
+import { PointerHand } from './game/PointerHand';
+import { Squishy } from './game/Squishy';
 import { LOOK_AGAIN, PRAISE } from './howto';
 import { Picture } from './Picture';
 import type { Option, Round } from './derive';
 
 export const IDLE_REPEAT_MS = 8000;
+/** The pointing hand shows at the start of each round, then again after this long with no touch. */
+export const HAND_IDLE_MS = 5000;
+const HAND_FIRST_MS = 900;
+/** After this many wrong taps in a round, the right answer glows. */
+const GLOW_AFTER = 2;
 
 /** How long to wait for a spoken line to end before moving on. */
 export const pauseAfter = (line: string): number =>
@@ -42,54 +50,54 @@ function Tile({
   option,
   size,
   onTap,
-  ghost,
+  hand,
+  onHandDone,
   hit,
+  glow,
 }: {
   option: Option;
   size: number;
+  /** True for a right tap (or one that is ignored), false for a wrong one. */
   onTap: () => boolean;
-  ghost: boolean;
+  /** Show the pointing hand on this tile. */
+  hand: boolean;
+  onHandDone: () => void;
   hit: boolean;
+  glow: boolean;
 }) {
-  const [shake] = useState(() => new Animated.Value(0));
-  const wobble = () =>
-    Animated.sequence([
-      Animated.timing(shake, { toValue: 1, duration: 60, useNativeDriver: true }),
-      Animated.timing(shake, { toValue: -1, duration: 90, useNativeDriver: true }),
-      Animated.timing(shake, { toValue: 0, duration: 60, useNativeDriver: true }),
-    ]).start();
+  const [wobble, setWobble] = useState(0);
+  const [sparkle, setSparkle] = useState(0);
+  const inner = Math.max(touch.child, size);
   return (
-    <Animated.View
-      style={{
-        transform: [
-          { translateX: shake.interpolate({ inputRange: [-1, 1], outputRange: [-10, 10] }) },
-        ],
-      }}
-    >
-      <Pressable
-        accessibilityRole="button"
+    <View>
+      <Squishy
         accessibilityLabel={option.label ?? option.glyph ?? option.word ?? 'choice'}
         onPress={() => {
-          if (!onTap()) wobble();
+          if (onTap()) {
+            if (!hit) setSparkle((n) => n + 1);
+          } else setWobble((n) => n + 1);
         }}
-        style={[
-          styles.tile,
-          { minWidth: Math.max(touch.child, size), minHeight: Math.max(touch.child, size) },
-          hit && styles.hit,
-        ]}
+        done={hit}
+        glow={glow && !hit}
+        wobble={wobble}
+        sparkle={sparkle}
+        faceStyle={[styles.tile, { minWidth: inner, minHeight: inner }]}
       >
         <Picture option={option} size={size} />
-        {ghost ? <GhostHand /> : null}
-      </Pressable>
-    </Animated.View>
+      </Squishy>
+      {hand ? <PointerHand onDone={onHandDone} /> : null}
+    </View>
   );
 }
 
 /**
  * Rounds of tapping. The activity reads the first question; later rounds read their own. A right
- * tap is celebrated out loud before the next round; a wrong tap wobbles and gets a gentle hint. A
- * tapped letter or number says its own name first. After 8 seconds of nothing the question is
- * read again once and a ghost hand shows what to tap (one reminder per pause, never a loop).
+ * tap sparkles and is celebrated out loud (the buddy cheers) before the next round; a wrong tap
+ * wobbles, the buddy looks puzzled and a gentle hint is spoken; after two wrong taps the right
+ * answer glows. A tapped letter or number says its own name first. A pointing hand shows what to
+ * tap at the start of each round and again after 5 seconds without a touch (any touch hides it).
+ * After 8 seconds of nothing the question is read again once (never in a loop). Dots on top show
+ * the rounds.
  */
 export function RoundsView({
   rounds,
@@ -117,11 +125,16 @@ export function RoundsView({
   const [index, setIndex] = useState(0);
   const [hits, setHits] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
-  // Every tap bumps `touches`; the ghost hand shows only if nothing has happened since the last bump.
+  // Every touch bumps `touches`; the spoken reminder waits for a quiet spell after the last bump.
   const [touches, setTouches] = useState(0);
-  const [hintFor, setHintFor] = useState(-1);
+  const [roundStart, setRoundStart] = useState(0);
+  const [wrongs, setWrongs] = useState(0);
+  // The hand plays when `handFor` matches the current moment (round, touches, finished demos).
+  const [cycle, setCycle] = useState(0);
+  const [handFor, setHandFor] = useState('');
   const later = useTimers();
-  const hint = hintFor === touches && !busy;
+  const handKey = `${index}:${touches}:${cycle}`;
+  const showHand = handFor === handKey && !busy;
   const round = rounds[index];
   const reminder = round ? fullPrompt(round.say, howTo) : '';
 
@@ -135,12 +148,16 @@ export function RoundsView({
 
   useEffect(() => {
     if (busy) return;
-    const id = setTimeout(() => {
-      setHintFor(touches);
-      say(reminder);
-    }, idleMs);
+    const id = setTimeout(() => say(reminder), idleMs);
     return () => clearTimeout(id);
   }, [touches, index, idleMs, reminder, say, busy]);
+
+  useEffect(() => {
+    if (busy) return;
+    const first = touches === roundStart && cycle === 0;
+    const id = setTimeout(() => setHandFor(handKey), first ? HAND_FIRST_MS : HAND_IDLE_MS);
+    return () => clearTimeout(id);
+  }, [handKey, busy, touches, roundStart, cycle]);
 
   if (!round) return null;
   const need = round.need ?? 1;
@@ -163,6 +180,9 @@ export function RoundsView({
     // A letter or number says its own name ("B") first, unless the next line already says it.
     if (o.glyph && !saysGlyph(reply, o.glyph)) say(o.glyph.toUpperCase());
     if (!ok) {
+      playSound('boop');
+      gameFeel.hmm();
+      setWrongs((n) => n + 1);
       say(reply);
       return false;
     }
@@ -173,6 +193,8 @@ export function RoundsView({
     if (next.length < need) return true;
     // Round done: say the cheer (or the card's line for this picture), then move on.
     const line = reply;
+    playSound('chime');
+    gameFeel.cheer();
     say(line);
     setBusy(true);
     later(() => {
@@ -181,13 +203,17 @@ export function RoundsView({
       else {
         setIndex(index + 1);
         setHits([]);
+        setWrongs(0);
+        setCycle(0);
+        setRoundStart(touches + 1);
       }
     }, pauseAfter(line));
     return true;
   };
 
   return (
-    <View style={styles.column}>
+    <View style={styles.column} onTouchStart={() => setTouches((n) => n + 1)}>
+      <RoundDots total={rounds.length} current={index} />
       {round.show && round.show.length > 0 ? (
         <View style={[styles.field, styles.show]}>
           {round.show.map((o) => (
@@ -202,7 +228,9 @@ export function RoundsView({
           option={o}
           size={size}
           hit={hits.includes(o.id)}
-          ghost={hint && o.id === targetId}
+          hand={showHand && o.id === targetId}
+          onHandDone={() => setCycle((n) => n + 1)}
+          glow={wrongs >= GLOW_AFTER && round.right !== 'any' && o.id === targetId}
           onTap={() => tap(o)}
         />
       ))}
@@ -221,14 +249,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  tile: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 4,
-    borderColor: colors.border,
-    padding: spacing.sm,
-  },
-  hit: { borderColor: colors.success, opacity: 0.6 },
+  tile: { padding: spacing.sm },
 });

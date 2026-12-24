@@ -9,6 +9,9 @@ import { centreWithin, type ViewHandle } from '@/features/rewards/measure';
 import { FLIGHT, ToffeeFlight, type Point } from '@/features/rewards/ToffeeFlight';
 import { ActivityHeader } from './ActivityHeader';
 import { QuestionBar } from './Controls';
+import { CornerBuddy, WinBurst } from './game/Buddy';
+import { useGameFeel } from './game/feel';
+import { GameBoard } from './game/GameStage';
 import { derivePlan, type Plan } from './derive';
 import {
   ClapView,
@@ -79,10 +82,13 @@ export const FINISH_MS = SETTLE_MS + FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700
  * question on top (read aloud once, with the "how to play" line and an ear button to hear it again)
  * and the game below. When the game ends, `onEarn` is called at once (so the toffee is saved even if
  * the child leaves straight away; it returns false for a replay, which earns nothing). A new toffee
- * pops out of the game, spins, flies into the jar and drops in; then `onClose` is called.
+ * pops out of the game, spins, flies into the jar and drops in, while the buddy dances in a burst
+ * of confetti and stars; then `onClose` is called (with true after a new win). The game sits on a
+ * framed board with the buddy in its corner, cheering right answers and puzzling over wrong ones.
  */
 export function ActivityRunner({
   activity,
+  buddy,
   day,
   orders,
   done: doneOrders,
@@ -93,6 +99,8 @@ export function ActivityRunner({
   onClose,
 }: {
   activity: Level1Activity;
+  /** The child's buddy, who watches from the corner of the board. */
+  buddy: string;
   /** The journey day, for the day sign. */
   day: number;
   /** Every game of the day, in order, and the ones already finished (the stepping stones). */
@@ -103,7 +111,8 @@ export function ActivityRunner({
   /** Toffees in today's jar, including one just earned. */
   toffees: number;
   onEarn: () => boolean;
-  onClose: () => void;
+  /** Called when the game has finished celebrating; `won` is true for a new win (not a replay). */
+  onClose: (won: boolean) => void;
 }) {
   const plan = useMemo(() => derivePlan(activity), [activity]);
   const opening = fullPrompt(plan.question, plan.howTo);
@@ -116,13 +125,14 @@ export function ActivityRunner({
   const [flight, setFlight] = useState<{ from: Point; to: Point; colour: ToffeeColour } | null>(null);
   // A replay keeps its star; a new game earns it when its toffee lands in the jar.
   const [already] = useState(() => doneOrders.includes(activity.order));
+  useEffect(() => useGameFeel.getState().reset(), []);
   const rootRef = useRef<ViewHandle>(null);
   const bodyRef = useRef<ViewHandle>(null);
   const jarRef = useRef<ViewHandle>(null);
 
   useEffect(() => {
     if (!finished) return;
-    playSound('chime');
+    playSound('tada');
     // The toffee pops up once the game has cleared away (doing both at once stuttered on slow phones).
     const settle = earned
       ? setTimeout(() => {
@@ -135,7 +145,7 @@ export function ActivityRunner({
         }, SETTLE_MS)
       : undefined;
     if (earned) say(TOFFEE_LINE);
-    const id = setTimeout(onClose, earned ? FINISH_MS : 1200);
+    const id = setTimeout(() => onClose(earned), earned ? FINISH_MS : 1500);
     return () => {
       clearTimeout(id);
       clearTimeout(settle);
@@ -155,7 +165,7 @@ export function ActivityRunner({
   };
 
   let body: React.ReactNode;
-  if (finished) body = null;
+  if (finished) body = <WinBurst buddy={buddy} />;
   else if (!started) body = null;
   else
     switch (plan.mode) {
@@ -272,16 +282,18 @@ export function ActivityRunner({
         <GuideCard plan={plan} onPlay={play} />
       ) : (
         <>
-          {finished ? null : (
-            <QuestionBar
-              question={question}
-              howTo={plan.howTo}
-              onRepeat={() => sayNow(fullPrompt(question, plan.howTo))}
-            />
-          )}
-          <View ref={bodyRef} collapsable={false} style={styles.body}>
-            {body}
-          </View>
+          <QuestionBar
+            question={question}
+            howTo={plan.howTo}
+            onRepeat={() => {
+              if (!finished) sayNow(fullPrompt(question, plan.howTo));
+            }}
+          />
+          <GameBoard corner={finished ? null : <CornerBuddy buddy={buddy} />}>
+            <View ref={bodyRef} collapsable={false} style={styles.body}>
+              {body}
+            </View>
+          </GameBoard>
         </>
       )}
       {flight ? (
@@ -299,7 +311,7 @@ export function ActivityRunner({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, gap: spacing.md },
+  root: { flex: 1, gap: spacing.sm },
   body: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   guideWrap: { alignItems: 'center' },
   guide: {

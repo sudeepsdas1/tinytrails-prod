@@ -9,6 +9,8 @@ export interface ScreenProps {
   footer?: ReactNode;
   scroll?: boolean;
   background?: string;
+  /** Drawn behind everything, edge to edge (for example the game stage's forest). */
+  backdrop?: ReactNode;
 }
 
 export function Screen({
@@ -16,6 +18,7 @@ export function Screen({
   footer,
   scroll = true,
   background = colors.background,
+  backdrop,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const body = scroll ? (
@@ -34,6 +37,7 @@ export function Screen({
       style={[styles.root, { backgroundColor: background, paddingTop: insets.top }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
+      {backdrop}
       <View style={styles.flex}>{body}</View>
       {footer ? (
         <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>

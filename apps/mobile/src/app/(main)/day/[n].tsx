@@ -14,6 +14,9 @@ import { giftForDay } from '@/features/gifts/gifts';
 import { useGiftStore } from '@/features/gifts/store';
 import { Unboxing } from '@/features/gifts/Unboxing';
 import { GoldenFinish } from '@/features/level1/GoldenFinish';
+import { STAGE_SKY } from '@/features/level1/game/art';
+import { StageBackdrop } from '@/features/level1/game/GameStage';
+import { Squishy } from '@/features/level1/game/Squishy';
 import { ALL_DONE, playable } from '@/features/level1/howto';
 import { selectDays, useLevel1Progress } from '@/features/level1/progress';
 import { TopBar } from '@/features/nav/TopBar';
@@ -26,7 +29,7 @@ import { useVoice } from '@/features/voice/useVoice';
 import { clock } from '@/lib/clock';
 import { spacing } from '@/theme/tokens';
 
-const REWARD_SOUNDS = ['pop', 'plink', 'golden', 'chime'] as const;
+const REWARD_SOUNDS = ['pop', 'plink', 'golden', 'chime', 'boop', 'tada'] as const;
 const GIFT_SOUNDS = ['boop', 'rustle', 'tada'] as const; // plink and golden are in REWARD_SOUNDS
 
 export default function DayRoute() {
@@ -104,15 +107,20 @@ export default function DayRoute() {
     return !before.includes(order);
   };
 
-  const close = () => {
-    setRunning(null);
+  /** After a game: on to the next one not played yet (after a new win), or back to the day. */
+  const close = (won: boolean) => {
     const now = useLevel1Progress.getState().byChild[active.id]?.[dayNo];
     const finishedNow = activities.every((a) => now?.done.includes(a.order));
     if (finishedNow && saved.current) {
+      setRunning(null);
       setCelebrate({ streak: saveDay() });
       useTrailWalk.getState().start(dayNo);
       say(ALL_DONE);
+      return;
     }
+    const left = activities.filter((a) => !now?.done.includes(a.order));
+    const next = left.find((a) => running !== null && a.order > running) ?? left[0];
+    setRunning(won && next ? next.order : null);
   };
 
   const gift = giftForDay(dayNo);
@@ -151,7 +159,15 @@ export default function DayRoute() {
   if (activity) {
     return (
       <Screen
-        footer={<Button label="Back to the day" variant="ghost" onPress={() => setRunning(null)} />}
+        backdrop={<StageBackdrop />}
+        background={STAGE_SKY}
+        footer={
+          <View style={styles.backRow}>
+            <Squishy accessibilityLabel="Back to the day" onPress={() => setRunning(null)} rounded={36} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.back}>
+              <Illustration slug="back" size={40} />
+            </Squishy>
+          </View>
+        }
         scroll={false}
       >
         <SafeArea
@@ -168,6 +184,7 @@ export default function DayRoute() {
         >
           <ActivityRunner
             activity={activity}
+            buddy={active.buddy}
             day={day.journeyDay}
             orders={activities.map((a) => a.order)}
             done={done}
@@ -203,4 +220,6 @@ export default function DayRoute() {
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xl },
   gift: { flex: 1, justifyContent: 'center' },
+  backRow: { flexDirection: 'row', paddingLeft: spacing.xs },
+  back: { width: 72, height: 72 },
 });

@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { useMute } from '@/features/audio/mute';
 import { hush } from '@/features/voice/speak';
-import { colors, radius, spacing, touch } from '@/theme/tokens';
+import { colors, radius, shadows, spacing, touch } from '@/theme/tokens';
+import { Squishy } from './game/Squishy';
 
 /** Turns every sound in the app off and on. Remembered between visits. */
 export function MuteButton({ size = touch.child }: { size?: number }) {
@@ -49,18 +50,15 @@ export function QuestionBar({
           {howTo}
         </Text>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Say it again"
-        onPress={onRepeat}
-        hitSlop={8}
-        style={[styles.round, styles.ear]}
-      >
-        <Illustration slug="speaker" size={44} />
-      </Pressable>
+      <Squishy accessibilityLabel="Say it again" onPress={onRepeat} rounded={EAR / 2} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.ear}>
+        <Illustration slug="speaker" size={46} />
+      </Squishy>
     </View>
   );
 }
+
+/** The "say it again" button: big enough for small fingers, never at the screen edge. */
+const EAR = 80;
 
 const styles = StyleSheet.create({
   round: {
@@ -76,10 +74,11 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
-    borderWidth: 3,
-    borderColor: colors.border,
-    padding: spacing.md,
+    paddingVertical: spacing.sm,
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.sm,
+    ...shadows.card,
   },
   words: { flex: 1, gap: spacing.xs },
-  ear: { width: touch.child, height: touch.child, borderRadius: touch.child / 2 },
+  ear: { width: EAR, height: EAR },
 });
