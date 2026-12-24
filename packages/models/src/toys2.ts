@@ -60,47 +60,140 @@ export function kite(k: Kit): G {
   return g;
 }
 
+/** A bubble bottle with a big wand and shimmering bubbles floating off it. */
 export function bubbleWand(k: Kit): G {
   const g = k.group();
-  k.put(g, k.cyl(0.06, 0.06, 1.4, '#B57EDC', { gloss: 0.7 }), [-0.4, -0.5, 0], [0, 0, 0.3]);
-  k.put(g, k.torus(0.35, 0.06, '#B57EDC', Math.PI * 2, { gloss: 0.7 }), [-0.17, 0.5, 0], [0, 0, 0.3]);
-  k.put(g, k.cyl(0.33, 0.33, 0.005, '#E0F4FF', { opacity: 0.45, gloss: 1 }), [-0.17, 0.5, 0], [Math.PI / 2, 0, 0.3]);
-  for (const [x, y, r] of [[0.45, 0.85, 0.28], [0.75, 0.35, 0.18], [0.35, 0.15, 0.12], [0.85, 0.9, 0.12]] as [number, number, number][]) {
-    k.put(g, k.sphere(r, '#DDF3FF', { opacity: 0.38, gloss: 1 }), [x, y, 0.1]);
-    k.put(g, k.sphere(r * 0.22, WHITE, { gloss: 0 }), [x - r * 0.4, y + r * 0.4, 0.1 + r * 0.8]);
+  const pm = { gloss: 0.8 };
+  // the bottle with a label band, a star and a yellow cap ring
+  k.put(g, k.cyl(0.3, 0.33, 0.85, '#FF6F91', pm), [-0.55, -0.5, 0.1]);
+  k.put(g, k.cyl(0.315, 0.335, 0.32, WHITE, { gloss: 0.5 }), [-0.55, -0.52, 0.1]);
+  k.put(g, k.star(0.11, 0.05, 0.02, '#8E6CEF', { gloss: 0.6 }), [-0.55, -0.52, 0.44]);
+  k.put(g, k.torus(0.24, 0.06, '#FFCB2E', Math.PI * 2, pm), [-0.55, -0.06, 0.1], [Math.PI / 2, 0, 0]);
+  // the wand rising out of it, with a big ring holding a soapy film
+  k.put(g, k.tube([[-0.55, -0.3, 0.1], [-0.4, 0.05, 0.12], [-0.12, 0.3, 0.14]], 0.045, '#8E6CEF', pm));
+  k.put(g, k.torus(0.32, 0.065, '#8E6CEF', Math.PI * 2, pm), [0.12, 0.58, 0.15], [0, -0.3, -0.5]);
+  k.put(g, k.cyl(0.3, 0.3, 0.004, '#F3E6FF', { opacity: 0.4, gloss: 1 }), [0.12, 0.58, 0.15], [Math.PI / 2, 0, -0.5]);
+  // big shimmering bubbles in soft rainbow tints, each with a shine
+  const bubbles: [number, number, number, number, string][] = [
+    [0.75, 0.85, 0.1, 0.34, '#9FD8FF'],
+    [0.95, 0.22, 0.2, 0.22, '#FFB8DC'],
+    [0.42, 1.18, -0.1, 0.18, '#FFE57A'],
+    [1.2, 0.85, -0.2, 0.15, '#A8F0BC'],
+    [0.5, 0.05, 0.4, 0.12, '#CDB8FF'],
+  ];
+  for (const [x, y, z, r, c] of bubbles) {
+    k.put(g, k.sphere(r, c, { opacity: 0.55, gloss: 1, rough: 0.05 }), [x, y, z]);
+    k.put(g, k.sphere(r * 0.2, WHITE, { gloss: 0 }), [x - r * 0.42, y + r * 0.42, z + r * 0.72], [0, 0, 0.6], [1, 0.6, 0.5]);
+    k.put(g, k.sphere(r * 0.08, WHITE, { gloss: 0 }), [x + r * 0.45, y - r * 0.45, z + r * 0.72]);
   }
   return g;
 }
 
+/** A heart outline for puzzle pieces. */
+function heart(k: Kit, size: number, depth: number, colour: string, hole = false): THREE_NS.Mesh {
+  const T = k.T;
+  const s = new T.Shape();
+  const h = size;
+  s.moveTo(0, -h * 0.55);
+  s.bezierCurveTo(-h * 0.1, -h * 0.4, -h * 0.65, -h * 0.05, -h * 0.55, h * 0.25);
+  s.bezierCurveTo(-h * 0.45, h * 0.6, -h * 0.05, h * 0.55, 0, h * 0.3);
+  s.bezierCurveTo(h * 0.05, h * 0.55, h * 0.45, h * 0.6, h * 0.55, h * 0.25);
+  s.bezierCurveTo(h * 0.65, -h * 0.05, h * 0.1, -h * 0.4, 0, -h * 0.55);
+  const geo = new T.ExtrudeGeometry(s, {
+    depth,
+    bevelEnabled: !hole,
+    bevelThickness: depth * 0.3,
+    bevelSize: size * 0.05,
+    bevelSegments: k.seg.bevel,
+    curveSegments: k.seg.curve,
+  });
+  geo.center();
+  return k.mesh(geo, colour, { gloss: 0.8 });
+}
+
+/** A chunky wooden peg puzzle on a little stand: bright shapes with red knobs, one lifted out. */
 export function puzzleBox(k: Kit): G {
   const g = k.group();
-  k.put(g, k.box(1.6, 0.5, 1.2, 0.12, '#FF9F1C', { gloss: 0.5 }), [0, -0.2, 0]);
-  const piece = (c: string, x: number, z: number, r: number) => {
-    const p = k.put(g, k.group(), [x, 0.12, z], [0, r, 0]);
-    k.put(p, k.box(0.5, 0.12, 0.5, 0.05, c, { gloss: 0.5 }));
-    k.put(p, k.cyl(0.1, 0.1, 0.12, c, { gloss: 0.5 }), [0.27, 0, 0]);
-    k.put(p, k.cyl(0.1, 0.1, 0.12, c, { gloss: 0.5 }), [0, 0, 0.27]);
+  const wood = '#F6CD8E';
+  const slot = '#C98B4A';
+  // the board leans back on a stand so the shapes face the viewer
+  const b = k.put(g, k.group(), [0, -0.1, 0], [0.75, 0, 0]);
+  k.put(b, k.box(2.0, 0.2, 1.5, 0.1, wood, { gloss: 0.4 }));
+  k.put(b, k.box(2.04, 0.08, 1.54, 0.04, '#E8A55B', { gloss: 0.4 }), [0, -0.08, 0]);
+  const knob = (p: THREE_NS.Object3D, h: number) => {
+    k.put(p, k.cyl(0.045, 0.045, h, '#C9D1DB', { metal: 0.3 }), [0, h / 2, 0]);
+    k.put(p, k.sphere(0.1, '#E8505B', { gloss: 0.9 }), [0, h + 0.04, 0]);
   };
-  piece('#E8505B', -0.4, -0.15, 0.2);
-  piece('#5BC0EB', 0.3, -0.2, -0.3);
-  piece('#55B368', -0.05, 0.3, 0.6);
-  piece('#FFCB2E', 0.75, 0.55, 1.0);
+  // slots (dark) and the pieces sitting in them
+  // circle
+  k.put(b, k.cyl(0.3, 0.3, 0.02, slot), [-0.55, 0.105, -0.3]);
+  const circle = k.put(b, k.group(), [-0.55, 0.16, -0.3]);
+  k.put(circle, k.cyl(0.28, 0.28, 0.16, '#5BC0EB', { gloss: 0.8 }));
+  knob(circle, 0.18);
+  // square
+  k.put(b, k.box(0.54, 0.02, 0.54, 0.01, slot), [0.55, 0.105, -0.3]);
+  const square = k.put(b, k.group(), [0.55, 0.16, -0.3]);
+  k.put(square, k.box(0.5, 0.16, 0.5, 0.06, '#FFCB2E', { gloss: 0.8 }));
+  knob(square, 0.18);
+  // heart
+  k.put(b, heart(k, 0.62, 0.02, slot, true), [-0.5, 0.105, 0.38], [-Math.PI / 2, 0, 0]);
+  const hrt = k.put(b, k.group(), [-0.5, 0.17, 0.38]);
+  k.put(hrt, heart(k, 0.58, 0.1, '#F2648E'), [0, 0, 0], [-Math.PI / 2, 0, 0]);
+  knob(hrt, 0.16);
+  // star: its slot is empty, the piece is lifted out and tilted
+  k.put(b, k.star(0.32, 0.15, 0.01, slot), [0.55, 0.105, 0.38], [-Math.PI / 2, 0, 0]);
+  const star = k.put(g, k.group(), [1.0, 0.85, 0.5], [0.3, 0.3, -0.35]);
+  k.put(star, k.star(0.3, 0.14, 0.1, '#55B368', { gloss: 0.8 }), [0, 0, 0], [-Math.PI / 2 + 0.75, 0, 0]);
+  const sk = k.put(star, k.group(), [0, 0.02, 0], [0.75, 0, 0]);
+  knob(sk, 0.16);
+  // the stand behind
+  k.put(g, k.box(1.6, 0.6, 0.14, 0.05, '#E8A55B', { gloss: 0.4 }), [0, -0.55, -0.45], [-0.35, 0, 0]);
   return g;
 }
 
+/** A pastel tea party on a tray: a spotty teapot, two cups and saucers, and a cupcake. */
 export function teaSet(k: Kit): G {
   const g = k.group();
-  const pot = '#F7B7C8';
-  k.put(g, k.sphere(0.6, pot, { gloss: 0.8 }), [-0.35, 0, 0], [0, 0, 0], [1, 0.85, 1]);
-  k.put(g, k.cyl(0.3, 0.38, 0.16, pot, { gloss: 0.8 }), [-0.35, 0.5, 0]);
-  k.put(g, k.sphere(0.1, WHITE, { gloss: 0.8 }), [-0.35, 0.64, 0]);
-  k.put(g, k.tube([[0.15, -0.05, 0], [0.45, 0.1, 0], [0.6, 0.35, 0]], 0.07, pot, { gloss: 0.8 }));
-  k.put(g, k.torus(0.25, 0.06, pot, Math.PI * 1.3, { gloss: 0.8 }), [-0.95, 0.05, 0], [0, 0, Math.PI * 0.35]);
-  for (const [x, y] of [[-0.55, 0.1], [-0.15, -0.15]]) k.put(g, k.sphere(0.08, WHITE, { gloss: 0.4 }), [x!, y!, 0.55], [0, 0, 0], [1, 1, 0.3]);
-  // cup and saucer
-  k.put(g, k.cyl(0.42, 0.42, 0.05, WHITE, { gloss: 0.7 }), [0.75, -0.5, 0.45]);
-  k.put(g, k.cyl(0.26, 0.18, 0.3, '#5BC0EB', { gloss: 0.8 }), [0.75, -0.32, 0.45]);
-  k.put(g, k.torus(0.1, 0.035, '#5BC0EB', Math.PI * 1.4, { gloss: 0.8 }), [1.02, -0.3, 0.45], [0, 0, -Math.PI * 0.7]);
+  const pot = '#F7A1BF';
+  const pm = { gloss: 0.85 };
+  // the tray
+  k.put(g, k.box(2.3, 0.1, 1.5, 0.05, '#8FE3C8', { gloss: 0.6 }), [0, -0.62, 0]);
+  k.put(g, k.torus(1, 0.05, '#6CCFAF', Math.PI * 2, { gloss: 0.6 }), [0, -0.56, 0], [Math.PI / 2, 0, 0], [1.12, 0.72, 1]);
+  // the teapot: round body, lid, knob, spout, handle and white spots
+  const p = k.put(g, k.group(), [-0.45, 0.0, -0.15], [0, 0, 0], 1.15);
+  k.put(p, k.sphere(0.52, pot, pm), [0, 0, 0], [1, 0.88, 1]);
+  k.put(p, k.cyl(0.28, 0.34, 0.12, pot, pm), [0, 0.47, 0]);
+  k.put(p, k.sphere(0.1, '#FFCB2E', pm), [0, 0.6, 0]);
+  k.put(p, k.torus(0.3, 0.035, WHITE, Math.PI * 2, pm), [0, 0.42, 0], [Math.PI / 2, 0, 0]);
+  k.put(p, k.tube([[0.4, -0.1, 0], [0.68, 0.05, 0], [0.8, 0.35, 0]], 0.075, pot, pm));
+  k.put(p, k.torus(0.22, 0.06, pot, Math.PI * 1.3, pm), [-0.52, 0.03, 0], [0, 0, Math.PI * 0.35]);
+  for (const [a, e] of [[0.2, 0.25], [0.75, -0.15], [-0.35, -0.25], [1.2, 0.3], [-0.9, 0.2], [0.1, -0.55]]) {
+    const r = 0.505;
+    const x = Math.sin(a!) * Math.cos(e!) * r;
+    const y = Math.sin(e!) * r * 0.88;
+    const z = Math.cos(a!) * Math.cos(e!) * r;
+    k.put(p, k.sphere(0.065, WHITE, { gloss: 0.5 }), [x, y, z], [-e!, a!, 0], [1, 1, 0.35]);
+  }
+  // cups and saucers
+  const cup = (x: number, z: number, c: string, turn: number) => {
+    const u = k.put(g, k.group(), [x, -0.5, z], [0, turn, 0]);
+    k.put(u, k.cyl(0.3, 0.26, 0.05, WHITE, pm), [0, 0, 0]);
+    k.put(u, k.cyl(0.21, 0.14, 0.24, c, pm), [0, 0.15, 0]);
+    k.put(u, k.cyl(0.18, 0.18, 0.01, '#C98B5A', { gloss: 1 }), [0, 0.26, 0]);
+    k.put(u, k.torus(0.08, 0.03, c, Math.PI * 1.4, pm), [0.22, 0.16, 0], [0, 0, -Math.PI * 0.7]);
+  };
+  cup(0.45, 0.35, '#5BC0EB', -0.4);
+  cup(0.85, -0.25, '#FFCB2E', 0.5);
+  // a cupcake with pink icing and a cherry
+  const c = k.put(g, k.group(), [-0.05, -0.38, 0.5]);
+  k.put(c, k.cyl(0.2, 0.15, 0.22, '#FFE0A3', { gloss: 0.4 }));
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    k.put(c, k.box(0.03, 0.22, 0.02, 0.01, '#F2648E', { gloss: 0.4 }), [Math.sin(a) * 0.178, 0, Math.cos(a) * 0.178], [0, a, 0]);
+  }
+  k.put(c, k.sphere(0.22, '#FFC2DA', { gloss: 0.6 }), [0, 0.15, 0], [0, 0, 0], [1, 0.7, 1]);
+  k.put(c, k.sphere(0.14, '#FFC2DA', { gloss: 0.6 }), [0, 0.27, 0], [0, 0, 0], [1, 0.8, 1]);
+  k.put(c, k.sphere(0.07, '#E8505B', { gloss: 1 }), [0, 0.39, 0]);
   return g;
 }
 
