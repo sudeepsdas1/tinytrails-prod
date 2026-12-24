@@ -4,15 +4,19 @@
   "description": "Offline renderer for Tiny Trails story videos and pre-rendered 3D reward art. Not part of the app.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "rewards": "node scripts/render-rewards.mjs",
     "toffee-styles": "remotion still src/index.ts ToffeeStyleA out/toffee-style-a.png --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --gl=angle && remotion still src/index.ts ToffeeStyleB out/toffee-style-b.png --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --gl=angle"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "@remotion/three": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551",
+    "sharp": "0.35.6",
     "three": "0.188.0"
   },
   "devDependencies": {

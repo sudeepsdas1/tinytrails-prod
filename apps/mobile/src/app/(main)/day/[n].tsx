@@ -6,13 +6,12 @@ import { StyleSheet, View } from 'react-native';
 import { Button, Screen, Text } from '@/components/ui';
 import { SafeArea } from '@/components/SafeArea';
 import { track } from '@/features/analytics/analytics';
-import { playSound } from '@/features/audio/sounds';
 import { prefetchMonth, stopPrefetch } from '@/features/audio/voice';
 import { ActivityRunner } from '@/features/level1/ActivityRunner';
 import { DayView } from '@/features/level1/DayView';
+import { GoldenFinish } from '@/features/level1/GoldenFinish';
 import { ALL_DONE, playable } from '@/features/level1/howto';
-import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/progress';
-import { ToffeeJar } from '@/features/level1/ToffeeJar';
+import { selectDays, useLevel1Progress } from '@/features/level1/progress';
 import { TopBar } from '@/features/nav/TopBar';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { useProgressStore } from '@/features/progress/store';
@@ -21,7 +20,7 @@ import { syncProgress } from '@/features/progress/sync';
 import { useTrailWalk } from '@/features/trail/walk';
 import { useVoice } from '@/features/voice/useVoice';
 import { clock } from '@/lib/clock';
-import { colors, spacing } from '@/theme/tokens';
+import { spacing } from '@/theme/tokens';
 
 export default function DayRoute() {
   const router = useRouter();
@@ -52,7 +51,6 @@ export default function DayRoute() {
   const rec = days[dayNo];
   const done = rec?.done ?? [];
   const toffees = rec?.toffees ?? 0;
-  const allToffees = totalToffees(days);
 
   /** Saves the finished day straight away, before any animation, so leaving early loses nothing. */
   const saveDay = (): number => {
@@ -79,11 +77,13 @@ export default function DayRoute() {
     ).current;
   };
 
-  const earn = (order: number) => {
+  /** Saves a finished activity. True when it earned a new toffee (false for a replay). */
+  const earn = (order: number): boolean => {
     const before = useLevel1Progress.getState().byChild[active.id]?.[dayNo]?.done ?? [];
     const wasFinished = activities.every((a) => before.includes(a.order));
     const next = useLevel1Progress.getState().finish(active.id, dayNo, order);
     if (!wasFinished && activities.every((a) => next.done.includes(a.order))) saveDay();
+    return !before.includes(order);
   };
 
   const close = () => {
@@ -93,7 +93,6 @@ export default function DayRoute() {
     if (finishedNow && saved.current) {
       setCelebrate({ streak: saveDay() });
       useTrailWalk.getState().start(dayNo);
-      playSound('chime');
       say(ALL_DONE);
     }
   };
@@ -102,16 +101,7 @@ export default function DayRoute() {
     return (
       <Screen footer={<Button label="Back to the trail" onPress={() => router.replace('/home')} />}>
         <TopBar />
-        <View style={styles.center}>
-          <Illustration slug="toffee_golden" size={200} />
-          <View style={styles.row} accessibilityLabel={`${toffees} toffees today, ${allToffees} in all`}>
-            <ToffeeJar count={toffees} size={88} />
-            <Text variant="heading">{`+${toffees}`}</Text>
-          </View>
-          <Text variant="body" color={colors.textSecondary} center>
-            {day.dayComplete.replace(/\*\*/g, '')}
-          </Text>
-        </View>
+        <GoldenFinish toffees={toffees} summary={day.dayComplete.replace(/\*\*/g, '')} />
       </Screen>
     );
   }
@@ -139,6 +129,7 @@ export default function DayRoute() {
             activity={activity}
             say={say}
             sayNow={sayNow}
+            toffees={toffees}
             onEarn={() => earn(activity.order)}
             onClose={close}
           />
@@ -167,5 +158,4 @@ export default function DayRoute() {
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xl },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
 });

@@ -1,9 +1,10 @@
 // A wrapped toffee: a rounded sweet with pleated, twisted wrapper ends.
-// Two looks are compared: 'glossy' (shiny sweet-shop candy) and 'soft' (a cuddly matte toy with a face).
+// Looks: 'glossy' (shiny sweet-shop candy) and 'soft' (a matte toy with a face) were the two style options;
+// 'toy' is the chosen one: the soft rounded shape with a gentle gloss and no face (faces are unreadable at toffee size).
 import { useMemo } from 'react';
 import * as THREE from 'three';
 
-export type ToffeeLook = 'glossy' | 'soft';
+export type ToffeeLook = 'glossy' | 'soft' | 'toy';
 
 export const TOFFEE_COLOURS = {
   strawberry: '#F2648E',
@@ -65,6 +66,24 @@ function useMaterials(look: ToffeeLook, colour: ToffeeColour) {
       const stripe = new THREE.MeshPhysicalMaterial({ color: '#FFFFFF', roughness: 0.2, clearcoat: 1 });
       return { body, end, stripe };
     }
+    if (look === 'toy') {
+      const body = new THREE.MeshPhysicalMaterial({
+        color: base,
+        roughness: gold ? 0.24 : 0.36,
+        metalness: gold ? 0.75 : 0,
+        clearcoat: gold ? 1 : 0.65,
+        clearcoatRoughness: 0.25,
+      });
+      const end = new THREE.MeshPhysicalMaterial({
+        color: base.clone().lerp(new THREE.Color('#FFFFFF'), 0.2),
+        roughness: 0.42,
+        metalness: gold ? 0.65 : 0,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.35,
+        side: THREE.DoubleSide,
+      });
+      return { body, end, stripe: end };
+    }
     const body = new THREE.MeshStandardMaterial({
       color: base,
       roughness: gold ? 0.3 : 0.55,
@@ -83,7 +102,7 @@ function useMaterials(look: ToffeeLook, colour: ToffeeColour) {
 
 export const Toffee: React.FC<Props> = ({ look, colour, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1 }) => {
   const m = useMaterials(look, colour);
-  const soft = look === 'soft';
+  const soft = look !== 'glossy';
   // The soft toy is chunkier: rounder body, shorter fatter ends.
   const bodyScale: [number, number, number] = soft ? [1.25, 1, 1] : [1.5, 0.92, 0.92];
   const endGeo = useMemo(
@@ -118,7 +137,7 @@ export const Toffee: React.FC<Props> = ({ look, colour, position = [0, 0, 0], ro
           <mesh position={[0, endLen / 2 + 0.05, 0]} geometry={endGeo} material={m.end} />
         </group>
       ))}
-      {soft ? <Face /> : null}
+      {look === 'soft' ? <Face /> : null}
     </group>
   );
 };

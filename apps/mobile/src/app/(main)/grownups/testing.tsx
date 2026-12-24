@@ -95,6 +95,13 @@ export default function TestingTools() {
         />
       </Card>
       <Card style={styles.card}>
+        <Text variant="heading">Rewards</Text>
+        <Text variant="body" color={colors.textSecondary}>
+          Plays the 3D toffee, the jar and the golden toffee on demand.
+        </Text>
+        <Button label="Rewards preview" variant="secondary" onPress={() => router.push('/grownups/rewards')} />
+      </Card>
+      <Card style={styles.card}>
         <Text variant="heading">Reset</Text>
         <Text variant="body" color={colors.textSecondary}>
           Clears finished days saved on this phone for {active.first_name}. Nothing on the

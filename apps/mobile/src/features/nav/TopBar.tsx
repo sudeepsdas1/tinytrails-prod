@@ -1,9 +1,11 @@
 import { Illustration } from '@tinytrails/art';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { MuteButton } from '@/features/level1/Controls';
 import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/progress';
 import { useActiveChild } from '@/features/profiles/hooks';
+import { ToffeeArt } from '@/features/rewards/ToffeeArt';
 import { selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
 import { clock } from '@/lib/clock';
@@ -32,9 +34,10 @@ export function useChildStats() {
 
 /**
  * The slim bar at the top of the trail and of a day: the sound button, then "Hi, name!" with the
- * streak and the toffee total. Toffees earned in a day's jar are added to this total.
+ * streak and the toffee total. Toffees earned in a day's jar are added to this total. Inside a game,
+ * pass `jar` (today's toffee jar) to show it in place of the total, so toffees can fly into it.
  */
-export function TopBar({ paddingTop = 0 }: { paddingTop?: number }) {
+export function TopBar({ paddingTop = 0, jar }: { paddingTop?: number; jar?: ReactNode }) {
   const { name, streak, toffees } = useChildStats();
   return (
     <View style={[styles.header, { paddingTop }]} pointerEvents="box-none">
@@ -47,10 +50,12 @@ export function TopBar({ paddingTop = 0 }: { paddingTop?: number }) {
           <Illustration slug="flame" size={24} />
           <Text style={styles.chipText}>{streak}</Text>
         </View>
-        <View style={[styles.chip, styles.chipToffee]} accessibilityLabel={`${toffees} toffees`}>
-          <Illustration slug="toffee" size={26} />
-          <Text style={styles.chipText}>{toffees}</Text>
-        </View>
+        {jar ?? (
+          <View style={[styles.chip, styles.chipToffee]} accessibilityLabel={`${toffees} toffees`}>
+            <ToffeeArt colour="mango" size={34} />
+            <Text style={styles.chipText}>{toffees}</Text>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -76,7 +81,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 3,
     height: 40,
-    paddingLeft: 6,
+    paddingLeft: 2,
     paddingRight: 10,
     borderRadius: radius.pill,
   },

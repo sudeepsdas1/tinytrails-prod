@@ -26,6 +26,8 @@ const FILES = {
   ball: require('../../../assets/sounds/ball.wav'),
   cup: require('../../../assets/sounds/cup.wav'),
   spoon: require('../../../assets/sounds/spoon.wav'),
+  plink: require('../../../assets/sounds/plink.wav'),
+  golden: require('../../../assets/sounds/golden.wav'),
 } as const;
 
 export type SoundName = keyof typeof FILES;

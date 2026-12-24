@@ -1,11 +1,13 @@
-import { Illustration } from '@tinytrails/art';
 import type { Level1Activity } from '@tinytrails/content';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing } from '@/theme/tokens';
 import { TopBar } from '@/features/nav/TopBar';
+import { randomToffeeColour, type ToffeeColour } from '@/features/rewards/art';
+import { centreWithin, type ViewHandle } from '@/features/rewards/measure';
+import { FLIGHT, ToffeeFlight, type Point } from '@/features/rewards/ToffeeFlight';
 import { QuestionBar } from './Controls';
 import { derivePlan, type Plan } from './derive';
 import {
@@ -21,6 +23,7 @@ import {
   TimerView,
 } from './Games';
 import { TOFFEE_LINE, rightLine, wrongLine } from './howto';
+import { ToffeeJar } from './ToffeeJar';
 import { CountView, SpeakView } from './OtherViews';
 import { RoundsView, fullPrompt, pauseAfter } from './RoundsView';
 
@@ -67,22 +70,30 @@ function GuideCard({ plan, onPlay }: { plan: Plan; onPlay: () => void }) {
   );
 }
 
+/** How long the finished activity stays on screen: the toffee's flight, its landing and the jar's wobble. */
+export const FINISH_MS = FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700;
+
 /**
- * Runs one activity: the top bar, first the "How to play" card, then the question on top (read
- * aloud once, with the "how to play" line and an ear button to hear it again) and the game below. When the game ends, `onEarn` is called at once (so the toffee is saved even if the child
- * leaves straight away), then `onClose` after the toffee has dropped.
+ * Runs one activity: the top bar (with today's toffee jar), first the "How to play" card, then the
+ * question on top (read aloud once, with the "how to play" line and an ear button to hear it again)
+ * and the game below. When the game ends, `onEarn` is called at once (so the toffee is saved even if
+ * the child leaves straight away; it returns false for a replay, which earns nothing). A new toffee
+ * pops out of the game, spins, flies into the jar and drops in; then `onClose` is called.
  */
 export function ActivityRunner({
   activity,
   say,
   sayNow,
+  toffees,
   onEarn,
   onClose,
 }: {
   activity: Level1Activity;
   say: (t: string) => void;
   sayNow: (t: string) => void;
-  onEarn: () => void;
+  /** Toffees in today's jar, including one just earned. */
+  toffees: number;
+  onEarn: () => boolean;
   onClose: () => void;
 }) {
   const plan = useMemo(() => derivePlan(activity), [activity]);
@@ -90,12 +101,27 @@ export function ActivityRunner({
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
   const [question, setQuestion] = useState(plan.question);
+  // The earned toffee's flight: it counts in the jar only once it lands.
+  const [earned, setEarned] = useState(false);
+  const [landed, setLanded] = useState(false);
+  const [flight, setFlight] = useState<{ from: Point; to: Point; colour: ToffeeColour } | null>(null);
+  const rootRef = useRef<ViewHandle>(null);
+  const bodyRef = useRef<ViewHandle>(null);
+  const jarRef = useRef<ViewHandle>(null);
 
   useEffect(() => {
     if (!finished) return;
     playSound('chime');
-    say(TOFFEE_LINE);
-    const id = setTimeout(onClose, 1800);
+    if (earned) {
+      say(TOFFEE_LINE);
+      void Promise.all([centreWithin(bodyRef.current, rootRef.current), centreWithin(jarRef.current, rootRef.current)]).then(
+        ([from, to]) => {
+          if (from && to) setFlight({ from, to, colour: randomToffeeColour() });
+          else setLanded(true);
+        },
+      );
+    }
+    const id = setTimeout(onClose, earned ? FINISH_MS : 1200);
     return () => clearTimeout(id);
     // onClose is stable for the life of a finished activity
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,12 +133,12 @@ export function ActivityRunner({
   };
   const done = () => {
     if (finished) return;
-    onEarn();
+    setEarned(onEarn());
     setFinished(true);
   };
 
   let body: React.ReactNode;
-  if (finished) body = <Illustration slug="toffee" size={200} />;
+  if (finished) body = null;
   else if (!started) body = null;
   else
     switch (plan.mode) {
@@ -216,8 +242,8 @@ export function ActivityRunner({
     }
 
   return (
-    <View style={styles.root}>
-      <TopBar />
+    <View ref={rootRef} collapsable={false} style={styles.root}>
+      <TopBar jar={<ToffeeJar ref={jarRef} count={earned && !landed ? toffees - 1 : toffees} size={50} />} />
       {!started && !finished ? (
         <GuideCard plan={plan} onPlay={play} />
       ) : (
@@ -229,9 +255,21 @@ export function ActivityRunner({
               onRepeat={() => sayNow(fullPrompt(question, plan.howTo))}
             />
           )}
-          <View style={styles.body}>{body}</View>
+          <View ref={bodyRef} collapsable={false} style={styles.body}>
+            {body}
+          </View>
         </>
       )}
+      {flight ? (
+        <ToffeeFlight
+          from={flight.from}
+          to={flight.to}
+          colour={flight.colour}
+          size={120}
+          endSize={30}
+          onLanded={() => setLanded(true)}
+        />
+      ) : null}
     </View>
   );
 }

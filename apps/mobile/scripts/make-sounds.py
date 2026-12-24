@@ -140,3 +140,16 @@ def environment():
 
 
 environment()
+
+
+def rewards():
+    """A toffee dropping into the glass jar, and the golden toffee's happy sparkle."""
+    plink = at([(0.0, mix(ding(1568, 0.35), [v * 0.45 for v in ding(2350, 0.25)])), (0.07, [v * 0.35 for v in ding(2093, 0.3)])])
+    write("plink", plink)
+    notes = [523, 659, 784, 1047, 1319]
+    arpeggio = [(i * 0.09, mix(ding(f, 0.7), [v * 0.3 for v in ding(f * 2, 0.4)])) for i, f in enumerate(notes)]
+    shimmer = [(0.45 + i * 0.05, [v * 0.25 for v in ding(2637 + (i % 3) * 400, 0.25)]) for i in range(8)]
+    write("golden", at(arpeggio + shimmer))
+
+
+rewards()
