@@ -1,0 +1,2542 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "rhyme-twinkle",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Twinkle, Twinkle, Little Star",
+      "value": "wonder and curiosity about the sky",
+      "targetSeconds": 70,
+      "tune": "traditional",
+      "lines": [
+        "Twinkle, twinkle, little star,",
+        "How I wonder what you are!",
+        "Up above the world so high,",
+        "Like a diamond in the sky.",
+        "Twinkle, twinkle, little star,",
+        "How I wonder what you are!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Night forest; the buddy looks up.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "One star blinks and smiles.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The camera rises above the treetops.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The star turns into a sparkling diamond shape.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "Many stars twinkle together.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The buddy waves goodnight to the star.",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": "open and close your hands to make twinkles; point up high.",
+      "question": {
+        "prompt": "Where is the star?",
+        "choices": [
+          "sky",
+          "tree"
+        ],
+        "answer": "sky"
+      },
+      "parentNote": "A gentle song that brings in the words *up*, *high* and *diamond*, and a calm way to wind down at bedtime."
+    },
+    {
+      "id": "rhyme-baa-baa",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Baa, Baa, Black Sheep",
+      "value": "sharing",
+      "targetSeconds": 60,
+      "tune": "traditional",
+      "lines": [
+        "Baa, baa, black sheep, have you any wool?",
+        "Yes sir, yes sir, three bags full.",
+        "One for the master, and one for the dame,",
+        "And one for the little boy who lives down the lane."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A farm and a fluffy black sheep.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Three bags of wool appear one by one, counted 1, 2, 3.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The sheep gives one bag to a farmer, one to a lady, and one to a small boy.",
+          "lines": [
+            3,
+            4
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Everyone smiles and waves.",
+          "lines": [],
+          "holdSeconds": 3
+        }
+      ],
+      "actions": "count three fingers; pretend to hand a bag to someone.",
+      "question": {
+        "prompt": "How many bags?",
+        "choices": [
+          "2",
+          "3"
+        ],
+        "answer": "3"
+      },
+      "parentNote": "Practises counting to 3 and shows sharing: the sheep gives a bag to everyone."
+    },
+    {
+      "id": "rhyme-humpty",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Humpty Dumpty",
+      "value": "being careful when climbing",
+      "targetSeconds": 55,
+      "tune": "traditional",
+      "lines": [
+        "Humpty Dumpty sat on a wall,",
+        "Humpty Dumpty had a great fall.",
+        "All the king's horses and all the king's men",
+        "Couldn't put Humpty together again."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A smiling egg sits on a low garden wall.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "He wobbles and tumbles softly into a pile of leaves. No cracks shown.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Toy horses and soldiers rush in to help.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "At the end, the buddy helps Humpty sit safely on the ground, and both laugh.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "sit, wobble side to side, then roll gently.",
+      "question": {
+        "prompt": "Where should we sit safely?",
+        "choices": [
+          "on the ground",
+          "on a high wall"
+        ],
+        "answer": "on the ground"
+      },
+      "parentNote": "A chance to talk about climbing safely. The ending is kept happy so it isn't upsetting."
+    },
+    {
+      "id": "rhyme-jack-jill",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Jack and Jill",
+      "value": "helping each other",
+      "targetSeconds": 55,
+      "tune": "traditional",
+      "lines": [
+        "Jack and Jill went up the hill",
+        "To fetch a pail of water;",
+        "Jack fell down and broke his crown,",
+        "And Jill came tumbling after."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Two children walk up a green hill holding a bucket.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "They fill it at a well.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Both slip and roll softly down the grass. \"Broke his crown\" is shown as his paper crown falling off.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "They help each other up and laugh.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "walk on the spot \"up the hill\", then sit down \"tumbling\".",
+      "question": {
+        "prompt": "Did they go UP or DOWN the hill first?",
+        "choices": [
+          "up",
+          "down"
+        ],
+        "answer": "up"
+      },
+      "parentNote": "Teaches *up* and *down* and shows friends helping each other."
+    },
+    {
+      "id": "rhyme-hickory",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Hickory Dickory Dock",
+      "value": "counting and time",
+      "targetSeconds": 50,
+      "tune": "traditional",
+      "lines": [
+        "Hickory, dickory, dock,",
+        "The mouse ran up the clock;",
+        "The clock struck one,",
+        "The mouse ran down,",
+        "Hickory, dickory, dock."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A tall grandfather clock in a cosy room.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "A tiny mouse climbs up.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The clock goes BONG and the number 1 glows.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The mouse slides down and waves.",
+          "lines": [
+            4,
+            5
+          ]
+        }
+      ],
+      "actions": "run your fingers up your arm, clap once on \"one\", run them down.",
+      "question": {
+        "prompt": "Did the mouse go UP or DOWN the clock first?",
+        "choices": [
+          "up",
+          "down"
+        ],
+        "answer": "up"
+      },
+      "parentNote": "Teaches *up*, *down* and the number one, with a funny surprise."
+    },
+    {
+      "id": "rhyme-mary-lamb",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Mary Had a Little Lamb",
+      "value": "caring for animals, friendship",
+      "targetSeconds": 60,
+      "tune": "traditional",
+      "lines": [
+        "Mary had a little lamb,",
+        "Its fleece was white as snow;",
+        "And everywhere that Mary went,",
+        "The lamb was sure to go."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A girl and a fluffy white lamb in a meadow.",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The girl walks and the lamb follows.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "description": "She hops and the lamb hops; she skips and the lamb skips.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 4,
+          "description": "They hug.",
+          "lines": [],
+          "holdSeconds": 3
+        }
+      ],
+      "actions": "follow-the-leader: the parent walks and the child follows like the lamb.",
+      "question": {
+        "prompt": "What colour is the lamb?",
+        "choices": [
+          "white",
+          "black"
+        ],
+        "answer": "white"
+      },
+      "parentNote": "Practises the colour white and shows a loving friendship between a child and an animal."
+    },
+    {
+      "id": "rhyme-buckle-shoe",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "One, Two, Buckle My Shoe",
+      "value": "counting to 10",
+      "targetSeconds": 70,
+      "tune": "chanted",
+      "lines": [
+        "One, two, buckle my shoe;",
+        "Three, four, knock at the door;",
+        "Five, six, pick up sticks;",
+        "Seven, eight, lay them straight;",
+        "Nine, ten, a big fat hen."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "The numbers 1 and 2 appear large; a child buckles a shoe.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The numbers 3 and 4 appear large; a child knocks on a door.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The numbers 5 and 6 appear large; a child picks up sticks.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The numbers 7 and 8 appear large; a child lays the sticks straight.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The numbers 9 and 10 appear large; a round, happy hen clucks.",
+          "lines": [
+            5
+          ]
+        }
+      ],
+      "actions": "do each action and hold up fingers for each number.",
+      "question": {
+        "prompt": "What comes after nine?",
+        "choices": [
+          "ten",
+          "two"
+        ],
+        "answer": "ten"
+      },
+      "parentNote": "A classic counting chant to 10, with actions that make the numbers stick."
+    },
+    {
+      "id": "rhyme-row-boat",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Row, Row, Row Your Boat",
+      "value": "teamwork and rhythm",
+      "targetSeconds": 50,
+      "tune": "traditional",
+      "lines": [
+        "Row, row, row your boat,",
+        "Gently down the stream.",
+        "Merrily, merrily, merrily, merrily,",
+        "Life is but a dream."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "The buddy and a friend row a little boat down a sparkling river.",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Fish jump, and ducks swim beside them.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "description": "They wave at the end.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "sit facing each other, hold hands and rock back and forth.",
+      "question": {
+        "prompt": "Where is the boat?",
+        "choices": [
+          "water",
+          "sky"
+        ],
+        "answer": "water"
+      },
+      "parentNote": "Rocking together builds rhythm and closeness. Rowing together shows teamwork."
+    },
+    {
+      "id": "rhyme-pat-a-cake",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Pat-a-Cake",
+      "value": "cooking together, letter B",
+      "targetSeconds": 45,
+      "tune": "chanted",
+      "lines": [
+        "Pat-a-cake, pat-a-cake, baker's man,",
+        "Bake me a cake as fast as you can;",
+        "Pat it and prick it and mark it with B,",
+        "Put it in the oven for baby and me."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A friendly baker and the buddy pat dough.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The buddy draws a big **B** on the cake.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The cake goes in the oven (no fire shown) and comes out puffed up.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "They share it.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "clap hands with your child, then draw a B in the air.",
+      "question": {
+        "prompt": "Which letter is on the cake?",
+        "choices": [
+          "B",
+          "A"
+        ],
+        "answer": "B"
+      },
+      "parentNote": "Clapping games build coordination, and the rhyme shows the letter B."
+    },
+    {
+      "id": "rhyme-hot-cross-buns",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Hot Cross Buns",
+      "value": "sharing, counting 1 and 2",
+      "targetSeconds": 45,
+      "tune": "traditional",
+      "lines": [
+        "Hot cross buns! Hot cross buns!",
+        "One a penny, two a penny,",
+        "Hot cross buns!",
+        "If you have no daughters,",
+        "Give them to your sons.",
+        "One a penny, two a penny,",
+        "Hot cross buns!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A market stall with warm buns.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "A seller counts 1 and 2.",
+          "lines": [
+            2,
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The seller gives buns to children.",
+          "lines": [
+            4,
+            5
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The children share the buns.",
+          "lines": [
+            6,
+            7
+          ]
+        }
+      ],
+      "actions": "hold up 1 finger, then 2.",
+      "question": {
+        "prompt": "Show me two buns",
+        "choices": [
+          "2",
+          "1"
+        ],
+        "answer": "2"
+      },
+      "parentNote": "A short, catchy tune for counting 1 and 2 and for sharing."
+    },
+    {
+      "id": "rhyme-old-macdonald",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Old MacDonald Had a Farm",
+      "value": "animal names and sounds",
+      "targetSeconds": 100,
+      "tune": "traditional",
+      "lines": [
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "And on that farm he had a cow, E-I-E-I-O!",
+        "With a moo-moo here, and a moo-moo there,",
+        "Here a moo, there a moo, everywhere a moo-moo,",
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "And on that farm he had a duck, E-I-E-I-O!",
+        "With a quack-quack here, and a quack-quack there,",
+        "Here a quack, there a quack, everywhere a quack-quack,",
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "And on that farm he had a sheep, E-I-E-I-O!",
+        "With a baa-baa here, and a baa-baa there,",
+        "Here a baa, there a baa, everywhere a baa-baa,",
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "Old MacDonald had a farm, E-I-E-I-O!",
+        "And on that farm he had a dog, E-I-E-I-O!",
+        "With a woof-woof here, and a woof-woof there,",
+        "Here a woof, there a woof, everywhere a woof-woof,",
+        "Old MacDonald had a farm, E-I-E-I-O!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A farmer waves.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Zoom in on the cow: moo.",
+          "lines": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Zoom in on the duck: quack.",
+          "lines": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Zoom in on the sheep: baa.",
+          "lines": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "n": 5,
+          "description": "Zoom in on the dog: woof.",
+          "lines": [
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "n": 6,
+          "description": "All four animals sing together.",
+          "lines": [
+            20
+          ]
+        }
+      ],
+      "actions": "make each animal sound together.",
+      "question": {
+        "prompt": "Who says moo?",
+        "choices": [
+          "cow",
+          "duck"
+        ],
+        "answer": "cow"
+      },
+      "parentNote": "Teaches animal names and sounds, which are among a toddler's favourite first words."
+    },
+    {
+      "id": "rhyme-itsy-bitsy",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Itsy Bitsy Spider",
+      "value": "trying again",
+      "targetSeconds": 50,
+      "tune": "traditional",
+      "lines": [
+        "The itsy bitsy spider climbed up the water spout.",
+        "Down came the rain and washed the spider out.",
+        "Out came the sun and dried up all the rain,",
+        "And the itsy bitsy spider climbed up the spout again."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A tiny smiling spider with big eyes (cute, not creepy) climbs a pipe.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Rain slides it gently down.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The sun comes out.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "It climbs again and cheers.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "the classic finger-climbing action; wiggle your fingers for rain; make a big circle for the sun.",
+      "question": {
+        "prompt": "What dried the rain?",
+        "choices": [
+          "sun",
+          "moon"
+        ],
+        "answer": "sun"
+      },
+      "parentNote": "The spider never gives up, which is a lovely first lesson in trying again."
+    },
+    {
+      "id": "rhyme-little-piggy",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "This Little Piggy",
+      "value": "body words, counting to 5",
+      "targetSeconds": 40,
+      "tune": "chanted",
+      "lines": [
+        "This little piggy went to market,",
+        "This little piggy stayed home,",
+        "This little piggy had roast beef,",
+        "This little piggy had none,",
+        "And this little piggy cried \"Wee, wee, wee!\" all the way home."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A big friendly foot; the first little pig (the big toe) goes to market.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The second little pig (toe) stays home.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The third little pig (toe) has its food.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The fourth little pig (toe) has none.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The fifth little pig runs home laughing, \"Wee, wee, wee!\"",
+          "lines": [
+            5
+          ]
+        }
+      ],
+      "actions": "wiggle each of your child's toes, then tickle!",
+      "question": {
+        "prompt": "How many piggies?",
+        "choices": [
+          "5",
+          "2"
+        ],
+        "answer": "5"
+      },
+      "parentNote": "A tickle rhyme that counts to 5 and names toes, with lots of giggles.",
+      "lineOptions": [
+        {
+          "id": "yummy-treat",
+          "label": "Say \"had a yummy treat\" in place of \"had roast beef\"",
+          "line": 3,
+          "text": "This little piggy had a yummy treat,"
+        }
+      ]
+    },
+    {
+      "id": "rhyme-hey-diddle",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Hey Diddle Diddle",
+      "value": "imagination and silly fun",
+      "targetSeconds": 45,
+      "tune": "traditional",
+      "lines": [
+        "Hey diddle diddle, the cat and the fiddle,",
+        "The cow jumped over the moon;",
+        "The little dog laughed to see such sport,",
+        "And the dish ran away with the spoon."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A cat plays a fiddle.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "A cow leaps over a smiling moon.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "A puppy giggles.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "A plate and a spoon run off holding hands.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "jump \"over the moon\" (a cushion); laugh like the little dog.",
+      "question": {
+        "prompt": "Who jumped over the moon?",
+        "choices": [
+          "cow",
+          "cat"
+        ],
+        "answer": "cow"
+      },
+      "parentNote": "Silly rhymes build imagination and a love of words."
+    },
+    {
+      "id": "rhyme-bo-peep",
+      "kind": "rhyme",
+      "source": "traditional",
+      "title": "Little Bo-Peep",
+      "value": "patience; things come back",
+      "targetSeconds": 50,
+      "tune": "traditional",
+      "lines": [
+        "Little Bo-Peep has lost her sheep,",
+        "And doesn't know where to find them;",
+        "Leave them alone, and they'll come home,",
+        "Wagging their tails behind them."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A shepherd girl looks around for her sheep.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Sheep peek from behind bushes (a game of find them).",
+          "lines": [
+            2,
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The sheep trot home wagging their tails.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "play peekaboo; count the sheep as they come home.",
+      "question": {
+        "prompt": "Where were the sheep hiding?",
+        "choices": [
+          "behind the bush",
+          "in the sky"
+        ],
+        "answer": "behind the bush"
+      },
+      "parentNote": "Practises the position word *behind* and shows that waiting patiently can work."
+    },
+    {
+      "id": "rhyme-sugar-secret",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "The Sugar Secret",
+      "value": "telling the truth",
+      "targetSeconds": 55,
+      "tune": "new",
+      "lines": [
+        "Little Pip, little Pip, what's that on your nose?",
+        "Sticky, sticky sugar, from your head to toes!",
+        "Did you eat the sugar? Tell me, tell me true.",
+        "\"Yes, I did, I'm sorry!\" Thank you, that's brave of you!",
+        "Telling truth is easy, telling truth is kind,",
+        "A happy heart, a happy smile, and peace inside your mind."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Pip (the buddy) with sugar on its nose.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Mama Bear points and asks.",
+          "lines": [
+            2,
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Pip looks down shyly, then says sorry.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 4,
+          "description": "They hug.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 5,
+          "description": "Hearts float up.",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": "point to your nose and toes; put your hand on your heart for \"telling truth\".",
+      "question": {
+        "prompt": "What did Pip do?",
+        "choices": [
+          "told the truth",
+          "hid"
+        ],
+        "answer": "told the truth"
+      },
+      "parentNote": "Shows that telling the truth, even after a mistake, gets a hug and not a scolding."
+    },
+    {
+      "id": "rhyme-share-with-me",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "Share With Me",
+      "value": "sharing",
+      "targetSeconds": 45,
+      "tune": "new",
+      "lines": [
+        "I have one, and you have none,",
+        "Let's share it, now we both have fun!",
+        "One for you and one for me,",
+        "Sharing makes us happy, see?"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Two buddies; one holds two apples.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "She gives one away.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Both munch and smile.",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "actions": "hand a toy back and forth: \"one for you, one for me\".",
+      "question": {
+        "prompt": "How many apples does each friend have?",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "answer": "1"
+      },
+      "parentNote": "A simple rhyme that turns sharing into a game."
+    },
+    {
+      "id": "rhyme-magic-words",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "Magic Words",
+      "value": "please, thank you, sorry",
+      "targetSeconds": 50,
+      "tune": "new",
+      "lines": [
+        "Please is a magic word, open up the door,",
+        "Thank you is a magic word, it makes us smile some more,",
+        "Sorry is a magic word when someone's feeling sad,",
+        "Three little magic words to make our friends feel glad!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A magic door opens on \"please\".",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Flowers bloom on \"thank you\".",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "A sad bunny smiles on \"sorry\".",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "actions": "wave a pretend magic wand for each word.",
+      "question": {
+        "prompt": "What do we say when someone gives us a gift?",
+        "choices": [
+          "thank you",
+          "sorry"
+        ],
+        "answer": "thank you"
+      },
+      "parentNote": "Makes polite words feel special and fun to use."
+    },
+    {
+      "id": "rhyme-brush-teeth",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "Brush, Brush, Brush",
+      "value": "brushing teeth",
+      "targetSeconds": 60,
+      "tune": "new",
+      "lines": [
+        "Brush, brush, brush your teeth, up and down and round,",
+        "Brush the top and brush the bottom, hear the brushing sound!",
+        "Scrub away the sugar bugs, shiny, clean and white,",
+        "Brush them in the morning and again before the night!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "The buddy brushes in front of a mirror.",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Tiny cartoon \"sugar bugs\" (cute, not gross) wave bye-bye.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The teeth sparkle.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "pretend-brush together, or play it while really brushing.",
+      "question": {
+        "prompt": "When do we brush?",
+        "choices": [
+          "morning and night",
+          "never"
+        ],
+        "answer": "morning and night"
+      },
+      "parentNote": "Turns brushing into a song your child can look forward to."
+    },
+    {
+      "id": "rhyme-tidy-up",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "Tidy-Up Time",
+      "value": "tidying up",
+      "targetSeconds": 45,
+      "tune": "new",
+      "lines": [
+        "Tidy up, tidy up, toys go in the box,",
+        "Blocks and balls and teddy bears and all our little socks!",
+        "Tidy up, tidy up, everything in its place,",
+        "Now our room is happy, look at its smiling face!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Toys hop into a basket one by one.",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The room smiles, with a face on the window.",
+          "lines": [
+            3,
+            4
+          ]
+        }
+      ],
+      "actions": "play it at real tidy-up time.",
+      "question": {
+        "prompt": "Where do toys go?",
+        "choices": [
+          "in the box",
+          "on the floor"
+        ],
+        "answer": "in the box"
+      },
+      "parentNote": "A tidy-up song makes the chore a game, a trick used in nurseries everywhere."
+    },
+    {
+      "id": "rhyme-thank-you-food",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "Thank You for My Food",
+      "value": "gratitude",
+      "targetSeconds": 40,
+      "tune": "new",
+      "lines": [
+        "Thank you, sun, for helping the grain,",
+        "Thank you, clouds, for giving us rain,",
+        "Thank you, farmers, for all you do,",
+        "Thank you, Mama, I love you too!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "The sun over wheat fields.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Rain clouds.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "A farmer waving.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "A family meal with roti and rice.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "say it before a meal and fold your hands.",
+      "question": {
+        "prompt": "Who grows our food?",
+        "choices": [
+          "farmer",
+          "car"
+        ],
+        "answer": "farmer"
+      },
+      "parentNote": "A short thank-you rhyme for mealtimes that shows where food comes from."
+    },
+    {
+      "id": "rhyme-i-can-be-brave",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "I Can Be Brave",
+      "value": "courage",
+      "targetSeconds": 45,
+      "tune": "new",
+      "lines": [
+        "When the night is dark and I feel small,",
+        "I take a big breath, I stand up tall,",
+        "I hold my teddy, I count one, two, three,",
+        "I can be brave, brave little me!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A cosy dark room with a nightlight.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The buddy takes a big balloon breath and stands tall.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The buddy hugs a teddy and counts.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The stars smile.",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "actions": "take a big balloon breath together and stand tall.",
+      "question": {
+        "prompt": "What helps us feel brave?",
+        "choices": [
+          "a big breath",
+          "shouting"
+        ],
+        "answer": "a big breath"
+      },
+      "parentNote": "Gives your child a simple calming routine for scary moments."
+    },
+    {
+      "id": "rhyme-five-fireflies",
+      "kind": "rhyme",
+      "source": "original",
+      "title": "Five Little Fireflies",
+      "value": "counting down from 5",
+      "targetSeconds": 60,
+      "tune": "new",
+      "lines": [
+        "Five little fireflies, glowing in the night,",
+        "One flew home to sleep, goodnight, little light!",
+        "Four little fireflies, glowing in the night,",
+        "One flew home to sleep, goodnight, little light!",
+        "Three little fireflies, glowing in the night,",
+        "One flew home to sleep, goodnight, little light!",
+        "Two little fireflies, glowing in the night,",
+        "One flew home to sleep, goodnight, little light!",
+        "One little firefly, glowing in the night,",
+        "One flew home to sleep, goodnight, little light!",
+        "No little fireflies, the forest goes to sleep,",
+        "Close your eyes, little one, the night is calm and deep."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Five glowing fireflies over a pond; one waves and flies to a cosy leaf bed.",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Four fireflies; one waves and flies to a cosy leaf bed.",
+          "lines": [
+            3,
+            4
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Three fireflies; one waves and flies to a cosy leaf bed.",
+          "lines": [
+            5,
+            6
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Two fireflies; one waves and flies to a cosy leaf bed.",
+          "lines": [
+            7,
+            8
+          ]
+        },
+        {
+          "n": 5,
+          "description": "One firefly waves and flies to a cosy leaf bed.",
+          "lines": [
+            9,
+            10
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The forest is calm and starry.",
+          "lines": [
+            11,
+            12
+          ]
+        }
+      ],
+      "actions": "hold up 5 fingers and fold one down each verse.",
+      "question": {
+        "prompt": "How many fireflies at the start?",
+        "choices": [
+          "5",
+          "3"
+        ],
+        "answer": "5"
+      },
+      "parentNote": "A calm bedtime song that practises counting backwards from 5."
+    },
+    {
+      "id": "story-lion-mouse",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Lion and the Little Mouse",
+      "value": "kindness comes back; small friends can help too",
+      "targetSeconds": 100,
+      "lines": [
+        "A big lion was sleeping under a tree.",
+        "A little mouse ran over his paw. The lion woke up!",
+        "'Please let me go,' said the mouse. 'One day I will help you.'",
+        "One day, the lion got stuck in a big net.",
+        "The little mouse heard him. She ran, ran, ran!",
+        "Nibble, nibble! She chewed the net.",
+        "The lion was free! 'Thank you, little friend!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A sleepy lion snores softly.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The lion is surprised; the mouse jumps.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The lion laughs kindly and lets her go.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The lion is tangled and looks worried (not hurt).",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The little mouse heard him. She ran, ran, ran!",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The rope snaps.",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "They hug.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "Who helped the lion?",
+        "choices": [
+          "mouse",
+          "elephant"
+        ],
+        "answer": "mouse"
+      },
+      "parentNote": "Even the smallest friend can help. Kindness comes back to us."
+    },
+    {
+      "id": "story-tortoise-hare",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Tortoise and the Hare",
+      "value": "keep trying",
+      "targetSeconds": 100,
+      "lines": [
+        "Hare was very fast. Tortoise was very slow.",
+        "'Let's have a race!' said Hare.",
+        "Hare zoomed away! Tortoise walked, step by step.",
+        "Hare was far ahead. 'I'll have a little nap,' he said.",
+        "Tortoise kept going, step, step, step.",
+        "Tortoise crossed the finish line! Hare woke up. 'Oh no!'",
+        "Everyone cheered: 'Slow and steady!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Hare was very fast. Tortoise was very slow.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Animals cheer at a start line.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Hare zoomed away! Tortoise walked, step by step.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Hare snoozes under a tree.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "Tortoise kept going, step, step, step.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "Tortoise crossed the finish line! Hare woke up. 'Oh no!'",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "Hare and Tortoise shake hands.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "Who won the race?",
+        "choices": [
+          "tortoise",
+          "hare"
+        ],
+        "answer": "tortoise"
+      },
+      "parentNote": "Keep going and don't give up. Trying steadily matters more than being fast."
+    },
+    {
+      "id": "story-thirsty-crow",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Thirsty Crow",
+      "value": "clever thinking",
+      "targetSeconds": 100,
+      "lines": [
+        "It was a hot, hot day. Crow was very thirsty.",
+        "Crow found a pot with a little water at the bottom.",
+        "His beak could not reach. 'Hmm,' thought Crow.",
+        "He saw some small stones.",
+        "Plop! One stone. Plop! Two stones. Plop! Three stones.",
+        "The water came up, up, up!",
+        "Crow drank and drank. 'Ahh! Thinking helps!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "It was a hot, hot day. Crow was very thirsty.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Crow found a pot with a little water at the bottom.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "His beak could not reach. 'Hmm,' thought Crow.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "He saw some small stones.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The water rises with each.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The water came up, up, up!",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "Crow drank and drank. 'Ahh! Thinking helps!'",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What did Crow put in the pot?",
+        "choices": [
+          "stones",
+          "leaves"
+        ],
+        "answer": "stones"
+      },
+      "parentNote": "When something is hard, stop and think. Also counts 1, 2, 3 and practises *up*."
+    },
+    {
+      "id": "story-ant-dove",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Ant and the Dove",
+      "value": "helping each other",
+      "targetSeconds": 100,
+      "lines": [
+        "A little ant went to the river for a drink.",
+        "Splash! A wave pushed the ant into the water.",
+        "A dove saw her. She dropped a leaf.",
+        "The ant climbed on the leaf and floated to the shore. 'Thank you, Dove!'",
+        "Later, the dove was asleep on a branch, and a boy was about to throw a stone.",
+        "The ant tickled the boy's toe. 'Hee hee!' The stone missed.",
+        "Friends help friends!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A little ant went to the river for a drink.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "The ant floats, worried.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The leaf floats down.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The ant climbed on the leaf and floated to the shore. 'Thank you, Dove!'",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The boy's hand is raised; keep it light.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The dove wakes and flies off safely.",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "The ant and the dove wave.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What did the dove drop for the ant?",
+        "choices": [
+          "leaf",
+          "stone"
+        ],
+        "answer": "leaf"
+      },
+      "parentNote": "When we help others, they help us too."
+    },
+    {
+      "id": "story-ant-grasshopper",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Ant and the Grasshopper",
+      "value": "work and sharing",
+      "targetSeconds": 100,
+      "lines": [
+        "In summer, Grasshopper played music all day.",
+        "Ant carried food to her home, one seed at a time.",
+        "'Come and play!' said Grasshopper. 'I'm getting food for winter,' said Ant.",
+        "Winter came. Snow fell. Grasshopper was cold and hungry.",
+        "He knocked on Ant's door. 'Please, can you help me?'",
+        "Ant shared her food. 'Next summer, let's work and play together!'",
+        "Grasshopper played music, and everyone danced in the warm ant home."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "In summer, Grasshopper played music all day.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Ant carried food to her home, one seed at a time.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "'Come and play!' said Grasshopper. 'I'm getting food for winter,' said Ant.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Winter came. Snow fell. Grasshopper was cold and hungry.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "He knocked on Ant's door. 'Please, can you help me?'",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "Ant shared her food. 'Next summer, let's work and play together!'",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "Grasshopper played music, and everyone danced in the warm ant home.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What did Ant carry?",
+        "choices": [
+          "food",
+          "toys"
+        ],
+        "answer": "food"
+      },
+      "parentNote": "Getting ready for later is wise, and sharing is kind. This version keeps the kind ending."
+    },
+    {
+      "id": "story-boy-wolf",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Boy Who Cried Wolf",
+      "value": "honesty",
+      "targetSeconds": 100,
+      "lines": [
+        "A boy looked after sheep on a hill.",
+        "He was bored. He shouted, 'Wolf! Wolf!' just for fun.",
+        "The villagers ran up the hill. There was no wolf. The boy laughed.",
+        "He did it again. 'Wolf! Wolf!' The villagers ran up. No wolf. They were not happy.",
+        "Then a real wolf came near the sheep! 'Wolf! Wolf!' cried the boy.",
+        "But nobody came. They thought it was a joke.",
+        "The boy said sorry. 'From now on, I will always tell the truth.'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A boy looked after sheep on a hill.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "He was bored. He shouted, 'Wolf! Wolf!' just for fun.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The villagers ran up the hill. There was no wolf. The boy laughed.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "He did it again. 'Wolf! Wolf!' The villagers ran up. No wolf. They were not happy.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The wolf is shown as a cartoon, not scary.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The sheep run and hide behind rocks, safe.",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "The villagers smile.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What should we always tell?",
+        "choices": [
+          "the truth",
+          "jokes"
+        ],
+        "answer": "the truth"
+      },
+      "parentNote": "When we tell the truth, people believe us. In this version all the sheep stay safe."
+    },
+    {
+      "id": "story-wind-sun",
+      "kind": "story",
+      "source": "retold",
+      "title": "The North Wind and the Sun",
+      "value": "gentleness",
+      "targetSeconds": 100,
+      "lines": [
+        "The Wind and the Sun had a game. 'Who can take the man's coat off?'",
+        "Wind blew, whoosh! The man held his coat tight.",
+        "Wind blew harder! WHOOSH! The man held it tighter.",
+        "Then Sun smiled, warm and bright.",
+        "The man felt warm. He took off his coat!",
+        "'Being gentle works better,' smiled the Sun."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "The Wind and the Sun had a game. 'Who can take the man's coat off?'",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Wind blew, whoosh! The man held his coat tight.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Wind blew harder! WHOOSH! The man held it tighter.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Then Sun smiled, warm and bright.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The man felt warm. He took off his coat!",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The Wind laughs too.",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "Who made the man take off his coat?",
+        "choices": [
+          "sun",
+          "wind"
+        ],
+        "answer": "sun"
+      },
+      "parentNote": "Being kind and gentle works better than being rough."
+    },
+    {
+      "id": "story-monkey-crocodile",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Monkey and the Crocodile",
+      "value": "friendship and sharing",
+      "targetSeconds": 100,
+      "lines": [
+        "A monkey lived in a jamun tree by the river.",
+        "A crocodile swam by. 'Hello! Would you like some jamuns?' said Monkey.",
+        "Monkey threw sweet jamuns. Crocodile loved them!",
+        "Every day, Monkey shared jamuns. They became best friends.",
+        "'Come and meet my family!' said Crocodile. Monkey rode on his back across the river.",
+        "Crocodile's family loved the jamuns too. They all said thank you.",
+        "Friends share, friends care!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A monkey lived in a jamun tree by the river.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "A crocodile swam by. 'Hello! Would you like some jamuns?' said Monkey.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Monkey threw sweet jamuns. Crocodile loved them!",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Every day, Monkey shared jamuns. They became best friends.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "'Come and meet my family!' said Crocodile. Monkey rode on his back across the river.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "Crocodile's family loved the jamuns too. They all said thank you.",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "Everyone waves from the riverbank.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What fruit did Monkey share?",
+        "choices": [
+          "jamun",
+          "banana"
+        ],
+        "answer": "jamun"
+      },
+      "parentNote": "A friendly version of an Indian classic about sharing and friendship."
+    },
+    {
+      "id": "story-dog-reflection",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Dog and His Reflection",
+      "value": "greed",
+      "targetSeconds": 100,
+      "lines": [
+        "A dog found a big bone. 'Yummy!'",
+        "He walked over a little bridge.",
+        "He looked down into the water and saw another dog with a bone!",
+        "'I want that bone too!' He barked. WOOF!",
+        "Splash! His bone fell into the water.",
+        "'Oh! That was me in the water,' said the dog. 'I should be happy with what I have.'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A dog found a big bone. 'Yummy!'",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "He walked over a little bridge.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "It is his reflection.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "'I want that bone too!' He barked. WOOF!",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "Splash! His bone fell into the water.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "Then he finds a stick to play with and smiles.",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "Who was the dog in the water?",
+        "choices": [
+          "himself",
+          "his friend"
+        ],
+        "answer": "himself"
+      },
+      "parentNote": "Wanting more can make us lose what we have. Be happy with what you have."
+    },
+    {
+      "id": "story-elephant-friends",
+      "kind": "story",
+      "source": "retold",
+      "title": "The Elephant Who Wanted Friends",
+      "value": "helping",
+      "targetSeconds": 100,
+      "lines": [
+        "A big elephant was looking for friends.",
+        "'Monkey, will you be my friend?' 'You're too big to swing in trees!'",
+        "'Rabbit, will you be my friend?' 'You're too big for my burrow!'",
+        "The elephant was sad. Then dark clouds came and the river began to rise.",
+        "The little animals were scared. The elephant lifted them onto his back, one, two, three!",
+        "He carried them to the hill. Everyone was safe.",
+        "'You are big and kind! Please be our friend!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "A big elephant was looking for friends.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "'Monkey, will you be my friend?' 'You're too big to swing in trees!'",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "'Rabbit, will you be my friend?' 'You're too big for my burrow!'",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "The elephant was sad. Then dark clouds came and the river began to rise.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The little animals were scared. The elephant lifted them onto his back, one, two, three!",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "He carried them to the hill. Everyone was safe.",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "n": 7,
+          "description": "Everyone hugs the elephant.",
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "How did the elephant help?",
+        "choices": [
+          "carried them",
+          "ran away"
+        ],
+        "answer": "carried them"
+      },
+      "parentNote": "Everyone is different, and everyone can be a good friend."
+    },
+    {
+      "id": "story-pip-umbrella",
+      "kind": "story",
+      "source": "original",
+      "title": "Pip's Big Umbrella",
+      "value": "sharing",
+      "targetSeconds": 90,
+      "lines": [
+        "Pip the fox had a big yellow umbrella.",
+        "Pitter-patter! It started to rain.",
+        "Bunny was getting wet. 'Come under my umbrella!' said Pip.",
+        "Then Duckling came. 'Come in, there's room!'",
+        "Then Squirrel came. They squeezed together, giggling.",
+        "The rain stopped and a rainbow came out. 'Sharing is cosy!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Pip the fox had a big yellow umbrella.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Pitter-patter! It started to rain.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Bunny was getting wet. 'Come under my umbrella!' said Pip.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Then Duckling came. 'Come in, there's room!'",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "Then Squirrel came. They squeezed together, giggling.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "The rain stopped and a rainbow came out. 'Sharing is cosy!'",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What colour was the umbrella?",
+        "choices": [
+          "yellow",
+          "blue"
+        ],
+        "answer": "yellow"
+      },
+      "parentNote": "A gentle sharing story that also counts friends and names a colour."
+    },
+    {
+      "id": "story-little-seed",
+      "kind": "story",
+      "source": "original",
+      "title": "The Little Seed",
+      "value": "patience",
+      "targetSeconds": 90,
+      "lines": [
+        "Mia planted a tiny seed.",
+        "She watered it. Nothing happened.",
+        "The sun shone. Nothing happened. 'Be patient,' said Grandma.",
+        "One morning, a tiny green shoot peeped out!",
+        "It grew taller and taller.",
+        "A big sunflower smiled at Mia! 'Waiting was worth it!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Mia planted a tiny seed.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "She watered it. Nothing happened.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The sun shone. Nothing happened. 'Be patient,' said Grandma.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "One morning, a tiny green shoot peeped out!",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "It grew taller and taller.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "A big sunflower smiled at Mia! 'Waiting was worth it!'",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What did the seed need?",
+        "choices": [
+          "water and sun",
+          "sweets"
+        ],
+        "answer": "water and sun"
+      },
+      "parentNote": "Good things take time. Also teaches what plants need to grow."
+    },
+    {
+      "id": "story-bunny-sorry",
+      "kind": "story",
+      "source": "original",
+      "title": "Bunny Says Sorry",
+      "value": "saying sorry",
+      "targetSeconds": 90,
+      "lines": [
+        "Bunny and Bear built a tall block tower.",
+        "Bunny jumped too fast. Crash! The tower fell.",
+        "Bear was sad.",
+        "Bunny felt bad. She took a big breath and said, 'I'm sorry, Bear.'",
+        "'Let's build it again together,' said Bear.",
+        "They built an even taller tower!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Bunny and Bear built a tall block tower.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Bunny jumped too fast. Crash! The tower fell.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Bear was sad.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Bunny felt bad. She took a big breath and said, 'I'm sorry, Bear.'",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "'Let's build it again together,' said Bear.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "They built an even taller tower!",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What did Bunny say?",
+        "choices": [
+          "sorry",
+          "bye"
+        ],
+        "answer": "sorry"
+      },
+      "parentNote": "Shows how to say sorry and make things better, which is a big skill at this age."
+    },
+    {
+      "id": "story-forest-tidy",
+      "kind": "story",
+      "source": "original",
+      "title": "The Forest Tidy-Up",
+      "value": "caring for nature",
+      "targetSeconds": 90,
+      "lines": [
+        "After a picnic, there were wrappers on the grass.",
+        "'Oh no! The forest is sad,' said Owl.",
+        "The friends picked up every wrapper, one, two, three, four!",
+        "They put them in the bin.",
+        "The flowers bloomed and the tree smiled.",
+        "'A clean forest is a happy forest!'"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "After a picnic, there were wrappers on the grass.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "A tree frowns.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "The friends picked up every wrapper, one, two, three, four!",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "They put them in the bin.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The flowers bloomed and the tree smiled.",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "'A clean forest is a happy forest!'",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "Where does rubbish go?",
+        "choices": [
+          "in the bin",
+          "on the grass"
+        ],
+        "answer": "in the bin"
+      },
+      "parentNote": "Teaches caring for nature and the habit of using a bin."
+    },
+    {
+      "id": "story-moon-bedtime",
+      "kind": "story",
+      "source": "original",
+      "title": "Moon's Bedtime",
+      "value": "bedtime routine",
+      "targetSeconds": 90,
+      "lines": [
+        "The sun said goodnight and the moon came up.",
+        "Little Panda had a warm bath. Splish, splash!",
+        "He put on his pyjamas and brushed his teeth.",
+        "Mama read a story.",
+        "The moon sang softly: 'Sleep tight, little Panda.'",
+        "Panda closed his eyes. Goodnight!"
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "The sun said goodnight and the moon came up.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Little Panda had a warm bath. Splish, splash!",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "He put on his pyjamas and brushed his teeth.",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Mama read a story.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "The moon sang softly: 'Sleep tight, little Panda.'",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "Panda closed his eyes. Goodnight!",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What comes before sleep?",
+        "choices": [
+          "story",
+          "park"
+        ],
+        "answer": "story"
+      },
+      "parentNote": "A calm story that shows a bedtime routine, ideal to play at night."
+    },
+    {
+      "id": "story-ellie-angry",
+      "kind": "story",
+      "source": "original",
+      "title": "Ellie Feels Angry",
+      "value": "feelings",
+      "targetSeconds": 90,
+      "lines": [
+        "Ellie the elephant wanted the red ball. Monkey had it.",
+        "Ellie felt hot and stompy. She was angry!",
+        "Mama said, 'Let's take a big balloon breath.'",
+        "Ellie breathed in… and out. She felt calmer.",
+        "'Monkey, can I have a turn please?' 'Yes!'",
+        "They took turns with the ball. Everyone was happy."
+      ],
+      "scenes": [
+        {
+          "n": 1,
+          "description": "Ellie the elephant wanted the red ball. Monkey had it.",
+          "lines": [
+            1
+          ]
+        },
+        {
+          "n": 2,
+          "description": "Her face is red; she stomps.",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "description": "Mama said, 'Let's take a big balloon breath.'",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "description": "Ellie breathed in… and out. She felt calmer.",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "description": "'Monkey, can I have a turn please?' 'Yes!'",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "n": 6,
+          "description": "They took turns with the ball. Everyone was happy.",
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "actions": null,
+      "question": {
+        "prompt": "What helped Ellie feel calm?",
+        "choices": [
+          "a big breath",
+          "shouting"
+        ],
+        "answer": "a big breath"
+      },
+      "parentNote": "Names the feeling of anger and gives a simple way to calm down."
+    }
+  ]
+}

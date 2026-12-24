@@ -11,7 +11,8 @@
     "validate": "tsx scripts/validate.ts",
     "import-level1": "tsx scripts/import-level1.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "story-library": "tsx scripts/build-story-library.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

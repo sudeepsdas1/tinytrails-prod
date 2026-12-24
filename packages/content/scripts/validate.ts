@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { validateStoryLibrary } from '../src/storyLibrary';
 import { validateLevel, type ArtMap } from '../src/validate';
 
 const root = join(__dirname, '..');
@@ -24,4 +25,9 @@ const missing = Object.values(artMap).filter((e) => e.status === 'missing').leng
 console.log(
   `art-map: ${Object.keys(artMap).length} entries, ${concept} concept cards, ${missing} SVGs not drawn yet`,
 );
+const library: unknown = JSON.parse(readFileSync(join(root, 'stories', 'library.json'), 'utf-8'));
+const storyProblems = validateStoryLibrary(library);
+console.log(`stories/library.json: ${storyProblems.length} issues`);
+for (const p of storyProblems.slice(0, 40)) console.log(`  - ${p}`);
+if (storyProblems.length) failed = true;
 process.exit(failed ? 1 : 0);
