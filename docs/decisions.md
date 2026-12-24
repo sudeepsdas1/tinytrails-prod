@@ -361,3 +361,38 @@ Next steps, pending the phone's speed reading:
 - **Sounds.** Both sounds are synthesised by `scripts/make-sounds.py`, so there is nothing to license.
 - **Licences.** Remotion is free for individuals and companies of up to 3 people; a larger company needs a company licence. three.js is MIT, sharp is Apache-2.0, and react-three-fiber is MIT. None of them ship in the app.
 - **Testing.** Test builds have Grown-ups > Testing tools > Rewards preview, which plays every reward on demand.
+
+**Gifts every 10 days and the Memories room (Task 2 of the 3D rewards prompt, 2026-12-25).**
+- **Models.** The 36 gifts, the gift box and the trophies are built in code with three.js, in a new workspace package, `packages/models`, with no dependencies (three.js is passed in). The render tool and the app's live 3D viewer share the same models. Quality `render` uses glossy physical materials; `realtime` uses standard materials with fewer segments, under 40k triangles per gift (a test checks this).
+- **Pictures.** `tools/story-videos` → `npm run gifts` renders into `apps/mobile/assets/gifts`, about 3.6 MB in all:
+  - each gift as a shelf still, a soft glowing outline (for gifts still to win) and a turning animated WebP (about 50 KB each);
+  - the box (plain, or golden on every 30th day) with the ribbon tight, loosening, then off;
+  - the lid lifting off (12 frames), and the box standing open;
+  - six trophies, each won and still-to-win;
+  - the treehouse room: a plank wall tile, the top with a round window and bunting, and a shelf plank.
+  It also writes `src/features/gifts/art.generated.ts`. No file is over 300 KB.
+- **Names.** The shelf shows the brief's names ("Wooden blocks"). The buddy says the fuller phrase where the brief's name doesn't read well after "A" ("A set of wooden blocks for you!", "An elephant teddy for you!").
+- **When a gift is won.** When journey day 10, 20 … 360 is finished. The gift then waits on the shelf in its box until the child opens it. Finishing a gift day plays the unboxing straight after the golden toffee. A gift won another way (for example, days finished before this update) waits in Memories with "Tap to open".
+- **Unboxing.**
+  - The box drops in and bounces. Three taps each shake it, loosen the ribbon and fill one of three dots.
+  - It opens with paper confetti and a "tada" (the golden box plays the golden sparkle).
+  - The gift rises, turning, makes its sound, and the buddy says "Wow! A … for you!". It then flies down onto a little shelf.
+  - After 3.5 s without a tap, the box wiggles and the buddy says "Tap the box!".
+  - Everything moves on the native thread with pre-rendered pictures. Opened gifts are saved per child on the phone (`tinytrails-gifts-v1`).
+- **Memories room.**
+  - The plank wall repeats behind 12 shelves of 3 gifts, in a list that draws only the rows on screen. The room top shows "My shelf", "N of 36 gifts" and the total toffees (every toffee plus golden ones).
+  - A gift still to win shows its glowing outline and "Day N"; the next one breathes gently.
+  - Tapping a won gift plays its motion and sound, then opens the close-up.
+- **Close-up (the only live 3D).** three.js on expo-gl, already in the app. Swipe to turn, with a gentle slowing spin; tap to play the motion and sound. The first 30 frames are timed: if they average more than 40 ms, or 3D fails, it switches to the turning picture with the same tap motion. The model is disposed on close.
+- **Trophies.** Six trophies, each a gold cup with an emblem:
+  - first day finished;
+  - 7 days in a row (longest streak);
+  - met every letter: day 94, read from the day outline (the first Z day);
+  - counted to 20: day 249, when "Meet the number 20" is first played. A test checks this against the curriculum.
+  - Story star and Rhyme star stay "not yet" until the Stories shelf (Stories step 5) defines how they are won.
+  The old 12 day/streak/toffee trophies are replaced, at the brief's request.
+- **Leaderboard.** Each row shows gifts and trophies under the nickname, and the ranking is still by days. A new migration adds `gifts` and `trophies` to `explorers_view` (not applied yet: human-intervention 29). Until it is applied, the API retries without the new columns and the app shows 0.
+- **Sounds and voice.**
+  - New synthesised sounds: squeak, squeeze, clack, xylophone, whoosh, siren, toot, trumpet, guitar, rustle and tada. The older sound files are byte-identical.
+  - 47 new voice clips are recorded with the same voice (`upload-6`, human-intervention 28).
+- **Trail presents.** The 3D trail still shows a present on days 30, 60 … 360 only. Adding one every 10 days would put more objects on the trail, which is the most expensive screen on slow phones.

@@ -75,6 +75,8 @@ class ExplorerOut(BaseModel):
     buddy: str
     days_done: int
     streak: int
+    gifts: int = 0
+    trophies: int = 0
     sample: bool = False
 
 

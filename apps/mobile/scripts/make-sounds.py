@@ -153,3 +153,39 @@ def rewards():
 
 
 rewards()
+
+
+def pluck(freq, dur=1.0):
+    """Karplus-Strong plucked string."""
+    period = max(2, int(RATE / freq))
+    buf = [rnd.random() * 2 - 1 for _ in range(period)]
+    out = []
+    for i in range(int(RATE * dur)):
+        v = buf[i % period]
+        nxt = buf[(i + 1) % period]
+        buf[i % period] = 0.996 * 0.5 * (v + nxt)
+        out.append(v)
+    return out
+
+
+def gifts():
+    """Sounds for the gifts in the Memories room, and for opening a gift box."""
+    write("squeak", at([(0.0, slide(1400, 2100, 0.16, 2)), (0.2, slide(1500, 2300, 0.2, 2))]))
+    write("squeeze", smooth(mix(slide(420, 300, 0.35, 3), [v * 0.25 for v in noise(0.35, 4)]), 3))
+    knock = mix(tone(900, 0.09, 14), [v * 0.5 for v in tone(1450, 0.07, 16)], [v * 0.3 for v in noise(0.02, 12)])
+    write("clack", at([(0.0, knock), (0.16, [v * 0.8 for v in knock]), (0.28, [v * 0.6 for v in knock])]))
+    write("xylophone", at([(i * 0.16, mix(tone(f, 0.45, 9), [v * 0.3 for v in tone(f * 4, 0.2, 14)])) for i, f in enumerate([523, 587, 659, 784, 1047])]))
+    swoosh = noise(0.6, 0.5)
+    write("whoosh", smooth([v * math.sin(math.pi * i / len(swoosh)) for i, v in enumerate(swoosh)], 6))
+    write("siren", smooth(steady(lambda t: math.sin(2 * math.pi * (700 * t + 120 * math.sin(2 * math.pi * 1.6 * t) / (2 * math.pi * 1.6))), 1.4), 2))
+    honk = steady(lambda t: 0.6 * saw(220, t) + 0.4 * saw(330, t), 0.5)
+    write("toot", smooth(at([(0.0, honk), (0.6, honk)]), 5))
+    write("trumpet", smooth(steady(lambda t: saw(300 + 140 * min(1, t * 4), t) * (1 + 0.1 * math.sin(2 * math.pi * 7 * t)), 0.8), 3))
+    write("guitar", at([(i * 0.06, [v * 0.6 for v in pluck(f, 1.4)]) for i, f in enumerate([196, 247, 294, 392, 494])]))
+    rustle = [v * (0.6 + 0.4 * math.sin(i / 90)) for i, v in enumerate(noise(0.35, 3))]
+    write("rustle", smooth(mix(rustle, [v * 0.4 for v in slide(220, 160, 0.3, 5)]), 2))
+    fanfare = [(0.0, ding(523, 0.4)), (0.12, ding(659, 0.4)), (0.24, ding(784, 0.4)), (0.4, mix(ding(1047, 1.0), [v * 0.5 for v in ding(1319, 0.9)]))]
+    write("tada", at(fanfare + [(0.4, [v * 0.3 for v in noise(0.25, 6)])]))
+
+
+gifts()

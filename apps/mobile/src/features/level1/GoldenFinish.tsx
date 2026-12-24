@@ -11,19 +11,38 @@ const GOLD_SIZE = 200;
 /** How long the screen settles before the golden toffee pops up. */
 const SETTLE_MS = 450;
 
+/** How long the cheer stays before `onFinished` (time to see the jar and hear the line). */
+const AFTER_LANDING_MS = 1800;
+
 /**
  * The end of a day: the big golden toffee pops up spinning, then flies into today's jar with a
  * trail of sparkles and a happy sound. The jar wobbles and counts it; then the day's summary shows.
+ * `played` shows the finished state straight away (coming back after opening a gift).
  */
-export function GoldenFinish({ toffees, summary }: { toffees: number; summary: string }) {
+export function GoldenFinish({
+  toffees,
+  summary,
+  played = false,
+  onFinished,
+}: {
+  toffees: number;
+  summary: string;
+  played?: boolean;
+  onFinished?: () => void;
+}) {
   const rootRef = useRef<ViewHandle>(null);
   const startRef = useRef<ViewHandle>(null);
   const jarRef = useRef<ViewHandle>(null);
   const [flight, setFlight] = useState<{ from: Point; to: Point } | null>(null);
-  const [landed, setLanded] = useState(false);
-  const [cheer] = useState(() => new Animated.Value(0));
+  const [landed, setLanded] = useState(played);
+  const [cheer] = useState(() => new Animated.Value(played ? 1 : 0));
+  const finished = useRef(onFinished);
+  useEffect(() => {
+    finished.current = onFinished;
+  }, [onFinished]);
 
   useEffect(() => {
+    if (played) return;
     let live = true;
     // Let the screen finish appearing first: on slower phones, opening the screen and starting
     // the animation in the same moment made the first frames stutter.
@@ -40,11 +59,14 @@ export function GoldenFinish({ toffees, summary }: { toffees: number; summary: s
       live = false;
       clearTimeout(id);
     };
-  }, []);
+  }, [played]);
 
   useEffect(() => {
-    if (landed) Animated.timing(cheer, { toValue: 1, duration: 300, useNativeDriver: true }).start();
-  }, [landed, cheer]);
+    if (!landed || played) return;
+    Animated.timing(cheer, { toValue: 1, duration: 300, useNativeDriver: true }).start();
+    const id = setTimeout(() => finished.current?.(), AFTER_LANDING_MS);
+    return () => clearTimeout(id);
+  }, [landed, cheer, played]);
 
   const count = toffees + (landed ? 1 : 0);
   return (

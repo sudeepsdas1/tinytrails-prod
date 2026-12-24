@@ -28,6 +28,17 @@ const FILES = {
   spoon: require('../../../assets/sounds/spoon.wav'),
   plink: require('../../../assets/sounds/plink.wav'),
   golden: require('../../../assets/sounds/golden.wav'),
+  squeak: require('../../../assets/sounds/squeak.wav'),
+  squeeze: require('../../../assets/sounds/squeeze.wav'),
+  clack: require('../../../assets/sounds/clack.wav'),
+  xylophone: require('../../../assets/sounds/xylophone.wav'),
+  whoosh: require('../../../assets/sounds/whoosh.wav'),
+  siren: require('../../../assets/sounds/siren.wav'),
+  toot: require('../../../assets/sounds/toot.wav'),
+  trumpet: require('../../../assets/sounds/trumpet.wav'),
+  guitar: require('../../../assets/sounds/guitar.wav'),
+  rustle: require('../../../assets/sounds/rustle.wav'),
+  tada: require('../../../assets/sounds/tada.wav'),
 } as const;
 
 export type SoundName = keyof typeof FILES;

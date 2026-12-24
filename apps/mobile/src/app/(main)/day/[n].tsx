@@ -10,6 +10,9 @@ import { warmSounds } from '@/features/audio/sounds';
 import { prefetchMonth, stopPrefetch } from '@/features/audio/voice';
 import { ActivityRunner } from '@/features/level1/ActivityRunner';
 import { DayView } from '@/features/level1/DayView';
+import { giftForDay } from '@/features/gifts/gifts';
+import { useGiftStore } from '@/features/gifts/store';
+import { Unboxing } from '@/features/gifts/Unboxing';
 import { GoldenFinish } from '@/features/level1/GoldenFinish';
 import { ALL_DONE, playable } from '@/features/level1/howto';
 import { selectDays, useLevel1Progress } from '@/features/level1/progress';
@@ -24,6 +27,7 @@ import { clock } from '@/lib/clock';
 import { spacing } from '@/theme/tokens';
 
 const REWARD_SOUNDS = ['pop', 'plink', 'golden', 'chime'] as const;
+const GIFT_SOUNDS = ['boop', 'rustle', 'tada'] as const;
 
 export default function DayRoute() {
   const router = useRouter();
@@ -35,13 +39,18 @@ export default function DayRoute() {
   const days = useLevel1Progress(selectDays(active?.id));
   const [running, setRunning] = useState<number | null>(null);
   const [celebrate, setCelebrate] = useState<{ streak: number } | null>(null);
+  /** After the golden toffee: the day's gift (every 10th day) is unwrapped, then the summary stays. */
+  const [stage, setStage] = useState<'golden' | 'gift' | 'after'>('golden');
   const saved = useRef(false);
 
   useEffect(() => {
     // Get the reward sounds ready while the day screen is quiet, not mid-animation.
-    const id = setTimeout(() => warmSounds(REWARD_SOUNDS), 1200);
+    const id = setTimeout(() => {
+      warmSounds(REWARD_SOUNDS);
+      if (giftForDay(dayNo)) warmSounds(GIFT_SOUNDS);
+    }, 1200);
     return () => clearTimeout(id);
-  }, []);
+  }, [dayNo]);
 
   useEffect(() => {
     // Fetch the month's voice only while the child is on the day screen, never during a game:
@@ -106,11 +115,34 @@ export default function DayRoute() {
     }
   };
 
+  const gift = giftForDay(dayNo);
+  if (celebrate && stage === 'gift' && gift) {
+    return (
+      <Screen scroll={false}>
+        <View style={styles.gift}>
+          <Unboxing
+            gift={gift}
+            say={say}
+            doneLabel="Done"
+            onOpened={() => useGiftStore.getState().open(active.id, gift.day)}
+            onDone={() => setStage('after')}
+          />
+        </View>
+      </Screen>
+    );
+  }
+
   if (celebrate) {
+    const giftDue = !!gift && !useGiftStore.getState().opened[active.id]?.includes(gift.day);
     return (
       <Screen footer={<Button label="Back to the trail" onPress={() => router.replace('/home')} />}>
         <TopBar />
-        <GoldenFinish toffees={toffees} summary={day.dayComplete.replace(/\*\*/g, '')} />
+        <GoldenFinish
+          toffees={toffees}
+          summary={day.dayComplete.replace(/\*\*/g, '')}
+          played={stage === 'after'}
+          onFinished={giftDue ? () => setStage('gift') : undefined}
+        />
       </Screen>
     );
   }
@@ -167,4 +199,5 @@ export default function DayRoute() {
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xl },
+  gift: { flex: 1, justifyContent: 'center' },
 });

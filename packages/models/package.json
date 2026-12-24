@@ -1,0 +1,19 @@
+{
+  "name": "@tinytrails/models",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Procedural 3D models (gifts, gift boxes) shared by the app's 3D gift viewer and the offline render tool. three.js is passed in, so this package has no dependencies.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "tsx": "^4.0.0",
+    "typescript": "~6.0.3",
+    "@types/node": "^25.0.0"
+  }
+}

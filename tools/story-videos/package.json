@@ -5,6 +5,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "rewards": "node scripts/render-rewards.mjs",
+    "gifts": "node scripts/render-gifts.mjs",
     "toffee-styles": "remotion still src/index.ts ToffeeStyleA out/toffee-style-a.png --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --gl=angle && remotion still src/index.ts ToffeeStyleB out/toffee-style-b.png --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --gl=angle"
   },
   "dependencies": {

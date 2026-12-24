@@ -27,6 +27,9 @@ import {
   playable,
   wrongLine,
 } from '../src/features/level1/howto';
+import { GIFTS, giftLine } from '../../../packages/models/src/gifts';
+import { GIFT_LINES } from '../src/features/gifts/lines';
+import { TROPHIES } from '../src/features/memories/trophies';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
@@ -79,6 +82,10 @@ for (const l of [
   ...Array.from({ length: 21 }, (_, i) => String(i)),
 ])
   add(l, 0);
+
+// Gifts (every 10th day) and the Memories room: each gift's line goes with the month it is won in.
+for (const l of [...Object.values(GIFT_LINES), ...TROPHIES.map((t) => t.line)]) add(l, 0);
+for (const g of GIFTS) add(giftLine(g), Math.ceil(g.day / 30));
 
 for (const d of days)
   for (const a of playable(d)) {

@@ -6,6 +6,7 @@ import { Banner, Button, Card, Screen, Text, TextField } from '@/components/ui';
 import { describeSpeed, describeStartup, trailLite, trailSpeed } from '@/features/trail3d/perf';
 import { describe3d, read3dState, reset3d } from '@/features/trail3d/safety';
 import { useActiveChild } from '@/features/profiles/hooks';
+import { useGiftStore } from '@/features/gifts/store';
 import { useProgressStore } from '@/features/progress/store';
 import { courseDay } from '@/features/progress/unlock';
 import { clock } from '@/lib/clock';
@@ -97,9 +98,32 @@ export default function TestingTools() {
       <Card style={styles.card}>
         <Text variant="heading">Rewards</Text>
         <Text variant="body" color={colors.textSecondary}>
-          Plays the 3D toffee, the jar and the golden toffee on demand.
+          Plays the 3D toffee, the jar, the golden toffee and the gifts on demand.
         </Text>
         <Button label="Rewards preview" variant="secondary" onPress={() => router.push('/grownups/rewards')} />
+        <Button label="Open a gift" variant="secondary" onPress={() => router.push('/grownups/gift?day=40')} />
+        <Button label="Open a golden gift" variant="secondary" onPress={() => router.push('/grownups/gift?day=30')} />
+        <Button
+          label="Fill the gift shelf"
+          variant="secondary"
+          onPress={() => {
+            // marks gift days 10 to 120 as finished on this phone; the first nine are opened
+            for (let day = 10; day <= 120; day += 10)
+              store.saveDay(active.id, {
+                level: 1,
+                day,
+                completedOn: clock.today(),
+                completedAt: clock.nowIso(),
+                stars: 3,
+                summary: 'Test day',
+                synced: true,
+              });
+            const gifts = useGiftStore.getState();
+            gifts.reset(active.id);
+            for (let day = 10; day <= 90; day += 10) gifts.open(active.id, day);
+            setMessage('Gift days 10 to 120 finished on this phone; 3 boxes are still to open.');
+          }}
+        />
       </Card>
       <Card style={styles.card}>
         <Text variant="heading">Reset</Text>

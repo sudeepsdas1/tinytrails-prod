@@ -1,4 +1,6 @@
 import { Composition, Still } from 'remotion';
+import { GIFT_SHEET, GiftArt, GiftBoxArt, GiftSheet } from './gifts/Gifts';
+import { RoomTop, ShelfPlank, TrophyArt, WallTile } from './gifts/Room';
 import { JarArt, ToffeeArt } from './toffee/Rewards';
 import { SparkleArt } from './toffee/Sparkle';
 import { SpinTest } from './toffee/SpinTest';
@@ -15,5 +17,14 @@ export const Root: React.FC = () => (
     <Composition id="ToffeeSpin" component={ToffeeArt} defaultProps={{ colour: 'mango' as const, shadow: false }} width={480} height={480} fps={30} durationInFrames={24} />
     <Still id="SparkleStill" component={SparkleArt} width={192} height={192} />
     <Still id="JarStill" component={JarArt} defaultProps={{ fill: 4 }} width={528} height={528} />
+    <Still id="GiftSheet" component={GiftSheet} {...GIFT_SHEET} />
+    <Still id="GiftStill" component={GiftArt} defaultProps={{ id: 'ball', shadow: true }} width={480} height={480} />
+    <Composition id="GiftSpin" component={GiftArt} defaultProps={{ id: 'ball', shadow: false }} width={400} height={400} fps={30} durationInFrames={24} />
+    <Still id="GiftBoxStill" component={GiftBoxArt} defaultProps={{ golden: false, ribbon: 0 }} width={600} height={600} />
+    <Composition id="GiftBoxOpen" component={GiftBoxArt} defaultProps={{ golden: false, ribbon: 3 }} width={600} height={600} fps={30} durationInFrames={12} />
+    <Still id="WallTile" component={WallTile} width={540} height={540} />
+    <Still id="RoomTop" component={RoomTop} width={1080} height={720} />
+    <Still id="ShelfPlank" component={ShelfPlank} width={1080} height={150} />
+    <Still id="TrophyStill" component={TrophyArt} defaultProps={{ emblem: 'star' as const, shadow: true }} width={480} height={480} />
   </>
 );

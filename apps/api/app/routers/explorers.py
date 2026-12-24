@@ -16,22 +16,27 @@ router = APIRouter(prefix="/v1", tags=["explorers"])
 MIN_REAL_ENTRIES = 5
 # The same examples as the app shows (apps/mobile/src/features/leaderboard/api.ts), always marked.
 SAMPLES = [
-    ExplorerOut(nickname="Sunny Fox", buddy="fox", days_done=42, streak=6, sample=True),
-    ExplorerOut(nickname="Little Panda", buddy="panda", days_done=31, streak=3, sample=True),
-    ExplorerOut(nickname="Brave Bunny", buddy="bunny", days_done=18, streak=4, sample=True),
-    ExplorerOut(nickname="Cosy Koala", buddy="koala", days_done=9, streak=2, sample=True),
-    ExplorerOut(nickname="Tiny Tiger", buddy="tiger", days_done=5, streak=1, sample=True),
+    ExplorerOut(nickname="Sunny Fox", buddy="fox", days_done=42, streak=6, gifts=4, trophies=1, sample=True),
+    ExplorerOut(nickname="Little Panda", buddy="panda", days_done=31, streak=3, gifts=3, trophies=1, sample=True),
+    ExplorerOut(nickname="Brave Bunny", buddy="bunny", days_done=18, streak=4, gifts=1, trophies=1, sample=True),
+    ExplorerOut(nickname="Cosy Koala", buddy="koala", days_done=9, streak=2, gifts=0, trophies=1, sample=True),
+    ExplorerOut(nickname="Tiny Tiger", buddy="tiger", days_done=5, streak=1, gifts=0, trophies=1, sample=True),
 ]
+
+BOARD = """
+    select nickname, buddy::text as buddy, days_done, streak{extra}
+    from public.explorers_view order by days_done desc, streak desc, nickname limit 50
+"""
 
 
 @router.get("/explorers", response_model=list[ExplorerOut])
 def board(user: AuthUser = Depends(current_user), conn: psycopg.Connection = Depends(get_conn)):
-    rows = conn.execute(
-        """
-        select nickname, buddy::text as buddy, days_done, streak
-        from public.explorers_view order by days_done desc, streak desc, nickname limit 50
-        """
-    ).fetchall()
+    try:
+        rows = conn.execute(BOARD.format(extra=", gifts, trophies")).fetchall()
+    except psycopg.errors.UndefinedColumn:
+        # The gifts and trophies migration (20261225000100) is not applied yet: counts show as 0.
+        conn.rollback()
+        rows = conn.execute(BOARD.format(extra="")).fetchall()
     real = [ExplorerOut(**r) for r in rows]
     if len(real) >= MIN_REAL_ENTRIES:
         return real

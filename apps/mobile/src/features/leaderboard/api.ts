@@ -40,6 +40,9 @@ export interface BoardEntry {
   buddy: string;
   days_done: number;
   streak: number;
+  /** Gifts won and trophies earned (absent until the board's migration 20261225000100 is applied). */
+  gifts?: number;
+  trophies?: number;
   /** True for the examples shown until enough real families have joined. */
   sample: boolean;
 }
@@ -57,11 +60,11 @@ export function checkNickname(nickname: string, childName: string): string | nul
 
 /** Examples, always marked as samples, so the board is never empty and never mistaken for real children. */
 export const SAMPLES: BoardEntry[] = [
-  { nickname: 'Sunny Fox', buddy: 'fox', days_done: 42, streak: 6, sample: true },
-  { nickname: 'Little Panda', buddy: 'panda', days_done: 31, streak: 3, sample: true },
-  { nickname: 'Brave Bunny', buddy: 'bunny', days_done: 18, streak: 4, sample: true },
-  { nickname: 'Cosy Koala', buddy: 'koala', days_done: 9, streak: 2, sample: true },
-  { nickname: 'Tiny Tiger', buddy: 'tiger', days_done: 5, streak: 1, sample: true },
+  { nickname: 'Sunny Fox', buddy: 'fox', days_done: 42, streak: 6, gifts: 4, trophies: 1, sample: true },
+  { nickname: 'Little Panda', buddy: 'panda', days_done: 31, streak: 3, gifts: 3, trophies: 1, sample: true },
+  { nickname: 'Brave Bunny', buddy: 'bunny', days_done: 18, streak: 4, gifts: 1, trophies: 1, sample: true },
+  { nickname: 'Cosy Koala', buddy: 'koala', days_done: 9, streak: 2, gifts: 0, trophies: 1, sample: true },
+  { nickname: 'Tiny Tiger', buddy: 'tiger', days_done: 5, streak: 1, gifts: 0, trophies: 1, sample: true },
 ];
 
 /** Real entries first-class; samples fill up to five rows so a new board does not look empty. */
@@ -85,7 +88,8 @@ export async function fetchBoard(): Promise<BoardEntry[]> {
     async () => {
       const { data, error } = await getSupabase()
         .from('explorers_view')
-        .select('nickname, buddy, days_done, streak')
+        // every column of the view: gifts and trophies come once its newer migration is applied
+        .select('*')
         .limit(100);
       if (error) throw error;
       return ((data ?? []) as Omit<BoardEntry, 'sample'>[]).map((e) => ({ ...e, sample: false }));

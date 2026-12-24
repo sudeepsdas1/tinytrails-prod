@@ -1,7 +1,9 @@
 import { Illustration } from '@tinytrails/art';
 import { useQuery } from '@tanstack/react-query';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { Card, Text } from '@/components/ui';
+import { BOX_ART, TROPHY_ART } from '@/features/gifts/art.generated';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { colors, radius, spacing } from '@/theme/tokens';
 import { fetchBoard, getMyNickname } from './api';
@@ -43,7 +45,7 @@ export function LeaderboardContent() {
         <View
           key={`${e.nickname}-${i}`}
           accessible
-          accessibilityLabel={`${i + 1}. ${e.nickname}, ${e.days_done} days${e.sample ? ', sample' : ''}`}
+          accessibilityLabel={`${i + 1}. ${e.nickname}, ${e.days_done} days, ${e.gifts ?? 0} gifts, ${e.trophies ?? 0} trophies${e.sample ? ', sample' : ''}`}
           style={[styles.row, me && e.nickname === me && !e.sample && styles.me]}
         >
           <Text variant="bodyStrong" style={styles.rank}>
@@ -54,11 +56,21 @@ export function LeaderboardContent() {
             <Text variant="bodyStrong" numberOfLines={1}>
               {e.nickname}
             </Text>
-            {e.sample ? (
-              <Text variant="caption" color={colors.textSecondary} style={styles.sample}>
-                Sample
+            <View style={styles.extras}>
+              <Image source={BOX_ART.plain.ribbon[0]} style={styles.mini} contentFit="contain" accessible={false} />
+              <Text variant="caption" color={colors.textSecondary} style={styles.small}>
+                {e.gifts ?? 0}
               </Text>
-            ) : null}
+              <Image source={TROPHY_ART.star?.still} style={styles.mini} contentFit="contain" accessible={false} />
+              <Text variant="caption" color={colors.textSecondary} style={styles.small}>
+                {e.trophies ?? 0}
+              </Text>
+              {e.sample ? (
+                <Text variant="caption" color={colors.textSecondary} style={styles.small}>
+                  Sample
+                </Text>
+              ) : null}
+            </View>
           </View>
           {/* Fixed width, so the toffees and numbers line up down the list. */}
           <View style={styles.score}>
@@ -92,7 +104,9 @@ const styles = StyleSheet.create({
   me: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
   rank: { width: 26, textAlign: 'center' },
   grow: { flex: 1 },
-  sample: { fontSize: 13, lineHeight: 16 },
+  extras: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
+  mini: { width: 18, height: 18 },
+  small: { fontSize: 13, lineHeight: 16, marginRight: spacing.sm },
   score: {
     width: 72,
     flexDirection: 'row',

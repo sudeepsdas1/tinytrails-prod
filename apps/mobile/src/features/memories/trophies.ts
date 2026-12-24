@@ -1,76 +1,43 @@
-export interface Stats {
+import { level1Outline } from '@tinytrails/content';
+import type { TrophyEmblem } from '@tinytrails/models';
+
+/** What the trophies are worked out from. */
+export interface TrophyStats {
+  /** Journey days finished. */
+  isDone: (day: number) => boolean;
   daysDone: number;
-  streak: number;
-  toffees: number;
-  goldenToffees: number;
+  /** Most days in a row ever. */
+  longestStreak: number;
+  /** Stars from the Stories and Rhymes shelf (not built yet, so always false for now). */
+  storyStar: boolean;
+  rhymeStar: boolean;
 }
 
 export interface Trophy {
   id: string;
-  /** Art slug for the trophy picture. */
-  icon: string;
-  /** Short line for the grown-up under the picture. */
+  emblem: TrophyEmblem;
+  /** Shown under the trophy, for the grown-up. */
   label: string;
-  earned: (s: Stats) => boolean;
+  /** What the buddy says when the child taps a won trophy. */
+  line: string;
+  earned: (s: TrophyStats) => boolean;
 }
+
+/** The day the last letter (Z) is first taught: every letter has been met once it is finished. */
+export const ALL_LETTERS_DAY = level1Outline.find((d) => d.letter === 'Z')?.day ?? 94;
+/**
+ * The day "Meet the number 20" is first played (checked against the curriculum in the tests; the
+ * day outline has no number field to read it from).
+ */
+export const COUNT_TO_20_DAY = 249;
 
 export const TROPHIES: Trophy[] = [
-  { id: 'first-day', icon: 'star', label: 'First day finished', earned: (s) => s.daysDone >= 1 },
-  { id: 'week', icon: 'star', label: '7 days finished', earned: (s) => s.daysDone >= 7 },
-  { id: 'month', icon: 'star', label: '30 days finished', earned: (s) => s.daysDone >= 30 },
-  { id: 'hundred', icon: 'star', label: '100 days finished', earned: (s) => s.daysDone >= 100 },
-  { id: 'year', icon: 'star', label: 'All 360 days finished', earned: (s) => s.daysDone >= 360 },
-  { id: 'streak3', icon: 'flame', label: '3 days in a row', earned: (s) => s.streak >= 3 },
-  { id: 'streak7', icon: 'flame', label: '7 days in a row', earned: (s) => s.streak >= 7 },
-  { id: 'streak30', icon: 'flame', label: '30 days in a row', earned: (s) => s.streak >= 30 },
-  { id: 'toffee50', icon: 'toffee', label: '50 toffees', earned: (s) => s.toffees >= 50 },
-  { id: 'toffee250', icon: 'toffee', label: '250 toffees', earned: (s) => s.toffees >= 250 },
-  {
-    id: 'golden10',
-    icon: 'toffee_golden',
-    label: '10 golden toffees',
-    earned: (s) => s.goldenToffees >= 10,
-  },
-  {
-    id: 'golden100',
-    icon: 'toffee_golden',
-    label: '100 golden toffees',
-    earned: (s) => s.goldenToffees >= 100,
-  },
+  { id: 'first-day', emblem: 'star', label: 'First day', line: 'You finished your first day!', earned: (s) => s.daysDone >= 1 },
+  { id: 'streak7', emblem: 'flame', label: '7 days in a row', line: 'Seven days in a row!', earned: (s) => s.longestStreak >= 7 },
+  { id: 'letters', emblem: 'blocks', label: 'Met every letter', line: 'You met every letter!', earned: (s) => s.isDone(ALL_LETTERS_DAY) },
+  { id: 'count20', emblem: 'abacus', label: 'Counted to 20', line: 'You counted to twenty!', earned: (s) => s.isDone(COUNT_TO_20_DAY) },
+  { id: 'story', emblem: 'book', label: 'Story star', line: 'Story star!', earned: (s) => s.storyStar },
+  { id: 'rhyme', emblem: 'note', label: 'Rhyme star', line: 'Rhyme star!', earned: (s) => s.rhymeStar },
 ];
 
-export const earnedTrophies = (s: Stats): Trophy[] => TROPHIES.filter((t) => t.earned(s));
-
-/** The 12 month toys, in order. Names come from the curriculum (`level1Months[i].toy`). */
-export interface Toy {
-  month: number;
-  name: string;
-  /** Day that wins it: 30, 60, ... 360. */
-  day: number;
-  /** Art names to try, most specific first; a placeholder is shown if none is drawn. */
-  art: string[];
-}
-
-const ART: string[][] = [
-  ['teddy_bear', 'teddy', 'bear'],
-  ['big_red_car', 'car'],
-  ['panda_teddy', 'panda'],
-  ['bus'],
-  ['rabbit'],
-  ['fire_engine'],
-  ['elephant'],
-  ['train'],
-  ['lion'],
-  ['auto_rickshaw'],
-  ['polar_bear'],
-  ['car'],
-];
-
-export function toysFrom(months: readonly { month: number; toy: string }[]): Toy[] {
-  return months.map((m, i) => ({
-    month: m.month,
-    name: m.toy.replace(/^(?:a|an)\s+/i, ''),
-    day: m.month * 30,
-    art: ART[i] ?? [],
-  }));
-}
+export const earnedTrophies = (s: TrophyStats): Trophy[] => TROPHIES.filter((t) => t.earned(s));
