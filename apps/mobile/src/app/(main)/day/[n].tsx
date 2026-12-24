@@ -27,7 +27,7 @@ import { clock } from '@/lib/clock';
 import { spacing } from '@/theme/tokens';
 
 const REWARD_SOUNDS = ['pop', 'plink', 'golden', 'chime'] as const;
-const GIFT_SOUNDS = ['boop', 'rustle', 'tada'] as const;
+const GIFT_SOUNDS = ['boop', 'rustle', 'tada'] as const; // plink and golden are in REWARD_SOUNDS
 
 export default function DayRoute() {
   const router = useRouter();

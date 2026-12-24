@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { Animated, Easing, FlatList, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/ui';
 import { playSound, warmSounds } from '@/features/audio/sounds';
@@ -48,9 +48,11 @@ export function MemoriesRoom() {
   const level1 = useLevel1Progress(selectDays(active?.id));
   const opened = useGiftStore(selectOpened(active?.id));
   const router = useRouter();
+  // the breathing gifts stop while another screen (a gift close-up, the unboxing) is on top
+  const focused = useIsFocused();
 
   useEffect(() => {
-    const id = setTimeout(() => warmSounds(['pop', 'boop', 'squeeze', 'ball', 'car_horn']), 800);
+    const id = setTimeout(() => warmSounds(['boop', 'rustle', 'tada', 'golden', 'plink', 'chime']), 800);
     return () => clearTimeout(id);
   }, []);
 
@@ -118,7 +120,8 @@ export function MemoriesRoom() {
       <FlatList
         data={rows}
         keyExtractor={(r) => String(r[0]?.gift.day)}
-        renderItem={({ item }) => <ShelfRow spots={item} onSpot={onSpot} />}
+        renderItem={({ item }) => <ShelfRow spots={item} onSpot={onSpot} animate={focused} />}
+        extraData={focused}
         ListHeaderComponent={header}
         getItemLayout={(_d, index) => ({ length: ROW_H, offset: ROW_H * index, index })}
         initialNumToRender={4}
@@ -222,13 +225,21 @@ const PlankWall = memo(function PlankWall({ width }: { width: number }) {
   );
 });
 
-const ShelfRow = memo(function ShelfRow({ spots, onSpot }: { spots: Spot[]; onSpot: (s: Spot) => void }) {
+const ShelfRow = memo(function ShelfRow({
+  spots,
+  onSpot,
+  animate,
+}: {
+  spots: Spot[];
+  onSpot: (s: Spot) => void;
+  animate: boolean;
+}) {
   const { width } = useWindowDimensions();
   return (
     <View style={{ width, height: ROW_H }}>
       <View style={styles.spots}>
         {spots.map((s) => (
-          <GiftSpot key={s.gift.day} spot={s} onPress={onSpot} />
+          <GiftSpot key={s.gift.day} spot={s} onPress={onSpot} animate={animate} />
         ))}
       </View>
       <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
@@ -236,7 +247,15 @@ const ShelfRow = memo(function ShelfRow({ spots, onSpot }: { spots: Spot[]; onSp
   );
 });
 
-const GiftSpot = memo(function GiftSpot({ spot, onPress }: { spot: Spot; onPress: (s: Spot) => void }) {
+const GiftSpot = memo(function GiftSpot({
+  spot,
+  onPress,
+  animate,
+}: {
+  spot: Spot;
+  onPress: (s: Spot) => void;
+  animate: boolean;
+}) {
   const { gift, status } = spot;
   const { transform, play } = useGiftMotion(status === 'open' ? gift.motion : 'wiggle');
   const [pulse] = useState(() => new Animated.Value(0));
@@ -245,7 +264,7 @@ const GiftSpot = memo(function GiftSpot({ spot, onPress }: { spot: Spot; onPress
 
   useEffect(() => {
     // the next gift to win, and a won box, breathe gently so the child sees them
-    if (status !== 'next' && status !== 'boxed') return;
+    if (!animate || (status !== 'next' && status !== 'boxed')) return;
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
@@ -254,7 +273,7 @@ const GiftSpot = memo(function GiftSpot({ spot, onPress }: { spot: Spot; onPress
     );
     loop.start();
     return () => loop.stop();
-  }, [status, pulse]);
+  }, [status, pulse, animate]);
 
   useEffect(() => () => {
     if (opening.current) clearTimeout(opening.current);

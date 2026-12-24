@@ -28,6 +28,12 @@ const SHELF_Y = STAGE / 2 + SHELF_AREA - SHELF_H + 10 - 0.26 * GIFT * ON_SHELF_S
 /** Confetti bursts from the top of the box. */
 const BURST_Y = STAGE - BOX_BOTTOM - BOX * 0.7;
 const NUDGE_MS = 3500;
+/**
+ * Pictures waiting their turn are drawn almost invisibly rather than hidden: Android skips views
+ * that are fully transparent, so their pictures would only reach the graphics chip at the moment
+ * they appear, mid-animation (that made the opening stutter on a 2 GB phone).
+ */
+const WAITING = 0.01;
 
 type Phase = 'arrive' | 'taps' | 'opening' | 'reveal' | 'shelf' | 'done';
 
@@ -89,7 +95,9 @@ export function Unboxing({
 
   useEffect(() => {
     lastTap.current = Date.now();
-    warmSounds(['rustle', 'tada', 'golden', giftSound(gift)]);
+    // Sound players are made before this screen where possible (the shelf and the day screen get
+    // them ready); anything still missing is made after the box has landed, not during the drop.
+    later(1300, () => warmSounds(['rustle', 'tada', 'golden', 'plink', giftSound(gift)]));
     // the box drops in and bounces, then waits for taps
     later(250, () => {
       playSound('boop');
@@ -170,7 +178,7 @@ export function Unboxing({
     ],
   };
   const giftStyle = {
-    opacity: rise.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0, 1, 1] }),
+    opacity: rise.interpolate({ inputRange: [0, 0.15, 1], outputRange: [WAITING, 1, 1] }),
     transform: [
       {
         translateY: Animated.add(
@@ -210,7 +218,7 @@ export function Unboxing({
             <Image
               key={i}
               source={src}
-              style={[styles.boxImage, { opacity: !opening && ribbon === i ? 1 : 0 }]}
+              style={[styles.boxImage, { opacity: !opening && ribbon === i ? 1 : WAITING }]}
               contentFit="contain"
               accessible={false}
             />
@@ -219,13 +227,13 @@ export function Unboxing({
             ref={openRef}
             source={box.open}
             autoplay={false}
-            style={[styles.boxImage, { opacity: opening && !openedStill ? 1 : 0 }]}
+            style={[styles.boxImage, { opacity: opening && !openedStill ? 1 : WAITING }]}
             contentFit="contain"
             accessible={false}
           />
           <Image
             source={box.opened}
-            style={[styles.boxImage, { opacity: openedStill ? 1 : 0 }]}
+            style={[styles.boxImage, { opacity: openedStill ? 1 : WAITING }]}
             contentFit="contain"
             accessible={false}
           />
@@ -244,13 +252,13 @@ export function Unboxing({
         <Animated.View pointerEvents="none" style={[styles.gift, giftStyle]}>
           <Image
             source={art.spin}
-            style={[styles.giftImage, { opacity: phase === 'done' ? 0 : 1 }]}
+            style={[styles.giftImage, { opacity: phase === 'done' ? WAITING : 1 }]}
             contentFit="contain"
             accessible={false}
           />
           <Image
             source={art.still}
-            style={[styles.giftImage, { opacity: phase === 'done' ? 1 : 0 }]}
+            style={[styles.giftImage, { opacity: phase === 'done' ? 1 : WAITING }]}
             contentFit="contain"
             accessible={false}
           />

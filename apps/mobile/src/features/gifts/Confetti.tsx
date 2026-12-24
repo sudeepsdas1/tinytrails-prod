@@ -46,7 +46,7 @@ export function Confetti({ fire, count = 22, spread = 150 }: { fire: number; cou
     Animated.timing(p, { toValue: 1, duration: 1400, easing: Easing.linear, useNativeDriver: true }).start();
   }, [fire, p]);
 
-  if (fire <= 0) return null;
+  // The pieces exist from the start (invisible until a burst), so nothing is created mid-celebration.
   return (
     <View pointerEvents="none" style={styles.root}>
       {list.map((c, i) => (
