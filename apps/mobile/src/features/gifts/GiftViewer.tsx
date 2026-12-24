@@ -18,8 +18,9 @@ const SIZE = 320;
 const PROBE_FROM = 6;
 const PROBE_TO = 36;
 /** Average time per frame (ms) above which the turning picture is used instead. */
-const SLOW_MS = 40;
+const SLOW_MS = 48;
 const MOTION_MS = 1000;
+const FRAME_MS = 30;
 
 /** The same tap motions as on the shelf, in 3D: an offset and a tilt for progress p (0 to 1). */
 function motion3d(motion: GiftMotion, p: number): { x: number; y: number; rz: number; ry: number } {
@@ -178,7 +179,9 @@ function Live({ gift, onSlow }: { gift: Gift; onSlow: () => void }) {
       const draw = (time: number) => {
         if (dead) return;
         raf = requestAnimationFrame(draw);
-        const dt = last ? Math.min(50, time - last) : 16;
+        // about 30 frames a second is plenty for a toy turning slowly, and halves the work
+        if (last && time - last < FRAME_MS) return;
+        const dt = last ? Math.min(66, time - last) : FRAME_MS;
         last = time;
         frames++;
         if (frames === PROBE_FROM) probeStart = time;

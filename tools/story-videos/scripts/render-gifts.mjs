@@ -6,7 +6,7 @@
 //   box_<plain|gold>_open.webp      the lid lifting off (animated, plays once)
 //   box_<plain|gold>_opened.webp (+ @2x, @3x)  the box standing open, lid beside it
 //   trophy_<emblem>.webp, trophy_<emblem>_soon.webp (+ @2x, @3x)  Memories trophies, won and still to come
-//   room_top, room_row, room_shelf (+ @2x, @3x)  the treehouse room: its top, one shelf row, a shelf
+//   room_top, room_shelf (+ @2x, @3x)  the treehouse room's top (window, bunting) and a shelf plank
 // It also writes the app's picture list: apps/mobile/src/features/gifts/art.generated.ts
 // Usage: node scripts/render-gifts.mjs [--only still|spin|box|trophy|room] [--ids ball,duck] [--out <dir>]
 // Uses the Chrome already installed on this computer (nothing is downloaded).
@@ -146,23 +146,10 @@ if (!only || only === 'trophy')
   }
 
 if (!only || only === 'room') {
-  // The room is drawn in pieces that scroll with the shelves (a repeating background behind a
-  // scrolling list was slow on low-end phones): one shelf row (180 dp, exactly one wall tile
-  // tall, so rows join without a seam) and the room's top with the window.
-  const wall = await sharp(await still('WallTile', {}, 540)).png().toBuffer();
-  const top = await sharp(await still('RoomTop', {}, 1080, 720)).png().toBuffer();
-  const plank = await still('ShelfPlank', {}, 1080, 150);
-  await writeScaled(plank, 'room_shelf', 360, 50); // the little shelf the unboxed gift lands on
-  const shelf = await sharp(plank).resize(1080, 132).png().toBuffer();
-  const wallOf = (w, h) => {
-    const tiles = [];
-    for (let y = 0; y < h; y += 540) for (let x = 0; x < w; x += 540) tiles.push({ input: wall, left: x, top: y });
-    return sharp({ create: { width: w, height: h, channels: 4, background: '#F2C49A' } }).composite(tiles).png().toBuffer();
-  };
-  const row = await sharp(await wallOf(1080, 540)).composite([{ input: shelf, left: 0, top: 540 - 132 }]).png().toBuffer();
-  await writeScaled(row, 'room_row', 360, 180);
-  const head = await sharp(await wallOf(1080, 720)).composite([{ input: top, left: 0, top: 0 }]).png().toBuffer();
-  await writeScaled(head, 'room_top', 360, 240);
+  // The plank wall itself is drawn in the app with plain coloured stripes (cheapest to draw, and
+  // vertical stripes look the same whether they scroll or not); these are the parts on top of it.
+  await writeScaled(await still('RoomTop', {}, 1080, 720), 'room_top', 360, 240);
+  await writeScaled(await still('ShelfPlank', {}, 1080, 150), 'room_shelf', 360, 50);
   console.log('room');
 }
 
@@ -184,7 +171,7 @@ if (!only || only === 'room') {
     ...EMBLEMS.map((e) => `  ${e}: { still: ${req(`trophy_${e}`)}, soon: ${req(`trophy_${e}_soon`)} },`),
     '};',
     '',
-    `export const ROOM_ART = { top: ${req('room_top')}, row: ${req('room_row')}, shelf: ${req('room_shelf')} } as const;`,
+    `export const ROOM_ART = { top: ${req('room_top')}, shelf: ${req('room_shelf')} } as const;`,
     '',
   ];
   const file = path.resolve(root, '../../apps/mobile/src/features/gifts/art.generated.ts');

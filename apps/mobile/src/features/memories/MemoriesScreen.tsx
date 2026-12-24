@@ -114,6 +114,7 @@ export function MemoriesRoom() {
 
   return (
     <View style={styles.root}>
+      <PlankWall width={width} />
       <FlatList
         data={rows}
         keyExtractor={(r) => String(r[0]?.gift.day)}
@@ -170,7 +171,6 @@ function Header({
       {/* the six trophies, three to a shelf */}
       {[trophies.slice(0, 3), trophies.slice(3)].map((row, r) => (
         <View key={r} style={{ width, height: ROW_H }}>
-          <Image source={ROOM_ART.row} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
           <View style={styles.trophyRow}>
             {row.map(({ trophy, earned }) => {
               const art = TROPHY_ART[trophy.emblem];
@@ -194,23 +194,44 @@ function Header({
               );
             })}
           </View>
+          <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
         </View>
       ))}
     </View>
   );
 }
 
+/** Plank colours and the groove between planks, from the rendered wall (tools/story-videos). */
+const PLANKS = ['#F8C292', '#F8BD86', '#F8C798', '#F7C08C', '#F9C595'];
+const GROOVE = '#945E23';
+const PLANK_W = 30;
+
+/**
+ * The treehouse wall: plain coloured stripes, fixed behind the scrolling shelves. Vertical planks
+ * look the same whether they move or not, and flat colour is the cheapest thing a phone can draw
+ * (a wall picture per shelf row made scrolling stutter on a 2 GB phone).
+ */
+const PlankWall = memo(function PlankWall({ width }: { width: number }) {
+  const count = Math.ceil(width / PLANK_W) + 1;
+  return (
+    <View pointerEvents="none" style={styles.wall}>
+      {Array.from({ length: count }, (_, i) => (
+        <View key={i} style={[styles.plank, { backgroundColor: PLANKS[i % PLANKS.length] }]} />
+      ))}
+    </View>
+  );
+});
+
 const ShelfRow = memo(function ShelfRow({ spots, onSpot }: { spots: Spot[]; onSpot: (s: Spot) => void }) {
   const { width } = useWindowDimensions();
   return (
     <View style={{ width, height: ROW_H }}>
-      {/* one picture per row (wall and shelf), so scrolling only moves pictures already drawn */}
-      <Image source={ROOM_ART.row} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
       <View style={styles.spots}>
         {spots.map((s) => (
           <GiftSpot key={s.gift.day} spot={s} onPress={onSpot} />
         ))}
       </View>
+      <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
     </View>
   );
 });
@@ -291,7 +312,9 @@ const GiftSpot = memo(function GiftSpot({ spot, onPress }: { spot: Spot; onPress
 });
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F2C49A' },
+  root: { flex: 1, backgroundColor: '#F8C292' },
+  wall: { ...StyleSheet.absoluteFill, flexDirection: 'row' },
+  plank: { width: PLANK_W, borderLeftWidth: 1.5, borderLeftColor: GROOVE },
   list: { paddingBottom: spacing.xl },
   titleRow: {
     position: 'absolute',

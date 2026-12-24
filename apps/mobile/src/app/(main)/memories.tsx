@@ -6,7 +6,7 @@ import { MemoriesRoom } from '@/features/memories/MemoriesScreen';
 export default function Memories() {
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ flex: 1, backgroundColor: '#F2C49A', paddingTop: insets.top }}>
+    <View style={{ flex: 1, backgroundColor: '#F8C292', paddingTop: insets.top }}>
       <MemoriesRoom />
       <BottomBar />
     </View>

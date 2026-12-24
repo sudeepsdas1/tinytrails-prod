@@ -369,7 +369,7 @@ Next steps, pending the phone's speed reading:
   - the box (plain, or golden on every 30th day) with the ribbon tight, loosening, then off;
   - the lid lifting off (12 frames), and the box standing open;
   - six trophies, each won and still-to-win;
-  - the treehouse room: a plank wall tile, the top with a round window and bunting, and a shelf plank.
+  - the treehouse room's top (round window and bunting) and a shelf plank. The plank wall behind them is plain coloured stripes drawn by the app. A repeating wall picture, and then one wall picture per shelf row, both made scrolling stutter on the 2 GB emulator (about 50 ms a frame); vertical planks look the same whether they scroll or not.
   It also writes `src/features/gifts/art.generated.ts`. No file is over 300 KB.
 - **Names.** The shelf shows the brief's names ("Wooden blocks"). The buddy says the fuller phrase where the brief's name doesn't read well after "A" ("A set of wooden blocks for you!", "An elephant teddy for you!").
 - **When a gift is won.** When journey day 10, 20 … 360 is finished. The gift then waits on the shelf in its box until the child opens it. Finishing a gift day plays the unboxing straight after the golden toffee. A gift won another way (for example, days finished before this update) waits in Memories with "Tap to open".
@@ -380,10 +380,10 @@ Next steps, pending the phone's speed reading:
   - After 3.5 s without a tap, the box wiggles and the buddy says "Tap the box!".
   - Everything moves on the native thread with pre-rendered pictures. Opened gifts are saved per child on the phone (`tinytrails-gifts-v1`).
 - **Memories room.**
-  - The plank wall repeats behind 12 shelves of 3 gifts, in a list that draws only the rows on screen. The room top shows "My shelf", "N of 36 gifts" and the total toffees (every toffee plus golden ones).
+  - 12 shelves of 3 gifts on a fixed plank wall, in a list that draws only the rows on screen. A won box opens, and a won gift opens up close, on its own screen: a pop-up window kept the shelf drawing behind it and made the opening stutter. The room top shows "My shelf", "N of 36 gifts" and the total toffees (every toffee plus golden ones).
   - A gift still to win shows its glowing outline and "Day N"; the next one breathes gently.
   - Tapping a won gift plays its motion and sound, then opens the close-up.
-- **Close-up (the only live 3D).** three.js on expo-gl, already in the app. Swipe to turn, with a gentle slowing spin; tap to play the motion and sound. The first 30 frames are timed: if they average more than 40 ms, or 3D fails, it switches to the turning picture with the same tap motion. The model is disposed on close.
+- **Close-up (the only live 3D).** three.js on expo-gl, already in the app. Swipe to turn, with a gentle slowing spin; tap to play the motion and sound. It draws about 30 frames a second, which is plenty for a toy turning slowly. The first 30 frames are timed: if they average more than 48 ms (under about 20 frames a second), or 3D fails, it switches to the turning picture with the same tap motion. The model is disposed on close.
 - **Trophies.** Six trophies, each a gold cup with an emblem:
   - first day finished;
   - 7 days in a row (longest streak);

@@ -53,4 +53,4 @@ export const TROPHY_ART: Record<string, { still: number; soon: number }> = {
   note: { still: require('../../../assets/gifts/trophy_note.webp') as number, soon: require('../../../assets/gifts/trophy_note_soon.webp') as number },
 };
 
-export const ROOM_ART = { top: require('../../../assets/gifts/room_top.webp') as number, row: require('../../../assets/gifts/room_row.webp') as number, shelf: require('../../../assets/gifts/room_shelf.webp') as number } as const;
+export const ROOM_ART = { top: require('../../../assets/gifts/room_top.webp') as number, shelf: require('../../../assets/gifts/room_shelf.webp') as number } as const;
