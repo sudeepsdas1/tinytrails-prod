@@ -12,7 +12,8 @@ import { isDevMenuEnabled } from '@/lib/env';
 export type AnalyticsEvent =
   | { name: 'parent_screen_view'; params: { screen: 'grownups' | 'add_child' | 'testing' } }
   | { name: 'chapter_completed'; params: { level: 1 | 2; day: number } }
-  | { name: 'reminder_changed'; params: { enabled: boolean } };
+  | { name: 'reminder_changed'; params: { enabled: boolean } }
+  | { name: 'story_finished'; params: { kind: 'rhyme' | 'story'; item: string } };
 
 interface ConsentState {
   enabled: boolean;

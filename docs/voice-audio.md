@@ -107,7 +107,9 @@ Model card: <https://huggingface.co/hexgrad/Kokoro-82M>
 - Names: `clips/<16 hex>.m4a`, where the hash is SHA-256 of `voice|speed|sentence key`. A clip keeps
   its name until its words, voice or speed change.
 - Manifest `h2/manifest.json` (format 2): `clips` (key to file and seconds), `months` (month number
-  to the keys it needs; `0` is app-wide).
+  to the keys it needs; `0` is app-wide; `100` is the Stories and Rhymes shelf, which is not
+  prefetched: a story streams its lines when it is opened). As of 2026-12-25: 1,992 sentences,
+  2,989 clips in the folder (`upload-7` added the 334 story lines).
 - Upload to the bucket as `voice/h2/manifest.json` and `voice/h2/clips/*.m4a`. The old
   `voice/manifest.json` and `voice/clips/` are no longer read and can be deleted.
 - App: `prefetchMonth(month)` downloads a month plus the app-wide clips, a few at a time

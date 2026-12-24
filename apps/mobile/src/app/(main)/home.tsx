@@ -14,6 +14,7 @@ import { TOP_BAR_HEIGHT, TopBar } from '@/features/nav/TopBar';
 import { ForestTrail } from '@/features/trail/ForestTrail';
 import { toyModelFor, type ToyModel } from '@/features/trail3d/presents';
 import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
+import { CloudButton, GrownUpsButton } from '@/features/stories/TrailButtons';
 import { SafeArea } from '@/components/SafeArea';
 import { clock } from '@/lib/clock';
 import { WEEKLY_UNLOCK } from '@/lib/env';
@@ -161,6 +162,11 @@ export default function Home() {
         )}
         <View style={styles.top} pointerEvents="box-none">
           {header}
+          {/* Stories and Rhymes on the left, a small grown-ups button on the right. */}
+          <View style={styles.extras} pointerEvents="box-none">
+            <CloudButton onPress={() => router.push('/stories')} />
+            <GrownUpsButton onPress={() => router.push('/grownups')} />
+          </View>
           {notice ? (
             <View style={styles.notice}>
               <Banner tone="info" message={notice} />
@@ -186,4 +192,5 @@ const styles = StyleSheet.create({
   play: { position: 'absolute', right: spacing.lg, bottom: spacing.md },
   header: { paddingHorizontal: spacing.lg },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
+  extras: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', paddingHorizontal: spacing.md },
 });

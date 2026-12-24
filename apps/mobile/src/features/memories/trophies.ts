@@ -8,7 +8,7 @@ export interface TrophyStats {
   daysDone: number;
   /** Most days in a row ever. */
   longestStreak: number;
-  /** Stars from the Stories and Rhymes shelf (not built yet, so always false for now). */
+  /** Stars from the Stories and Rhymes shelf: a story, and a rhyme, heard to the end. */
   storyStar: boolean;
   rhymeStar: boolean;
 }

@@ -2,7 +2,8 @@
  {
   "text": "Hello!",
   "months": [
-   0
+   0,
+   100
   ]
  },
  {
@@ -817,7 +818,8 @@
    9,
    10,
    11,
-   12
+   12,
+   100
   ]
  },
  {
@@ -5903,7 +5905,8 @@
   "text": "Who says moo?",
   "months": [
    2,
-   5
+   5,
+   100
   ]
  },
  {
@@ -6679,7 +6682,8 @@
  {
   "text": "Woof!",
   "months": [
-   2
+   2,
+   100
   ]
  },
  {
@@ -13626,6 +13630,2010 @@
   "text": "These are lights.",
   "months": [
    12
+  ]
+ },
+ {
+  "text": "Twinkle, twinkle, little star,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "How I wonder what you are!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Up above the world so high,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Like a diamond in the sky.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Where is the star?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Baa, baa, black sheep, have you any wool?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Yes sir, yes sir, three bags full.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One for the master, and one for the dame,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And one for the little boy who lives down the lane.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "How many bags?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Humpty Dumpty sat on a wall,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Humpty Dumpty had a great fall.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "All the king's horses and all the king's men",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Couldn't put Humpty together again.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Where should we sit safely?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Jack and Jill went up the hill",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "To fetch a pail of water;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Jack fell down and broke his crown,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And Jill came tumbling after.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Did they go UP or DOWN the hill first?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hickory, dickory, dock,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The mouse ran up the clock;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The clock struck one,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The mouse ran down,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Did the mouse go UP or DOWN the clock first?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Mary had a little lamb,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Its fleece was white as snow;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And everywhere that Mary went,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The lamb was sure to go.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What colour is the lamb?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One, two, buckle my shoe;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Three, four, knock at the door;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Five, six, pick up sticks;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Seven, eight, lay them straight;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Nine, ten, a big fat hen.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What comes after nine?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Row, row, row your boat,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Gently down the stream.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Merrily, merrily, merrily, merrily,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Life is but a dream.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Where is the boat?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Pat-a-cake, pat-a-cake, baker's man,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Bake me a cake as fast as you can;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Pat it and prick it and mark it with B,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Put it in the oven for baby and me.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Which letter is on the cake?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hot cross buns!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One a penny, two a penny,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "If you have no daughters,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Give them to your sons.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Show me two buns",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Old MacDonald had a farm, E-I-E-I-O!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And on that farm he had a cow, E-I-E-I-O!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "With a moo-moo here, and a moo-moo there,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Here a moo, there a moo, everywhere a moo-moo,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And on that farm he had a duck, E-I-E-I-O!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "With a quack-quack here, and a quack-quack there,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Here a quack, there a quack, everywhere a quack-quack,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And on that farm he had a sheep, E-I-E-I-O!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "With a baa-baa here, and a baa-baa there,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Here a baa, there a baa, everywhere a baa-baa,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And on that farm he had a dog, E-I-E-I-O!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "With a woof-woof here, and a woof-woof there,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Here a woof, there a woof, everywhere a woof-woof,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The itsy bitsy spider climbed up the water spout.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Down came the rain and washed the spider out.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Out came the sun and dried up all the rain,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And the itsy bitsy spider climbed up the spout again.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What dried the rain?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "This little piggy went to market,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "This little piggy stayed home,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "This little piggy had roast beef,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "This little piggy had none,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And this little piggy cried \"Wee, wee, wee!\"",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "all the way home.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "How many piggies?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hey diddle diddle, the cat and the fiddle,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The cow jumped over the moon;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The little dog laughed to see such sport,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And the dish ran away with the spoon.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Who jumped over the moon?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Little Bo-Peep has lost her sheep,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "And doesn't know where to find them;",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Leave them alone, and they'll come home,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Wagging their tails behind them.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Where were the sheep hiding?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Little Pip, little Pip, what's that on your nose?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Sticky, sticky sugar, from your head to toes!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Did you eat the sugar?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tell me, tell me true.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "\"Yes, I did, I'm sorry!\"",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thank you, that's brave of you!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Telling truth is easy, telling truth is kind,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A happy heart, a happy smile, and peace inside your mind.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What did Pip do?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "I have one, and you have none,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Let's share it, now we both have fun!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One for you and one for me,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Sharing makes us happy, see?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "How many apples does each friend have?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Please is a magic word, open up the door,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thank you is a magic word, it makes us smile some more,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Sorry is a magic word when someone's feeling sad,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Three little magic words to make our friends feel glad!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What do we say when someone gives us a gift?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Brush, brush, brush your teeth, up and down and round,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Brush the top and brush the bottom, hear the brushing sound!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Scrub away the sugar bugs, shiny, clean and white,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Brush them in the morning and again before the night!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "When do we brush?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tidy up, tidy up, toys go in the box,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Blocks and balls and teddy bears and all our little socks!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tidy up, tidy up, everything in its place,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Now our room is happy, look at its smiling face!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Where do toys go?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thank you, sun, for helping the grain,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thank you, clouds, for giving us rain,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thank you, farmers, for all you do,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thank you, Mama, I love you too!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Who grows our food?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "When the night is dark and I feel small,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "I take a big breath, I stand up tall,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "I hold my teddy, I count one, two, three,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "I can be brave, brave little me!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What helps us feel brave?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Five little fireflies, glowing in the night,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One flew home to sleep, goodnight, little light!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Four little fireflies, glowing in the night,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Three little fireflies, glowing in the night,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Two little fireflies, glowing in the night,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One little firefly, glowing in the night,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "No little fireflies, the forest goes to sleep,",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Close your eyes, little one, the night is calm and deep.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "How many fireflies at the start?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A big lion was sleeping under a tree.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A little mouse ran over his paw.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The lion woke up!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Please let me go,' said the mouse.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'One day I will help you.'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One day, the lion got stuck in a big net.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The little mouse heard him.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She ran, ran, ran!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Nibble, nibble!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She chewed the net.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The lion was free!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Thank you, little friend!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Who helped the lion?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hare was very fast.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tortoise was very slow.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Let's have a race!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "said Hare.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hare zoomed away!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tortoise walked, step by step.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hare was far ahead.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'I'll have a little nap,' he said.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tortoise kept going, step, step, step.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Tortoise crossed the finish line!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Hare woke up.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Oh no!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Everyone cheered: 'Slow and steady!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Who won the race?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "It was a hot, hot day.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Crow was very thirsty.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Crow found a pot with a little water at the bottom.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "His beak could not reach.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Hmm,' thought Crow.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He saw some small stones.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Plop!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One stone.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Two stones.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Three stones.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The water came up, up, up!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Crow drank and drank.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Ahh!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Thinking helps!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What did Crow put in the pot?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A little ant went to the river for a drink.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Splash!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A wave pushed the ant into the water.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A dove saw her.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She dropped a leaf.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The ant climbed on the leaf and floated to the shore.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Thank you, Dove!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Later, the dove was asleep on a branch, and a boy was about to throw a stone.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The ant tickled the boy's toe.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Hee hee!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The stone missed.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Friends help friends!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What did the dove drop for the ant?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "In summer, Grasshopper played music all day.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Ant carried food to her home, one seed at a time.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Come and play!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "said Grasshopper.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'I'm getting food for winter,' said Ant.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Winter came.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Snow fell.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Grasshopper was cold and hungry.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He knocked on Ant's door.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Please, can you help me?'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Ant shared her food.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Next summer, let's work and play together!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Grasshopper played music, and everyone danced in the warm ant home.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What did Ant carry?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A boy looked after sheep on a hill.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He was bored.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He shouted, 'Wolf!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Wolf!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "just for fun.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The villagers ran up the hill.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "There was no wolf.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The boy laughed.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He did it again.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The villagers ran up.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "No wolf.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They were not happy.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Then a real wolf came near the sheep!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "cried the boy.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "But nobody came.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They thought it was a joke.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The boy said sorry.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'From now on, I will always tell the truth.'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What should we always tell?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The Wind and the Sun had a game.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Who can take the man's coat off?'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Wind blew, whoosh!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The man held his coat tight.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Wind blew harder!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "WHOOSH!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The man held it tighter.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Then Sun smiled, warm and bright.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The man felt warm.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He took off his coat!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Being gentle works better,' smiled the Sun.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Who made the man take off his coat?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A monkey lived in a jamun tree by the river.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A crocodile swam by.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Would you like some jamuns?'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "said Monkey.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Monkey threw sweet jamuns.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Crocodile loved them!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Every day, Monkey shared jamuns.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They became best friends.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Come and meet my family!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "said Crocodile.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Monkey rode on his back across the river.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Crocodile's family loved the jamuns too.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They all said thank you.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Friends share, friends care!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What fruit did Monkey share?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A dog found a big bone.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Yummy!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He walked over a little bridge.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He looked down into the water and saw another dog with a bone!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'I want that bone too!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He barked.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "His bone fell into the water.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Oh!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "That was me in the water,' said the dog.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'I should be happy with what I have.'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Who was the dog in the water?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A big elephant was looking for friends.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Monkey, will you be my friend?'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'You're too big to swing in trees!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Rabbit, will you be my friend?'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'You're too big for my burrow!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The elephant was sad.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Then dark clouds came and the river began to rise.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The little animals were scared.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The elephant lifted them onto his back, one, two, three!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He carried them to the hill.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Everyone was safe.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'You are big and kind!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Please be our friend!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "How did the elephant help?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Pip the fox had a big yellow umbrella.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Pitter-patter!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "It started to rain.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Bunny was getting wet.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Come under my umbrella!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "said Pip.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Then Duckling came.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Come in, there's room!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Then Squirrel came.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They squeezed together, giggling.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The rain stopped and a rainbow came out.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Sharing is cosy!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What colour was the umbrella?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Mia planted a tiny seed.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She watered it.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Nothing happened.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The sun shone.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Be patient,' said Grandma.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "One morning, a tiny green shoot peeped out!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "It grew taller and taller.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "A big sunflower smiled at Mia!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Waiting was worth it!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What did the seed need?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Bunny and Bear built a tall block tower.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Bunny jumped too fast.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Crash!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The tower fell.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Bear was sad.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Bunny felt bad.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She took a big breath and said, 'I'm sorry, Bear.'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Let's build it again together,' said Bear.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They built an even taller tower!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What did Bunny say?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "After a picnic, there were wrappers on the grass.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The forest is sad,' said Owl.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The friends picked up every wrapper, one, two, three, four!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They put them in the bin.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The flowers bloomed and the tree smiled.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'A clean forest is a happy forest!'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Where does rubbish go?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The sun said goodnight and the moon came up.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Little Panda had a warm bath.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Splish, splash!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "He put on his pyjamas and brushed his teeth.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Mama read a story.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "The moon sang softly: 'Sleep tight, little Panda.'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Panda closed his eyes.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Goodnight!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What comes before sleep?",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Ellie the elephant wanted the red ball.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Monkey had it.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Ellie felt hot and stompy.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She was angry!",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Mama said, 'Let's take a big balloon breath.'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Ellie breathed in… and out.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "She felt calmer.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "'Monkey, can I have a turn please?'",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "They took turns with the ball.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "Everyone was happy.",
+  "months": [
+   100
+  ]
+ },
+ {
+  "text": "What helped Ellie feel calm?",
+  "months": [
+   100
   ]
  }
 ]

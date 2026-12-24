@@ -189,3 +189,45 @@ def gifts():
 
 
 gifts()
+
+
+def lullaby():
+    """An original music-box tune, looped quietly under the rhymes (12 s, F major: F Dm Bb C, twice).
+    11 kHz is plenty for soft bells and keeps the file small. The tail of the last bar is folded back
+    onto the start, so the loop has no seam."""
+    rate = 11025
+    bar = 1.5
+    notes = {"F3": 174.61, "D3": 146.83, "Bb2": 116.54, "C3": 130.81, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.0,
+             "A4": 440.0, "Bb4": 466.16, "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46}
+    chords = [("F3", ["F4", "A4", "C5", "F5", "C5", "A4"]), ("D3", ["D4", "F4", "A4", "D5", "A4", "F4"]),
+              ("Bb2", ["D4", "F4", "Bb4", "D5", "Bb4", "F4"]), ("C3", ["E4", "G4", "C5", "E5", "C5", "G4"]),
+              ("F3", ["F4", "A4", "C5", "F5", "C5", "A4"]), ("D3", ["D4", "F4", "A4", "D5", "A4", "F4"]),
+              ("Bb2", ["D4", "F4", "Bb4", "D5", "C5", "Bb4"]), ("F3", ["C5", "A4", "F4", "A4", "C5", "F5"])]
+    total = int(rate * bar * len(chords))
+    out = [0.0] * (total + rate * 2)
+
+    def bell(f, start, dur, amp, decay):
+        s = int(start * rate)
+        for i in range(int(dur * rate)):
+            t = i / rate
+            env = min(1.0, t / 0.005) * math.exp(-decay * t)
+            out[s + i] += amp * env * (math.sin(2 * math.pi * f * t) + 0.25 * math.sin(4 * math.pi * f * t) + 0.08 * math.sin(6 * math.pi * f * t))
+
+    for b, (bass, arp) in enumerate(chords):
+        t0 = b * bar
+        bell(notes[bass], t0, 1.8, 0.35, 1.6)
+        for j, n in enumerate(arp):
+            bell(notes[n], t0 + j * bar / 6, 1.2, 0.5 if j == 0 else 0.38, 3.2)
+    for i in range(total, len(out)):
+        out[i - total] += out[i]
+    loop = out[:total]
+    peak = max(1e-9, max(abs(v) for v in loop))
+    data = b"".join(struct.pack("<h", int(v / peak * 0.5 * 32767)) for v in loop)
+    with wave.open(str(OUT / "lullaby.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(data)
+
+
+lullaby()

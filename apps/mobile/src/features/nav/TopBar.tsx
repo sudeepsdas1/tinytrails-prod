@@ -7,6 +7,7 @@ import { selectDays, totalToffees, useLevel1Progress } from '@/features/level1/p
 import { useActiveChild } from '@/features/profiles/hooks';
 import { ToffeeArt } from '@/features/rewards/ToffeeArt';
 import { selectChildProgress, useProgressStore } from '@/features/progress/store';
+import { selectStoryRecords, storyToffees, useStoryStore } from '@/features/stories/store';
 import { computeStreak } from '@/features/progress/streak';
 import { clock } from '@/lib/clock';
 import { colors, fonts, radius, shadows, spacing } from '@/theme/tokens';
@@ -20,6 +21,7 @@ export function useChildStats() {
   const progress = useProgressStore(selectChildProgress(active?.id));
   const level1Days = useLevel1Progress(selectDays(active?.id));
   const serverStreak = useProgressStore((s) => (active ? s.serverStreak[active.id] : undefined));
+  const stories = useStoryStore(selectStoryRecords(active?.id));
   const today = clock.today();
   const localStreak = computeStreak(
     Object.values(progress.days).map((d) => d.completedOn),
@@ -28,7 +30,8 @@ export function useChildStats() {
   return {
     name: active?.first_name ?? '',
     streak: serverStreak?.today === today ? serverStreak.current : localStreak,
-    toffees: totalToffees(level1Days),
+    // Day toffees plus one for each story question answered (kept on the phone).
+    toffees: totalToffees(level1Days) + storyToffees(stories),
   };
 }
 

@@ -10,6 +10,7 @@ import { useGiftMotion } from '@/features/gifts/motion';
 import { selectOpened, useGiftStore } from '@/features/gifts/store';
 import { selectDays, useLevel1Progress } from '@/features/level1/progress';
 import { useActiveChild } from '@/features/profiles/hooks';
+import { selectStoryRecords, storyStars, storyToffees, useStoryStore } from '@/features/stories/store';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
 import { ToffeeArt } from '@/features/rewards/ToffeeArt';
@@ -47,6 +48,7 @@ export function MemoriesRoom() {
   const progress = useProgressStore(selectChildProgress(active?.id));
   const level1 = useLevel1Progress(selectDays(active?.id));
   const opened = useGiftStore(selectOpened(active?.id));
+  const stories = useStoryStore(selectStoryRecords(active?.id));
   const router = useRouter();
   // the breathing gifts stop while another screen (a gift close-up, the unboxing) is on top
   const focused = useIsFocused();
@@ -81,14 +83,13 @@ export function MemoriesRoom() {
         days.map((d) => d.completedOn),
         clock.today(),
       ).longest,
-      storyStar: false,
-      rhymeStar: false,
+      ...storyStars(stories),
     };
-  }, [progress.days, isDone]);
+  }, [progress.days, isDone, stories]);
 
   const toffees = useMemo(
-    () => Object.values(level1).reduce((n, d) => n + d.toffees + (d.golden ? 1 : 0), 0),
-    [level1],
+    () => Object.values(level1).reduce((n, d) => n + d.toffees + (d.golden ? 1 : 0), 0) + storyToffees(stories),
+    [level1, stories],
   );
   const won = spots.filter((s) => s.status === 'open' || s.status === 'boxed').length;
 

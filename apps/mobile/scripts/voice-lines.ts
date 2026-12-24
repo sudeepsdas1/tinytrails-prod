@@ -97,6 +97,18 @@ for (const d of days)
     for (const l of spokenLines(derivePlan(a))) add(l, m);
   }
 
+// Stories and Rhymes (packages/content/stories/library.json): every line and end question. They
+// sit in their own group (100), which the app does not download ahead: a story's clips come down
+// when it is first played.
+const STORY_MONTH = 100;
+const library: { items: { lines: string[]; question: { prompt: string } }[] } = JSON.parse(
+  readFileSync(join(root, 'packages/content/stories/library.json'), 'utf8'),
+);
+for (const item of library.items) {
+  for (const l of item.lines) add(l, STORY_MONTH);
+  add(item.question.prompt, STORY_MONTH);
+}
+
 const out = [...lines.values()].map((e) => ({
   text: e.text,
   months: [...e.months].sort((a, b) => a - b),
