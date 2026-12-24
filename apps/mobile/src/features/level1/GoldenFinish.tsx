@@ -8,6 +8,8 @@ import { ALL_DONE } from './howto';
 import { ToffeeJar } from './ToffeeJar';
 
 const GOLD_SIZE = 200;
+/** How long the screen settles before the golden toffee pops up. */
+const SETTLE_MS = 450;
 
 /**
  * The end of a day: the big golden toffee pops up spinning, then flies into today's jar with a
@@ -23,7 +25,8 @@ export function GoldenFinish({ toffees, summary }: { toffees: number; summary: s
 
   useEffect(() => {
     let live = true;
-    // wait a frame so the layout has settled before measuring
+    // Let the screen finish appearing first: on slower phones, opening the screen and starting
+    // the animation in the same moment made the first frames stutter.
     const id = setTimeout(() => {
       void Promise.all([centreWithin(startRef.current, rootRef.current), centreWithin(jarRef.current, rootRef.current)]).then(
         ([from, to]) => {
@@ -32,7 +35,7 @@ export function GoldenFinish({ toffees, summary }: { toffees: number; summary: s
           else setLanded(true);
         },
       );
-    }, 50);
+    }, SETTLE_MS);
     return () => {
       live = false;
       clearTimeout(id);

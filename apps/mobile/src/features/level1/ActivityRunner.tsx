@@ -71,7 +71,8 @@ function GuideCard({ plan, onPlay }: { plan: Plan; onPlay: () => void }) {
 }
 
 /** How long the finished activity stays on screen: the toffee's flight, its landing and the jar's wobble. */
-export const FINISH_MS = FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700;
+const SETTLE_MS = 250;
+export const FINISH_MS = SETTLE_MS + FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700;
 
 /**
  * Runs one activity: the top bar (with today's toffee jar), first the "How to play" card, then the
@@ -112,17 +113,23 @@ export function ActivityRunner({
   useEffect(() => {
     if (!finished) return;
     playSound('chime');
-    if (earned) {
-      say(TOFFEE_LINE);
-      void Promise.all([centreWithin(bodyRef.current, rootRef.current), centreWithin(jarRef.current, rootRef.current)]).then(
-        ([from, to]) => {
-          if (from && to) setFlight({ from, to, colour: randomToffeeColour() });
-          else setLanded(true);
-        },
-      );
-    }
+    // The toffee pops up once the game has cleared away (doing both at once stuttered on slow phones).
+    const settle = earned
+      ? setTimeout(() => {
+          void Promise.all([centreWithin(bodyRef.current, rootRef.current), centreWithin(jarRef.current, rootRef.current)]).then(
+            ([from, to]) => {
+              if (from && to) setFlight({ from, to, colour: randomToffeeColour() });
+              else setLanded(true);
+            },
+          );
+        }, SETTLE_MS)
+      : undefined;
+    if (earned) say(TOFFEE_LINE);
     const id = setTimeout(onClose, earned ? FINISH_MS : 1200);
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+      clearTimeout(settle);
+    };
     // onClose is stable for the life of a finished activity
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
