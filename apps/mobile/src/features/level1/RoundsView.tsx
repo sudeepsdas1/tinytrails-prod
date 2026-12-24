@@ -95,7 +95,8 @@ function Tile({
  * tap sparkles and is celebrated out loud (the buddy cheers) before the next round; a wrong tap
  * wobbles, the buddy looks puzzled and a gentle hint is spoken; after two wrong taps the right
  * answer glows. A tapped letter or number says its own name first. A pointing hand shows what to
- * tap at the start of each round and again after 5 seconds without a touch (any touch hides it).
+ * tap at the start (first round only, so later rounds get a real try) and after 5 seconds without
+ * a touch (any touch hides it).
  * After 8 seconds of nothing the question is read again once (never in a loop). Dots on top show
  * the rounds.
  */
@@ -154,10 +155,11 @@ export function RoundsView({
 
   useEffect(() => {
     if (busy) return;
-    const first = touches === roundStart && cycle === 0;
+    // Straight away only in the first round (to show how to play); later rounds get a try first.
+    const first = index === 0 && touches === roundStart && cycle === 0;
     const id = setTimeout(() => setHandFor(handKey), first ? HAND_FIRST_MS : HAND_IDLE_MS);
     return () => clearTimeout(id);
-  }, [handKey, busy, touches, roundStart, cycle]);
+  }, [handKey, busy, touches, roundStart, cycle, index]);
 
   if (!round) return null;
   const need = round.need ?? 1;

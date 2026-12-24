@@ -14,23 +14,38 @@ import { Text } from '@/components/ui';
 import { playSound, type SoundName } from '@/features/audio/sounds';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
 import type { Option, PositionWord } from './derive';
-import { GhostHand } from './Ghost';
+import { gameFeel } from './game/feel';
+import { RoundDots } from './game/GameStage';
+import { PointerHand } from './game/PointerHand';
+import { Squishy } from './game/Squishy';
+import { useHandCue } from './game/useHandCue';
 import { LOOK_AGAIN, NUMBER_WORDS, PRAISE } from './howto';
 import { Picture } from './Picture';
-import { IDLE_REPEAT_MS, pauseAfter, useTimers } from './RoundsView';
+import { pauseAfter, useTimers } from './RoundsView';
 
 type Say = (t: string) => void;
 
-/** True once `ms` pass with no change to `bump`: used to show the ghost hand once. */
-function useIdle(bump: unknown, ms = IDLE_REPEAT_MS) {
-  const [idleFor, setIdleFor] = useState<unknown>(Symbol('none'));
-  useEffect(() => {
-    const id = setTimeout(() => setIdleFor(bump), ms);
-    return () => clearTimeout(id);
-  }, [bump, ms]);
-  return idleFor === bump;
+/** After this many wrong taps, the right answer glows. */
+const GLOW_AFTER = 2;
+
+/** A right answer: sound, the buddy cheers. */
+function cheer(sound: SoundName = 'pop') {
+  playSound(sound);
+  gameFeel.cheer();
 }
 
+/** A wrong answer: a soft boop and a puzzled buddy (the hint is spoken by the game). */
+function miss() {
+  playSound('boop');
+  gameFeel.hmm();
+}
+
+type Outcome = 'right' | 'wrong' | void;
+
+/**
+ * A springy 3D tile for the games. `onPress` says how the tap went: 'right' sparkles, 'wrong'
+ * wobbles. `selected` lifts it with an orange edge; `hand` shows the pointing hand on it.
+ */
 function Tile({
   children,
   onPress,
@@ -38,32 +53,42 @@ function Tile({
   done,
   label,
   size,
-  ghost,
+  hand,
+  onHandDone,
+  glow,
 }: {
   children: React.ReactNode;
-  onPress: () => void;
+  onPress: () => Outcome;
   selected?: boolean;
   done?: boolean;
   label: string;
   size?: number;
-  ghost?: boolean;
+  hand?: boolean;
+  onHandDone?: () => void;
+  glow?: boolean;
 }) {
+  const [wobble, setWobble] = useState(0);
+  const [sparkle, setSparkle] = useState(0);
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.tile,
-        size ? { minWidth: size, minHeight: size } : null,
-        selected && styles.selected,
-        done && styles.done,
-        pressed && styles.pressed,
-      ]}
-    >
-      {children}
-      {ghost ? <GhostHand /> : null}
-    </Pressable>
+    <View>
+      <Squishy
+        accessibilityLabel={label}
+        onPress={() => {
+          const r = onPress();
+          if (r === 'right') setSparkle((n) => n + 1);
+          else if (r === 'wrong') setWobble((n) => n + 1);
+        }}
+        done={done}
+        glow={glow && !done}
+        wobble={wobble}
+        sparkle={sparkle}
+        lip={selected ? '#E0892A' : undefined}
+        faceStyle={[styles.tile, size ? { minWidth: size, minHeight: size } : null, selected && styles.selected]}
+      >
+        {children}
+      </Squishy>
+      {hand ? <PointerHand onDone={onHandDone} /> : null}
+    </View>
   );
 }
 
@@ -85,36 +110,42 @@ export function SortView({
   const [placed, setPlaced] = useState<number[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
   const [touches, setTouches] = useState(0);
+  const [wrongs, setWrongs] = useState(0);
   const later = useTimers();
-  const idle = useIdle(touches);
   const next = items.findIndex((_, i) => !placed.includes(i));
   const finished = placed.length >= items.length;
+  const cue = useHandCue(touches, finished);
 
-  const tapItem = (i: number) => {
+  const tapItem = (i: number): Outcome => {
     setTouches((n) => n + 1);
     if (finished || placed.includes(i)) return;
     setPicked(i);
+    playSound('plink');
     say(`${nameOf(items[i]!.option)}.`);
   };
-  const tapBin = (bin: Option) => {
+  const tapBin = (bin: Option): Outcome => {
     setTouches((n) => n + 1);
     if (finished) return;
     if (picked === null) {
       say('Tap a picture first.');
-      return;
+      return 'wrong';
     }
     if (items[picked]!.bin !== bin.id) {
+      miss();
+      setWrongs((n) => n + 1);
       say(LOOK_AGAIN);
-      return;
+      return 'wrong';
     }
-    playSound('pop');
+    cheer();
     const now = [...placed, picked];
     setPlaced(now);
     setPicked(null);
+    setWrongs(0);
     if (now.length >= items.length) {
       say(PRAISE[2]!);
       later(onDone, pauseAfter(PRAISE[2]!));
     } else say(bin.label ? `${bin.label}!` : PRAISE[0]!);
+    return 'right';
   };
 
   return (
@@ -127,7 +158,8 @@ export function SortView({
               label={nameOf(it.option)}
               selected={picked === i}
               onPress={() => tapItem(i)}
-              ghost={idle && picked === null && i === next}
+              hand={cue.show && picked === null && i === next}
+              onHandDone={cue.done}
             >
               <Picture option={{ ...it.option, label: undefined }} size={78} />
             </Tile>
@@ -140,7 +172,9 @@ export function SortView({
             key={b.id}
             label={b.label ?? b.word ?? 'basket'}
             onPress={() => tapBin(b)}
-            ghost={idle && picked !== null && items[picked]?.bin === b.id}
+            hand={cue.show && picked !== null && items[picked]?.bin === b.id}
+            onHandDone={cue.done}
+            glow={wrongs >= GLOW_AFTER && picked !== null && items[picked]?.bin === b.id}
           >
             <View style={styles.bin}>
               <Picture option={b} size={84} />
@@ -182,24 +216,30 @@ export function PaintView({
   const [painted, setPainted] = useState<string | null>(null);
   const [won, setWon] = useState(false);
   const [touches, setTouches] = useState(0);
+  const [wrongs, setWrongs] = useState(0);
   const later = useTimers();
-  const idle = useIdle(touches);
+  const cue = useHandCue(touches, won);
   const rightPot = pots.find((p) => p.word === answer) ?? pots[0];
 
-  const tapPicture = () => {
+  const tapPicture = (): Outcome => {
     setTouches((n) => n + 1);
     if (won) return;
     if (!pot) {
       say('Tap a paint pot first.');
-      return;
+      return 'wrong';
     }
-    playSound('pop');
     setPainted(pot.color ?? null);
     if (!answer || pot.word === answer) {
+      cheer();
       setWon(true);
       say(yes);
       later(onDone, pauseAfter(yes) + 600);
-    } else say(no);
+      return 'right';
+    }
+    miss();
+    setWrongs((n) => n + 1);
+    say(no);
+    return 'wrong';
   };
 
   return (
@@ -213,15 +253,18 @@ export function PaintView({
             onPress={() => {
               setTouches((n) => n + 1);
               setPot(p);
+              playSound('plink');
               say(`${p.word}!`);
             }}
-            ghost={idle && !pot && p.id === rightPot?.id}
+            hand={cue.show && !pot && p.id === rightPot?.id}
+            onHandDone={cue.done}
+            glow={wrongs >= GLOW_AFTER && pot?.id !== rightPot?.id && p.id === rightPot?.id}
           >
             <Picture option={p} size={70} />
           </Tile>
         ))}
       </View>
-      <Tile label={picture} onPress={tapPicture} ghost={idle && !!pot && !won}>
+      <Tile label={picture} onPress={tapPicture} hand={cue.show && !!pot && !won} onHandDone={cue.done}>
         {won ? (
           <Picture option={{ id: 'done', word: picture }} size={200} />
         ) : (
@@ -254,8 +297,8 @@ export function FeedView({
 }) {
   const [eaten, setEaten] = useState<number[]>([]);
   const later = useTimers();
-  const idle = useIdle(eaten.length);
   const done = eaten.length >= target;
+  const cue = useHandCue(eaten.length, done);
   const nextFood = Array.from({ length: total }, (_, k) => k).find((k) => !eaten.includes(k));
   return (
     <View style={styles.column}>
@@ -277,11 +320,14 @@ export function FeedView({
                 const n = now.length;
                 say(`${NUMBER_WORDS[n] ?? n}!`);
                 if (n >= target) {
+                  gameFeel.cheer();
                   say(full);
                   later(onDone, pauseAfter(`${n}`) + pauseAfter(full));
                 }
+                return 'right';
               }}
-              ghost={idle && !done && i === nextFood}
+              hand={cue.show && !done && i === nextFood}
+              onHandDone={cue.done}
             >
               <Picture option={{ id: `f${i}`, word: food }} size={64} />
             </Tile>
@@ -327,8 +373,10 @@ export function PositionView({
   const [index, setIndex] = useState(0);
   const [at, setAt] = useState<PositionWord | null>(null);
   const [busy, setBusy] = useState(false);
+  const [touches, setTouches] = useState(0);
+  const [wrongs, setWrongs] = useState(0);
   const later = useTimers();
-  const idle = useIdle(`${index}-${String(busy)}`);
+  const cue = useHandCue(`${index}-${touches}`, busy);
   const round = rounds[index];
   const words = useMemo(() => [...new Set(rounds.map((r) => r.word))], [rounds]);
   useEffect(() => {
@@ -339,24 +387,31 @@ export function PositionView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
   if (!round) return null;
-  const tap = (w: PositionWord) => {
+  const tap = (w: PositionWord): Outcome => {
+    setTouches((n) => n + 1);
     if (busy) return;
     if (w !== round.word) {
+      miss();
+      setWrongs((n) => n + 1);
       say(LOOK_AGAIN);
-      return;
+      return 'wrong';
     }
-    playSound('pop');
+    cheer('chime');
     setAt(w);
     setBusy(true);
     say(round.after);
     later(() => {
       setBusy(false);
+      setWrongs(0);
       if (index + 1 >= rounds.length) onDone();
       else setIndex(index + 1);
     }, pauseAfter(round.after));
+    return 'right';
   };
   const moverAt = at ? SPOT[at] : { x: 40, y: 40 };
   return (
+    <View style={styles.column}>
+    <RoundDots total={rounds.length} current={index} />
     <View style={[styles.field, { width: FIELD_W, height: FIELD_H }]}>
       {at && SPOT[at].behind ? (
         <View style={[styles.abs, { left: moverAt.x - 32, top: moverAt.y - 32 }]}>
@@ -367,21 +422,29 @@ export function PositionView({
         <Picture option={{ id: 'p', word: place }} size={150} />
       </View>
       {words.map((w) => (
-        <Pressable
-          key={w}
-          accessibilityRole="button"
-          accessibilityLabel={w}
-          onPress={() => tap(w)}
-          style={[styles.abs, styles.spot, { left: SPOT[w].x - touch.child / 2, top: SPOT[w].y - touch.child / 2 }]}
-        >
-          {idle && !busy && w === round.word ? <GhostHand size={56} /> : null}
-        </Pressable>
+        <View key={w} style={[styles.abs, { left: SPOT[w].x - touch.child / 2, top: SPOT[w].y - touch.child / 2 }]}>
+          <Squishy
+            accessibilityLabel={w}
+            onPress={() => {
+              tap(w);
+            }}
+            rounded={touch.child / 2}
+            face="#FFF4E0"
+            lip="#F2C98E"
+            glow={wrongs >= GLOW_AFTER && !busy && w === round.word}
+            faceStyle={styles.spot}
+          >
+            <View />
+          </Squishy>
+          {cue.show && w === round.word ? <PointerHand onDone={cue.done} /> : null}
+        </View>
       ))}
       {!at || !SPOT[at].behind ? (
         <View pointerEvents="none" style={[styles.abs, { left: moverAt.x - 32, top: moverAt.y - 32 }]}>
           <Picture option={{ id: 'm', word: mover }} size={64} />
         </View>
       ) : null}
+    </View>
     </View>
   );
 }
@@ -393,13 +456,16 @@ const CUP = 96;
 export function CupsView({ cupsPerRound, say, onDone }: { cupsPerRound: number[]; say: Say; onDone: () => void }) {
   const [round, setRound] = useState(0);
   return (
-    <CupsRound
-      key={round}
-      count={cupsPerRound[round] ?? 2}
-      round={round}
-      say={say}
-      onWin={() => (round + 1 >= cupsPerRound.length ? onDone() : setRound(round + 1))}
-    />
+    <View style={styles.column}>
+      <RoundDots total={cupsPerRound.length} current={round} />
+      <CupsRound
+        key={round}
+        count={cupsPerRound[round] ?? 2}
+        round={round}
+        say={say}
+        onWin={() => (round + 1 >= cupsPerRound.length ? onDone() : setRound(round + 1))}
+      />
+    </View>
   );
 }
 
@@ -410,6 +476,7 @@ function CupsRound({ count, round, say, onWin }: { count: number; round: number;
   const [slots, setSlots] = useState<number[]>(() => Array.from({ length: n }, (_, i) => i));
   const [phase, setPhase] = useState<'show' | 'mix' | 'pick' | 'lift'>('show');
   const [lifted, setLifted] = useState<number | null>(null);
+  const [wrongs, setWrongs] = useState(0);
   const [x] = useState(() => Array.from({ length: n }, (_, i) => new Animated.Value(i * (CUP + 16))));
   const later = useTimers();
 
@@ -446,11 +513,13 @@ function CupsRound({ count, round, say, onWin }: { count: number; round: number;
     setLifted(cup);
     if (cup === 0) {
       setPhase('lift');
-      playSound('pop');
+      cheer('chime');
       const line = PRAISE[round % PRAISE.length]!;
       say(line);
       later(onWin, pauseAfter(line) + 400);
     } else {
+      miss();
+      setWrongs((k) => k + 1);
       say(LOOK_AGAIN);
       later(() => setLifted(null), 900);
     }
@@ -473,6 +542,7 @@ function CupsRound({ count, round, say, onWin }: { count: number; round: number;
               onPress={() => tap(cup)}
               style={{ transform: [{ translateY: up ? -CUP * 0.6 : 0 }] }}
             >
+              {phase === 'pick' && wrongs >= GLOW_AFTER && cup === 0 ? <View style={styles.cupGlow} /> : null}
               <View style={styles.upsideDown}>
                 <Illustration slug="cup" size={CUP} />
               </View>
@@ -497,33 +567,42 @@ export function MemoryView({ items, say, onDone }: { items: string[]; say: Say; 
   }, [items]);
   const [matched, setMatched] = useState<string[]>([]);
   const [picked, setPicked] = useState<string | null>(null);
+  const [touches, setTouches] = useState(0);
+  const [wrongs, setWrongs] = useState(0);
   const later = useTimers();
-  const idle = useIdle(matched.length + (picked ? 0.5 : 0));
+  const finished = matched.length >= cards.length;
+  const cue = useHandCue(touches, finished);
   const hintId = picked
     ? cards.find((c) => c.id !== picked && c.word === cards.find((k) => k.id === picked)?.word)?.id
     : cards.find((c) => !matched.includes(c.id))?.id;
-  const tap = (id: string) => {
+  const tap = (id: string): Outcome => {
+    setTouches((n) => n + 1);
     if (matched.includes(id) || id === picked) return;
     const card = cards.find((c) => c.id === id)!;
     if (!picked) {
       setPicked(id);
+      playSound('plink');
       say(`${card.word}.`);
       return;
     }
     const first = cards.find((c) => c.id === picked)!;
     if (first.word === card.word) {
-      playSound('pop');
+      cheer();
       const now = [...matched, picked, id];
       setMatched(now);
       setPicked(null);
+      setWrongs(0);
       if (now.length >= cards.length) {
         say(PRAISE[3]!);
         later(onDone, pauseAfter(PRAISE[3]!));
       } else say(`Two ${card.word}! A pair!`);
-    } else {
-      setPicked(null);
-      say(LOOK_AGAIN);
+      return 'right';
     }
+    miss();
+    setWrongs((n) => n + 1);
+    setPicked(null);
+    say(LOOK_AGAIN);
+    return 'wrong';
   };
   return (
     <View style={styles.row}>
@@ -534,7 +613,9 @@ export function MemoryView({ items, say, onDone }: { items: string[]; say: Say; 
           selected={picked === c.id}
           done={matched.includes(c.id)}
           onPress={() => tap(c.id)}
-          ghost={idle && c.id === hintId}
+          hand={cue.show && c.id === hintId}
+          onHandDone={cue.done}
+          glow={wrongs >= GLOW_AFTER && !!picked && c.id === hintId}
         >
           <Picture option={{ id: c.id, word: c.word }} size={86} />
         </Tile>
@@ -555,7 +636,7 @@ export function JigsawView({ picture, pieces, say, onDone }: { picture: string; 
   const order = useMemo(() => Array.from({ length: pieces }, (_, i) => (i * 7 + 3) % pieces), [pieces]);
   const [placed, setPlaced] = useState<number[]>([]);
   const later = useTimers();
-  const idle = useIdle(placed.length);
+  const cue = useHandCue(placed.length, placed.length >= pieces);
   const piece = (i: number, scale = 1) => {
     const r = Math.floor(i / cols);
     const c = i % cols;
@@ -582,16 +663,19 @@ export function JigsawView({ picture, pieces, say, onDone }: { picture: string; 
             <Tile
               key={i}
               label={`piece ${i + 1}`}
-              ghost={idle && i === order.find((k) => !placed.includes(k))}
+              hand={cue.show && i === order.find((k) => !placed.includes(k))}
+              onHandDone={cue.done}
               onPress={() => {
                 playSound('pop');
                 const now = [...placed, i];
                 setPlaced(now);
                 if (now.length >= pieces) {
+                  gameFeel.cheer();
                   const line = `You made the ${picture}! ${PRAISE[2]}`;
                   say(line);
                   later(onDone, pauseAfter(line) + 300);
                 }
+                return 'right';
               }}
             >
               {piece(i, 0.6)}
@@ -652,7 +736,7 @@ export function TimerView({
           style={[styles.fill, { width: progress.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]}
         />
       </View>
-      <Text variant="caption">{`${index + 1} / ${steps.length}`}</Text>
+      <RoundDots total={steps.length} current={index} />
     </View>
   );
 }
@@ -662,8 +746,10 @@ export function TimerView({
 export function ClapView({ taps, sound, say, onDone }: { taps: number; sound: SoundName; say: Say; onDone: () => void }) {
   const [count, setCount] = useState(0);
   const [beat] = useState(() => new Animated.Value(1));
+  const [sparkle, setSparkle] = useState(0);
   const later = useTimers();
-  const idle = useIdle(count);
+  const done = count >= taps;
+  const cue = useHandCue(count, done);
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
@@ -674,28 +760,31 @@ export function ClapView({ taps, sound, say, onDone }: { taps: number; sound: So
     loop.start();
     return () => loop.stop();
   }, [beat]);
-  const done = count >= taps;
   return (
     <View style={styles.column}>
       <Animated.View style={{ transform: [{ scale: beat }] }}>
-        <Pressable
-          accessibilityRole="button"
+        <Squishy
           accessibilityLabel="Clap"
           onPress={() => {
             if (done) return;
             playSound(sound);
+            setSparkle((k) => k + 1);
             const n = count + 1;
             setCount(n);
             if (n >= taps) {
+              gameFeel.cheer();
               say(PRAISE[1]!);
               later(onDone, pauseAfter(PRAISE[1]!));
             }
           }}
-          style={styles.clap}
+          rounded={100}
+          lip="#E0892A"
+          sparkle={sparkle}
+          faceStyle={styles.clap}
         >
           <Illustration slug="hands_clap" size={150} />
-          {idle && !done ? <GhostHand /> : null}
-        </Pressable>
+        </Squishy>
+        {cue.show && !done ? <PointerHand onDone={cue.done} /> : null}
       </Animated.View>
       <View style={styles.row}>
         {Array.from({ length: taps }, (_, i) => (
@@ -723,7 +812,7 @@ export function DrawView({ glyph, say, onDone }: { glyph?: string; say: Say; onD
   const [length, setLength] = useState(0);
   const [live, setLive] = useState<string>('');
   const enough = length > S * (glyph ? 1.4 : 0.8);
-  const idle = useIdle(paths.length);
+  const cue = useHandCue(paths.length, paths.length > 0);
   const [pan] = useState(() => {
     let d = '';
     let lastX = 0;
@@ -780,9 +869,9 @@ export function DrawView({ glyph, say, onDone }: { glyph?: string; say: Say; onD
           ))}
           {live ? <Path d={live} stroke={ink} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null}
         </Svg>
-        {idle && paths.length === 0 ? (
-          <View pointerEvents="none" style={[styles.abs, { left: S / 2 - 20, top: S * 0.2 }]}>
-            <GhostHand />
+        {cue.show ? (
+          <View pointerEvents="none" style={[styles.abs, { left: S / 2, top: S * 0.22, width: 0, height: 0 }]}>
+            <PointerHand drag={{ dx: 0, dy: S * 0.5 }} onDone={cue.done} />
           </View>
         ) : null}
       </View>
@@ -799,15 +888,20 @@ export function DrawView({ glyph, say, onDone }: { glyph?: string; say: Say; onD
             style={[styles.inkPot, { backgroundColor: c }, ink === c && styles.selected]}
           />
         ))}
-        <Pressable
-          accessibilityRole="button"
+        <Squishy
           accessibilityLabel="Done"
-          accessibilityState={{ disabled: !enough }}
-          onPress={() => (enough ? onDone() : say(glyph ? 'Keep drawing over the letter!' : 'Draw a little more!'))}
-          style={[styles.tick, !enough && styles.dim]}
+          onPress={() => {
+            if (enough) {
+              cheer('chime');
+              onDone();
+            } else say(glyph ? 'Keep drawing over the letter!' : 'Draw a little more!');
+          }}
+          rounded={touch.child / 2}
+          glow={enough}
+          faceStyle={[styles.tick, !enough && styles.dim]}
         >
           <Illustration slug="check" size={56} />
-        </Pressable>
+        </Squishy>
       </View>
     </View>
   );
@@ -818,59 +912,32 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, justifyContent: 'center', alignItems: 'center' },
   center: { alignItems: 'center', gap: spacing.xs },
   abs: { position: 'absolute' },
-  tile: {
-    minWidth: touch.child,
-    minHeight: touch.child,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 4,
-    borderColor: colors.border,
-    padding: spacing.sm,
-  },
-  selected: { borderColor: colors.primary, borderWidth: 5, transform: [{ scale: 1.06 }] },
-  done: { borderColor: colors.success, opacity: 0.45 },
-  pressed: { opacity: 0.85 },
+  tile: { minWidth: touch.child, minHeight: touch.child, padding: spacing.sm },
+  selected: { borderColor: colors.primary, borderWidth: 4 },
   bin: { alignItems: 'center', minWidth: 120 },
   binItems: { flexDirection: 'row', flexWrap: 'wrap', gap: 2, maxWidth: 130, justifyContent: 'center' },
   field: { alignSelf: 'center' },
-  spot: {
-    width: touch.child,
-    height: touch.child,
-    borderRadius: touch.child / 2,
-    borderWidth: 4,
-    borderStyle: 'dashed',
-    borderColor: colors.primary,
-    backgroundColor: '#FFF4E099',
-  },
+  spot: { width: touch.child, height: touch.child, borderWidth: 4, borderStyle: 'dashed', borderColor: colors.primary },
   board: { borderWidth: 3, borderColor: colors.border, borderRadius: radius.md, backgroundColor: '#F4F5F7' },
   slot: { borderWidth: 1, borderColor: '#D9DCE1', borderStyle: 'dashed', overflow: 'hidden' },
   track: { width: 240, height: 18, borderRadius: 9, backgroundColor: '#ECEEF1', overflow: 'hidden' },
   fill: { height: 18, backgroundColor: colors.success },
-  clap: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: colors.surface,
-    borderWidth: 5,
-    borderColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  clap: { width: 200, height: 200, borderWidth: 5, borderColor: colors.primary },
   dotSmall: { width: 18, height: 18, borderRadius: 9, backgroundColor: '#ECEEF1' },
   dotOn: { backgroundColor: colors.primary },
   canvas: { borderRadius: radius.lg, borderWidth: 4, borderColor: colors.border, backgroundColor: colors.surface, overflow: 'hidden' },
   inkPot: { width: 52, height: 52, borderRadius: 26, borderWidth: 3, borderColor: colors.ink },
-  tick: {
-    width: touch.child,
-    height: touch.child,
-    borderRadius: touch.child / 2,
+  tick: { width: touch.child, height: touch.child, borderWidth: 4, borderColor: colors.success },
+  cupGlow: {
+    position: 'absolute',
+    left: -8,
+    right: -8,
+    top: -8,
+    bottom: -8,
+    borderRadius: CUP,
+    backgroundColor: 'rgba(255, 214, 64, 0.5)',
     borderWidth: 4,
-    borderColor: colors.success,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderColor: '#FFD23F',
   },
   dim: { opacity: 0.35 },
   upsideDown: { transform: [{ scaleY: -1 }] },
