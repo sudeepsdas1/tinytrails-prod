@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Animated, Easing, FlatList, ImageBackground, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, FlatList, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/ui';
 import { playSound, warmSounds } from '@/features/audio/sounds';
 import { BOX_ART, GIFT_ART, ROOM_ART, TROPHY_ART } from '@/features/gifts/art.generated';
@@ -20,11 +20,11 @@ import { TROPHIES, type Trophy, type TrophyStats } from './trophies';
 
 const PER_SHELF = 3;
 const SPOT = 92;
-const SPOT_H = 144;
+const SPOT_H = 136;
 const SHELF_H = 44;
 const ROW_H = SPOT_H + SHELF_H;
 const TROPHY = 72;
-const TROPHY_H = 124;
+const TROPHY_H = SPOT_H;
 const INK = '#5A3A1E';
 
 /** Where a gift is: still to win, won but in its box, or opened and on the shelf. */
@@ -113,7 +113,7 @@ export function MemoriesRoom() {
   );
 
   return (
-    <ImageBackground source={ROOM_ART.wall} resizeMode="repeat" style={styles.root}>
+    <View style={styles.root}>
       <FlatList
         data={rows}
         keyExtractor={(r) => String(r[0]?.gift.day)}
@@ -128,7 +128,7 @@ export function MemoriesRoom() {
         contentContainerStyle={styles.list}
       />
 
-    </ImageBackground>
+    </View>
   );
 }
 
@@ -169,7 +169,8 @@ function Header({
       </View>
       {/* the six trophies, three to a shelf */}
       {[trophies.slice(0, 3), trophies.slice(3)].map((row, r) => (
-        <View key={r}>
+        <View key={r} style={{ width, height: ROW_H }}>
+          <Image source={ROOM_ART.row} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
           <View style={styles.trophyRow}>
             {row.map(({ trophy, earned }) => {
               const art = TROPHY_ART[trophy.emblem];
@@ -193,7 +194,6 @@ function Header({
               );
             })}
           </View>
-          <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
         </View>
       ))}
     </View>
@@ -203,13 +203,14 @@ function Header({
 const ShelfRow = memo(function ShelfRow({ spots, onSpot }: { spots: Spot[]; onSpot: (s: Spot) => void }) {
   const { width } = useWindowDimensions();
   return (
-    <View style={{ height: ROW_H }}>
+    <View style={{ width, height: ROW_H }}>
+      {/* one picture per row (wall and shelf), so scrolling only moves pictures already drawn */}
+      <Image source={ROOM_ART.row} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
       <View style={styles.spots}>
         {spots.map((s) => (
           <GiftSpot key={s.gift.day} spot={s} onPress={onSpot} />
         ))}
       </View>
-      <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
     </View>
   );
 });
