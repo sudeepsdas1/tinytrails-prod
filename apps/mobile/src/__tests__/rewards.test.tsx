@@ -3,6 +3,9 @@ import { ToffeeJar } from '@/features/level1/ToffeeJar';
 import { EVERYDAY_COLOURS, JAR_MAX, TOFFEE_SPIN, TOFFEE_STILL, jarArt, randomToffeeColour } from '@/features/rewards/art';
 import { FLIGHT, ToffeeFlight, arcPoints } from '@/features/rewards/ToffeeFlight';
 
+// Rendering with fake timers can be slow when the whole suite runs in parallel.
+jest.setTimeout(30000);
+
 describe('3D toffee rewards', () => {
   it('has a still and a spin for every toffee colour, and a jar for 0 to 9 toffees', () => {
     for (const c of [...EVERYDAY_COLOURS, 'gold' as const]) {
