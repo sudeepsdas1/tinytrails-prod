@@ -28,7 +28,7 @@ export default function AboutYou() {
 
   return (
     <OnboardingShell
-      step={2}
+      step={3}
       title="About you and the voice"
       onNext={() => router.push('/habit')}
       nextDisabled={!ROLES.some((r) => r.value === draft.role)}

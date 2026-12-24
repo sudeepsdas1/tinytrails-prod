@@ -63,7 +63,7 @@ export default function PromiseScreen() {
 
   return (
     <OnboardingShell
-      step={4}
+      step={5}
       title="Our promise to you"
       nextLabel={userId ? "Let's begin" : 'Continue'}
       nextDisabled={!draft.consented}

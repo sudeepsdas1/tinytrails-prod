@@ -96,6 +96,7 @@ export function ActivityRunner({
   sayNow,
   toffees,
   onEarn,
+  onPractice,
   onClose,
 }: {
   activity: Level1Activity;
@@ -111,6 +112,8 @@ export function ActivityRunner({
   /** Toffees in today's jar, including one just earned. */
   toffees: number;
   onEarn: () => boolean;
+  /** Called once when the game is finished, with the wrong taps it took (for Learning progress). */
+  onPractice?: (misses: number) => void;
   /** Called when the game has finished celebrating; `won` is true for a new win (not a replay). */
   onClose: (won: boolean) => void;
 }) {
@@ -160,6 +163,7 @@ export function ActivityRunner({
   };
   const done = () => {
     if (finished) return;
+    onPractice?.(useGameFeel.getState().misses);
     setEarned(onEarn());
     setFinished(true);
   };

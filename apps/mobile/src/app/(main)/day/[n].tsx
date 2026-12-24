@@ -1,7 +1,7 @@
 import { Illustration } from '@tinytrails/art';
 import { getLevel1Day } from '@tinytrails/content';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Screen, Text } from '@/components/ui';
 import { SafeArea } from '@/components/SafeArea';
@@ -18,10 +18,12 @@ import { STAGE_MID } from '@/features/level1/game/art';
 import { StageBackdrop } from '@/features/level1/game/GameStage';
 import { Squishy } from '@/features/level1/game/Squishy';
 import { ALL_DONE, playable } from '@/features/level1/howto';
+import { LearningSummaryCard } from '@/features/learning/LearningProgressView';
+import { usePracticeStore } from '@/features/learning/practice';
 import { selectDays, useLevel1Progress } from '@/features/level1/progress';
 import { TopBar } from '@/features/nav/TopBar';
 import { useActiveChild } from '@/features/profiles/hooks';
-import { useProgressStore } from '@/features/progress/store';
+import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
 import { syncProgress } from '@/features/progress/sync';
 import { useTrailWalk } from '@/features/trail/walk';
@@ -45,6 +47,11 @@ export default function DayRoute() {
   /** After the golden toffee: the day's gift (every 10th day) is unwrapped, then the summary stays. */
   const [stage, setStage] = useState<'golden' | 'gift' | 'after'>('golden');
   const saved = useRef(false);
+  const childDays = useProgressStore(selectChildProgress(active?.id)).days;
+  const isDayDone = useMemo(() => {
+    const keys = new Set(Object.keys(childDays));
+    return (d: number) => keys.has(dayKey(1, d));
+  }, [childDays]);
 
   useEffect(() => {
     // Get the reward sounds ready while the day screen is quiet, not mid-animation.
@@ -151,6 +158,7 @@ export default function DayRoute() {
           played={stage === 'after'}
           onFinished={giftDue ? () => setStage('gift') : undefined}
         />
+        <LearningSummaryCard childId={active.id} isDone={isDayDone} onOpen={() => router.push('/grownups/progress')} />
       </Screen>
     );
   }
@@ -192,6 +200,7 @@ export default function DayRoute() {
             sayNow={sayNow}
             toffees={toffees}
             onEarn={() => earn(activity.order)}
+            onPractice={(misses) => usePracticeStore.getState().record(active.id, activity.replayOf?.activityId ?? activity.id, misses)}
             onClose={close}
           />
         </SafeArea>

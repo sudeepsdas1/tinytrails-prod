@@ -7,6 +7,8 @@ import { create } from 'zustand';
 interface GameFeel {
   mood: 'idle' | 'cheer' | 'hmm';
   beat: number;
+  /** Wrong taps since the game started (for the grown-ups' Learning progress). */
+  misses: number;
   cheer: () => void;
   hmm: () => void;
   reset: () => void;
@@ -15,9 +17,10 @@ interface GameFeel {
 export const useGameFeel = create<GameFeel>()((set) => ({
   mood: 'idle',
   beat: 0,
+  misses: 0,
   cheer: () => set((s) => ({ mood: 'cheer', beat: s.beat + 1 })),
-  hmm: () => set((s) => ({ mood: 'hmm', beat: s.beat + 1 })),
-  reset: () => set({ mood: 'idle', beat: 0 }),
+  hmm: () => set((s) => ({ mood: 'hmm', beat: s.beat + 1, misses: s.misses + 1 })),
+  reset: () => set({ mood: 'idle', beat: 0, misses: 0 }),
 }));
 
 /** For game code outside React render. */

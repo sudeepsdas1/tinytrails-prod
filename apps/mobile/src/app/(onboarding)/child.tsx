@@ -20,7 +20,7 @@ export default function Child() {
       subtitle="We only keep a first name or nickname, a birth month and year, and a buddy."
       hero={<Illustration slug={`buddy_${draft.buddy}`} size={96} />}
       nextDisabled={!isChildValid(values)}
-      onNext={() => router.push('/about-you')}
+      onNext={() => router.push('/learn')}
     >
       <ChildForm
         values={values}

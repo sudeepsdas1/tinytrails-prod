@@ -13,7 +13,7 @@ export default function Habit() {
   const { draft, update } = useOnboarding();
   return (
     <OnboardingShell
-      step={3}
+      step={4}
       title="Make it a happy habit"
       subtitle="Little ones love routines. Pick a daily time for a gentle reminder."
       onNext={() => router.push('/promise')}

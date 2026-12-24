@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Banner, Button, Screen, StepDots, Text } from '@/components/ui';
 import { colors, spacing } from '@/theme/tokens';
 
-export const ONBOARDING_STEPS = 6;
+export const ONBOARDING_STEPS = 7;
 
 export interface OnboardingShellProps {
   step: number;

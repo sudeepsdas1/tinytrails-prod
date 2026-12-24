@@ -131,6 +131,15 @@ export default function GrownUps() {
       ) : null}
 
       <Card style={styles.card}>
+        <Text variant="heading">Learning</Text>
+        <Text variant="body" color={colors.textSecondary}>
+          What {active?.first_name ?? 'your child'} has met so far, and the year ahead.
+        </Text>
+        <Button label="Learning progress" onPress={() => router.push('/grownups/progress')} />
+        <Button label="Syllabus" variant="secondary" onPress={() => router.push('/grownups/syllabus')} />
+      </Card>
+
+      <Card style={styles.card}>
         <Text variant="heading">Voice</Text>
         <View style={styles.wrap} accessibilityRole="radiogroup">
           <Chip
