@@ -4,10 +4,10 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing } from '@/theme/tokens';
-import { TopBar } from '@/features/nav/TopBar';
 import { randomToffeeColour, type ToffeeColour } from '@/features/rewards/art';
 import { centreWithin, type ViewHandle } from '@/features/rewards/measure';
 import { FLIGHT, ToffeeFlight, type Point } from '@/features/rewards/ToffeeFlight';
+import { ActivityHeader } from './ActivityHeader';
 import { QuestionBar } from './Controls';
 import { derivePlan, type Plan } from './derive';
 import {
@@ -75,7 +75,7 @@ const SETTLE_MS = 250;
 export const FINISH_MS = SETTLE_MS + FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700;
 
 /**
- * Runs one activity: the top bar (with today's toffee jar), first the "How to play" card, then the
+ * Runs one activity: the header (day sign, the day's games as stepping stones, today's toffee jar), first the "How to play" card, then the
  * question on top (read aloud once, with the "how to play" line and an ear button to hear it again)
  * and the game below. When the game ends, `onEarn` is called at once (so the toffee is saved even if
  * the child leaves straight away; it returns false for a replay, which earns nothing). A new toffee
@@ -83,6 +83,9 @@ export const FINISH_MS = SETTLE_MS + FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700
  */
 export function ActivityRunner({
   activity,
+  day,
+  orders,
+  done: doneOrders,
   say,
   sayNow,
   toffees,
@@ -90,6 +93,11 @@ export function ActivityRunner({
   onClose,
 }: {
   activity: Level1Activity;
+  /** The journey day, for the day sign. */
+  day: number;
+  /** Every game of the day, in order, and the ones already finished (the stepping stones). */
+  orders: number[];
+  done: number[];
   say: (t: string) => void;
   sayNow: (t: string) => void;
   /** Toffees in today's jar, including one just earned. */
@@ -106,6 +114,8 @@ export function ActivityRunner({
   const [earned, setEarned] = useState(false);
   const [landed, setLanded] = useState(false);
   const [flight, setFlight] = useState<{ from: Point; to: Point; colour: ToffeeColour } | null>(null);
+  // A replay keeps its star; a new game earns it when its toffee lands in the jar.
+  const [already] = useState(() => doneOrders.includes(activity.order));
   const rootRef = useRef<ViewHandle>(null);
   const bodyRef = useRef<ViewHandle>(null);
   const jarRef = useRef<ViewHandle>(null);
@@ -250,7 +260,14 @@ export function ActivityRunner({
 
   return (
     <View ref={rootRef} collapsable={false} style={styles.root}>
-      <TopBar jar={<ToffeeJar ref={jarRef} count={earned && !landed ? toffees - 1 : toffees} size={50} />} />
+      <ActivityHeader
+        day={day}
+        orders={orders}
+        done={doneOrders}
+        current={activity.order}
+        currentDone={already || landed || (finished && !earned)}
+        jar={<ToffeeJar ref={jarRef} count={earned && !landed ? toffees - 1 : toffees} size={54} />}
+      />
       {!started && !finished ? (
         <GuideCard plan={plan} onPlay={play} />
       ) : (

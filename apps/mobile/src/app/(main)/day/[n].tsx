@@ -168,6 +168,9 @@ export default function DayRoute() {
         >
           <ActivityRunner
             activity={activity}
+            day={day.journeyDay}
+            orders={activities.map((a) => a.order)}
+            done={done}
             say={say}
             sayNow={sayNow}
             toffees={toffees}
