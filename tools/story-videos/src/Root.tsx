@@ -3,6 +3,8 @@ import { GIFT_SHEET, GiftArt, GiftBoxArt, GiftSheet } from './gifts/Gifts';
 import { RoomTop, ShelfPlank, TrophyArt, WallTile } from './gifts/Room';
 import { JarArt, ToffeeArt } from './toffee/Rewards';
 import { SparkleArt } from './toffee/Sparkle';
+import { CloudButtonArt } from './stories/CloudButton';
+import { StoryArt } from './stories/StoryArt';
 import { SpinTest } from './toffee/SpinTest';
 import { SHEET, ToffeeStyleSheet } from './toffee/ToffeeStyles';
 
@@ -25,6 +27,9 @@ export const Root: React.FC = () => (
     <Still id="WallTile" component={WallTile} width={540} height={540} />
     <Still id="RoomTop" component={RoomTop} width={1080} height={720} />
     <Still id="ShelfPlank" component={ShelfPlank} width={1080} height={150} />
+    {/* story pictures: scenes are 4:5 (the player's picture frame), covers and answer pictures square */}
+    <Still id="StoryStill" component={StoryArt} defaultProps={{ story: 'rhyme-twinkle', part: '1' }} width={960} height={1200} />
+    <Still id="CloudButton" component={CloudButtonArt} width={600} height={480} />
     <Still id="TrophyStill" component={TrophyArt} defaultProps={{ emblem: 'star' as const, shadow: true }} width={480} height={480} />
   </>
 );
