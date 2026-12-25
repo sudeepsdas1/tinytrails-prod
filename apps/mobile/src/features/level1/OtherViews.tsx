@@ -3,6 +3,7 @@ import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { playSound } from '@/features/audio/sounds';
 import { colors, fonts, radius, spacing, touch } from '@/theme/tokens';
 import { gameFeel } from './game/feel';
+import { FitBox } from './game/FitBox';
 import { RoundDots } from './game/GameStage';
 import { PointerHand } from './game/PointerHand';
 import { Squishy } from './game/Squishy';
@@ -29,7 +30,23 @@ function useIdleReminder(line: string, say: (t: string) => void, bump: unknown, 
 }
 
 /** One thing to count: a springy tile that sparkles when it is counted. */
-function CountTile({ word, n, size, counted, hand, onHandDone, onTap }: { word: string; n: number; size: number; counted: boolean; hand: boolean; onHandDone: () => void; onTap: () => void }) {
+function CountTile({
+  word,
+  n,
+  size,
+  counted,
+  hand,
+  onHandDone,
+  onTap,
+}: {
+  word: string;
+  n: number;
+  size: number;
+  counted: boolean;
+  hand: boolean;
+  onHandDone: () => void;
+  onTap: () => void;
+}) {
   const [sparkle, setSparkle] = useState(0);
   const inner = Math.max(touch.child, size);
   return (
@@ -54,7 +71,19 @@ function CountTile({ word, n, size, counted, hand, onHandDone, onTap }: { word: 
 }
 
 /** The first ten things in one wide bar: one tap counts them all ("Ten!"). */
-function TenBar({ word, counted, hand, onHandDone, onTap }: { word: string; counted: boolean; hand: boolean; onHandDone: () => void; onTap: () => void }) {
+function TenBar({
+  word,
+  counted,
+  hand,
+  onHandDone,
+  onTap,
+}: {
+  word: string;
+  counted: boolean;
+  hand: boolean;
+  onHandDone: () => void;
+  onTap: () => void;
+}) {
   const [sparkle, setSparkle] = useState(0);
   return (
     <View style={styles.tenWrap}>
@@ -131,57 +160,71 @@ export function CountView({
 
   if (asking && ask) {
     return (
-      <View style={styles.column}>
-        <RoundDots total={parts} current={1} />
-        <View style={[styles.field, styles.counted]}>
-          {Array.from({ length: total }, (_, i) => (
-            <Picture key={i} option={{ id: `s${i}`, word, one: true }} size={total > 6 ? 40 : 56} />
-          ))}
+      <FitBox>
+        <View style={styles.column}>
+          <RoundDots total={parts} current={1} />
+          <View style={[styles.field, styles.counted]}>
+            {Array.from({ length: total }, (_, i) => (
+              <Picture
+                key={i}
+                option={{ id: `s${i}`, word, one: true }}
+                size={total > 6 ? 40 : 56}
+              />
+            ))}
+          </View>
+          <RoundsView
+            rounds={[ask]}
+            say={say}
+            onPrompt={onPrompt}
+            onAllDone={onAllDone}
+            fit={false}
+          />
         </View>
-        <RoundsView rounds={[ask]} say={say} onPrompt={onPrompt} onAllDone={onAllDone} />
-      </View>
+      </FitBox>
     );
   }
   return (
-    <View style={styles.column}>
-      <RoundDots total={parts} current={0} />
-      <View style={styles.field}>
-        {tens > 0 ? (
-          <TenBar
-            word={word}
-            counted={tapped.includes(0)}
-            hand={cue.show && next === 0}
-            onHandDone={cue.done}
-            onTap={() => {
-              if (tapped.includes(0)) return;
-              playSound('pop');
-              setTapped(Array.from({ length: tens }, (_, i) => i));
-              counting(tens);
-            }}
-          />
-        ) : null}
-        {Array.from({ length: extra }, (_, k) => k + tens).map((i) => (
-          <CountTile
-            key={i}
-            word={word}
-            n={i + 1}
-            size={size}
-            counted={tapped.includes(i)}
-            hand={cue.show && i === next}
-            onHandDone={cue.done}
-            onTap={() => {
-              if (counted || tapped.includes(i)) return;
-              // Ten first, then the ones after it ("ten, eleven, twelve").
-              if (tens > 0 && !tapped.includes(0)) return;
-              playSound('pop');
-              const n = tapped.length + 1;
-              setTapped([...tapped, i]);
-              counting(n);
-            }}
-          />
-        ))}
+    <FitBox>
+      <View style={styles.column}>
+        <RoundDots total={parts} current={0} />
+        <View style={styles.field}>
+          {tens > 0 ? (
+            <TenBar
+              word={word}
+              counted={tapped.includes(0)}
+              hand={cue.show && next === 0}
+              onHandDone={cue.done}
+              onTap={() => {
+                if (tapped.includes(0)) return;
+                playSound('pop');
+                setTapped(Array.from({ length: tens }, (_, i) => i));
+                counting(tens);
+              }}
+            />
+          ) : null}
+          {Array.from({ length: extra }, (_, k) => k + tens).map((i) => (
+            <CountTile
+              key={i}
+              word={word}
+              n={i + 1}
+              size={size}
+              counted={tapped.includes(i)}
+              hand={cue.show && i === next}
+              onHandDone={cue.done}
+              onTap={() => {
+                if (counted || tapped.includes(i)) return;
+                // Ten first, then the ones after it ("ten, eleven, twelve").
+                if (tens > 0 && !tapped.includes(0)) return;
+                playSound('pop');
+                const n = tapped.length + 1;
+                setTapped([...tapped, i]);
+                counting(n);
+              }}
+            />
+          ))}
+        </View>
       </View>
-    </View>
+    </FitBox>
   );
 }
 
@@ -195,7 +238,14 @@ function YourTurn({ on }: { on: boolean }) {
   const [t] = useState(() => new Animated.Value(0));
   useEffect(() => {
     if (!on) return;
-    const loop = Animated.loop(Animated.timing(t, { toValue: 1, duration: 1200, easing: Easing.linear, useNativeDriver: true }));
+    const loop = Animated.loop(
+      Animated.timing(t, {
+        toValue: 1,
+        duration: 1200,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    );
     loop.start();
     return () => {
       loop.stop();
@@ -203,7 +253,11 @@ function YourTurn({ on }: { on: boolean }) {
     };
   }, [on, t]);
   return (
-    <View style={[styles.turn, on && styles.turnOn]} accessible accessibilityLabel={on ? 'Your turn to say it' : undefined}>
+    <View
+      style={[styles.turn, on && styles.turnOn]}
+      accessible
+      accessibilityLabel={on ? 'Your turn to say it' : undefined}
+    >
       {[0, 1, 2].map((i) => (
         <Animated.View
           key={i}
@@ -273,7 +327,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  counted: { gap: spacing.xs, backgroundColor: '#FFF4E0', borderRadius: radius.lg, padding: spacing.sm },
+  counted: {
+    gap: spacing.xs,
+    backgroundColor: '#FFF4E0',
+    borderRadius: radius.lg,
+    padding: spacing.sm,
+  },
   tile: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -285,7 +344,13 @@ const styles = StyleSheet.create({
   },
   countFace: { padding: spacing.sm },
   tenWrap: { width: '100%', alignItems: 'center' },
-  tenFace: { minHeight: touch.child, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, alignItems: 'center', gap: 2 },
+  tenFace: {
+    minHeight: touch.child,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    alignItems: 'center',
+    gap: 2,
+  },
   tenRow: { flexDirection: 'row', gap: 2 },
   tenLabel: { fontFamily: fonts.extrabold, fontSize: 20, color: colors.ink },
   turn: {

@@ -406,7 +406,7 @@ const cheer = (a: Level1Activity, re: RegExp): string | undefined =>
 
 const GUIDE = {
   choose: (n: number) => [
-    'Listen to the question (tap the ear to hear it again).',
+    'Listen to the question (tap the words or your buddy to hear it again).',
     'Tap the right picture.',
     n > 1 ? `There are ${n} questions. Then a toffee drops in the jar.` : 'Then a toffee drops in the jar.',
   ],

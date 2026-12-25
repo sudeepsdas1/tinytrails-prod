@@ -4,6 +4,7 @@ import { lineSeconds } from '@/features/audio/voice';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { radius, spacing, touch } from '@/theme/tokens';
 import { gameFeel } from './game/feel';
+import { FitBox } from './game/FitBox';
 import { RoundDots } from './game/GameStage';
 import { PointerHand } from './game/PointerHand';
 import { Squishy } from './game/Squishy';
@@ -113,6 +114,7 @@ export function RoundsView({
   rightLine = (n) => PRAISE[n % PRAISE.length] ?? 'Yes!',
   wrongLine = () => LOOK_AGAIN,
   idleMs = IDLE_REPEAT_MS,
+  fit = true,
 }: {
   rounds: Round[];
   say: (t: string) => void;
@@ -125,6 +127,8 @@ export function RoundsView({
   rightLine?: (n: number) => string;
   wrongLine?: (round: number) => string;
   idleMs?: number;
+  /** Shrink to fit the board on small phones (off when a parent view already does). */
+  fit?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [hits, setHits] = useState<string[]>([]);
@@ -216,7 +220,7 @@ export function RoundsView({
     return true;
   };
 
-  return (
+  const column = (
     <View style={styles.column} onTouchStart={() => setTouches((n) => n + 1)}>
       <RoundDots total={rounds.length} current={index} />
       {round.show && round.show.length > 0 ? (
@@ -227,21 +231,22 @@ export function RoundsView({
         </View>
       ) : null}
       <View style={styles.field}>
-      {round.options.map((o) => (
-        <Tile
-          key={o.id}
-          option={o}
-          size={size}
-          hit={hits.includes(o.id)}
-          hand={showHand && o.id === targetId}
-          onHandDone={() => setCycle((n) => n + 1)}
-          glow={wrongs >= GLOW_AFTER && round.right !== 'any' && o.id === targetId}
-          onTap={() => tap(o)}
-        />
-      ))}
+        {round.options.map((o) => (
+          <Tile
+            key={o.id}
+            option={o}
+            size={size}
+            hit={hits.includes(o.id)}
+            hand={showHand && o.id === targetId}
+            onHandDone={() => setCycle((n) => n + 1)}
+            glow={wrongs >= GLOW_AFTER && round.right !== 'any' && o.id === targetId}
+            onTap={() => tap(o)}
+          />
+        ))}
       </View>
     </View>
   );
+  return fit ? <FitBox>{column}</FitBox> : column;
 }
 
 const styles = StyleSheet.create({

@@ -181,6 +181,19 @@ function MonthPieces({ items }: { items: MonthItems }) {
   );
 }
 
+function MonthTitle({ plan }: { plan: MonthPlan }) {
+  return (
+    <View style={styles.flex}>
+      <Text style={styles.theme} numberOfLines={2}>
+        {plan.theme}
+      </Text>
+      <Text style={styles.kicker}>
+        Days {plan.firstDay} to {plan.lastDay}
+      </Text>
+    </View>
+  );
+}
+
 function ToyRow({ plan }: { plan: MonthPlan }) {
   const art = plan.toyId ? GIFT_ART[plan.toyId] : undefined;
   return (
@@ -209,18 +222,12 @@ export function MonthCard({ plan, state = 'later', detail = false }: { plan: Mon
       testID={`month-${plan.month}`}
       accessibilityLabel={`Month ${plan.month}: ${plan.theme}${done ? ', finished' : now ? ', this month' : ''}`}
     >
+      {/* The full view has room for the title beside the sign; the narrow card puts it underneath. */}
       <View style={styles.monthTop}>
         <DaySign day={plan.month} label="Month" />
-        <View style={styles.flex}>
-          <Text style={styles.theme} numberOfLines={3}>
-            {plan.theme}
-          </Text>
-          <Text style={styles.kicker}>
-            Days {plan.firstDay} to {plan.lastDay}
-          </Text>
-        </View>
+        {detail ? <MonthTitle plan={plan} /> : <View style={styles.flex} />}
         <View>
-          <Illustration slug={plan.picture} size={detail ? 72 : 60} />
+          <Illustration slug={plan.picture} size={detail ? 72 : 64} />
           {done ? (
             <View style={styles.tick}>
               <Illustration slug="check" size={20} />
@@ -228,6 +235,7 @@ export function MonthCard({ plan, state = 'later', detail = false }: { plan: Mon
           ) : null}
         </View>
       </View>
+      {detail ? null : <MonthTitle plan={plan} />}
       {now ? (
         <View style={[styles.pill, styles.pillNow]} testID={`month-${plan.month}-now`}>
           <Text style={styles.pillText}>This month</Text>
@@ -325,7 +333,7 @@ const styles = StyleSheet.create({
   yearTile: {
     flex: 1,
     maxWidth: '50%',
-    height: 116,
+    height: 128,
     borderRadius: radius.md,
     paddingHorizontal: 8,
     alignItems: 'center',
@@ -337,7 +345,8 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  yearIcon: { width: 44, height: 44 },
+  // the 3D pictures have wide see-through margins, so they are drawn larger than they look
+  yearIcon: { width: 72, height: 72, marginTop: -10, marginBottom: -8 },
   yearBig: { fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 32, color: colors.text, textAlign: 'center' },
   yearLabel: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 18, color: colors.textSecondary, textAlign: 'center' },
   carousel: { gap: GAP, paddingVertical: spacing.sm, paddingRight: spacing.lg },
@@ -366,9 +375,9 @@ const styles = StyleSheet.create({
   pieces: { gap: 8 },
   itemRow: { gap: 3 },
   itemLabel: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 15, color: colors.textSecondary, textTransform: 'uppercase' },
-  itemBody: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 5 },
+  itemBody: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4 },
   letterTile: {
-    width: 26,
+    width: 24,
     height: 28,
     borderRadius: 7,
     borderBottomWidth: 4,

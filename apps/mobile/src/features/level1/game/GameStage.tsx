@@ -145,8 +145,8 @@ const styles = StyleSheet.create({
   butterfly: { position: 'absolute', left: 0 },
   front: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   boardWrap: { flex: 1 },
-  boardShadow: { position: 'absolute', left: 6, right: 6, bottom: -12, height: 30, borderRadius: 999, backgroundColor: 'rgba(38, 64, 30, 0.12)' },
-  boardShadowCore: { position: 'absolute', left: 22, right: 22, bottom: -7, height: 18, borderRadius: 999, backgroundColor: 'rgba(38, 64, 30, 0.14)' },
+  boardShadow: { position: 'absolute', left: 6, right: 6, bottom: -10, height: 26, borderRadius: 999, backgroundColor: 'rgba(38, 64, 30, 0.07)' },
+  boardShadowCore: { position: 'absolute', left: 22, right: 22, bottom: -6, height: 16, borderRadius: 999, backgroundColor: 'rgba(38, 64, 30, 0.09)' },
   boardFrame: {
     flex: 1,
     borderRadius: radius.xl,
