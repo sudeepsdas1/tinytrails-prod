@@ -66,7 +66,7 @@ Weekly unlock (days 1 to 7 open on day 1, 8 to 14 on day 8, …). Each day: intr
 - Install: `pnpm install` (repo root)
 - Mobile: `cd apps/mobile && npx expo start` · type-check `npx tsc --noEmit` · lint `npx expo lint` · tests `npx jest` · dev build: `eas build --profile development --platform android`
 - API: `cd apps/api && .venv/Scripts/python -m uvicorn app.main:app --reload` · tests: `.venv/Scripts/python -m pytest` · lint: `.venv/Scripts/python -m ruff check .`
-- Database: review `npx supabase@latest db push --db-url "$DATABASE_URL" --dry-run`, then apply with `--yes` after user approval. RLS tests: `cd apps/api && .venv/Scripts/python -m pytest tests/integration` (rolled back, safe)
+- Database: review `npx supabase@latest db push --remote="$DATABASE_URL" --dry-run`, then apply with `--yes` after user approval. RLS tests: `cd apps/api && .venv/Scripts/python -m pytest tests/integration` (rolled back, safe)
 - Format: `pnpm exec prettier --write .`
 - Content: `pnpm --filter @tinytrails/content validate` (stub until Phase 2) · Art: `pnpm --filter @tinytrails/art gallery` (builds the index, writes `packages/art/gallery/index.html` and PNG contact sheets), `... validate` (style rules), `... build` (regenerate `src/generated`). Art map: `pnpm --filter @tinytrails/content art-map`. Dev route: `/dev/gallery` in the app
 - Builds (from `apps/mobile`): phone test APK `npx eas-cli@latest build --platform android --profile preview` (internal APK; needs the changes committed first); development client `--profile development`; store bundle `--profile production`. Public `EXPO_PUBLIC_*` values live in the EAS environments (`eas env:list preview`). Firebase turns on only when `GOOGLE_SERVICES_JSON` is set (see `docs/setup-firebase.md`).

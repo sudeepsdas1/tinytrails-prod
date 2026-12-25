@@ -1,6 +1,6 @@
 # Database schema (Supabase Postgres)
 
-Migrations live in `supabase/migrations` and were applied to project `xrwemduaemqulregygil` (EU West). Apply new ones with `npx supabase@latest db push --db-url <DATABASE_URL> --yes`, after reviewing `--dry-run`. Row-level security (RLS) is on for every table; tests are in `apps/api/tests/integration/test_rls.py` (they roll back, leaving no data).
+Migrations live in `supabase/migrations` and were applied to project `xrwemduaemqulregygil` (EU West). Apply new ones with `npx supabase@latest db push --remote=<DATABASE_URL> --yes`, after reviewing `--dry-run`. Row-level security (RLS) is on for every table; tests are in `apps/api/tests/integration/test_rls.py` (they roll back, leaving no data).
 
 | Table | Purpose | Who can use it |
 | --- | --- | --- |
