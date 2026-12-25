@@ -35,6 +35,8 @@ export interface MonthPlan {
   goals: string[];
   /** The full plan rows (label and the curriculum's own words). */
   rows: { label: string; text: string }[];
+  /** The month's "What your child learns" list, as months.json copies it from the month file. */
+  learns: Level1Month['learns'];
   /** The toy won at the end of the month, as the curriculum names it ("a brown teddy bear"). */
   toy: string;
   /** The gift id of that toy (its 3D picture), if there is one. */
@@ -42,8 +44,48 @@ export interface MonthPlan {
 }
 
 export interface YearGoal {
+  id: 'letters' | 'counting' | 'colours' | 'shapes' | 'positions' | 'sizes' | 'moreLess';
   big: string;
   label: string;
+}
+
+/** What a month's card shows, read from the H2 month file's "What your child learns" list. */
+export interface MonthItems {
+  letters: string[];
+  numbers: number[];
+  /** The Numbers line also says "more and less". */
+  moreLess: boolean;
+  colours: string[];
+  shapes: string[];
+  /** Size and position words, as the file says them ("in and out", "all positions"). */
+  sizePosition: string[];
+  tower?: number;
+}
+
+const listOf = (text: string | undefined): string[] =>
+  trimNotes(text ?? '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+/** Reads one month's lists from the file's own words (months.json `learns` is copied from it). */
+export function monthItems(m: Pick<Level1Month, 'learns'>): MonthItems {
+  const learns = m.learns as Record<string, string | undefined>;
+  const range = /(\d+)\s*to\s*(\d+)/.exec(learns.Numbers ?? '');
+  const numbers = range
+    ? Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => Number(range[1]) + i)
+    : (trimNotes(learns.Numbers ?? '').match(/\d+/g) ?? []).map(Number);
+  const sp = listOf(learns['Size and position']);
+  return {
+    letters: listOf(learns.Letters).filter((l) => /^[A-Z]$/.test(l)),
+    numbers,
+    moreLess: /more and less/i.test(learns.Numbers ?? ''),
+    colours: listOf(learns.Colours),
+    shapes: listOf(learns.Shapes),
+    // the file sometimes names a pair twice ("big and small, big and small"); show it once
+    sizePosition: [...new Set(sp.filter((x) => !/^tower of/i.test(x)))],
+    tower: numberIn(learns['Size and position'], /tower of (\d+)/),
+  };
 }
 
 /** "red, blue and yellow". */
@@ -120,25 +162,32 @@ export function monthPlans(months: readonly Level1Month[] = level1Months, skills
       picture: MONTH_PICTURE[m.month] ?? 'star',
       goals: monthGoals(m, months[i - 1], skills),
       rows: PLAN_ROWS.flatMap((label) => (learns[label] ? [{ label, text: learns[label] }] : [])),
+      learns: m.learns,
       toy: m.toy,
       toyId: giftForDay(m.lastDay)?.id,
     };
   });
 }
 
-/** What the whole year covers, counted from the skills map. */
+/**
+ * What the whole year covers, counted from the skills map: 26 letters, counting 1 to 20, 11
+ * colours, 8 shapes, 10 position words (5 pairs), 4 size pairs, and more and less.
+ */
 export function yearGoals(skills: SkillsFile = level1Skills): YearGoal[] {
   const count = (id: SkillArea['id']) => skills.areas.find((a) => a.id === id)?.items ?? [];
   const numbers = count('numbers');
   const goals: YearGoal[] = [
-    { big: String(count('letters').length), label: 'letters and their sounds' },
-    { big: `${numbers[0]?.label ?? 1} to ${numbers[numbers.length - 1]?.label ?? 20}`, label: 'counting' },
-    { big: String(count('colours').length), label: 'colours' },
-    { big: String(count('shapes').length), label: 'shapes' },
-    { big: String(count('positions').length + count('sizes').length), label: 'size and position words' },
-    { big: String(count('words').length), label: 'theme words' },
+    { id: 'letters', big: String(count('letters').length), label: 'Letters' },
+    { id: 'counting', big: `${numbers[0]?.label ?? 1}\u2013${numbers[numbers.length - 1]?.label ?? 20}`, label: 'Counting' },
+    { id: 'colours', big: String(count('colours').length), label: 'Colours' },
+    { id: 'shapes', big: String(count('shapes').length), label: 'Shapes' },
+    // each position item is a pair of words ("in and out")
+    { id: 'positions', big: String(count('positions').length * 2), label: 'Position words' },
+    { id: 'sizes', big: String(count('sizes').length), label: 'Size pairs' },
   ];
-  return goals.filter((g) => g.big !== '0');
+  const out = goals.filter((g) => g.big !== '0');
+  if (count('more-less').length) out.push({ id: 'moreLess', big: 'More', label: 'and less' });
+  return out;
 }
 
 /** "words, rhymes and stories; thinking games; ..." from the curriculum (the same every month). */

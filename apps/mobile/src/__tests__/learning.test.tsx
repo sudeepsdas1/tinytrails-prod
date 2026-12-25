@@ -1,5 +1,5 @@
 import { ART_SOURCES } from '@tinytrails/art';
-import { level1Months, level1Skills } from '@tinytrails/content';
+import { level1Months, level1Outline, level1Skills } from '@tinytrails/content';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import Learn from '@/app/(onboarding)/learn';
 import { GIFT_ART } from '@/features/gifts/art.generated';
@@ -8,7 +8,7 @@ import { selectTries, usePracticeStore } from '@/features/learning/practice';
 import { learningProgress, summarySentence } from '@/features/learning/progress';
 import { useGameFeel } from '@/features/level1/game/feel';
 import { useOnboarding } from '@/features/onboarding/store';
-import { letterRuns, monthPlans, monthState, trimNotes, yearGoals } from '@/features/syllabus/syllabus';
+import { letterRuns, monthItems, monthPlans, monthState, trimNotes, yearGoals } from '@/features/syllabus/syllabus';
 import { SyllabusPreview, SyllabusView } from '@/features/syllabus/SyllabusView';
 
 const mockPush = jest.fn();
@@ -135,13 +135,53 @@ describe('syllabus', () => {
 
   it('counts the year from the skills map', () => {
     expect(yearGoals()).toEqual([
-      { big: '26', label: 'letters and their sounds' },
-      { big: '1 to 20', label: 'counting' },
-      { big: '11', label: 'colours' },
-      { big: '8', label: 'shapes' },
-      { big: '9', label: 'size and position words' },
-      { big: String(level1Skills.areas.find((a) => a.id === 'words')!.items.length), label: 'theme words' },
+      { id: 'letters', big: '26', label: 'Letters' },
+      { id: 'counting', big: '1\u201320', label: 'Counting' },
+      { id: 'colours', big: '11', label: 'Colours' },
+      { id: 'shapes', big: '8', label: 'Shapes' },
+      { id: 'positions', big: '10', label: 'Position words' },
+      { id: 'sizes', big: '4', label: 'Size pairs' },
+      { id: 'moreLess', big: 'More', label: 'and less' },
     ]);
+  });
+
+  it("reads each month's cards from its own list, matching the days exactly", () => {
+    const area = (id: string) => level1Skills.areas.find((a) => a.id === id)!;
+    const known = (id: string, lastDay: number) => area(id).items.filter((i) => i.day <= lastDay).map((i) => i.label.toLowerCase());
+    for (const m of level1Months) {
+      const items = monthItems(m);
+      // Letters: exactly the letters of the month's days, in order.
+      const dayLetters = [
+        ...new Set(level1Outline.filter((d) => d.month === m.month && d.letter).map((d) => d.letter!.toUpperCase())),
+      ];
+      expect(items.letters).toEqual(dayLetters);
+      // Numbers: a whole range, and every number new this month sits inside it.
+      expect(items.numbers.length).toBeGreaterThan(0);
+      const fresh = area('numbers').items.filter((i) => i.day >= m.firstDay && i.day <= m.lastDay);
+      for (const n of fresh) expect(items.numbers).toContain(Number(n.label));
+      // Colours and shapes: all taught by the end of the month, and the month's new ones are listed.
+      for (const id of ['colours', 'shapes'] as const) {
+        const listed = items[id].map((x) => x.toLowerCase());
+        expect(listed.length).toBeGreaterThan(0);
+        for (const x of listed) expect(known(id, m.lastDay)).toContain(x);
+        for (const x of area(id).items.filter((i) => i.day >= m.firstDay && i.day <= m.lastDay)) {
+          expect(listed).toContain(x.label.toLowerCase());
+        }
+      }
+      // Size and position: no repeats; the tower is its own number.
+      expect(new Set(items.sizePosition).size).toBe(items.sizePosition.length);
+      expect(items.tower).toBeGreaterThanOrEqual(2);
+    }
+    expect(monthItems(level1Months[0]!)).toEqual({
+      letters: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+      numbers: [1, 2, 3],
+      moreLess: false,
+      colours: ['red', 'blue', 'yellow'],
+      shapes: ['circle'],
+      sizePosition: ['in and out', 'big and small', 'full and empty'],
+      tower: 2,
+    });
+    expect(monthItems(level1Months[3]!).sizePosition).toEqual(['big and small', 'full and empty']);
   });
 
   it('ticks finished months and highlights the one being played', () => {
@@ -166,7 +206,14 @@ describe('syllabus', () => {
   it('previews the year during sign-up and moves on', async () => {
     await render(<SyllabusPreview name="Mia" />);
     for (let m = 1; m <= 12; m += 1) expect(screen.getByTestId(`month-${m}`)).toBeTruthy();
-    expect(screen.getByText('In one year, Mia will meet')).toBeTruthy();
+    expect(screen.getByText('In 1 year, Mia will meet')).toBeTruthy();
+    for (const id of ['letters', 'counting', 'colours', 'shapes', 'positions', 'sizes', 'moreLess']) {
+      expect(screen.getByTestId(`year-${id}`)).toBeTruthy();
+    }
+    expect(screen.getAllByLabelText('Month 1')).toBeTruthy();
+    expect(screen.getByLabelText('Letters: A, B, C, D, E, F, G, H')).toBeTruthy();
+    expect(screen.getByLabelText('Numbers: 1 to 3')).toBeTruthy();
+    expect(screen.getByLabelText('Colours: red, blue, yellow')).toBeTruthy();
   });
 
   it('is the onboarding step after the child, with the child name', async () => {

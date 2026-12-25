@@ -9,10 +9,10 @@ export const ACTIVITY_HEADER_HEIGHT = 64;
 const SIGN_W = 88;
 const SIGN_H = 58;
 
-/** The day number on a little wooden sign on a post. */
-export function DaySign({ day }: { day: number }) {
+/** The day number (or, with `label`, a month number) on a little wooden sign on a post. */
+export function DaySign({ day, label = 'Day' }: { day: number; label?: string }) {
   return (
-    <View style={styles.sign} accessible accessibilityRole="text" accessibilityLabel={`Day ${day}`}>
+    <View style={styles.sign} accessible accessibilityRole="text" accessibilityLabel={`${label} ${day}`}>
       <Svg width={SIGN_W} height={SIGN_H} viewBox={`0 0 ${SIGN_W} ${SIGN_H}`} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="plank" x1="0" y1="0" x2="0" y2="1">
@@ -30,7 +30,7 @@ export function DaySign({ day }: { day: number }) {
         <Circle cx={78} cy={33} r={2.2} fill="#8A5527" />
       </Svg>
       <View style={styles.signWords}>
-        <Text style={styles.signSmall}>Day</Text>
+        <Text style={styles.signSmall}>{label}</Text>
         <Text style={styles.signNumber} adjustsFontSizeToFit numberOfLines={1}>
           {day}
         </Text>
