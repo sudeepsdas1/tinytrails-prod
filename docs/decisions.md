@@ -512,3 +512,13 @@ The star lands on the current stone when its toffee reaches the jar. The sound b
 - **"In 1 year, (name) will meet".** Seven equal tiles, two to a row, with the seventh centred. Each has a small 3D picture reused from the trophies and gifts (ABC blocks, the "20", rainbow, shape crown, shape sorter, stacking rings, a toffee jar), a big number and a label: 26 Letters, 1–20 Counting, 11 Colours, 8 Shapes, 10 Position words, 4 Size pairs, More and less.
   - The same block appears in onboarding and in Learning progress > Syllabus.
   - "Theme words" was dropped from the grid, to match the prompt's list.
+
+**Activities look like the trail (polish round 3.3, 2026-12-25).** No new packages.
+- **Letters and numbers are chunky 3D toy blocks** wherever a game shows one (choices, "how many?", big and small letters, matching).
+  - The blocks are pre-rendered blanks in five colours (`render-ui.mjs --blocks`, 107 KB for every size). The letter is drawn on the front panel in the app's own Nunito, so it stays sharp at every size; 46 letter pictures would have cost far more to download.
+  - A masked render measures where the front face is (`BLOCK_FACE`), so the letter always lands on the panel.
+  - Two styles were made: **classic** (coloured block, cream panel, letter in the block's deeper colour) and **candy** (one puffy colour, white letter). Classic was chosen: white on yellow and green is hard to read. Both are in `docs/polish/3-letter-blocks-options.png`.
+  - A letter keeps its colour ("A" and "a" share one). The block is the toy, so it has no card behind it.
+- **Soft shadows.** Picture cards, counting tiles, the ten bar and the clap button stand on a soft shadow that stays on the ground while the tile squashes. The board has a shadow on the meadow. The shadows are two see-through ellipses: no blur, nothing animated, cheap on slow phones.
+- **Kept:** the forest stage (already pre-rendered 3D strips), the pointing hand, sparkles and confetti, the buddy's reactions and the toffee flight.
+- **Curriculum pictures stay flat SVG**, as CLAUDE.md requires. 3D is used for game pieces only (blocks, tiles, board).

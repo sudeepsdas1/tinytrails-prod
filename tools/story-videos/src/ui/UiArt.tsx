@@ -2,12 +2,17 @@
 //   PlayButtonArt   the trail's play button, two styles to choose from (gumdrop, jelly)
 //   StoryEntryArt   the trail's Stories and Rhymes entry, two options (tree, balloon)
 //   BuddyPoseArt    the child's buddy for the day screen: idle, blink and two waving frames
+//   ToyBlockArt     a blank toy block for letters and numbers in the games, five colours, two styles
+//                   (classic: a cream panel on the front; candy: one puffy colour). The app writes the
+//                   letter on the front face in its own font; `mask` paints only that face, so the
+//                   render script can measure where it is.
 // Everything is rendered see-through; shadows, outlines and motion are added by the render script
 // and the app.
 import { ThreeCanvas } from '@remotion/three';
 import { useMemo } from 'react';
 import { AbsoluteFill, useVideoConfig } from 'remotion';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Kit } from '../../../../packages/models/src/kit';
 import type { Three } from '../../../../packages/models/src/index';
 // The app's own buddy figures (the same ones that stand on the trail), built with this tool's three.js.
@@ -304,6 +309,59 @@ export const BuddyPoseArt: React.FC<{ kind: string; pose: BuddyPose }> = ({ kind
         <group rotation={[0.2, -0.2, 0]}>
           <primitive object={obj} />
         </group>
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};
+
+/** The toy blocks' colours: the body, its darker side (for the letter's shadow in the app) and the panel. */
+export const BLOCK_TONES = {
+  coral: { body: '#FF8A7A', panel: '#FFF7EA' },
+  sky: { body: '#5BC0EB', panel: '#FFF7EA' },
+  sun: { body: '#FFC93C', panel: '#FFF7EA' },
+  mint: { body: '#7BD389', panel: '#FFF7EA' },
+  plum: { body: '#B48CF0', panel: '#FFF7EA' },
+} as const;
+export type BlockTone = keyof typeof BLOCK_TONES;
+export type BlockStyle = 'classic' | 'candy';
+
+function buildBlock(tone: BlockTone, style: BlockStyle, mask: boolean): Obj {
+  const k = new Kit(T, 'render');
+  const g = k.group();
+  const c = BLOCK_TONES[tone];
+  const size = 1.6;
+  const radius = style === 'classic' ? 0.2 : 0.4;
+  const body = new THREE.Mesh(
+    new RoundedBoxGeometry(size, size * 0.94, size, 8, radius),
+    mask ? new THREE.MeshBasicMaterial({ color: '#000000' }) : (k.mat(c.body, { gloss: style === 'candy' ? 1 : 0.7 }) as never),
+  );
+  g.add(body as never);
+  // the front panel (classic) or just the front face's area (candy, mask only)
+  const panelW = size * (style === 'classic' ? 0.76 : 0.72);
+  const panelH = size * 0.94 * (style === 'classic' ? 0.76 : 0.72);
+  if (style === 'classic' || mask) {
+    const panel = new THREE.Mesh(
+      new RoundedBoxGeometry(panelW, panelH, 0.08, 6, 0.035),
+      mask ? new THREE.MeshBasicMaterial({ color: '#FF00FF' }) : (k.mat(c.panel, { gloss: 0.5 }) as never),
+    );
+    panel.position.set(0, 0, size / 2 + (style === 'classic' ? 0.0 : 0.05));
+    g.add(panel as never);
+  }
+  if (style === 'candy' && !mask) {
+    // a soft shine on the upper left of the front
+    k.put(g, k.sphere(1, '#FFFFFF', { gloss: 0, opacity: 0.32 }), [-0.42, 0.5, size / 2 + 0.02], [0, 0, 0.5], [0.26, 0.07, 0.02]);
+  }
+  return g as unknown as Obj;
+}
+
+export const ToyBlockArt: React.FC<{ tone: BlockTone; style: BlockStyle; mask?: boolean }> = ({ tone, style, mask = false }) => {
+  const { width, height } = useVideoConfig();
+  const obj = useMemo(() => buildBlock(tone, style, mask), [tone, style, mask]);
+  return (
+    <AbsoluteFill>
+      <ThreeCanvas width={width} height={height} camera={{ position: [0, 2.9, 6.9], fov: 22 }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+        {mask ? null : <Lights />}
+        <primitive object={obj} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

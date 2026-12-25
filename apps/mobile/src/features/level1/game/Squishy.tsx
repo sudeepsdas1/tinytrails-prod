@@ -74,6 +74,8 @@ function Glow({ radius: r }: { radius: number }) {
  * touched, with a squash on the press and a springy stretch on the release (it starts on the
  * touch itself, well inside 100 ms). `wobble` (a counter) shakes it gently for a wrong answer,
  * `sparkle` (a counter) bursts sparkles for a right one, `glow` pulses a halo behind it.
+ * `ground` puts a soft shadow under it that stays on the ground while it squashes; `bare` drops
+ * the face and lip, for a child that is already a 3D toy (a letter block).
  */
 export function Squishy({
   children,
@@ -93,6 +95,8 @@ export function Squishy({
   testID,
   checked,
   slop = 6,
+  ground = false,
+  bare = false,
 }: {
   children: ReactNode;
   onPress?: () => void;
@@ -114,6 +118,10 @@ export function Squishy({
   checked?: boolean;
   /** Extra touch area around it, for small buttons (tap targets are at least 88 dp). */
   slop?: number;
+  /** A soft shadow on the ground under it (game pieces). */
+  ground?: boolean;
+  /** No face colour, edge or lip: the child is the toy. */
+  bare?: boolean;
 }) {
   const [press] = useState(() => new Animated.Value(0));
   const [shake] = useState(() => new Animated.Value(0));
@@ -146,6 +154,7 @@ export function Squishy({
       hitSlop={slop}
       style={style}
     >
+      {ground ? <GroundShadow /> : null}
       <Animated.View
         style={{
           transformOrigin: '50% 100%',
@@ -159,12 +168,14 @@ export function Squishy({
         }}
       >
         {glow ? <Glow radius={rounded} /> : null}
-        <View style={[styles.lip, { borderRadius: rounded, backgroundColor: done ? '#9ED8B8' : lip }]} />
+        {bare ? null : <View style={[styles.lip, { borderRadius: rounded, backgroundColor: done ? '#9ED8B8' : lip }]} />}
         <Animated.View
           style={[
             styles.face,
             { borderRadius: rounded, backgroundColor: face, marginBottom: LIP },
             done && styles.faceDone,
+            bare && styles.bare,
+            bare && done && styles.bareDone,
             faceStyle,
             {
               transform: [
@@ -181,7 +192,22 @@ export function Squishy({
   );
 }
 
+/** Two soft ellipses, a wide faint one and a smaller darker one, read as a blurred shadow. */
+function GroundShadow() {
+  return (
+    <View pointerEvents="none" style={styles.ground}>
+      <View style={styles.groundWide} />
+      <View style={styles.groundCore} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  ground: { position: 'absolute', left: 0, right: 0, bottom: -10, height: 18, alignItems: 'center', justifyContent: 'center' },
+  groundWide: { position: 'absolute', left: '4%', right: '4%', top: 2, bottom: 0, borderRadius: 999, backgroundColor: 'rgba(38, 64, 30, 0.10)' },
+  groundCore: { position: 'absolute', left: '14%', right: '14%', top: 5, bottom: 3, borderRadius: 999, backgroundColor: 'rgba(38, 64, 30, 0.12)' },
+  bare: { backgroundColor: 'transparent', borderWidth: 0 },
+  bareDone: { opacity: 0.55 },
   lip: { position: 'absolute', left: 0, right: 0, top: LIP, bottom: 0 },
   face: { alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#F1E4D3' },
   faceDone: { borderColor: colors.success, opacity: 0.7 },

@@ -43,6 +43,7 @@ function CountTile({ word, n, size, counted, hand, onHandDone, onTap }: { word: 
           setSparkle((k) => k + 1);
           onTap();
         }}
+        ground
         faceStyle={[styles.countFace, { minWidth: inner, minHeight: inner }]}
       >
         <Picture option={{ id: `o${n}`, word, one: true }} size={size} />
@@ -67,6 +68,7 @@ function TenBar({ word, counted, hand, onHandDone, onTap }: { word: string; coun
           setSparkle((k) => k + 1);
           onTap();
         }}
+        ground
         faceStyle={styles.tenFace}
       >
         <View style={styles.tenRow}>

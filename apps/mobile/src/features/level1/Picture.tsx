@@ -3,6 +3,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, Path, Polygon, Rect } from 'react-native-svg';
 import { Text } from '@/components/ui';
+import { ToyBlock } from '@/features/ui3d/ToyBlock';
 import { colors } from '@/theme/tokens';
 import { artSlugFor, COLOR_HEX, colourOf, type Option } from './derive';
 
@@ -56,7 +57,8 @@ function ShapeArt({ shape, size, fill }: { shape: string; size: number; fill: st
 const SHAPES = new Set(['circle', 'square', 'rectangle', 'triangle', 'oval', 'diamond', 'star', 'heart']);
 
 /**
- * The picture for one option: an illustration, a big letter or number, a colour disc or a shape.
+ * The picture for one option: an illustration, a letter or number on a 3D toy block, a colour disc
+ * or a shape.
  * Handles shadows (silhouette), pale "empty" pictures, stretched tall/short ones and coloured
  * things ("red ball" is a ball on a red disc). Missing art shows a labelled placeholder, never
  * an emoji.
@@ -73,11 +75,8 @@ export const Picture = memo(function Picture({ option, size }: { option: Option;
       />
     );
   } else if (option.glyph) {
-    body = (
-      <Text variant="display" color={colors.ink} style={{ fontSize: s * 0.7, lineHeight: s * 0.85 }} center>
-        {option.glyph}
-      </Text>
-    );
+    // letters and numbers are chunky 3D toy blocks
+    body = <ToyBlock glyph={option.glyph} size={s} />;
   } else {
     const word = option.word ?? '';
     const coloured = colourOf(word);

@@ -7,7 +7,7 @@ import { CloudButtonArt } from './stories/CloudButton';
 import { StoryArt } from './stories/StoryArt';
 import { SpinTest } from './toffee/SpinTest';
 import { SHEET, ToffeeStyleSheet } from './toffee/ToffeeStyles';
-import { BuddyPoseArt, PlayButtonArt, StoryEntryArt } from './ui/UiArt';
+import { BuddyPoseArt, PlayButtonArt, StoryEntryArt, ToyBlockArt } from './ui/UiArt';
 
 export const Root: React.FC = () => (
   <>
@@ -35,6 +35,7 @@ export const Root: React.FC = () => (
     <Still id="PlayButton" component={PlayButtonArt} defaultProps={{ style: 'gumdrop' as const }} width={600} height={600} />
     <Still id="StoryEntry" component={StoryEntryArt} defaultProps={{ kind: 'tree' as const }} width={640} height={640} />
     <Still id="BuddyPose" component={BuddyPoseArt} defaultProps={{ kind: 'owl', pose: 'idle' as const }} width={600} height={600} />
+    <Still id="ToyBlock" component={ToyBlockArt} defaultProps={{ tone: 'coral' as const, style: 'classic' as const, mask: false }} width={600} height={600} />
     <Still id="TrophyStill" component={TrophyArt} defaultProps={{ emblem: 'cup' as const, shadow: true }} width={480} height={480} />
   </>
 );

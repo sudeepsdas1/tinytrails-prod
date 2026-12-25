@@ -81,7 +81,10 @@ function Tile({
         glow={glow && !hit}
         wobble={wobble}
         sparkle={sparkle}
-        faceStyle={[styles.tile, { minWidth: inner, minHeight: inner }]}
+        // a letter or number is its own 3D block; pictures sit on a card with a soft shadow
+        bare={!!option.glyph}
+        ground={!option.glyph}
+        faceStyle={[option.glyph ? null : styles.tile, { minWidth: inner, minHeight: inner }]}
       >
         <Picture option={option} size={size} />
       </Squishy>

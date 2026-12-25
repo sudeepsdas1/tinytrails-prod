@@ -83,6 +83,7 @@ function Tile({
         wobble={wobble}
         sparkle={sparkle}
         lip={selected ? '#E0892A' : undefined}
+        ground
         faceStyle={[styles.tile, size ? { minWidth: size, minHeight: size } : null, selected && styles.selected]}
       >
         {children}
@@ -765,6 +766,7 @@ export function ClapView({ taps, sound, say, onDone }: { taps: number; sound: So
       <Animated.View style={{ transform: [{ scale: beat }] }}>
         <Squishy
           accessibilityLabel="Clap"
+          ground
           onPress={() => {
             if (done) return;
             playSound(sound);
