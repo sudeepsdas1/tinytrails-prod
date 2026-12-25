@@ -1,0 +1,49 @@
+# Checks every push and pull request: the 360 Level 1 days as the app builds them, content, art and the
+# mobile app. No secrets are used; the app's .env files are never needed here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPO_NO_DOTENV: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate all Level 1 activities
+        run: pnpm validate:activities
+      - name: Upload the validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: docs/validation-report.md
+
+      - name: Content
+        run: pnpm --filter @tinytrails/content test
+      - name: Art style rules
+        run: pnpm --filter @tinytrails/art validate
+      - name: Mobile type-check
+        working-directory: apps/mobile
+        run: npx tsc --noEmit
+      - name: Mobile lint
+        working-directory: apps/mobile
+        run: npx expo lint
+      - name: Mobile tests
+        working-directory: apps/mobile
+        run: npx jest --ci

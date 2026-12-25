@@ -467,7 +467,6 @@
   "text": "Q",
   "months": [
    0,
-   2,
    3,
    4,
    6,
@@ -565,7 +564,6 @@
   "text": "X",
   "months": [
    0,
-   2,
    3,
    4,
    5,
@@ -595,7 +593,6 @@
   "text": "Z",
   "months": [
    0,
-   3,
    4,
    5,
    6,
@@ -8699,23 +8696,14 @@
  {
   "text": "The monkey wants 8 bananas!",
   "months": [
-   4,
-   6,
-   7,
-   8,
-   9
+   4
   ]
  },
  {
   "text": "Only 8.",
   "months": [
    4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10
+   5
   ]
  },
  {
@@ -8960,15 +8948,15 @@
   ]
  },
  {
-  "text": "The elephant wants 8 bananas!",
+  "text": "The elephant wants 9 bananas!",
   "months": [
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10
+   4
+  ]
+ },
+ {
+  "text": "Only 9.",
+  "months": [
+   4
   ]
  },
  {
@@ -9186,8 +9174,7 @@
   "text": "10 buttons!",
   "months": [
    4,
-   8,
-   9
+   8
   ]
  },
  {
@@ -9235,13 +9222,24 @@
   ]
  },
  {
-  "text": "The bear wants 8 bananas!",
+  "text": "The bear wants 10 bananas!",
   "months": [
    4,
    6,
    7,
    8,
    9
+  ]
+ },
+ {
+  "text": "Only 10.",
+  "months": [
+   4,
+   6,
+   7,
+   8,
+   9,
+   10
   ]
  },
  {
@@ -9803,6 +9801,12 @@
   ]
  },
  {
+  "text": "The elephant wants 8 bananas!",
+  "months": [
+   5
+  ]
+ },
+ {
   "text": "Remember K?",
   "months": [
    5
@@ -10189,8 +10193,7 @@
  {
   "text": "10 ducks!",
   "months": [
-   6,
-   7
+   6
   ]
  },
  {
@@ -10252,6 +10255,15 @@
   "text": "Same lion!",
   "months": [
    6
+  ]
+ },
+ {
+  "text": "The monkey wants 10 bananas!",
+  "months": [
+   6,
+   7,
+   8,
+   9
   ]
  },
  {
@@ -10415,7 +10427,7 @@
   ]
  },
  {
-  "text": "10 fish!",
+  "text": "12 fish!",
   "months": [
    6
   ]
@@ -10446,6 +10458,16 @@
   "months": [
    6,
    8
+  ]
+ },
+ {
+  "text": "The elephant wants 10 bananas!",
+  "months": [
+   6,
+   7,
+   8,
+   9,
+   10
   ]
  },
  {
@@ -10654,11 +10676,9 @@
   ]
  },
  {
-  "text": "10 apples!",
+  "text": "12 apples!",
   "months": [
-   6,
-   8,
-   10
+   6
   ]
  },
  {
@@ -10674,7 +10694,7 @@
   ]
  },
  {
-  "text": "The rabbit wants 8 bananas!",
+  "text": "The rabbit wants 10 bananas!",
   "months": [
    6,
    8
@@ -10683,12 +10703,11 @@
  {
   "text": "10 balloons!",
   "months": [
-   6,
-   8
+   6
   ]
  },
  {
-  "text": "The giraffe wants 8 bananas!",
+  "text": "The giraffe wants 10 bananas!",
   "months": [
    6,
    8
@@ -10886,10 +10905,9 @@
   ]
  },
  {
-  "text": "10 mangoes!",
+  "text": "14 mangoes!",
   "months": [
-   7,
-   8
+   7
   ]
  },
  {
@@ -11060,8 +11078,7 @@
  {
   "text": "10 bananas!",
   "months": [
-   7,
-   8
+   7
   ]
  },
  {
@@ -11215,6 +11232,12 @@
  },
  {
   "text": "Big B, small b!",
+  "months": [
+   7
+  ]
+ },
+ {
+  "text": "12 ducks!",
   "months": [
    7
   ]
@@ -11739,6 +11762,12 @@
   ]
  },
  {
+  "text": "17 balloons!",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "Let's colour the egg!",
   "months": [
    8,
@@ -11906,6 +11935,12 @@
   ]
  },
  {
+  "text": "10 mangoes!",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "Where is the other roti?",
   "months": [
    8
@@ -12020,6 +12055,12 @@
   ]
  },
  {
+  "text": "12 bananas!",
+  "months": [
+   8
+  ]
+ },
+ {
   "text": "How many sweaters?",
   "months": [
    8
@@ -12029,6 +12070,13 @@
   "text": "8 sweaters!",
   "months": [
    8
+  ]
+ },
+ {
+  "text": "10 apples!",
+  "months": [
+   8,
+   10
   ]
  },
  {
@@ -12232,7 +12280,7 @@
   ]
  },
  {
-  "text": "10 stars!",
+  "text": "19 stars!",
   "months": [
    9
   ]
@@ -12611,6 +12659,12 @@
  },
  {
   "text": "Big R, small r!",
+  "months": [
+   9
+  ]
+ },
+ {
+  "text": "12 buttons!",
   "months": [
    9
   ]

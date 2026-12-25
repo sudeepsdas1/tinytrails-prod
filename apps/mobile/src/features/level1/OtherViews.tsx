@@ -1,8 +1,8 @@
 import { Illustration } from '@tinytrails/art';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { playSound } from '@/features/audio/sounds';
-import { colors, radius, spacing, touch } from '@/theme/tokens';
+import { colors, fonts, radius, spacing, touch } from '@/theme/tokens';
 import { gameFeel } from './game/feel';
 import { RoundDots } from './game/GameStage';
 import { PointerHand } from './game/PointerHand';
@@ -46,7 +46,36 @@ function CountTile({ word, n, size, counted, hand, onHandDone, onTap }: { word: 
         }}
         faceStyle={[styles.countFace, { minWidth: inner, minHeight: inner }]}
       >
-        <Picture option={{ id: `o${n}`, word }} size={size} />
+        <Picture option={{ id: `o${n}`, word, one: true }} size={size} />
+      </Squishy>
+      {hand ? <PointerHand onDone={onHandDone} /> : null}
+    </View>
+  );
+}
+
+/** The first ten things in one wide bar: one tap counts them all ("Ten!"). */
+function TenBar({ word, counted, hand, onHandDone, onTap }: { word: string; counted: boolean; hand: boolean; onHandDone: () => void; onTap: () => void }) {
+  const [sparkle, setSparkle] = useState(0);
+  return (
+    <View style={styles.tenWrap}>
+      <Squishy
+        accessibilityLabel={`ten ${word}`}
+        testID="ten-bar"
+        done={counted}
+        sparkle={sparkle}
+        onPress={() => {
+          if (counted) return;
+          setSparkle((k) => k + 1);
+          onTap();
+        }}
+        faceStyle={styles.tenFace}
+      >
+        <View style={styles.tenRow}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <Picture key={i} option={{ id: `t${i}`, word, one: true }} size={26} />
+          ))}
+        </View>
+        <Text style={styles.tenLabel}>10</Text>
       </Squishy>
       {hand ? <PointerHand onDone={onHandDone} /> : null}
     </View>
@@ -85,8 +114,19 @@ export function CountView({
   useIdleReminder(reminder, say, counted ? -1 : tapped.length, counted ? 1e9 : idleMs);
   const cue = useHandCue(tapped.length, counted);
   const next = Array.from({ length: total }, (_, i) => i).find((i) => !tapped.includes(i));
-  const size = total > 8 ? 72 : total > 4 ? 90 : 116;
+  // Past ten the curriculum counts "ten and some more": the first ten are one bar, tapped once.
+  const tens = total > 10 ? 10 : 0;
+  const extra = total - tens;
+  const size = extra > 8 ? 72 : extra > 4 ? 90 : 116;
   const parts = ask ? 2 : 1;
+  const counting = (n: number) => {
+    const line = `${NUMBER_WORDS[n] ?? String(n)}!`;
+    say(line);
+    if (n < total) return;
+    gameFeel.cheer();
+    playSound('chime');
+    later(() => (ask ? setAsking(true) : onAllDone()), pauseAfter(line) + 300);
+  };
 
   if (asking && ask) {
     return (
@@ -94,7 +134,7 @@ export function CountView({
         <RoundDots total={parts} current={1} />
         <View style={[styles.field, styles.counted]}>
           {Array.from({ length: total }, (_, i) => (
-            <Picture key={i} option={{ id: `s${i}`, word }} size={total > 6 ? 40 : 56} />
+            <Picture key={i} option={{ id: `s${i}`, word, one: true }} size={total > 6 ? 40 : 56} />
           ))}
         </View>
         <RoundsView rounds={[ask]} say={say} onPrompt={onPrompt} onAllDone={onAllDone} />
@@ -105,7 +145,21 @@ export function CountView({
     <View style={styles.column}>
       <RoundDots total={parts} current={0} />
       <View style={styles.field}>
-        {Array.from({ length: total }, (_, i) => (
+        {tens > 0 ? (
+          <TenBar
+            word={word}
+            counted={tapped.includes(0)}
+            hand={cue.show && next === 0}
+            onHandDone={cue.done}
+            onTap={() => {
+              if (tapped.includes(0)) return;
+              playSound('pop');
+              setTapped(Array.from({ length: tens }, (_, i) => i));
+              counting(tens);
+            }}
+          />
+        ) : null}
+        {Array.from({ length: extra }, (_, k) => k + tens).map((i) => (
           <CountTile
             key={i}
             word={word}
@@ -116,15 +170,12 @@ export function CountView({
             onHandDone={cue.done}
             onTap={() => {
               if (counted || tapped.includes(i)) return;
+              // Ten first, then the ones after it ("ten, eleven, twelve").
+              if (tens > 0 && !tapped.includes(0)) return;
               playSound('pop');
               const n = tapped.length + 1;
               setTapped([...tapped, i]);
-              const line = `${NUMBER_WORDS[n] ?? String(n)}!`;
-              say(line);
-              if (n < total) return;
-              gameFeel.cheer();
-              playSound('chime');
-              later(() => (ask ? setAsking(true) : onAllDone()), pauseAfter(line) + 300);
+              counting(n);
             }}
           />
         ))}
@@ -196,6 +247,10 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
   },
   countFace: { padding: spacing.sm },
+  tenWrap: { width: '100%', alignItems: 'center' },
+  tenFace: { minHeight: touch.child, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, alignItems: 'center', gap: 2 },
+  tenRow: { flexDirection: 'row', gap: 2 },
+  tenLabel: { fontFamily: fonts.extrabold, fontSize: 20, color: colors.ink },
   ear: { padding: spacing.sm, borderRadius: radius.pill, opacity: 0.35 },
   earOn: { opacity: 1, backgroundColor: colors.primaryLight },
 });

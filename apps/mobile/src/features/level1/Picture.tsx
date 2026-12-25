@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, Path, Polygon, Rect } from 'react-native-svg';
 import { Text } from '@/components/ui';
 import { colors } from '@/theme/tokens';
-import { COLOR_HEX, colourOf, slugCandidates, type Option } from './derive';
+import { artSlugFor, COLOR_HEX, colourOf, type Option } from './derive';
 
 const INK = '#2B2D42';
 const SHAPE_FILL = '#FFC93C';
@@ -83,7 +83,7 @@ export const Picture = memo(function Picture({ option, size }: { option: Option;
     const coloured = colourOf(word);
     const thing = coloured?.thing ?? word;
     const shape = SHAPES.has(thing.toLowerCase()) ? thing.toLowerCase() : null;
-    const slug = slugCandidates(word).find((c) => hasIllustration(c)) ?? slugCandidates(thing).find((c) => hasIllustration(c));
+    const slug = artSlugFor(word, hasIllustration, option.one);
     const tint = option.tint ?? (option.silhouette ? '#5A5F73' : undefined);
     const art =
       shape && !hasIllustration(shape) ? (

@@ -1,4 +1,4 @@
-import type { Level1Activity } from '@tinytrails/content';
+import { level1Skills, type Level1Activity } from '@tinytrails/content';
 
 /**
  * Turns one curriculum activity into a game the app can play, using only what the activity's own
@@ -33,6 +33,11 @@ export interface Option {
   label?: string;
   /** A sound effect played on tap (instruments). */
   sound?: string;
+  /**
+   * Exactly one thing (a counting tile, a piece of food, one of the "show me 3" pictures): the
+   * picture is looked up by the singular word first, so "ducks" shows one duck, never the group.
+   */
+  one?: boolean;
 }
 
 /** One question. The child taps `need` right options; no fail state. */
@@ -153,6 +158,7 @@ const WORD_ALIASES: Record<string, string> = {
   candy: 'sweets',
   sleep: 'sleeping',
   bath_time: 'bath',
+  toy: 'teddy',
   washing_hands: 'rinse',
   pond: 'trail_pond',
   // Level 1 means the insect; Level 2's "cricket" is the sport and needs its own picture.
@@ -170,6 +176,27 @@ export function slugCandidates(word: string): string[] {
     if (alias) out.push(alias);
   }
   return out;
+}
+
+/**
+ * The illustration an option shows (the same lookup the screens use). `one` asks for a single
+ * thing: the singular word is tried first ("ducks" gives "duck").
+ */
+export function artSlugFor(word: string, has: (slug: string) => boolean, one = false): string | undefined {
+  const pick = (w: string) => {
+    const words = one ? [singularOf(w), w] : [w];
+    return words.flatMap(slugCandidates).find(has);
+  };
+  const coloured = colourOf(word);
+  return pick(word) ?? (coloured ? pick(coloured.thing) : undefined);
+}
+
+/** Illustrations that show more than one thing ("ducks", "cow_cows", "cat_and_kitten"). */
+export function isGroupArt(slug: string): boolean {
+  if (/_and_/.test(slug) || /^([a-z]+)_\1(s|es)$/.test(slug)) return true;
+  if (['corn_cobs', 'train_carriages', 'family_members', 'grandparents', 'friends', 'teddies', 'loaves'].includes(slug)) return true;
+  const w = slug.replace(/_/g, ' ');
+  return isPlural(w) && !ALWAYS_PLURAL.has(lastWord(w)) && !/(ears|eyes|hands|feet|toes|fingers|teeth|noses)$/.test(w);
 }
 
 /** "red ball" -> { colour: 'red', thing: 'ball' }. */
@@ -213,6 +240,34 @@ function shuffler(seedText: string) {
     }
     return out;
   };
+}
+
+/**
+ * Letters, numbers, colours or shapes first taught on or before a journey day, newest first, so
+ * wrong choices only use things the child has already met (where there are any).
+ */
+export function taughtBy(day: number, area: 'letters' | 'numbers' | 'colours' | 'shapes'): string[] {
+  const items = level1Skills.areas.find((x) => x.id === area)?.items ?? [];
+  return items
+    .filter((i) => i.day <= day)
+    .sort((x, y) => y.day - x.day)
+    .map((i) => i.label);
+}
+
+/** Swaps choices that are not taught yet for ones that are (keeping the right answers). */
+function taughtChoices(choices: string[], keep: string[], day: number): string[] {
+  const area = (c: string) => (/^[A-Z]$/.test(c) ? 'letters' : /^\d+$/.test(c) ? 'numbers' : null);
+  const used = new Set(choices);
+  return choices.map((c) => {
+    const kind = area(c);
+    if (!kind || keep.includes(c)) return c;
+    const known = taughtBy(day, kind);
+    if (known.includes(c)) return c;
+    const instead = known.find((k) => !used.has(k));
+    if (!instead) return c;
+    used.add(instead);
+    return instead;
+  });
 }
 
 /** Things with pictures, used as the "other" choices when a card names only the right one. */
@@ -432,7 +487,7 @@ function tapReveal(a: Level1Activity, p: P): Plan {
     const obj = p['objects'] as { count?: number; name?: string } | undefined;
     const show =
       kind === 'number' && obj?.name
-        ? repeat(Math.min(obj.count ?? Number(subject) ?? 1, 10), (i) => pic(obj.name!, i))
+        ? repeat(Math.min(obj.count ?? Number(subject) ?? 1, 10), (i) => pic(obj.name!, i, { one: true }))
         : undefined;
     return rounds(
       a,
@@ -487,8 +542,8 @@ function tapReveal(a: Level1Activity, p: P): Plan {
 }
 
 function choiceLetters(a: Level1Activity, p: P): Plan {
-  const choices = list(p, 'choices');
   const targets = list(p, 'targets');
+  const choices = taughtChoices(list(p, 'choices'), targets, a.journeyDay);
   const shuffle = shuffler(a.id);
   const pool = targets.length > 0 ? targets : choices;
   const n = Math.min(num(p, 'rounds') ?? 3, 3);
@@ -568,7 +623,9 @@ function choiceGoesWith(a: Level1Activity, p: P): Plan {
   const answer = str(p, 'answer') ?? list(p, 'choices')[0] ?? 'see';
   const shuffle = shuffler(a.id);
   const asOption = (w: string, i: number) => (COLOR_HEX[w] ? swatch(w, i) : pic(w, i, { label: w }));
-  const wrong = shuffle(GOES_WITH_POOL.filter((w) => w !== answer && w !== subject)).slice(0, 2);
+  const colours = taughtBy(a.journeyDay, 'colours');
+  const pool = GOES_WITH_POOL.filter((w) => w !== answer && w !== subject && (!COLOR_HEX[w] || colours.includes(w)));
+  const wrong = shuffle(pool).slice(0, 2);
   const yes = cheer(a, /^yes/i) ?? `Yes! ${cap(subject)} and ${answer}!`;
   const n = Math.min(num(p, 'rounds') ?? 2, 2);
   return rounds(
@@ -745,13 +802,18 @@ function audioChoice(a: Level1Activity, p: P): Plan {
 
 function countTap(a: Level1Activity, p: P): Plan {
   const object = str(p, 'object') ?? 'ball';
-  const total = Math.max(1, Math.min(10, num(p, 'total') ?? 3));
+  const total = Math.max(1, Math.min(20, num(p, 'total') ?? 3));
+  // "tidying toys" is counted as toys: each tile shows one thing, never an action picture.
+  const thing = object
+    .split(/\s+/)
+    .filter((w) => !/ing$/.test(w) || ING_NOUNS.test(w))
+    .join(' ') || object;
   const shuffle = shuffler(a.id);
   const wrongN = total > 1 ? total - 1 : total + 1;
   const opts = shuffle([glyph(String(total), 0), glyph(String(wrongN), 1)]);
   return {
     mode: 'count',
-    word: object,
+    word: thing,
     total,
     ask: {
       say: `How many ${nounFor(object, true)}? Tap the number!`,
@@ -794,7 +856,7 @@ function paint(a: Level1Activity, p: P): Plan {
 function dragBuild(a: Level1Activity, p: P): Plan {
   const food = str(p, 'food') ?? 'apples';
   const animal = str(p, 'animal') ?? 'monkey';
-  const total = Math.min(num(p, 'total') ?? 5, 8);
+  const total = Math.min(num(p, 'total') ?? 5, 10);
   const target = Math.min(num(p, 'target') ?? 3, total);
   const one = food.replace(/s$/, '');
   return {
@@ -1109,13 +1171,17 @@ export function derivePlan(a: Level1Activity): Plan {
       return paint(a, p);
     case 'bubble_pop': {
       const colour = (str(p, 'colour') ?? 'red').toLowerCase();
-      const other = (str(p, 'distractor') ?? 'blue').toLowerCase();
+      const given = (str(p, 'distractor') ?? 'blue').toLowerCase();
+      const known = taughtBy(a.journeyDay, 'colours').filter((c) => c !== colour);
+      const other = known.length === 0 || known.includes(given) ? given : known[0]!;
+      const second = known.find((c) => c !== other);
+      const wrongs = second ? [other, second] : [other];
       const pops = Math.min(num(p, 'pops') ?? 3, 5);
       const shuffle = shuffler(a.id);
       return rounds(
         a,
         repeat(pops, (i) => {
-          const opts = shuffle([{ ...swatch(colour, i), label: undefined }, { ...swatch(other, i + 10), label: undefined }, { ...swatch(other, i + 20), label: undefined }]);
+          const opts = shuffle([{ ...swatch(colour, i), label: undefined }, ...wrongs.map((w, j) => ({ ...swatch(w, i + 10 * (j + 1)), label: undefined }))]);
           return { say: i === 0 ? fixLine(a.voice) : `Pop ${colour}!`, options: opts, right: opts.filter((o) => o.word === colour).map((o) => o.id), after: `${cap(colour)}!` };
         }),
         HOW.pop,

@@ -3,7 +3,8 @@
   "private": true,
   "packageManager": "pnpm@10.15.1",
   "scripts": {
-    "mobile": "pnpm --filter @tinytrails/mobile start"
+    "mobile": "pnpm --filter @tinytrails/mobile start",
+    "validate:activities": "pnpm --filter @tinytrails/content exec tsx ../../tools/validate-activities.ts"
   },
   "devDependencies": {
     "prettier": "^3.10.3"

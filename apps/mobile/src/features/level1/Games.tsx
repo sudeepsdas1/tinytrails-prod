@@ -329,7 +329,7 @@ export function FeedView({
               hand={cue.show && !done && i === nextFood}
               onHandDone={cue.done}
             >
-              <Picture option={{ id: `f${i}`, word: food }} size={64} />
+              <Picture option={{ id: `f${i}`, word: food, one: true }} size={64} />
             </Tile>
           ),
         )}
