@@ -19,15 +19,20 @@ from kokoro_onnx import Kokoro
 from generate import key, phonemes, read_aloud, spoken
 
 BITRATE = "48k"
+# Story narration (lines.json "style": "story"): a little slower, and warmer (a touch more body in
+# the low middle, a touch less hiss). Rhymes and everything else keep the normal voice.
+STORY_SPEED = 0.82
+WARM = "equalizer=f=200:t=q:w=0.9:g=2.5,highshelf=f=5500:g=-2.5"
 
 
 def clip_name(voice, speed, k):
     return hashlib.sha256(f"{voice}|{speed}|{k}".encode()).hexdigest()[:16] + ".m4a"
 
 
-def encode(samples, rate, path):
+def encode(samples, rate, path, filt=None):
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate),
-           "-ac", "1", "-i", "-", "-c:a", "aac", "-b:a", BITRATE, "-movflags", "+faststart", str(path)]
+           "-ac", "1", "-i", "-", *(["-af", filt] if filt else []),
+           "-c:a", "aac", "-b:a", BITRATE, "-movflags", "+faststart", str(path)]
     subprocess.run(cmd, input=samples.astype("<f4").tobytes(), check=True)
 
 
@@ -56,17 +61,21 @@ def main():
     for n, item in enumerate(wanted):
         text = item["text"]
         k = key(text)
-        name = clip_name(args.voice, args.speed, k)
+        story = item.get("style") == "story"
+        speed = STORY_SPEED if story else args.speed
+        # the story style is part of the name, so changing it makes a new clip
+        name = clip_name(args.voice, f"{speed}-warm" if story else speed, k)
         if k in done and (clips_dir / name).exists():
             continue
         if args.limit and made >= args.limit:
             break
         said = phonemes(kokoro, read_aloud(spoken(text)), lang)
-        samples, rate = kokoro.create(said, voice=args.voice, speed=args.speed, lang=lang, is_phonemes=True)
+        samples, rate = kokoro.create(said, voice=args.voice, speed=speed, lang=lang, is_phonemes=True)
         peak = float(np.max(np.abs(samples)))
         if peak == 0:
             raise SystemExit(f"silent clip for: {text}")
-        encode(samples * (0.89 / peak), rate, clips_dir / name)
+        # the warm EQ adds a little level, so a story clip starts a touch lower
+        encode(samples * ((0.8 if story else 0.89) / peak), rate, clips_dir / name, WARM if story else None)
         done[k] = {"f": name, "d": round(len(samples) / rate, 2), "t": text}
         made += 1
         if made % 50 == 0:

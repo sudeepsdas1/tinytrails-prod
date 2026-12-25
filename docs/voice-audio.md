@@ -116,3 +116,34 @@ Model card: <https://huggingface.co/hexgrad/Kokoro-82M>
   (through `expo-audio`'s `downloadFirst`, so no new dependency). Anything not fetched still plays
   on first use, or falls back to the phone voice. Child names are not recorded: the phone voice
   says the name, then the recording follows.
+
+## Rhymes on a beat (polish round 6, samples)
+
+- Tool: `tools/voice/rhyme_tune.py` (same isolated voice env; numpy and the pinned ffmpeg only, no
+  new packages). Run from `tools/voice`: `<venv>/Scripts/python -I -X utf8 rhyme_tune.py --model-dir <model>`.
+  It writes `out/rhymes/<id>-slower.m4a`, `<id>-livelier.m4a`, a music-only `-backing.m4a` of each,
+  a `.json` with every line's start time, and `out/rhymes/index.html` to listen side by side.
+- Data: `bpm` and `rhythm` for each rhyme in `packages/content/stories/library.json` (set in
+  `scripts/build-story-library.ts`, checked against the line's own words); the tune, one note per
+  syllable, in `tools/voice/rhymes/melodies.json`. Twinkle and Baa Baa share the traditional tune
+  (public domain); The Sugar Secret's tune is composed for Tiny Trails.
+- How the voice is placed: each line is said whole by Kokoro, which keeps its natural phrasing. The
+  line is split into words in proportion to how long each word takes on its own, and each split
+  moves to the nearest dip in vowel-band energy. Each syllable is then stretched with ffmpeg
+  `atempo` (pitch kept) so it starts on its note. The last syllable of a line holds for up to 85%
+  of its note, which leaves a short breath. The end of a question lifts 1.5 semitones.
+- Music: a glockenspiel playing the tune, a soft bass on the chords (I, IV, V) and a shaker on the
+  eighths (claps on 2 and 4 in the livelier version), all synthesised in the script. The voice is
+  mixed a little above the music.
+- Measured, not heard: in the slower versions about 3 in 4 notes have a vowel starting on them
+  (111 of 150). The check undercounts small words such as "the" and "a".
+- Not in the app yet: the app still plays a rhyme line by line over the lullaby. Once a version is
+  chosen, every rhyme gets a rhythm and a tune and the player switches to the full track, with
+  captions timed from the `.json`.
+
+## Story narration
+
+Story lines that nothing else says (`"style": "story"` in `h2/lines.json`, 184 sentences) are read
+at speed 0.82 instead of 0.9, with a gentle warm EQ (+2.5 dB around 200 Hz, -2.5 dB above 5.5 kHz).
+Rhymes, questions and the rest of the app keep the normal voice. The style is part of the clip's
+name, so these are new files: see the upload list in `docs/human-intervention.md`.

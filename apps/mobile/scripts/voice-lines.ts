@@ -46,14 +46,15 @@ const keyOf = (s: string) =>
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '');
 
-const lines = new Map<string, { text: string; months: Set<number> }>();
-const add = (text: string | undefined, month: number) => {
+const lines = new Map<string, { text: string; months: Set<number>; uses: Set<'story' | 'other'> }>();
+const add = (text: string | undefined, month: number, use: 'story' | 'other' = 'other') => {
   if (!text) return;
   for (const s of sentencesOf(text)) {
     const k = keyOf(s);
     if (!k) continue;
-    const e = lines.get(k) ?? { text: s, months: new Set<number>() };
+    const e = lines.get(k) ?? { text: s, months: new Set<number>(), uses: new Set() };
     e.months.add(month);
+    e.uses.add(use);
     lines.set(k, e);
   }
 };
@@ -101,17 +102,19 @@ for (const d of days)
 // sit in their own group (100), which the app does not download ahead: a story's clips come down
 // when it is first played.
 const STORY_MONTH = 100;
-const library: { items: { lines: string[]; question: { prompt: string } }[] } = JSON.parse(
-  readFileSync(join(root, 'packages/content/stories/library.json'), 'utf8'),
-);
+const library: { items: { kind: 'rhyme' | 'story'; lines: string[]; question: { prompt: string } }[] } =
+  JSON.parse(readFileSync(join(root, 'packages/content/stories/library.json'), 'utf8'));
 for (const item of library.items) {
-  for (const l of item.lines) add(l, STORY_MONTH);
+  // Story narration is read a little slower and warmer than the rest (tools/voice/generate_h2.py).
+  for (const l of item.lines) add(l, STORY_MONTH, item.kind === 'story' ? 'story' : 'other');
   add(item.question.prompt, STORY_MONTH);
 }
 
 const out = [...lines.values()].map((e) => ({
   text: e.text,
   months: [...e.months].sort((a, b) => a - b),
+  // only a sentence that nothing else says gets the story style (a clip is shared by its words)
+  ...(e.uses.size === 1 && e.uses.has('story') ? { style: 'story' } : {}),
 }));
 mkdirSync(join(root, 'tools/voice/h2'), { recursive: true });
 writeFileSync(join(root, 'tools/voice/h2/lines.json'), JSON.stringify(out, null, 1) + '\n');

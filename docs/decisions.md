@@ -524,3 +524,18 @@ The star lands on the current stone when its toffee reaches the jar. The sound b
 - **Curriculum pictures stay flat SVG**, as CLAUDE.md requires. 3D is used for game pieces only (blocks, tiles, board).
 - **Games fit the board (found on the emulator).** A picture game with a picture to match and three labelled cards was taller than the board on a typical phone (411 × 891 dp): the cards hung off the bottom and the round dots sat over the question. Rounds and counting games now sit in a `FitBox`, which measures the game and shrinks it to fit the board, never below 62% (a 120 dp card still gives an 88 dp touch target). The game is hidden for the one frame before it is measured, so it never jumps.
 - The how-to card said "tap the ear to hear it again". The ear is now the sound switch, so it says "tap the words or your buddy".
+
+**Rhymes on a beat (polish round 6, 2026-12-25).** Samples only, no new packages.
+- Twinkle, Baa Baa Black Sheep and The Sugar Secret, each in a slower and a livelier version (88/106, 96/115 and 100/120 bpm), plus a music-only track of each. Made by `tools/voice/rhyme_tune.py`; how it works is in `docs/voice-audio.md`.
+- **Rhythm data.** Each rhyme has a `bpm` and a `rhythm` ("TWIN-kle TWIN-kle LIT-tle STAR") in `library.json`. The rhythm sits in the library builder, so a rebuild keeps it, and a check makes sure it spells the line's own words. The tune is audio production data, so it lives with the tool (`tools/voice/rhymes/melodies.json`), not in the content.
+- **No forced aligner.** Kokoro (ONNX) gives no word timings, and an aligner (Whisper and similar) would be a large new download. Instead, each word is said on its own to learn its length, the whole line is split in those proportions, and each split snaps to the nearest dip between vowels.
+- **Honest assessment.** I can't listen to audio, so this is from measurement and from how the method works.
+  - The words now land on the beat about 3 times in 4, and the tune and shaker give a real rhythm.
+  - The voice still **speaks** on the beat; it doesn't **sing**. Kokoro has no singing mode, and its pitch stays at speaking level, so the glockenspiel carries the tune.
+  - Held notes ("star", "wool") are stretched up to 2.4 times and may sound drawn out.
+  - Expect a lively chant over a tune: better than flat, but not a sung nursery rhyme.
+- **Recommendation: a human singer for the rhymes**, the 15 traditional ones first.
+  - Free route: someone with a warm voice records each rhyme on a phone in a quiet room, singing along to the music-only track through earphones. The tool already writes these, with a one-bar count-in, so the recordings line up with the music and the captions.
+  - Paid route: a children's singer from a voice marketplace, often about US$20 to $60 a rhyme.
+  - AI singing services are not recommended: their terms for commercial use in a children's app are unclear.
+- **Stories:** story-only sentences are now read slower (0.82) and warmer (see `docs/voice-audio.md`).

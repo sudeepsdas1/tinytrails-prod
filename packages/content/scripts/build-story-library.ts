@@ -21,6 +21,45 @@ interface Plan {
 }
 const HOLD = 3; // seconds for a scene with no words (an instrumental moment)
 
+/**
+ * Tempo and syllable stresses for the rhymes sung on a beat (tools/voice/rhyme_tune.py). The
+ * words are the document's own; this only marks where the beats fall. Three rhymes are done as
+ * samples first (polish round 6); the rest follow once a version is chosen.
+ */
+const RHYTHM: Record<string, { bpm: number; rhythm: string[] }> = {
+  'rhyme-twinkle': {
+    bpm: 88,
+    rhythm: [
+      'TWIN-kle TWIN-kle LIT-tle STAR',
+      'HOW i WON-der WHAT you ARE',
+      'UP a-BOVE the WORLD so HIGH',
+      'LIKE a DIA-mond IN the SKY',
+      'TWIN-kle TWIN-kle LIT-tle STAR',
+      'HOW i WON-der WHAT you ARE',
+    ],
+  },
+  'rhyme-baa-baa': {
+    bpm: 96,
+    rhythm: [
+      'BAA BAA BLACK SHEEP, HAVE you AN-y WOOL?',
+      'YES sir, YES sir, THREE bags FULL',
+      'ONE for the MAS-ter, and ONE for the DAME',
+      'AND one for the LIT-tle BOY who LIVES down the LANE',
+    ],
+  },
+  'rhyme-sugar-secret': {
+    bpm: 100,
+    rhythm: [
+      "LIT-tle PIP, LIT-tle PIP, WHAT'S that ON your NOSE?",
+      'STICK-y STICK-y SUG-ar, FROM your HEAD to TOES',
+      'DID you EAT the SUG-ar? TELL me, TELL me TRUE',
+      "YES, i DID, i'm SOR-ry! THANK you, THAT'S BRAVE of YOU",
+      'TELL-ing TRUTH is EA-sy, TELL-ing TRUTH is KIND',
+      'a HAP-py HEART, a HAP-py SMILE, and PEACE in-SIDE your MIND',
+    ],
+  },
+};
+
 const PLAN: Record<string, Plan> = {
   'rhyme-twinkle': { scenes: [[1], [2], [3], [4], [5], [6]] },
   'rhyme-baa-baa': { scenes: [[1], [2], [3, 4], []] },
@@ -288,6 +327,7 @@ for (const sec of sections) {
     ...(kind === 'rhyme'
       ? { tune: part === 'B' ? 'new' : /chant/i.test(tuneText ?? '') ? 'chanted' : 'traditional' }
       : {}),
+    ...(RHYTHM[itemId] ?? {}),
     lines,
     scenes,
     actions,

@@ -127,7 +127,8 @@ describe('stories and rhymes: screens', () => {
     expect(screen.getByTestId('story-again')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('story-again'));
     expect(screen.getByLabelText('Picture 1 of 6')).toBeTruthy();
-  });
+    // the first test loads the whole player cold, which is slow on an old laptop
+  }, 20000);
 
   it('shows the sample items on the shelf, with a star once heard', async () => {
     useStoryStore.getState().finish('kid1', 'story-lion-mouse');

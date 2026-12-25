@@ -34,3 +34,15 @@ test('the validator catches a wrong answer and a line left out of every scene', 
   assert.ok(problems.some((p) => p.includes('not one of the choices')));
   assert.ok(problems.some((p) => p.includes('line 1 is not in any scene')));
 });
+
+test('a rhyme rhythm marks the words of its own line, with a tempo', () => {
+  const twinkle = library.items.find((i) => i.id === 'rhyme-twinkle')!;
+  assert.equal(twinkle.bpm, 88);
+  assert.equal(twinkle.rhythm?.[0], 'TWIN-kle TWIN-kle LIT-tle STAR');
+  const item = structuredClone(twinkle);
+  item.rhythm![1] = 'HOW i WON-der WHERE you ARE';
+  delete item.bpm;
+  const problems = validateStoryLibrary({ version: 1, items: [item] });
+  assert.ok(problems.some((p) => p.includes('rhythm line 2 does not match')));
+  assert.ok(problems.some((p) => p.includes('needs a bpm')));
+});

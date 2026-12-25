@@ -9,6 +9,15 @@
       "value": "wonder and curiosity about the sky",
       "targetSeconds": 70,
       "tune": "traditional",
+      "bpm": 88,
+      "rhythm": [
+        "TWIN-kle TWIN-kle LIT-tle STAR",
+        "HOW i WON-der WHAT you ARE",
+        "UP a-BOVE the WORLD so HIGH",
+        "LIKE a DIA-mond IN the SKY",
+        "TWIN-kle TWIN-kle LIT-tle STAR",
+        "HOW i WON-der WHAT you ARE"
+      ],
       "lines": [
         "Twinkle, twinkle, little star,",
         "How I wonder what you are!",
@@ -80,6 +89,13 @@
       "value": "sharing",
       "targetSeconds": 60,
       "tune": "traditional",
+      "bpm": 96,
+      "rhythm": [
+        "BAA BAA BLACK SHEEP, HAVE you AN-y WOOL?",
+        "YES sir, YES sir, THREE bags FULL",
+        "ONE for the MAS-ter, and ONE for the DAME",
+        "AND one for the LIT-tle BOY who LIVES down the LANE"
+      ],
       "lines": [
         "Baa, baa, black sheep, have you any wool?",
         "Yes sir, yes sir, three bags full.",
@@ -914,6 +930,15 @@
       "value": "telling the truth",
       "targetSeconds": 55,
       "tune": "new",
+      "bpm": 100,
+      "rhythm": [
+        "LIT-tle PIP, LIT-tle PIP, WHAT'S that ON your NOSE?",
+        "STICK-y STICK-y SUG-ar, FROM your HEAD to TOES",
+        "DID you EAT the SUG-ar? TELL me, TELL me TRUE",
+        "YES, i DID, i'm SOR-ry! THANK you, THAT'S BRAVE of YOU",
+        "TELL-ing TRUTH is EA-sy, TELL-ing TRUTH is KIND",
+        "a HAP-py HEART, a HAP-py SMILE, and PEACE in-SIDE your MIND"
+      ],
       "lines": [
         "Little Pip, little Pip, what's that on your nose?",
         "Sticky, sticky sugar, from your head to toes!",

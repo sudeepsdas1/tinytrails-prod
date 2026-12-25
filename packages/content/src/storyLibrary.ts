@@ -44,6 +44,14 @@ export const StoryItem = z.object({
   targetSeconds: z.number().int().min(20).max(180),
   /** Rhymes only: sung to the traditional tune, chanted, or a newly composed tune. */
   tune: z.enum(['traditional', 'chanted', 'new']).optional(),
+  /** Rhymes only: the tempo in beats a minute (the calmer of the two versions). */
+  bpm: z.number().int().min(50).max(160).optional(),
+  /**
+   * Rhymes only: each line split into syllables with the stressed ones in capitals, for example
+   * "TWIN-kle TWIN-kle LIT-tle STAR" (hyphens join the syllables of one word). The voice is
+   * placed so each syllable lands on its note (tools/voice/rhyme_tune.py).
+   */
+  rhythm: z.array(z.string().min(1)).optional(),
   lines: z.array(z.string().min(1)).min(1),
   scenes: z.array(StoryScene).min(1),
   /** "Do it together": what the child copies. Rhymes have this; stories do not. */
@@ -105,6 +113,17 @@ export function validateStoryLibrary(raw: unknown): string[] {
     item.lines.forEach((_, k) => {
       if (!owner.has(k + 1)) at(`line ${k + 1} is not in any scene`);
     });
+    if (item.rhythm) {
+      if (item.kind !== 'rhyme') at('only rhymes have a rhythm');
+      if (!item.bpm) at('a rhythm needs a bpm');
+      if (item.rhythm.length !== item.lines.length) at('the rhythm needs one entry per line');
+      // The rhythm must spell the line's own words, nothing added or left out.
+      const letters = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
+      item.rhythm.forEach((r, k) => {
+        const line = item.lines[k];
+        if (line !== undefined && letters(r) !== letters(line)) at(`rhythm line ${k + 1} does not match the words`);
+      });
+    }
     for (const o of item.lineOptions ?? [])
       if (o.line > item.lines.length) at(`option ${o.id} points at missing line ${o.line}`);
   }
