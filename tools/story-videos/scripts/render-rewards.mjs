@@ -37,7 +37,11 @@ const tmp = mkdtempSync(path.join(tmpdir(), 'tt-rewards-'));
 const written = [];
 
 console.log('Bundling…');
-const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts') });
+// One copy of three.js: the buddy figures (src/ui) come from the app's source.
+const serveUrl = await bundle({
+  entryPoint: path.join(root, 'src/index.ts'),
+  webpackOverride: (c) => ({ ...c, resolve: { ...c.resolve, alias: { ...(c.resolve?.alias ?? {}), three: path.join(root, 'node_modules/three') } } }),
+});
 const browser = await openBrowser('chrome', { browserExecutable, chromiumOptions });
 
 async function still(id, inputProps, px) {

@@ -1,31 +1,33 @@
 import { Image } from 'expo-image';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useIsFocused, useRouter } from 'expo-router';
-import { Animated, Easing, FlatList, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { Text } from '@/components/ui';
+import { Animated, Easing, FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Defs, LinearGradient as SvgLinear, Path, Rect, Stop } from 'react-native-svg';
 import { playSound, warmSounds } from '@/features/audio/sounds';
 import { BOX_ART, GIFT_ART, ROOM_ART, TROPHY_ART } from '@/features/gifts/art.generated';
 import { GIFT_LINES, GIFTS, giftSound, isGoldenGiftDay, type Gift } from '@/features/gifts/gifts';
 import { useGiftMotion } from '@/features/gifts/motion';
 import { selectOpened, useGiftStore } from '@/features/gifts/store';
-import { selectDays, useLevel1Progress } from '@/features/level1/progress';
 import { useActiveChild } from '@/features/profiles/hooks';
-import { selectStoryRecords, storyStars, storyToffees, useStoryStore } from '@/features/stories/store';
+import { selectStoryRecords, storyListens, useStoryStore } from '@/features/stories/store';
 import { dayKey, selectChildProgress, useProgressStore } from '@/features/progress/store';
 import { computeStreak } from '@/features/progress/streak';
-import { ToffeeArt } from '@/features/rewards/ToffeeArt';
 import { useVoice } from '@/features/voice/useVoice';
 import { clock } from '@/lib/clock';
-import { spacing } from '@/theme/tokens';
-import { TROPHIES, type Trophy, type TrophyStats } from './trophies';
+import { colors, fonts, spacing } from '@/theme/tokens';
+import { TROPHIES, monthsFinished, type Trophy, type TrophyStats } from './trophies';
 
 const PER_SHELF = 3;
-const SPOT = 92;
-const SPOT_H = 136;
-const SHELF_H = 44;
-const ROW_H = SPOT_H + SHELF_H;
-const TROPHY = 72;
-const TROPHY_H = SPOT_H;
+/** Every gift and trophy is drawn this big: about 75% of the room above its shelf. */
+const ITEM = 90;
+const SLOT_H = 120;
+/** A thin shelf board: its top face, its front (where the labels sit) and its soft shadow. */
+const BOARD_TOP = 7;
+const BOARD_FRONT = 22;
+const BOARD_SHADOW = 6;
+const ROW_H = SLOT_H + BOARD_TOP + BOARD_FRONT + BOARD_SHADOW;
+/** The "My gifts" and "My trophies" signs. */
+const SIGN_H = 60;
 const INK = '#5A3A1E';
 
 /** Where a gift is: still to win, won but in its box, or opened and on the shelf. */
@@ -36,20 +38,34 @@ interface Spot {
   status: Status;
 }
 
+interface TrophySpot {
+  trophy: Trophy;
+  earned: boolean;
+  label: string;
+}
+
+type Row =
+  | { kind: 'sign'; key: string; title: string }
+  | { kind: 'gifts'; key: string; spots: Spot[] }
+  | { kind: 'trophies'; key: string; items: TrophySpot[] };
+
+const rowHeight = (r: Row) => (r.kind === 'sign' ? SIGN_H : ROW_H);
+
 /**
- * The Memories room: a cozy treehouse room with wooden shelves for the 36 gifts (one every 10
- * finished days), the trophies, and the toffees collected so far. Gifts still to win glow softly
- * with their day; a won gift waits in its box until the child opens it.
+ * The Memories room: a cozy treehouse room with thin wooden shelves, three to a row: "My gifts"
+ * (the 36 gifts, one every 10 finished days) and "My trophies" (nine kinds). Gifts and trophies
+ * still to win show as a soft glowing outline with the day (or what wins it); a won gift waits in
+ * its box until the child opens it. The counter at the top says how many of each are won.
  */
 export function MemoriesRoom() {
   const { active } = useActiveChild();
   const { say } = useVoice();
   const { width } = useWindowDimensions();
   const progress = useProgressStore(selectChildProgress(active?.id));
-  const level1 = useLevel1Progress(selectDays(active?.id));
   const opened = useGiftStore(selectOpened(active?.id));
   const stories = useStoryStore(selectStoryRecords(active?.id));
   const router = useRouter();
+  const list = useRef<FlatList<Row>>(null);
   // the breathing gifts stop while another screen (a gift close-up, the unboxing) is on top
   const focused = useIsFocused();
 
@@ -68,12 +84,6 @@ export function MemoriesRoom() {
     });
   }, [isDone, opened]);
 
-  const rows = useMemo(() => {
-    const out: Spot[][] = [];
-    for (let i = 0; i < spots.length; i += PER_SHELF) out.push(spots.slice(i, i + PER_SHELF));
-    return out;
-  }, [spots]);
-
   const stats: TrophyStats = useMemo(() => {
     const days = Object.values(progress.days).filter((d) => d.level === 1);
     return {
@@ -83,15 +93,39 @@ export function MemoriesRoom() {
         days.map((d) => d.completedOn),
         clock.today(),
       ).longest,
-      ...storyStars(stories),
+      ...storyListens(stories),
     };
   }, [progress.days, isDone, stories]);
 
-  const toffees = useMemo(
-    () => Object.values(level1).reduce((n, d) => n + d.toffees + (d.golden ? 1 : 0), 0) + storyToffees(stories),
-    [level1, stories],
-  );
+  const trophies: TrophySpot[] = useMemo(() => {
+    const months = monthsFinished(isDone);
+    return TROPHIES.map((trophy) => ({
+      trophy,
+      earned: trophy.earned(stats),
+      label: trophy.id === 'forest' && months > 1 ? `${months} months` : trophy.label,
+    }));
+  }, [stats, isDone]);
+
+  const rows: Row[] = useMemo(() => {
+    const out: Row[] = [{ kind: 'sign', key: 'sign-gifts', title: 'My gifts' }];
+    for (let i = 0; i < spots.length; i += PER_SHELF) out.push({ kind: 'gifts', key: `g${i}`, spots: spots.slice(i, i + PER_SHELF) });
+    out.push({ kind: 'sign', key: 'sign-trophies', title: 'My trophies' });
+    for (let i = 0; i < trophies.length; i += PER_SHELF) out.push({ kind: 'trophies', key: `t${i}`, items: trophies.slice(i, i + PER_SHELF) });
+    return out;
+  }, [spots, trophies]);
+  const offsets = useMemo(() => {
+    const o: number[] = [];
+    let y = 0;
+    for (const r of rows) {
+      o.push(y);
+      y += rowHeight(r);
+    }
+    return o;
+  }, [rows]);
+  const trophySign = rows.findIndex((r) => r.key === 'sign-trophies');
+
   const won = spots.filter((s) => s.status === 'open' || s.status === 'boxed').length;
+  const trophiesWon = trophies.filter((t) => t.earned).length;
 
   const onSpot = useCallback(
     (s: Spot) => {
@@ -101,17 +135,20 @@ export function MemoriesRoom() {
     },
     [say, router],
   );
+  const onTrophy = useCallback(
+    (t: TrophySpot) => {
+      playSound(t.earned ? 'chime' : 'boop');
+      say(t.earned ? t.trophy.line : GIFT_LINES.later);
+    },
+    [say],
+  );
 
   const header = (
     <Header
       width={width}
-      toffees={toffees}
       won={won}
-      trophies={TROPHIES.map((t) => ({ trophy: t, earned: t.earned(stats) }))}
-      onTrophy={(t, earned) => {
-        playSound(earned ? 'chime' : 'boop');
-        say(earned ? t.line : GIFT_LINES.later);
-      }}
+      trophiesWon={trophiesWon}
+      onTrophies={() => list.current?.scrollToIndex({ index: trophySign, animated: true })}
     />
   );
 
@@ -119,91 +156,157 @@ export function MemoriesRoom() {
     <View style={styles.root}>
       <PlankWall width={width} />
       <FlatList
+        ref={list}
         data={rows}
-        keyExtractor={(r) => String(r[0]?.gift.day)}
-        renderItem={({ item }) => <ShelfRow spots={item} onSpot={onSpot} animate={focused} />}
+        keyExtractor={(r) => r.key}
+        renderItem={({ item }) =>
+          item.kind === 'sign' ? (
+            <ShelfSign title={item.title} />
+          ) : item.kind === 'gifts' ? (
+            <GiftShelf spots={item.spots} onSpot={onSpot} animate={focused} />
+          ) : (
+            <TrophyShelf items={item.items} onTrophy={onTrophy} />
+          )
+        }
         extraData={focused}
         ListHeaderComponent={header}
-        getItemLayout={(_d, index) => ({ length: ROW_H, offset: ROW_H * index, index })}
-        initialNumToRender={4}
+        getItemLayout={(_d, index) => ({ length: rows[index] ? rowHeight(rows[index]) : ROW_H, offset: (offsets[index] ?? 0) + headerHeight(width), index })}
+        initialNumToRender={5}
         maxToRenderPerBatch={3}
         windowSize={5}
         removeClippedSubviews
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.list}
       />
-
     </View>
   );
 }
 
-function Header({
-  width,
-  toffees,
-  won,
-  trophies,
-  onTrophy,
-}: {
-  width: number;
-  toffees: number;
-  won: number;
-  trophies: { trophy: Trophy; earned: boolean }[];
-  onTrophy: (t: Trophy, earned: boolean) => void;
-}) {
-  const topH = (width * 240) / 360;
+const headerHeight = (width: number) => (width * 240) / 360;
+
+/** The window and bunting at the top, with the counters on a ribbon: "3 of 36 gifts", "1 of 9 trophies". */
+function Header({ width, won, trophiesWon, onTrophies }: { width: number; won: number; trophiesWon: number; onTrophies: () => void }) {
+  return (
+    <View style={{ width, height: headerHeight(width) }}>
+      <Image source={ROOM_ART.top} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+      <View style={styles.counters}>
+        <View accessible accessibilityRole="header" accessibilityLabel={`${won} of ${GIFTS.length} gifts`}>
+          <Ribbon>
+            <Image source={BOX_ART.plain.ribbon[0]} style={styles.ribbonIcon} contentFit="contain" accessible={false} />
+            <Text style={styles.ribbonText}>{`${won} of ${GIFTS.length} gifts`}</Text>
+          </Ribbon>
+        </View>
+        <Pressable onPress={onTrophies} accessibilityRole="button" accessibilityLabel={`${trophiesWon} of ${TROPHIES.length} trophies`} hitSlop={12} style={styles.trophyCount}>
+          <Image source={TROPHY_ART.cup?.still} style={styles.trophyIcon} contentFit="contain" accessible={false} />
+          <Text style={styles.trophyCountText}>{`${trophiesWon} of ${TROPHIES.length} trophies`}</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const RIBBON_W = 272;
+const RIBBON_H = 66;
+
+/** A red satin ribbon with folded tails, drawn with soft shading so it looks like it has depth. */
+function Ribbon({ children }: { children: ReactNode }) {
+  return (
+    <View style={{ width: RIBBON_W, height: RIBBON_H }}>
+      <Svg width={RIBBON_W} height={RIBBON_H} viewBox={`0 0 ${RIBBON_W} ${RIBBON_H}`} style={StyleSheet.absoluteFill}>
+        <Defs>
+          <SvgLinear id="band" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#FF7A7A" />
+            <Stop offset="0.55" stopColor="#E8505B" />
+            <Stop offset="1" stopColor="#C93C48" />
+          </SvgLinear>
+          <SvgLinear id="tail" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#D2434F" />
+            <Stop offset="1" stopColor="#A9303B" />
+          </SvgLinear>
+        </Defs>
+        {/* tails behind, then the folds, then the band */}
+        <Path d={`M0 20 H40 V62 H0 L14 41 Z`} fill="url(#tail)" />
+        <Path d={`M${RIBBON_W} 20 H${RIBBON_W - 40} V62 H${RIBBON_W} L${RIBBON_W - 14} 41 Z`} fill="url(#tail)" />
+        <Path d={`M26 52 L40 62 V52 Z`} fill="#8E2631" />
+        <Path d={`M${RIBBON_W - 26} 52 L${RIBBON_W - 40} 62 V52 Z`} fill="#8E2631" />
+        <Rect x={26} y={4} width={RIBBON_W - 52} height={48} rx={12} fill="url(#band)" />
+        <Rect x={38} y={9} width={RIBBON_W - 76} height={5} rx={2.5} fill="#FFFFFF" opacity={0.35} />
+      </Svg>
+      <View style={styles.ribbonWords}>{children}</View>
+    </View>
+  );
+}
+
+/** A small wooden sign over a set of shelves. */
+const ShelfSign = memo(function ShelfSign({ title }: { title: string }) {
+  return (
+    <View style={styles.signRow}>
+      <View style={styles.sign} accessible accessibilityRole="header">
+        <Text style={styles.signText}>{title}</Text>
+      </View>
+    </View>
+  );
+});
+
+/** The thin shelf board: a lighter top face, the front with each item's label, and a soft shadow. */
+function Board({ labels }: { labels: { key: string; text: string; won: boolean }[] }) {
   return (
     <View>
-      <View style={{ width, height: topH }}>
-        <Image source={ROOM_ART.top} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
-        <View style={styles.titleRow}>
-          <View style={styles.plaque}>
-            <Text variant="heading" color={INK} accessibilityRole="header">
-              My shelf
-            </Text>
-            <Text variant="caption" color={INK}>{`${won} of ${GIFTS.length} gifts`}</Text>
-          </View>
-          <View style={styles.plaque} accessible accessibilityLabel={`${toffees} toffees`}>
-            <View style={styles.toffees}>
-              <ToffeeArt colour="mango" size={36} />
-              <Text variant="heading" color={INK}>
-                {toffees}
-              </Text>
-            </View>
-          </View>
-        </View>
+      <View style={styles.boardTop} />
+      <View style={styles.boardFront}>
+        {labels.map((l) => (
+          <Text key={l.key} style={[styles.label, !l.won && styles.labelSoon]} numberOfLines={1} adjustsFontSizeToFit>
+            {l.text}
+          </Text>
+        ))}
       </View>
-      {/* the six trophies, three to a shelf */}
-      {[trophies.slice(0, 3), trophies.slice(3)].map((row, r) => (
-        <View key={r} style={{ width, height: ROW_H }}>
-          <View style={styles.trophyRow}>
-            {row.map(({ trophy, earned }) => {
-              const art = TROPHY_ART[trophy.emblem];
-              return (
-                <Pressable
-                  key={trophy.id}
-                  onPress={() => onTrophy(trophy, earned)}
-                  style={styles.trophy}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${trophy.label}${earned ? '' : ', not yet'}`}
-                >
-                  {art ? (
-                    <Image source={earned ? art.still : art.soon} style={styles.trophyImage} contentFit="contain" accessible={false} />
-                  ) : null}
-                  <View style={[styles.tag, styles.trophyTag, earned ? null : styles.tagSoft]}>
-                    <Text variant="caption" color={INK} center numberOfLines={2} style={styles.trophyText}>
-                      {trophy.label}
-                    </Text>
-                  </View>
-                </Pressable>
-              );
-            })}
-          </View>
-          <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
-        </View>
-      ))}
+      <View style={styles.boardShadow} />
     </View>
   );
 }
+
+const GiftShelf = memo(function GiftShelf({ spots, onSpot, animate }: { spots: Spot[]; onSpot: (s: Spot) => void; animate: boolean }) {
+  return (
+    <View style={styles.row}>
+      <View style={styles.slots}>
+        {spots.map((s) => (
+          <GiftSpot key={s.gift.day} spot={s} onPress={onSpot} animate={animate} />
+        ))}
+      </View>
+      <Board
+        labels={spots.map((s) => ({
+          key: String(s.gift.day),
+          text: s.status === 'open' ? s.gift.label : s.status === 'boxed' ? 'Tap to open' : `Day ${s.gift.day}`,
+          won: s.status === 'open' || s.status === 'boxed',
+        }))}
+      />
+    </View>
+  );
+});
+
+const TrophyShelf = memo(function TrophyShelf({ items, onTrophy }: { items: TrophySpot[]; onTrophy: (t: TrophySpot) => void }) {
+  return (
+    <View style={styles.row}>
+      <View style={styles.slots}>
+        {items.map((t) => {
+          const art = TROPHY_ART[t.trophy.emblem];
+          return (
+            <Pressable
+              key={t.trophy.id}
+              onPress={() => onTrophy(t)}
+              style={styles.slot}
+              accessibilityRole="button"
+              accessibilityLabel={`${t.label}${t.earned ? '' : ', not yet'}`}
+            >
+              {art ? <Image source={t.earned ? art.still : art.soon} style={styles.item} contentFit="contain" accessible={false} /> : null}
+            </Pressable>
+          );
+        })}
+      </View>
+      <Board labels={items.map((t) => ({ key: t.trophy.id, text: t.label, won: t.earned }))} />
+    </View>
+  );
+});
 
 /** Plank colours and the groove between planks, from the rendered wall (tools/story-videos). */
 const PLANKS = ['#F8C292', '#F8BD86', '#F8C798', '#F7C08C', '#F9C595'];
@@ -222,28 +325,6 @@ const PlankWall = memo(function PlankWall({ width }: { width: number }) {
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={[styles.plank, { backgroundColor: PLANKS[i % PLANKS.length] }]} />
       ))}
-    </View>
-  );
-});
-
-const ShelfRow = memo(function ShelfRow({
-  spots,
-  onSpot,
-  animate,
-}: {
-  spots: Spot[];
-  onSpot: (s: Spot) => void;
-  animate: boolean;
-}) {
-  const { width } = useWindowDimensions();
-  return (
-    <View style={{ width, height: ROW_H }}>
-      <View style={styles.spots}>
-        {spots.map((s) => (
-          <GiftSpot key={s.gift.day} spot={s} onPress={onSpot} animate={animate} />
-        ))}
-      </View>
-      <Image source={ROOM_ART.shelf} style={{ width, height: SHELF_H }} contentFit="fill" accessible={false} />
     </View>
   );
 });
@@ -300,11 +381,10 @@ const GiftSpot = memo(function GiftSpot({
       : [];
   const source =
     status === 'open' ? art?.still : status === 'boxed' ? BOX_ART[isGoldenGiftDay(gift.day) ? 'gold' : 'plain'].ribbon[0] : art?.soon;
-  const label = status === 'open' ? gift.label : status === 'boxed' ? 'Tap to open' : `Day ${gift.day}`;
   return (
     <Pressable
       onPress={press}
-      style={styles.spot}
+      style={styles.slot}
       accessibilityRole="button"
       accessibilityLabel={
         status === 'open' ? gift.label : status === 'boxed' ? 'A present to open' : `A gift to win on day ${gift.day}`
@@ -315,18 +395,13 @@ const GiftSpot = memo(function GiftSpot({
           {source ? (
             <Image
               source={source}
-              style={[styles.spotImage, status === 'soon' && styles.dim]}
+              style={[styles.item, status === 'soon' && styles.dim]}
               contentFit="contain"
               accessible={false}
             />
           ) : null}
         </Animated.View>
       </Animated.View>
-      <View style={[styles.tag, status === 'open' ? null : styles.tagSoft]}>
-        <Text variant="caption" color={INK} center numberOfLines={2} style={styles.trophyText}>
-          {label}
-        </Text>
-      </View>
     </Pressable>
   );
 });
@@ -336,40 +411,35 @@ const styles = StyleSheet.create({
   wall: { ...StyleSheet.absoluteFill, flexDirection: 'row' },
   plank: { width: PLANK_W, borderLeftWidth: 1.5, borderLeftColor: GROOVE },
   list: { paddingBottom: spacing.xl },
-  titleRow: {
-    position: 'absolute',
-    left: spacing.lg,
-    right: spacing.lg,
-    bottom: spacing.md,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-  },
-  plaque: {
-    backgroundColor: 'rgba(255, 246, 228, 0.92)',
-    borderRadius: 18,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderWidth: 2,
-    borderColor: '#C98E5A',
-  },
-  toffees: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  trophyRow: { height: TROPHY_H, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'flex-end', paddingHorizontal: spacing.sm },
-  trophy: { width: 116, height: TROPHY_H, alignItems: 'center', justifyContent: 'flex-end' },
-  trophyImage: { width: TROPHY, height: TROPHY },
-  trophyTag: { maxWidth: 116 },
-  trophyText: { fontSize: 14, lineHeight: 17 },
-  spots: { height: SPOT_H, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'flex-end', paddingHorizontal: spacing.sm },
-  spot: { width: 108, height: SPOT_H, alignItems: 'center', justifyContent: 'flex-end' },
-  spotImage: { width: SPOT, height: SPOT },
+  counters: { position: 'absolute', left: 0, right: 0, bottom: spacing.sm, alignItems: 'center', gap: 4 },
+  ribbonWords: { ...StyleSheet.absoluteFill, bottom: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  ribbonIcon: { width: 36, height: 36 },
+  ribbonText: { fontFamily: fonts.extrabold, fontSize: 20, lineHeight: 26, color: colors.white, textShadowColor: '#8E2631', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } },
+  trophyCount: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 4, paddingRight: 12, paddingVertical: 2, borderRadius: 16, backgroundColor: 'rgba(255, 246, 228, 0.94)', borderWidth: 2, borderColor: '#C98E5A' },
+  trophyIcon: { width: 26, height: 26 },
+  trophyCountText: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 18, color: INK },
+  signRow: { height: SIGN_H, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 6 },
+  sign: { paddingHorizontal: spacing.lg, paddingVertical: 6, borderRadius: 14, backgroundColor: '#E9A866', borderBottomWidth: 4, borderBottomColor: '#A9652C' },
+  signText: { fontFamily: fonts.extrabold, fontSize: 18, lineHeight: 22, color: '#FFF6E5', textShadowColor: '#8A5527', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } },
+  row: { height: ROW_H },
+  slots: { height: SLOT_H, flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'flex-end', paddingHorizontal: spacing.sm },
+  slot: { width: 104, height: SLOT_H, alignItems: 'center', justifyContent: 'flex-end' },
+  item: { width: ITEM, height: ITEM },
   dim: { opacity: 0.75 },
-  tag: {
-    marginTop: -4,
-    marginBottom: 2,
-    backgroundColor: 'rgba(255, 246, 228, 0.92)',
-    borderRadius: 10,
-    paddingHorizontal: spacing.sm,
-    maxWidth: 108,
+  boardTop: { height: BOARD_TOP, marginHorizontal: spacing.sm, backgroundColor: '#EDB57C', borderTopLeftRadius: 4, borderTopRightRadius: 4 },
+  boardFront: {
+    height: BOARD_FRONT,
+    marginHorizontal: spacing.xs,
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    paddingHorizontal: spacing.xs,
+    backgroundColor: '#C98648',
+    borderRadius: 4,
+    borderBottomWidth: 3,
+    borderBottomColor: '#A0652F',
   },
-  tagSoft: { backgroundColor: 'rgba(255, 246, 228, 0.6)' },
+  label: { width: 104, textAlign: 'center', fontFamily: fonts.bold, fontSize: 12, lineHeight: 15, color: '#FFF6E5' },
+  labelSoon: { color: '#F5D9B5' },
+  boardShadow: { height: BOARD_SHADOW, marginHorizontal: spacing.md, backgroundColor: 'rgba(110, 62, 24, 0.16)', borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
 });

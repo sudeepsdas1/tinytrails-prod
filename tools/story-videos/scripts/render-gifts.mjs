@@ -36,7 +36,7 @@ const ALL_IDS = [
   'star_wand', 'guitar', 'gold_car',
 ];
 const ids = flag('--ids')?.split(',') ?? ALL_IDS;
-const EMBLEMS = ['star', 'flame', 'blocks', 'abacus', 'book', 'note'];
+const EMBLEMS = ['cup', 'starMedal', 'letters', 'numbers', 'rainbow', 'crown', 'storyStar', 'rhymeStar', 'forestMedal'];
 
 const GIFT_DP = 80; // shelf spot
 const BOX_DP = 200; // unboxing
@@ -50,7 +50,11 @@ const tmp = mkdtempSync(path.join(tmpdir(), 'tt-gifts-'));
 const written = [];
 
 console.log('Bundling…');
-const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts') });
+// One copy of three.js: the buddy figures (src/ui) come from the app's source.
+const serveUrl = await bundle({
+  entryPoint: path.join(root, 'src/index.ts'),
+  webpackOverride: (c) => ({ ...c, resolve: { ...c.resolve, alias: { ...(c.resolve?.alias ?? {}), three: path.join(root, 'node_modules/three') } } }),
+});
 const browser = await openBrowser('chrome', { browserExecutable, chromiumOptions });
 const common = { serveUrl, puppeteerInstance: browser, browserExecutable, chromiumOptions };
 

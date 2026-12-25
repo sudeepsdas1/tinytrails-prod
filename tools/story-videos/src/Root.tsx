@@ -35,6 +35,6 @@ export const Root: React.FC = () => (
     <Still id="PlayButton" component={PlayButtonArt} defaultProps={{ style: 'gumdrop' as const }} width={600} height={600} />
     <Still id="StoryEntry" component={StoryEntryArt} defaultProps={{ kind: 'tree' as const }} width={640} height={640} />
     <Still id="BuddyPose" component={BuddyPoseArt} defaultProps={{ kind: 'owl', pose: 'idle' as const }} width={600} height={600} />
-    <Still id="TrophyStill" component={TrophyArt} defaultProps={{ emblem: 'star' as const, shadow: true }} width={480} height={480} />
+    <Still id="TrophyStill" component={TrophyArt} defaultProps={{ emblem: 'cup' as const, shadow: true }} width={480} height={480} />
   </>
 );

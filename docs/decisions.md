@@ -480,3 +480,27 @@ The star lands on the current stone when its toffee reaches the jar. The sound b
   - The cards are 72 dp tall, down from 88: each shows the picture on a raised tile, the name, "With grown-up" for parent activities, the minutes, and a star once done.
   - **The 88 dp rule wins over "30% less height".** The touch area is still 88 dp, using vertical touch slop across the 12 dp gaps.
   - The big 3D Start button opens the first game not done yet ("Start", "Keep going", "Play again"). The top bar with the total is left to the trail.
+
+**Memories (polish round 4, 2026-12-25).** No new packages.
+- **Shelves.** Each shelf is a thin board drawn in code: a lighter top face, a front strip that holds the labels, and a soft shadow. This replaces the 44 dp plank picture.
+  - A row is now 155 dp, down from 180. There are three items per row, evenly spaced.
+  - Every gift and trophy is drawn at 90 dp, about 75% of its slot, on the board line. All are rendered at the same scale.
+  - Items still to win show their soft glowing outline, with "Day 40" (or what wins the trophy) on the board.
+- **Two labelled sets.** "My gifts" (36, unchanged: each already a distinct 3D toy, including the rattle, bucket and spade, toy piano, dinosaur, star wand and guitar) comes first, then "My trophies". Tapping the trophy counter scrolls to the trophies.
+- **Nine trophies, each its own 3D shape** (`packages/models/src/trophies.ts`). Letters and numbers on them are built from rounded bars, like toy blocks.
+
+  | Trophy | Won for |
+  | --- | --- |
+  | Gold cup | First day finished |
+  | Star medal | 7 days in a row |
+  | ABC letter blocks | All 26 letters met (day of Z) |
+  | "20" trophy | Counted to 20 (day 249) |
+  | Rainbow badge | All 11 colours met (the last colour's first day, from the skills map) |
+  | Shape crown | All 8 shapes met (same rule) |
+  | Story star | 10 stories heard to the end |
+  | Rhyme star | 10 rhymes heard to the end |
+  | Forest medal | A whole month finished; it says "3 months" once more are done |
+
+  - "10 each" counts every time a story is heard to the end, including repeats. Only three items can be played so far, so ten different ones could not be won yet.
+  - The three new buddy lines are recorded (local clips; they need uploading with the others).
+- **Header.** The "My shelf" plaque and the toffee count are gone; the trail shows the toffees. There is one centred counter, "3 of 36 gifts" on a red satin ribbon with a gift box, and under it a smaller "1 of 9 trophies".

@@ -2,10 +2,14 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { SAMPLES, checkNickname, mergeBoard } from '@/features/leaderboard/api';
 import {
+  ALL_COLOURS_DAY,
   ALL_LETTERS_DAY,
+  ALL_SHAPES_DAY,
   COUNT_TO_20_DAY,
+  LISTENS_FOR_STAR,
   TROPHIES,
   earnedTrophies,
+  monthsFinished,
   type TrophyStats,
 } from '@/features/memories/trophies';
 import { instrumentSound } from '@/features/audio/sounds';
@@ -53,13 +57,13 @@ describe('gifts', () => {
 });
 
 describe('trophies', () => {
-  const none: TrophyStats = { isDone: () => false, daysDone: 0, longestStreak: 0, storyStar: false, rhymeStar: false };
+  const none: TrophyStats = { isDone: () => false, daysDone: 0, longestStreak: 0, storiesHeard: 0, rhymesHeard: 0 };
 
   it('are earned from finished days and streaks', () => {
     expect(earnedTrophies(none)).toHaveLength(0);
     expect(earnedTrophies({ ...none, daysDone: 1 }).map((t) => t.id)).toEqual(['first-day']);
     expect(earnedTrophies({ ...none, daysDone: 7, longestStreak: 7 }).map((t) => t.id)).toEqual(['first-day', 'streak7']);
-    const all: TrophyStats = { isDone: () => true, daysDone: 360, longestStreak: 30, storyStar: true, rhymeStar: true };
+    const all: TrophyStats = { isDone: () => true, daysDone: 360, longestStreak: 30, storiesHeard: 10, rhymesHeard: 10 };
     expect(earnedTrophies(all)).toHaveLength(TROPHIES.length);
   });
 
@@ -70,6 +74,27 @@ describe('trophies', () => {
     expect(COUNT_TO_20_DAY).toBe(first20?.journeyDay);
     // no earlier day teaches a number above 19
     expect(earnedTrophies({ ...none, isDone: (d) => d === COUNT_TO_20_DAY }).map((t) => t.id)).toEqual(['count20']);
+  });
+
+  it('has nine different trophies', () => {
+    expect(TROPHIES).toHaveLength(9);
+    expect(new Set(TROPHIES.map((t) => t.emblem)).size).toBe(9);
+  });
+
+  it('gives the rainbow badge for all 11 colours and the crown for all 8 shapes', () => {
+    expect(ALL_COLOURS_DAY).toBeGreaterThan(1);
+    expect(ALL_SHAPES_DAY).toBeGreaterThan(1);
+    expect(Number.isFinite(ALL_COLOURS_DAY) && Number.isFinite(ALL_SHAPES_DAY)).toBe(true);
+    expect(earnedTrophies({ ...none, isDone: (d) => d === ALL_COLOURS_DAY }).map((t) => t.id)).toContain('colours');
+    expect(earnedTrophies({ ...none, isDone: (d) => d === ALL_SHAPES_DAY }).map((t) => t.id)).toContain('shapes');
+  });
+
+  it('gives the Story and Rhyme stars after ten of each, and the forest medal for a whole month', () => {
+    expect(earnedTrophies({ ...none, storiesHeard: LISTENS_FOR_STAR - 1 }).map((t) => t.id)).toEqual([]);
+    expect(earnedTrophies({ ...none, storiesHeard: LISTENS_FOR_STAR, rhymesHeard: LISTENS_FOR_STAR }).map((t) => t.id)).toEqual(['story', 'rhyme']);
+    expect(monthsFinished((d) => d <= 30)).toBe(1);
+    expect(monthsFinished((d) => d <= 29)).toBe(0);
+    expect(earnedTrophies({ ...none, isDone: (d) => d <= 30 }).map((t) => t.id)).toContain('forest');
   });
 });
 

@@ -61,7 +61,7 @@ export function LeaderboardContent() {
               <Text variant="caption" color={colors.textSecondary} style={styles.small}>
                 {e.gifts ?? 0}
               </Text>
-              <Image source={TROPHY_ART.star?.still} style={styles.mini} contentFit="contain" accessible={false} />
+              <Image source={TROPHY_ART.cup?.still} style={styles.mini} contentFit="contain" accessible={false} />
               <Text variant="caption" color={colors.textSecondary} style={styles.small}>
                 {e.trophies ?? 0}
               </Text>

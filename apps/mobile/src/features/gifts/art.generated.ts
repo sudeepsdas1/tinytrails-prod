@@ -45,12 +45,15 @@ export const BOX_ART = {
 } as const;
 
 export const TROPHY_ART: Record<string, { still: number; soon: number }> = {
-  star: { still: require('../../../assets/gifts/trophy_star.webp') as number, soon: require('../../../assets/gifts/trophy_star_soon.webp') as number },
-  flame: { still: require('../../../assets/gifts/trophy_flame.webp') as number, soon: require('../../../assets/gifts/trophy_flame_soon.webp') as number },
-  blocks: { still: require('../../../assets/gifts/trophy_blocks.webp') as number, soon: require('../../../assets/gifts/trophy_blocks_soon.webp') as number },
-  abacus: { still: require('../../../assets/gifts/trophy_abacus.webp') as number, soon: require('../../../assets/gifts/trophy_abacus_soon.webp') as number },
-  book: { still: require('../../../assets/gifts/trophy_book.webp') as number, soon: require('../../../assets/gifts/trophy_book_soon.webp') as number },
-  note: { still: require('../../../assets/gifts/trophy_note.webp') as number, soon: require('../../../assets/gifts/trophy_note_soon.webp') as number },
+  cup: { still: require('../../../assets/gifts/trophy_cup.webp') as number, soon: require('../../../assets/gifts/trophy_cup_soon.webp') as number },
+  starMedal: { still: require('../../../assets/gifts/trophy_starMedal.webp') as number, soon: require('../../../assets/gifts/trophy_starMedal_soon.webp') as number },
+  letters: { still: require('../../../assets/gifts/trophy_letters.webp') as number, soon: require('../../../assets/gifts/trophy_letters_soon.webp') as number },
+  numbers: { still: require('../../../assets/gifts/trophy_numbers.webp') as number, soon: require('../../../assets/gifts/trophy_numbers_soon.webp') as number },
+  rainbow: { still: require('../../../assets/gifts/trophy_rainbow.webp') as number, soon: require('../../../assets/gifts/trophy_rainbow_soon.webp') as number },
+  crown: { still: require('../../../assets/gifts/trophy_crown.webp') as number, soon: require('../../../assets/gifts/trophy_crown_soon.webp') as number },
+  storyStar: { still: require('../../../assets/gifts/trophy_storyStar.webp') as number, soon: require('../../../assets/gifts/trophy_storyStar_soon.webp') as number },
+  rhymeStar: { still: require('../../../assets/gifts/trophy_rhymeStar.webp') as number, soon: require('../../../assets/gifts/trophy_rhymeStar_soon.webp') as number },
+  forestMedal: { still: require('../../../assets/gifts/trophy_forestMedal.webp') as number, soon: require('../../../assets/gifts/trophy_forestMedal_soon.webp') as number },
 };
 
 export const ROOM_ART = { top: require('../../../assets/gifts/room_top.webp') as number, shelf: require('../../../assets/gifts/room_shelf.webp') as number } as const;

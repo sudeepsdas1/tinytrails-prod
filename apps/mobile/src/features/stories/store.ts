@@ -58,11 +58,13 @@ export const selectStoryRecords = (childId: string | undefined) => (s: State) =>
 export const storyToffees = (records: Record<string, StoryRecord>): number =>
   Object.values(records).filter((r) => r.answered).length;
 
-/** Story star: a story watched to the end. Rhyme star: a rhyme watched to the end. */
-export function storyStars(records: Record<string, StoryRecord>): { storyStar: boolean; rhymeStar: boolean } {
-  const done = Object.entries(records).filter(([, r]) => r.times > 0).map(([id]) => id);
-  return {
-    storyStar: done.some((id) => id.startsWith('story-')),
-    rhymeStar: done.some((id) => id.startsWith('rhyme-')),
-  };
+/** Stories, and rhymes, heard to the end (each time counts): ten of each win the Story and Rhyme stars. */
+export function storyListens(records: Record<string, StoryRecord>): { storiesHeard: number; rhymesHeard: number } {
+  let storiesHeard = 0;
+  let rhymesHeard = 0;
+  for (const [id, r] of Object.entries(records)) {
+    if (id.startsWith('story-')) storiesHeard += r.times;
+    else if (id.startsWith('rhyme-')) rhymesHeard += r.times;
+  }
+  return { storiesHeard, rhymesHeard };
 }

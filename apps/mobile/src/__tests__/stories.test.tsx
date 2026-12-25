@@ -5,7 +5,7 @@ import { readingSeconds } from '@/features/stories/narrator';
 import { buddyInScene, comingSoonCount, playableItems, sceneEffect, sceneLines } from '@/features/stories/staging';
 import { choiceOrder, sceneSeconds, StoryPlayer } from '@/features/stories/StoryPlayer';
 import { StoryShelf } from '@/features/stories/StoryShelf';
-import { storyStars, storyToffees, useStoryStore } from '@/features/stories/store';
+import { storyListens, storyToffees, useStoryStore } from '@/features/stories/store';
 import { StoryEntryButton } from '@/features/stories/TrailButtons';
 
 jest.mock('@/features/audio/sounds', () => ({ playSound: jest.fn(), instrumentSound: () => null }));
@@ -69,11 +69,11 @@ describe('stories and rhymes: stars and toffees', () => {
     expect(storyToffees(useStoryStore.getState().records.kid1!)).toBe(1);
   });
 
-  it('earns the Story star and the Rhyme star by hearing one of each to the end', () => {
+  it('counts the stories and rhymes heard to the end, for the Story and Rhyme stars', () => {
     useStoryStore.getState().finish('kid1', 'rhyme-twinkle');
-    expect(storyStars(useStoryStore.getState().records.kid1!)).toEqual({ storyStar: false, rhymeStar: true });
+    expect(storyListens(useStoryStore.getState().records.kid1!)).toEqual({ storiesHeard: 0, rhymesHeard: 1 });
     useStoryStore.getState().finish('kid1', 'story-lion-mouse');
-    expect(storyStars(useStoryStore.getState().records.kid1!)).toEqual({ storyStar: true, rhymeStar: true });
+    expect(storyListens(useStoryStore.getState().records.kid1!)).toEqual({ storiesHeard: 1, rhymesHeard: 1 });
   });
 });
 
