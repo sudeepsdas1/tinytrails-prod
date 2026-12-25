@@ -35,7 +35,7 @@ const LETTER_TILES = [
 const CARD_W = 264;
 const GAP = 14;
 /** Above this many numbers, the chips say "1 to 20" instead of every number. */
-const MAX_NUMBER_CHIPS = 7;
+const MAX_NUMBER_CHIPS = 5;
 
 /** A small 3D picture for each year tile (the same pictures as the trophies and gifts). */
 const GOAL_ICON: Record<YearGoal['id'], number | undefined> = {
@@ -181,9 +181,9 @@ function MonthPieces({ items }: { items: MonthItems }) {
   );
 }
 
-function MonthTitle({ plan }: { plan: MonthPlan }) {
+function MonthTitle({ plan, beside = false }: { plan: MonthPlan; beside?: boolean }) {
   return (
-    <View style={styles.flex}>
+    <View style={beside ? styles.flex : null}>
       <Text style={styles.theme} numberOfLines={2}>
         {plan.theme}
       </Text>
@@ -225,7 +225,7 @@ export function MonthCard({ plan, state = 'later', detail = false }: { plan: Mon
       {/* The full view has room for the title beside the sign; the narrow card puts it underneath. */}
       <View style={styles.monthTop}>
         <DaySign day={plan.month} label="Month" />
-        {detail ? <MonthTitle plan={plan} /> : <View style={styles.flex} />}
+        {detail ? <MonthTitle plan={plan} beside /> : <View style={styles.flex} />}
         <View>
           <Illustration slug={plan.picture} size={detail ? 72 : 64} />
           {done ? (
