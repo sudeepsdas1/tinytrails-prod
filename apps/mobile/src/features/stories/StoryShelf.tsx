@@ -7,7 +7,7 @@ import { playSound } from '@/features/audio/sounds';
 import { Squishy } from '@/features/level1/game/Squishy';
 import { useActiveChild } from '@/features/profiles/hooks';
 import { colors, fonts, radius, spacing } from '@/theme/tokens';
-import { CLOUD_ART } from './cloud';
+import { STORY_ENTRY_ART } from '@/features/ui3d/art.generated';
 import { comingSoonCount, playableItems, type ShelfItem } from './staging';
 import { selectStoryRecords, useStoryStore, type StoryRecord } from './store';
 
@@ -73,7 +73,7 @@ export function StoryShelf() {
           <Illustration slug="back" size={46} />
         </Squishy>
         <View style={styles.titleRow}>
-          <Image source={CLOUD_ART} style={{ width: 70, height: 56 }} contentFit="contain" />
+          <Image source={STORY_ENTRY_ART} style={{ width: 60, height: 60 }} contentFit="contain" />
           <Text style={styles.title}>Stories and Rhymes</Text>
         </View>
         <View style={{ width: 64 }} />

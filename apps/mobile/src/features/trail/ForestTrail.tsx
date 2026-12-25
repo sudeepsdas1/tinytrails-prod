@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Text } from '@/components/ui';
+import { Play3D } from '@/features/ui3d/Play3D';
 import { colors, spacing, touch } from '@/theme/tokens';
 import { MONTH_SCENERY, propFor, surpriseAnimal } from './scenery';
 import { useTrailWalk } from './walk';
@@ -210,14 +211,24 @@ export function ForestTrail({
           </View>
         ) : null}
         <View style={[styles.nodeWrap, { left: width / 2 + x - touch.child / 2 }]}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Day ${entry.day}, ${entry.title}. ${done ? 'Finished.' : open ? 'Ready to play.' : 'Not open yet.'}`}
-            onPress={() => (open ? onOpen(entry.day) : onLocked(entry.day))}
-            style={[styles.node, done && styles.nodeDone, isNext && styles.nodeNext]}
-          >
-            <Illustration slug={done ? 'star' : open ? 'play' : 'lock'} size={44} />
-          </Pressable>
+          {open && !done ? (
+            // Open days are the 3D play button; only today's floats (one animation on screen).
+            <Play3D
+              width={touch.child}
+              float={isNext}
+              onPress={() => onOpen(entry.day)}
+              accessibilityLabel={`Day ${entry.day}, ${entry.title}. Ready to play.`}
+            />
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Day ${entry.day}, ${entry.title}. ${done ? 'Finished.' : 'Not open yet.'}`}
+              onPress={() => (open ? onOpen(entry.day) : onLocked(entry.day))}
+              style={[styles.node, done && styles.nodeDone]}
+            >
+              <Illustration slug={done ? 'star' : 'lock'} size={44} />
+            </Pressable>
+          )}
           <Text variant="caption" color={colors.textSecondary} center>{`Day ${entry.day}`}</Text>
         </View>
         {isNext ? (
@@ -277,7 +288,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   nodeDone: { backgroundColor: '#FFF3C4', borderColor: '#E6A800' },
-  nodeNext: { borderColor: colors.ink, borderWidth: 6 },
   buddyAnchor: { position: 'absolute', top: -8 },
   buddy: {},
   animalWrap: { position: 'absolute', top: 30 },

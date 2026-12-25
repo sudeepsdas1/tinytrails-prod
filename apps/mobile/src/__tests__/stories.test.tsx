@@ -6,7 +6,7 @@ import { buddyInScene, comingSoonCount, playableItems, sceneEffect, sceneLines }
 import { choiceOrder, sceneSeconds, StoryPlayer } from '@/features/stories/StoryPlayer';
 import { StoryShelf } from '@/features/stories/StoryShelf';
 import { storyStars, storyToffees, useStoryStore } from '@/features/stories/store';
-import { CloudButton } from '@/features/stories/TrailButtons';
+import { StoryEntryButton } from '@/features/stories/TrailButtons';
 
 jest.mock('@/features/audio/sounds', () => ({ playSound: jest.fn(), instrumentSound: () => null }));
 jest.mock('@/features/stories/music', () => ({ playTune: jest.fn(), pauseTune: jest.fn(), stopTune: jest.fn() }));
@@ -139,9 +139,9 @@ describe('stories and rhymes: screens', () => {
     expect(mockPush).toHaveBeenCalledWith('/stories/rhyme-twinkle');
   });
 
-  it('opens the shelf from the cloud on the trail', async () => {
+  it('opens the shelf from the story tree on the trail', async () => {
     const open = jest.fn();
-    await render(<CloudButton onPress={open} />);
+    await render(<StoryEntryButton onPress={open} />);
     await fireEvent.press(screen.getByLabelText('Stories and rhymes'));
     expect(open).toHaveBeenCalled();
   });

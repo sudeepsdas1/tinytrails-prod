@@ -9,7 +9,7 @@ import { track } from '@/features/analytics/analytics';
 import { warmSounds } from '@/features/audio/sounds';
 import { prefetchMonth, stopPrefetch } from '@/features/audio/voice';
 import { ActivityRunner } from '@/features/level1/ActivityRunner';
-import { DayView } from '@/features/level1/DayView';
+import { DayView, nextOrder } from '@/features/level1/DayView';
 import { giftForDay } from '@/features/gifts/gifts';
 import { useGiftStore } from '@/features/gifts/store';
 import { Unboxing } from '@/features/gifts/Unboxing';
@@ -27,6 +27,7 @@ import { dayKey, selectChildProgress, useProgressStore } from '@/features/progre
 import { computeStreak } from '@/features/progress/streak';
 import { syncProgress } from '@/features/progress/sync';
 import { useTrailWalk } from '@/features/trail/walk';
+import { Play3D } from '@/features/ui3d/Play3D';
 import { useVoice } from '@/features/voice/useVoice';
 import { clock } from '@/lib/clock';
 import { spacing } from '@/theme/tokens';
@@ -208,10 +209,28 @@ export default function DayRoute() {
     );
   }
 
+  // The day's games on the forest stage, with the big 3D Start button (the next game not done yet).
+  const startAt = nextOrder(activities, done);
+  const allDone = activities.every((a) => done.includes(a.order));
   return (
     <Screen
+      backdrop={<StageBackdrop />}
+      background={STAGE_MID}
       footer={
-        <Button label="Back to the trail" variant="ghost" onPress={() => router.replace('/home')} />
+        <View style={styles.startRow}>
+          <Play3D
+            width={112}
+            testID="day-start"
+            accessibilityLabel={allDone ? 'Play again' : done.length > 0 ? 'Keep going' : 'Start'}
+            onPress={() => {
+              if (startAt !== undefined) setRunning(startAt);
+            }}
+          >
+            <View style={styles.startTag}>
+              <Text variant="bodyStrong">{allDone ? 'Play again' : done.length > 0 ? 'Keep going' : 'Start'}</Text>
+            </View>
+          </Play3D>
+        </View>
       }
     >
       <DayView
@@ -221,6 +240,7 @@ export default function DayRoute() {
         done={done}
         toffees={toffees}
         onPick={setRunning}
+        onBack={() => router.replace('/home')}
       />
     </Screen>
   );
@@ -231,4 +251,6 @@ const styles = StyleSheet.create({
   gift: { flex: 1, justifyContent: 'center' },
   backRow: { flexDirection: 'row', paddingLeft: spacing.xs },
   back: { width: 72, height: 72 },
+  startRow: { alignItems: 'center' },
+  startTag: { marginTop: -4, paddingHorizontal: spacing.lg, paddingVertical: 2, borderRadius: 14, backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: '#2B2D42' },
 });

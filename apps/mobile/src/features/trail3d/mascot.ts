@@ -63,10 +63,12 @@ export interface Mascot {
    * Moves the figure. `walking` (0 to 1) blends in hopping; `facing` turns it a little (radians).
    */
   update: (timeMs: number, x: number, y: number, z: number, walking: number, facing: number) => void;
+  /** Holds the arms still at these angles (radians; 0.5 and -0.5 hang down), for pictures. */
+  setArms: (left: number, right: number) => void;
   dispose: () => void;
 }
 
-export function createMascot(kind: MascotKind, options: { wave?: boolean; faceOnly?: boolean } = {}): Mascot {
+export function createMascot(kind: MascotKind, options: { wave?: boolean; blink?: boolean } = {}): Mascot {
   const wave = options.wave ?? true;
   const look = LOOKS[kind];
   const { ball, cone, tube, box, disc } = unitShapes();
@@ -121,15 +123,20 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean; faceOn
     headPiece.add(ball, look.light, [0, -0.13, 0.44], [0.27, 0.19, 0.15]);
     headPiece.add(ball, INK, [0, -0.05, 0.58], [0.08, 0.06, 0.05]);
   }
+  // Eyes shut (for the blink picture): flat lines, no shine.
+  const shut = options.blink ? 0.2 : 1;
   if (kind === 'owl') {
     headPiece.add(ball, look.light, [0, -0.02, 0.36], [0.46, 0.36, 0.22]);
-    headPiece.pair(ball, WHITE, [eyeX, eyeY, 0.5], [0.17, 0.17, 0.08]);
+    headPiece.pair(ball, WHITE, [eyeX, eyeY, 0.5], [0.17, 0.17 * shut, 0.08]);
     headPiece.add(cone, YELLOW, [0, -0.1, 0.6], [0.07, 0.16, 0.07], [Math.PI / 2 + 0.4, 0, 0]);
   }
   if (kind === 'panda') headPiece.pair(ball, INK, [0.21, eyeY - 0.02, 0.43], [0.14, 0.17, 0.08], [0, 0, -0.5]);
-  headPiece.pair(ball, kind === 'panda' ? WHITE : INK, [eyeX, eyeY, eyeZ], [0.07, 0.09, 0.05]);
-  if (kind === 'panda') headPiece.pair(ball, INK, [eyeX, eyeY, eyeZ + 0.03], [0.04, 0.05, 0.03]);
-  headPiece.pair(ball, WHITE, [eyeX - 0.025, eyeY + 0.035, eyeZ + 0.04], [0.022, 0.022, 0.015]);
+  if (options.blink) headPiece.pair(ball, INK, [eyeX, eyeY - 0.01, eyeZ + 0.01], [0.08, 0.018, 0.05]);
+  else {
+    headPiece.pair(ball, kind === 'panda' ? WHITE : INK, [eyeX, eyeY, eyeZ], [0.07, 0.09, 0.05]);
+    if (kind === 'panda') headPiece.pair(ball, INK, [eyeX, eyeY, eyeZ + 0.03], [0.04, 0.05, 0.03]);
+    headPiece.pair(ball, WHITE, [eyeX - 0.025, eyeY + 0.035, eyeZ + 0.04], [0.022, 0.022, 0.015]);
+  }
   if (kind !== 'owl') headPiece.pair(ball, PINK, [0.36, -0.08, 0.4], [0.09, 0.05, 0.03], [0, 0.6, 0]);
 
   // What makes each animal itself.
@@ -210,14 +217,6 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean; faceOn
   tail.position.set(0, 0.45, -0.42);
   if (!tailPiece.empty) tail.add(mesh(tailPiece));
   figure.add(tail);
-  // Just the head (the buddy's face on the day screen).
-  if (options.faceOnly) {
-    for (const o of [shadow, armL, armR, tail]) o.visible = false;
-    figure.children.forEach((o) => {
-      if (o !== head) o.visible = false;
-    });
-  }
-
   const update = (timeMs: number, x: number, y: number, z: number, walking: number, facing: number) => {
     const t = timeMs / 1000;
     // Hopping while walking; a slow breath and a little sway when standing.
@@ -239,6 +238,10 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean; faceOn
   return {
     group,
     update,
+    setArms: (left, right) => {
+      armL.rotation.z = left;
+      armR.rotation.z = right;
+    },
     dispose: () => {
       geometries.forEach((g) => g.dispose());
       material.dispose();

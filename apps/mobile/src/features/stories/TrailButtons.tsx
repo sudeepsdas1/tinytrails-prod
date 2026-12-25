@@ -1,103 +1,98 @@
-import { Illustration } from '@tinytrails/art';
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { playSound } from '@/features/audio/sounds';
-import { colors, fonts, shadows } from '@/theme/tokens';
-import { CLOUD_ART } from './cloud';
+import { SPARKLE } from '@/features/rewards/art';
+import { STORY_ENTRY_ART } from '@/features/ui3d/art.generated';
 
-const CLOUD_W = 112;
-const CLOUD_H = 90;
+/** The entry's size on the trail (88 to 96 dp, as a child's tap needs). */
+export const STORY_ENTRY_SIZE = 96;
+/** A "look at me" twinkle once every this long. */
+export const SPARKLE_EVERY_MS = 6000;
+const TWINKLE_MS = 1100;
 
-function Glow() {
-  return (
-    <Svg width={CLOUD_W + 40} height={CLOUD_H + 30} viewBox="0 0 152 120" style={styles.glow}>
-      <Defs>
-        <RadialGradient id="cloudGlow" cx="50%" cy="55%" r="50%">
-          <Stop offset="0" stopColor="#FFF3B0" stopOpacity={0.95} />
-          <Stop offset="0.6" stopColor="#FFE16B" stopOpacity={0.4} />
-          <Stop offset="1" stopColor="#FFE16B" stopOpacity={0} />
-        </RadialGradient>
-      </Defs>
-      <Ellipse cx={76} cy={64} rx={76} ry={56} fill="url(#cloudGlow)" />
-    </Svg>
-  );
-}
+/** Where the three twinkles sit on the picture, how big they get and when each starts (0 to 1). */
+const TWINKLES = [
+  { x: 0.16, y: 0.12, size: 26, at: 0 },
+  { x: 0.78, y: 0.06, size: 20, at: 0.18 },
+  { x: 0.86, y: 0.6, size: 16, at: 0.34 },
+];
 
 /**
- * The Stories and Rhymes button on the trail: a fluffy 3D cloud carrying an open book, on a soft
- * glow. It floats up and down for a few seconds, rests, and floats again (a still screen costs
- * nothing to draw), and squashes when pressed.
+ * The Stories and Rhymes entry on the trail: a pre-rendered 3D tree stump with a glowing open book
+ * inside, music notes floating up and a little owl on top, outlined in white and ink so it never
+ * blends into the trees. Every 6 seconds three golden sparkles twinkle round it; it squashes when
+ * pressed. The motion runs on the native driver, so a waiting screen costs almost nothing.
  */
-export function CloudButton({ onPress }: { onPress: () => void }) {
-  const [bob] = useState(() => new Animated.Value(0));
+export function StoryEntryButton({ onPress }: { onPress: () => void }) {
+  const [twinkle] = useState(() => new Animated.Value(0));
   const [press] = useState(() => new Animated.Value(0));
   useEffect(() => {
-    const float = Animated.timing(bob, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.sin), useNativeDriver: true });
-    const sink = Animated.timing(bob, { toValue: 0, duration: 1400, easing: Easing.inOut(Easing.sin), useNativeDriver: true });
-    const loop = Animated.loop(Animated.sequence([float, sink, float, sink, Animated.delay(5000)]));
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.delay(SPARKLE_EVERY_MS - TWINKLE_MS),
+        Animated.timing(twinkle, { toValue: 1, duration: TWINKLE_MS, easing: Easing.linear, useNativeDriver: true }),
+        Animated.timing(twinkle, { toValue: 0, duration: 0, useNativeDriver: true }),
+      ]),
+    );
     loop.start();
     return () => loop.stop();
-  }, [bob]);
+  }, [twinkle]);
   return (
     <Pressable
       testID="stories-button"
       accessibilityRole="button"
       accessibilityLabel="Stories and rhymes"
-      hitSlop={8}
+      hitSlop={4}
       onPressIn={() => Animated.timing(press, { toValue: 1, duration: 80, useNativeDriver: true }).start()}
       onPressOut={() => Animated.spring(press, { toValue: 0, friction: 3.5, tension: 240, useNativeDriver: true }).start()}
       onPress={() => {
         playSound('pop');
         onPress();
       }}
-      style={styles.cloudHit}
+      style={styles.hit}
     >
       <Animated.View
         style={{
+          transformOrigin: '50% 100%',
           transform: [
-            { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) },
             { scaleX: press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [0.95, 1, 1.08] }) },
             { scaleY: press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [1.06, 1, 0.9] }) },
           ],
         }}
       >
-        <Glow />
-        <Image source={CLOUD_ART} style={{ width: CLOUD_W, height: CLOUD_H }} contentFit="contain" />
+        <Image source={STORY_ENTRY_ART} style={styles.picture} contentFit="contain" />
       </Animated.View>
-    </Pressable>
-  );
-}
-
-/** A small round button for grown-ups (the parental gate comes first), balancing the cloud. */
-export function GrownUpsButton({ onPress }: { onPress: () => void }) {
-  return (
-    <Pressable testID="grownups-button" accessibilityRole="button" accessibilityLabel="For grown-ups" hitSlop={8} onPress={onPress} style={styles.grownups}>
-      {({ pressed }) => (
-        <>
-          <View style={[styles.grownupsCircle, pressed && { transform: [{ scale: 0.94 }] }]}>
-            <Illustration slug="parent" size={36} />
-          </View>
-          <Text style={styles.grownupsText}>Grown-ups</Text>
-        </>
-      )}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {TWINKLES.map((t) => {
+          const a = t.at;
+          const b = Math.min(1, a + 0.5);
+          return (
+            <Animated.View
+              key={t.x}
+              style={[
+                styles.twinkle,
+                {
+                  left: t.x * STORY_ENTRY_SIZE - t.size / 2,
+                  top: t.y * STORY_ENTRY_SIZE - t.size / 2,
+                  transform: [
+                    { scale: twinkle.interpolate({ inputRange: [0, a, (a + b) / 2, b, 1], outputRange: [0, 0, 1, 0, 0] }) },
+                    { rotate: twinkle.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '90deg'] }) },
+                  ],
+                },
+              ]}
+            >
+              <Image source={SPARKLE} style={{ width: t.size, height: t.size }} contentFit="contain" />
+            </Animated.View>
+          );
+        })}
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  cloudHit: { width: CLOUD_W, height: CLOUD_H + 8, alignItems: 'center', justifyContent: 'center' },
-  glow: { position: 'absolute', left: -20, top: -14 },
-  grownups: { alignItems: 'center', width: 76 },
-  grownupsCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...shadows.card,
-  },
-  grownupsText: { fontFamily: fonts.bold, fontSize: 12, color: colors.text, marginTop: 2, textShadowColor: colors.white, textShadowRadius: 4 },
+  hit: { width: STORY_ENTRY_SIZE, height: STORY_ENTRY_SIZE },
+  picture: { width: STORY_ENTRY_SIZE, height: STORY_ENTRY_SIZE },
+  twinkle: { position: 'absolute' },
 });

@@ -7,6 +7,7 @@ import { CloudButtonArt } from './stories/CloudButton';
 import { StoryArt } from './stories/StoryArt';
 import { SpinTest } from './toffee/SpinTest';
 import { SHEET, ToffeeStyleSheet } from './toffee/ToffeeStyles';
+import { BuddyPoseArt, PlayButtonArt, StoryEntryArt } from './ui/UiArt';
 
 export const Root: React.FC = () => (
   <>
@@ -30,6 +31,10 @@ export const Root: React.FC = () => (
     {/* story pictures: scenes are 4:5 (the player's picture frame), covers and answer pictures square */}
     <Still id="StoryStill" component={StoryArt} defaultProps={{ story: 'rhyme-twinkle', part: '1' }} width={960} height={1200} />
     <Still id="CloudButton" component={CloudButtonArt} width={600} height={480} />
+    {/* polish round: the trail's play button and Stories entry (two options each), the day screen's buddy */}
+    <Still id="PlayButton" component={PlayButtonArt} defaultProps={{ style: 'gumdrop' as const }} width={600} height={600} />
+    <Still id="StoryEntry" component={StoryEntryArt} defaultProps={{ kind: 'tree' as const }} width={640} height={640} />
+    <Still id="BuddyPose" component={BuddyPoseArt} defaultProps={{ kind: 'owl', pose: 'idle' as const }} width={600} height={600} />
     <Still id="TrophyStill" component={TrophyArt} defaultProps={{ emblem: 'star' as const, shadow: true }} width={480} height={480} />
   </>
 );

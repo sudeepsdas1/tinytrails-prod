@@ -50,7 +50,8 @@ async function still(inputProps, width, height) {
 }
 
 // The trail's Stories and Rhymes button (cloud_button.webp + @2x, @3x; 100 x 80 dp).
-if (!preview || args.includes('--cloud')) {
+// (Replaced on the trail by the Story Tree, scripts/render-ui.mjs; kept for reference: --cloud only.)
+if (args.includes('--cloud')) {
   const base = await selectComposition({ ...common, id: 'CloudButton' });
   const file = path.join(tmp, 'cloud.png');
   await renderStill({ ...common, composition: base, output: file, imageFormat: 'png' });

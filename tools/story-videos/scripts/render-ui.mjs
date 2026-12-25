@@ -1,0 +1,248 @@
+// Renders the polish-round 3D pieces (src/ui/UiArt.tsx) into the app as WebP, see-through:
+//   apps/mobile/assets/ui/play_button.webp     the trail's play button (+ play_shadow.webp, its soft ground shadow)
+//   apps/mobile/assets/ui/story_entry.webp     the trail's Stories and Rhymes entry, with a white and ink outline
+//   apps/mobile/assets/ui/buddy/<kind>_<pose>.webp   each buddy: idle, blink, waveA, waveB (same crop for all four)
+// and the app's list: apps/mobile/src/features/ui3d/art.generated.ts
+// Each picture is written at 1x, @2x and @3x.
+//
+// Usage:
+//   node scripts/render-ui.mjs --preview                 both play styles and both Stories entries side by side
+//                                                        on a forest background, and every buddy pose (out/ui-*.png)
+//   node scripts/render-ui.mjs --play gumdrop --entry tree [--buddies]   writes the chosen ones into the app
+// Uses the Chrome already installed on this computer (nothing is downloaded).
+import { bundle } from '@remotion/bundler';
+import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const repo = path.resolve(root, '../..');
+const args = process.argv.slice(2);
+const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+const preview = args.includes('--preview');
+const play = flag('--play');
+const entry = flag('--entry');
+const buddies = args.includes('--buddies');
+const browserExecutable = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const chromiumOptions = { gl: 'angle' };
+
+const KINDS = ['lion', 'bunny', 'panda', 'fox', 'owl', 'elephant', 'koala', 'tiger'];
+const POSES = ['idle', 'blink', 'waveA', 'waveB'];
+const INK = [0x2b, 0x2d, 0x42];
+/** Sizes in dp (the app lays them out at these sizes). */
+const PLAY_DP = 96;
+/** The play button's picture is wider than tall: 96 x 80 dp. */
+const PLAY_H_DP = 80;
+const ENTRY_DP = 96;
+const BUDDY_DP = 150;
+
+const tmp = mkdtempSync(path.join(tmpdir(), 'tt-ui-'));
+console.log('Bundling…');
+// The buddy figures come from the app's source; make them use this tool's three.js (one copy only).
+const serveUrl = await bundle({
+  entryPoint: path.join(root, 'src/index.ts'),
+  webpackOverride: (c) => ({ ...c, resolve: { ...c.resolve, alias: { ...(c.resolve?.alias ?? {}), three: path.join(root, 'node_modules/three') } } }),
+});
+const browser = await openBrowser('chrome', { browserExecutable, chromiumOptions });
+const common = { serveUrl, puppeteerInstance: browser, browserExecutable, chromiumOptions };
+
+let n = 0;
+async function still(id, inputProps) {
+  const composition = await selectComposition({ ...common, id, inputProps });
+  const file = path.join(tmp, `u-${n++}.png`);
+  await renderStill({ ...common, composition, output: file, inputProps, imageFormat: 'png' });
+  return file;
+}
+
+/** The box around everything not see-through, for one or more same-sized pictures. */
+async function bbox(files, pad) {
+  let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1, W = 0, H = 0;
+  for (const f of files) {
+    const { data, info } = await sharp(f).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    W = info.width;
+    H = info.height;
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++)
+        if (data[(y * W + x) * 4 + 3] > 6) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+  }
+  const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad);
+  return { left, top, width: Math.min(W, x1 + pad + 1) - left, height: Math.min(H, y1 + pad + 1) - top };
+}
+
+/** Crops to `box`, then fits the picture centred (bottom-aligned when `bottom`) into a w × h canvas. */
+async function fit(file, box, w, h, bottom = false) {
+  const scaled = await sharp(file).extract(box).resize(w, h, { fit: 'inside', kernel: 'lanczos3' }).png().toBuffer({ resolveWithObject: true });
+  const left = Math.round((w - scaled.info.width) / 2);
+  const top = bottom ? h - scaled.info.height : Math.round((h - scaled.info.height) / 2);
+  return sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: scaled.data, left, top }])
+    .png()
+    .toBuffer();
+}
+
+/** Grows the see-through mask by `r` pixels (a round brush), softened by a hair. */
+function dilate(alpha, w, h, r) {
+  const out = new Uint8Array(w * h);
+  const offs = [];
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dx * dx + dy * dy <= r * r) offs.push([dx, dy]);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      let m = 0;
+      for (const [dx, dy] of offs) {
+        const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const a = alpha[yy * w + xx];
+        if (a > m) {
+          m = a;
+          if (m === 255) break;
+        }
+      }
+      out[y * w + x] = m;
+    }
+  return out;
+}
+
+/** A white outline with a thin ink edge round the outside, so the picture stands out from any trees. */
+async function outline(png, whitePx, inkPx) {
+  const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const alpha = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) alpha[i] = data[i * 4 + 3] > 40 ? 255 : 0;
+  const layer = async (mask, rgb) => {
+    const buf = Buffer.alloc(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      buf[i * 4] = rgb[0];
+      buf[i * 4 + 1] = rgb[1];
+      buf[i * 4 + 2] = rgb[2];
+      buf[i * 4 + 3] = mask[i];
+    }
+    return sharp(buf, { raw: { width: w, height: h, channels: 4 } }).blur(0.6).png().toBuffer();
+  };
+  const white = await layer(dilate(alpha, w, h, whitePx), [255, 255, 255]);
+  const ink = await layer(dilate(alpha, w, h, whitePx + inkPx), INK);
+  return sharp(ink).composite([{ input: white }, { input: png }]).png().toBuffer();
+}
+
+/** A soft dark ellipse for the play button's shadow on the ground. */
+async function shadow(w, h) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><ellipse cx="${w / 2}" cy="${h / 2}" rx="${w * 0.36}" ry="${h * 0.26}" fill="rgb(43,45,66)" fill-opacity="0.34"/></svg>`;
+  return sharp(Buffer.from(svg)).blur(Math.max(1, h * 0.12)).png().toBuffer();
+}
+
+async function writeScaled(png, dir, name, wDp, hDp) {
+  mkdirSync(dir, { recursive: true });
+  for (const [suffix, k] of [['', 1], ['@2x', 2], ['@3x', 3]])
+    await sharp(png).resize(wDp * k, hDp * k, { kernel: 'lanczos3' }).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(path.join(dir, `${name}${suffix}.webp`));
+}
+
+async function playButton(style) {
+  const file = await still('PlayButton', { style });
+  return fit(file, await bbox([file], 4), PLAY_DP * 3, PLAY_H_DP * 3, true);
+}
+
+async function storyEntry(kind) {
+  const file = await still('StoryEntry', { kind });
+  const fitted = await fit(file, await bbox([file], 4), ENTRY_DP * 3 - 30, ENTRY_DP * 3 - 30);
+  // room round the edge for the outline
+  const padded = await sharp(fitted).extend({ top: 15, bottom: 15, left: 15, right: 15, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  return outline(padded, 10, 4);
+}
+
+/** A forest-coloured backdrop with a few round trees, to judge how a piece stands out. */
+function forest(w, h) {
+  let trees = '';
+  for (let i = 0; i < 9; i++) {
+    const x = (i * 97) % w, y = 30 + ((i * 53) % (h - 60));
+    trees += `<circle cx="${x}" cy="${y}" r="${46 + (i % 3) * 12}" fill="${i % 2 ? '#5DAE63' : '#7BC47A'}"/>`;
+  }
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#A8D98A"/>${trees}<path d="M0 ${h * 0.8} C${w * 0.3} ${h * 0.7} ${w * 0.6} ${h * 0.95} ${w} ${h * 0.82}" stroke="#EBD9B0" stroke-width="46" fill="none"/></svg>`);
+}
+
+if (preview) {
+  mkdirSync(path.join(root, 'out'), { recursive: true });
+  // play buttons and Stories entries, at 3x, on the forest
+  const cell = 340;
+  const pieces = [];
+  for (const style of ['gumdrop', 'jelly']) {
+    const btn = await playButton(style);
+    pieces.push(sharp(await shadow(PLAY_DP * 3, 72)).png().toBuffer().then((s) => ({ btn, s })));
+  }
+  const plays = await Promise.all(pieces);
+  const entries = [await storyEntry('tree'), await storyEntry('balloon')];
+  const comps = [];
+  plays.forEach(({ btn, s }, i) => {
+    comps.push({ input: s, left: i * cell + 26, top: 36 + PLAY_H_DP * 3 - 40 });
+    comps.push({ input: btn, left: i * cell + 26, top: 20 });
+  });
+  entries.forEach((e, i) => comps.push({ input: e, left: i * cell + 26, top: cell + 20 }));
+  await sharp(forest(cell * 2, cell * 2)).composite(comps).png().toFile(path.join(root, 'out', 'ui-options.png'));
+  console.log(`  ${path.join(root, 'out', 'ui-options.png')}`);
+  // buddy poses: one row per buddy
+  const kinds = flag('--kinds')?.split(',') ?? KINDS;
+  const rows = [];
+  for (const kind of kinds) {
+    const files = [];
+    for (const pose of POSES) files.push(await still('BuddyPose', { kind, pose }));
+    const box = await bbox(files, 6);
+    rows.push(await Promise.all(files.map((f) => fit(f, box, 240, 240, true))));
+    console.log(`  ${kind}`);
+  }
+  await sharp({ create: { width: 240 * 4, height: 240 * rows.length, channels: 4, background: '#FFF4E2' } })
+    .composite(rows.flatMap((r, y) => r.map((input, x) => ({ input, left: x * 240, top: y * 240 }))))
+    .png()
+    .toFile(path.join(root, 'out', 'ui-buddies.png'));
+  console.log(`  ${path.join(root, 'out', 'ui-buddies.png')}`);
+} else {
+  const dir = path.join(repo, 'apps/mobile/assets/ui');
+  const lines = [];
+  if (play) {
+    await writeScaled(await playButton(play), dir, 'play_button', PLAY_DP, PLAY_H_DP);
+    await writeScaled(await shadow(PLAY_DP * 3, 72), dir, 'play_shadow', PLAY_DP, 24);
+    console.log(`play button: ${play}`);
+  }
+  if (entry) {
+    await writeScaled(await storyEntry(entry), dir, 'story_entry', ENTRY_DP, ENTRY_DP);
+    console.log(`Stories entry: ${entry}`);
+  }
+  if (buddies) {
+    for (const kind of KINDS) {
+      const files = [];
+      for (const pose of POSES) files.push(await still('BuddyPose', { kind, pose }));
+      const box = await bbox(files, 6);
+      for (let i = 0; i < POSES.length; i++)
+        await writeScaled(await fit(files[i], box, BUDDY_DP * 3, BUDDY_DP * 3, true), path.join(dir, 'buddy'), `${kind}_${POSES[i]}`, BUDDY_DP, BUDDY_DP);
+      console.log(`  buddy ${kind}`);
+    }
+  }
+  // The list always names everything in assets/ui, so a partial run keeps the rest.
+  const req = (f) => `require('../../../assets/ui/${f}.webp')`;
+  lines.push('// Written by tools/story-videos/scripts/render-ui.mjs. Do not edit.');
+  lines.push('// A bundled picture (what require() gives in React Native).');
+  lines.push('type Asset = number;');
+  lines.push('');
+  lines.push(`/** The trail's 3D play button (${PLAY_DP} x ${PLAY_H_DP} dp, standing on its bottom edge) and its soft shadow (${PLAY_DP} x 24 dp). */`);
+  lines.push(`export const PLAY_ART: { button: Asset; shadow: Asset } = { button: ${req('play_button')}, shadow: ${req('play_shadow')} };`);
+  lines.push('');
+  lines.push(`/** The trail's Stories and Rhymes entry (${ENTRY_DP} dp square, outlined). */`);
+  lines.push(`export const STORY_ENTRY_ART: Asset = ${req('story_entry')};`);
+  lines.push('');
+  lines.push(`export type BuddyPose = ${POSES.map((p) => `'${p}'`).join(' | ')};`);
+  lines.push(`/** Each buddy in 3D (${BUDDY_DP} dp square, standing on the bottom edge): idle, blink and two waving frames. */`);
+  lines.push('export const BUDDY_ART: Record<string, Record<BuddyPose, Asset>> = {');
+  for (const kind of KINDS) lines.push(`  ${kind}: { ${POSES.map((p) => `${p}: ${req(`buddy/${kind}_${p}`)}`).join(', ')} },`);
+  lines.push('};');
+  const listFile = path.join(repo, 'apps/mobile/src/features/ui3d/art.generated.ts');
+  mkdirSync(path.dirname(listFile), { recursive: true });
+  writeFileSync(listFile, lines.join('\n') + '\n');
+  console.log(`wrote ${listFile}`);
+}
+await browser.close({ silent: true });

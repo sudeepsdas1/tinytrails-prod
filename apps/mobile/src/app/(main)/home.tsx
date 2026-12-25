@@ -14,7 +14,7 @@ import { TOP_BAR_HEIGHT, TopBar } from '@/features/nav/TopBar';
 import { ForestTrail } from '@/features/trail/ForestTrail';
 import { toyModelFor, type ToyModel } from '@/features/trail3d/presents';
 import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
-import { CloudButton, GrownUpsButton } from '@/features/stories/TrailButtons';
+import { StoryEntryButton } from '@/features/stories/TrailButtons';
 import { SafeArea } from '@/components/SafeArea';
 import { clock } from '@/lib/clock';
 import { WEEKLY_UNLOCK } from '@/lib/env';
@@ -110,7 +110,7 @@ export default function Home() {
   };
   const locked = (d: number) => setNotice(`Day ${d} opens soon. Come back then!`);
 
-  // One slim bar along the top: sound on the left, then the name, streak and toffees.
+  // One slim bar along the top: the name, streak and toffees.
   const header = (
     <View style={styles.header} pointerEvents="box-none">
       <TopBar paddingTop={insets.top + spacing.sm} />
@@ -162,10 +162,9 @@ export default function Home() {
         )}
         <View style={styles.top} pointerEvents="box-none">
           {header}
-          {/* Stories and Rhymes on the left, a small grown-ups button on the right. */}
+          {/* Stories and Rhymes, top left, in front of the forest (grown-ups use the bottom tab). */}
           <View style={styles.extras} pointerEvents="box-none">
-            <CloudButton onPress={() => router.push('/stories')} />
-            <GrownUpsButton onPress={() => router.push('/grownups')} />
+            <StoryEntryButton onPress={() => router.push('/stories')} />
           </View>
           {notice ? (
             <View style={styles.notice}>
@@ -192,5 +191,5 @@ const styles = StyleSheet.create({
   play: { position: 'absolute', right: spacing.lg, bottom: spacing.md },
   header: { paddingHorizontal: spacing.lg },
   notice: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
-  extras: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', paddingHorizontal: spacing.md },
+  extras: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: spacing.md, paddingTop: spacing.xs },
 });

@@ -19,6 +19,21 @@ let shapes: {
   wheel: THREE.BufferGeometry;
 } | null = null;
 
+/**
+ * Smoother shapes for pre-rendered pictures (the render tool calls this once before building
+ * figures). The app never calls it: on phones the light shapes keep the trail fast.
+ */
+export function setRenderDetail(): void {
+  shapes = {
+    ball: new THREE.IcosahedronGeometry(1, 6),
+    cone: new THREE.ConeGeometry(1, 1, 40),
+    tube: new THREE.CylinderGeometry(1, 1, 1, 40),
+    box: new THREE.BoxGeometry(1, 1, 1),
+    disc: new THREE.CircleGeometry(1, 48),
+    wheel: new THREE.CylinderGeometry(1, 1, 1, 48).rotateZ(Math.PI / 2),
+  };
+}
+
 export function unitShapes() {
   shapes ??= {
     ball: new THREE.IcosahedronGeometry(1, 2),

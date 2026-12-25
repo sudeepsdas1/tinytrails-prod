@@ -1,11 +1,11 @@
 import { Illustration } from '@tinytrails/art';
 import type { Level1Activity, Level1Day } from '@tinytrails/content';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { Text } from '@/components/ui';
-import { colors, radius, spacing, touch } from '@/theme/tokens';
-import { TopBar } from '@/features/nav/TopBar';
-import { BuddyFace } from './BuddyFace';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Buddy3D } from '@/features/ui3d/Buddy3D';
+import { colors, fonts, shadows, spacing, touch } from '@/theme/tokens';
+import { DaySign } from './ActivityHeader';
 import { derivePlan, type Option } from './derive';
+import { Squishy } from './game/Squishy';
 import { Picture } from './Picture';
 import { ToffeeJar } from './ToffeeJar';
 
@@ -46,10 +46,60 @@ export function cardPicture(a: Level1Activity): Option | null {
 
 const titleOf = (a: Level1Activity) => a.title.replace(/^Quick replay: /, '');
 
+/** The visible card height: lighter than before, while the touch area stays 88 dp (see `hitSlop`). */
+export const CARD_HEIGHT = 72;
+const CARD_GAP = 12;
+const CARD_SLOP = (touch.child - CARD_HEIGHT) / 2;
+
+/** The next game to play: the first one not done yet (or the first, on a finished day). */
+export function nextOrder(activities: Level1Activity[], done: number[]): number | undefined {
+  return (activities.find((a) => !done.includes(a.order)) ?? activities[0])?.order;
+}
+
+/** One game of the day: its picture on a small raised tile, the name, "with grown-up", the minutes and a star once done. */
+function ActivityCard({ activity, done, onPress }: { activity: Level1Activity; done: boolean; onPress: () => void }) {
+  const pic = cardPicture(activity);
+  const together = activity.type === 'parent';
+  const title = titleOf(activity);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${title}${together ? ', with a grown-up' : ''}, ${activity.minutes} minutes${done ? ', done' : ''}`}
+      onPress={onPress}
+      hitSlop={{ top: CARD_SLOP, bottom: CARD_SLOP }}
+      style={({ pressed }) => [styles.card, done && styles.cardDone, pressed && styles.pressed]}
+    >
+      <View style={[styles.tile, done && styles.tileDone]}>
+        {pic ? <Picture option={pic} size={42} /> : <Illustration slug="play" size={36} />}
+      </View>
+      <View style={styles.words}>
+        <Text style={styles.cardTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <View style={styles.meta}>
+          {together ? (
+            <View style={styles.heart}>
+              <Illustration slug="heart" size={14} />
+              <Text style={styles.heartText}>With grown-up</Text>
+            </View>
+          ) : null}
+          <Text style={styles.minutes}>{`${activity.minutes} min`}</Text>
+        </View>
+      </View>
+      {done ? (
+        <View style={styles.star} testID={`done-${activity.order}`}>
+          <Illustration slug="star" size={30} />
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
 /**
- * The start of a day: the top bar (name, streak, all toffees), the day's own toffee jar, the
- * buddy's face, then one card per activity stacked down the screen (tap any, in any order). The
- * day ends when all are done; its jar's toffees are then part of the total in the top bar.
+ * The start of a day, on the forest stage: the back button and the wooden day sign on the left,
+ * the child's 3D buddy in the middle (it waves hello), today's toffee jar on the right, the day's
+ * title, then one slim card per game (tap any, in any order). The big 3D Start button sits in the
+ * screen's footer (see the day route).
  */
 export function DayView({
   day,
@@ -58,104 +108,85 @@ export function DayView({
   done,
   toffees,
   onPick,
+  onBack,
 }: {
   day: Level1Day;
   activities: Level1Activity[];
   buddy: string;
   done: number[];
-  /** Toffees in this day's jar (the top bar shows the total of every day). */
+  /** Toffees in this day's jar (the trail shows the total of every day). */
   toffees: number;
   onPick: (order: number) => void;
+  onBack: () => void;
 }) {
   return (
     <View style={styles.root}>
-      <TopBar />
-      <View style={styles.top}>
-        <View style={styles.dayTag}>
-          <Text variant="heading">{`Day ${day.journeyDay}`}</Text>
+      <View style={styles.header}>
+        <View style={styles.side}>
+          <Squishy accessibilityLabel="Back to the trail" onPress={onBack} rounded={30} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.back} slop={14}>
+            <Illustration slug="back" size={34} />
+          </Squishy>
+          <DaySign day={day.journeyDay} />
         </View>
-        <View style={styles.jar} accessibilityLabel={`${toffees} toffees today`}>
-          <ToffeeJar count={toffees} size={52} />
-          <Text variant="caption" color={colors.textSecondary}>
-            Today
-          </Text>
+        <View style={styles.buddy}>
+          <Buddy3D buddy={buddy} size={150} />
+        </View>
+        <View style={[styles.side, styles.sideRight]} accessible accessibilityLabel={`${toffees} toffees today`}>
+          <ToffeeJar count={toffees} size={64} />
+          <Text style={styles.today}>Today</Text>
         </View>
       </View>
-      <View style={styles.buddy}>
-        <BuddyFace buddy={buddy} size={150} background={colors.background} />
-        <Text variant="title" center accessibilityRole="header">
-          {day.title}
-        </Text>
-      </View>
+      <Text style={styles.dayTitle} accessibilityRole="header" numberOfLines={2}>
+        {day.title}
+      </Text>
       <View style={styles.cards}>
-        {activities.map((a, i) => {
-          const isDone = done.includes(a.order);
-          const pic = cardPicture(a);
-          return (
-            <Pressable
-              key={a.id}
-              accessibilityRole="button"
-              accessibilityLabel={`${titleOf(a)}${isDone ? ', done' : ''}`}
-              onPress={() => onPick(a.order)}
-              style={({ pressed }) => [
-                styles.card,
-                isDone && styles.cardDone,
-                pressed && styles.pressed,
-              ]}
-            >
-              <View style={styles.number}>
-                <Text variant="bodyStrong">{i + 1}</Text>
-              </View>
-              <View style={styles.pic}>
-                {pic ? <Picture option={pic} size={64} /> : <Illustration slug="play" size={48} />}
-              </View>
-              <Text variant="bodyStrong" style={styles.cardTitle} numberOfLines={2}>
-                {titleOf(a)}
-              </Text>
-              {isDone ? <Illustration slug="check" size={32} /> : null}
-            </Pressable>
-          );
-        })}
+        {activities.map((a) => (
+          <ActivityCard key={a.id} activity={a} done={done.includes(a.order)} onPress={() => onPick(a.order)} />
+        ))}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { gap: spacing.lg, paddingBottom: spacing.xl },
-  top: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.lg },
-  jar: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  dayTag: {
-    backgroundColor: colors.peach,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
-  buddy: { alignItems: 'center', gap: spacing.sm },
+  root: { gap: spacing.md, paddingBottom: spacing.lg },
+  header: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  side: { width: 92, alignItems: 'flex-start', gap: spacing.sm },
+  sideRight: { alignItems: 'center', gap: 0 },
+  back: { width: 60, height: 60 },
+  buddy: { flex: 1, alignItems: 'center' },
+  today: { fontFamily: fonts.bold, fontSize: 13, color: colors.text },
+  dayTitle: { fontFamily: fonts.extrabold, fontSize: 22, lineHeight: 28, color: colors.text, textAlign: 'center' },
   // A little narrower than the screen, centred.
-  cards: { gap: spacing.md, alignSelf: 'center', width: '88%' },
+  cards: { gap: CARD_GAP, alignSelf: 'center', width: '92%' },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    minHeight: touch.child,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
-    borderWidth: 3,
-    borderColor: colors.border,
+    height: CARD_HEIGHT,
+    paddingHorizontal: spacing.sm + 2,
+    borderRadius: 20,
+    backgroundColor: '#FFFFFFF2',
+    ...shadows.card,
   },
-  cardDone: { backgroundColor: '#E6F7EF', borderColor: colors.success },
-  pressed: { opacity: 0.8 },
-  number: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.peach,
+  cardDone: { backgroundColor: '#EFFAF3' },
+  pressed: { transform: [{ scale: 0.98 }] },
+  tile: {
+    width: 54,
+    height: 54,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: '#FFF3DF',
+    borderBottomWidth: 4,
+    borderBottomColor: '#EBCB9C',
   },
-  pic: { width: 72, height: 72, alignItems: 'center', justifyContent: 'center' },
-  cardTitle: { flex: 1 },
+  tileDone: { backgroundColor: '#DFF3E6', borderBottomColor: '#A9D9B8' },
+  words: { flex: 1, gap: 3 },
+  cardTitle: { fontFamily: fonts.extrabold, fontSize: 17, lineHeight: 22, color: colors.text },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  heart: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, backgroundColor: '#FFE3EC' },
+  heartText: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 16, color: '#B83A64' },
+  minutes: { fontFamily: fonts.semibold, fontSize: 13, lineHeight: 16, color: colors.textSecondary },
+  star: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF3C4' },
 });
