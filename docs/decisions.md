@@ -463,3 +463,20 @@ The star lands on the current stone when its toffee reaches the jar. The sound b
 - **Counts past 10.** Counting games went up to 10 and feeding games to 8, although the curriculum asks for up to 19 (days 161 to 259) and 10 bananas. The caps are now 20 and 10. Counts past 10 show a "ten bar" (ten small pictures, one tap counts ten), followed by big tiles for the rest, as in the curriculum's "ten and some more" layout. This keeps every tap target at least 88 dp.
 - **Wrong choices.** A wrong choice the child has not been taught yet (a letter, number or colour) is swapped for one already taught, when there is one. Balloon pops never repeat the same wrong colour. The 16 new voice lines this needed ("Only 10.", "19 stars!" and so on) are recorded and listed in `tools/voice/h2/lines.json`.
 - **Small fixes.** "Tidying toys" counts toys (the teddy picture). Buttons got a single-button picture (`art/home/button.svg`).
+
+**Sound switch (polish round 3.1, 2026-12-25).**
+- **One switch.** In every activity, the speaker at the top right of the question bar is now the sound switch: a speaker when sound is on, crossed out when it is off. It is also in the story player header and the Level 2 activity frame. It silences the voice, the story music and the effects, and is remembered across activities and days (`tinytrails-mute-v1`). Turning sound off stops the current line and the tune at once; turning it on mid-rhyme brings the tune back.
+- **Saying it again.** Tapping the buddy on the game board, or the question words, says the instruction again. In the story question, the words and the buddy do the same. The speak game's listening sign is now a "your turn" speech bubble, not a speaker. The Level 2 frame's hear-it-again button uses the replay arrow.
+- The trail no longer has a sound button (polish round 1.2).
+
+**Trail and day screen (polish round 1 and 2, 2026-12-25).** Pre-rendered with the existing Remotion tool (`tools/story-videos/scripts/render-ui.mjs`); no new packages.
+- **Play button (1.3).** Two styles were rendered: "gumdrop" (a soft puck with a darker side and a lighter domed top) and "jelly" (a glossy dome in a ring); see `docs/polish/1-play-and-stories-options.png`. Gumdrop is used because it matches the brief most literally (lighter top face, darker side edge). It floats 6 dp on a 1.6 s loop over a soft shadow that shrinks and grows, and squashes into the shadow when pressed. Everything runs on the native driver.
+  - It replaces the flat play button on the trail (bottom right, today's day) and the play icons on open stops of the flat trail; only today's stop floats there. The 3D trail keeps its numbered stones, because the buddy stands on today's stone and a button there would cover it.
+  - The same button is the day screen's new Start button.
+- **Stories entry (1.4).** Two options were rendered, Story Tree and Story Balloon (same picture). The Story Tree is used: a stump with a glowing book, notes and an owl, which fits the forest and reads best at 96 dp. It has a white and ink outline so it never blends into the trees, three golden sparkles every 6 s, and sits top left in front of the trail. The old cloud is gone. The top-right "For grown-ups" button is removed; grown-ups use the bottom tab.
+- **Day screen (2.1, 2.2).**
+  - The back button and the wooden day sign are on the left, the 3D buddy in the middle, today's toffee jar on the right, all on the forest stage.
+  - The buddy is pre-rendered from the trail's own figure, four pictures per buddy (idle, blink, two wave frames, 150 dp; 1.1 MB for all eight). It waves hello, then blinks and bounces gently. It replaces the live 3D face (one less GL view).
+  - The cards are 72 dp tall, down from 88: each shows the picture on a raised tile, the name, "With grown-up" for parent activities, the minutes, and a star once done.
+  - **The 88 dp rule wins over "30% less height".** The touch area is still 88 dp, using vertical touch slop across the 12 dp gaps.
+  - The big 3D Start button opens the first game not done yet ("Start", "Keep going", "Play again"). The top bar with the total is left to the trail.

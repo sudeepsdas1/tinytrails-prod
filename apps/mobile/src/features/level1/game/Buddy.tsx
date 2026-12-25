@@ -1,6 +1,6 @@
 import { Illustration } from '@tinytrails/art';
 import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Confetti } from '@/features/gifts/Confetti';
 import { colors, fonts } from '@/theme/tokens';
 import { useGameFeel } from './feel';
@@ -8,13 +8,15 @@ import { useGameFeel } from './feel';
 /**
  * The buddy peeking over the corner of the game board. A right answer makes it jump and cheer;
  * a wrong one gets a puzzled head tilt and a little "?" bubble. Otherwise it keeps still (a still
- * screen costs nothing to draw).
+ * screen costs nothing to draw). With `onPress`, a tap makes it nod as if talking and says the
+ * instruction again (its touch area is at least 88 dp).
  */
-export function CornerBuddy({ buddy, size = 76 }: { buddy: string; size?: number }) {
+export function CornerBuddy({ buddy, size = 76, onPress }: { buddy: string; size?: number; onPress?: () => void }) {
   const mood = useGameFeel((s) => s.mood);
   const beat = useGameFeel((s) => s.beat);
   const [jump] = useState(() => new Animated.Value(0));
   const [tilt] = useState(() => new Animated.Value(0));
+  const [talk] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     if (beat === 0) return;
@@ -27,12 +29,32 @@ export function CornerBuddy({ buddy, size = 76 }: { buddy: string; size?: number
     }
   }, [beat, mood, jump, tilt]);
 
+  const tap = () => {
+    talk.setValue(0);
+    Animated.timing(talk, { toValue: 1, duration: 600, easing: Easing.linear, useNativeDriver: true }).start();
+    onPress?.();
+  };
+  const slop = Math.max(0, Math.ceil((88 - size) / 2));
+
   return (
-    <View pointerEvents="none" style={[styles.corner, { width: size, height: size }]}>
+    <View pointerEvents={onPress ? 'box-none' : 'none'} style={[styles.corner, { width: size, height: size }]}>
+      {onPress ? (
+        <Pressable
+          testID="buddy-repeat"
+          accessibilityRole="button"
+          accessibilityLabel="Say it again"
+          onPress={tap}
+          hitSlop={slop}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
       <Animated.View
+        pointerEvents="none"
         style={{
           transformOrigin: '50% 100%',
           transform: [
+            { rotate: talk.interpolate({ inputRange: [0, 0.2, 0.45, 0.7, 1], outputRange: ['0deg', '7deg', '-6deg', '4deg', '0deg'] }) },
+            { scale: talk.interpolate({ inputRange: [0, 0.2, 0.45, 0.7, 1], outputRange: [1, 1.08, 1, 1.05, 1] }) },
             { translateY: jump.interpolate({ inputRange: [0, 0.3, 0.5, 0.7, 1], outputRange: [0, -30, 0, -12, 0] }) },
             { rotate: tilt.interpolate({ inputRange: [0, 0.15, 0.8, 1], outputRange: ['0deg', '-14deg', '-14deg', '0deg'] }) },
             { scaleY: jump.interpolate({ inputRange: [0, 0.12, 0.3, 0.5, 0.56, 1], outputRange: [1, 0.88, 1.08, 0.92, 1, 1] }) },
@@ -43,6 +65,7 @@ export function CornerBuddy({ buddy, size = 76 }: { buddy: string; size?: number
         <Illustration slug={`buddy_${buddy}`} size={size} />
       </Animated.View>
       <Animated.View
+        pointerEvents="none"
         style={[
           styles.bubble,
           {
@@ -54,6 +77,7 @@ export function CornerBuddy({ buddy, size = 76 }: { buddy: string; size?: number
         <Text style={styles.bubbleText}>?</Text>
       </Animated.View>
       <Animated.View
+        pointerEvents="none"
         style={[
           styles.cheer,
           {

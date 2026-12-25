@@ -2,34 +2,46 @@ import { Illustration } from '@tinytrails/art';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { useMute } from '@/features/audio/mute';
+import { pauseTune } from '@/features/stories/music';
 import { hush } from '@/features/voice/speak';
-import { colors, radius, shadows, spacing, touch } from '@/theme/tokens';
+import { colors, radius, shadows, spacing } from '@/theme/tokens';
 import { Squishy } from './game/Squishy';
 
-/** Turns every sound in the app off and on. Remembered between visits. */
-export function MuteButton({ size = touch.child }: { size?: number }) {
+/**
+ * The sound switch in every activity and story: a speaker, crossed out when the sound is off. It
+ * silences the voice, the music and the sound effects everywhere, and is remembered between
+ * activities and days. Turning it off stops whatever is being said straight away.
+ */
+export function MuteButton({ size = EAR }: { size?: number }) {
   const muted = useMute((s) => s.muted);
   const toggle = useMute((s) => s.toggle);
   return (
-    <Pressable
+    <Squishy
+      testID="sound-toggle"
       accessibilityRole="switch"
-      accessibilityState={{ checked: !muted }}
+      checked={!muted}
       accessibilityLabel={muted ? 'Sound is off' : 'Sound is on'}
       onPress={() => {
-        if (!muted) hush();
+        if (!muted) {
+          hush();
+          pauseTune();
+        }
         toggle();
       }}
-      hitSlop={8}
-      style={[styles.round, { width: size, height: size, borderRadius: size / 2 }]}
+      rounded={size / 2}
+      face={muted ? '#EEE7DD' : '#FFF6E5'}
+      lip={muted ? '#CDBFAD' : '#E8C79A'}
+      faceStyle={{ width: size, height: size }}
+      slop={Math.max(6, Math.ceil((88 - size) / 2))}
     >
-      <Illustration slug={muted ? 'speaker_off' : 'speaker'} size={size * 0.62} />
-    </Pressable>
+      <Illustration slug={muted ? 'speaker_off' : 'speaker'} size={Math.round(size * 0.58)} />
+    </Squishy>
   );
 }
 
 /**
- * The question at the top of every activity, with the "how to play" line under it and an ear
- * button that reads both again.
+ * The question at the top of every activity, with the "how to play" line under it, and the sound
+ * switch. Tapping the words (or the buddy on the board) says them again.
  */
 export function QuestionBar({
   question,
@@ -42,32 +54,23 @@ export function QuestionBar({
 }) {
   return (
     <View style={styles.bar}>
-      <View style={styles.words}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${question} Say it again`} onPress={onRepeat} style={styles.words}>
         <Text variant="heading" accessibilityRole="header">
           {question}
         </Text>
         <Text variant="body" color={colors.textSecondary}>
           {howTo}
         </Text>
-      </View>
-      <Squishy accessibilityLabel="Say it again" onPress={onRepeat} rounded={EAR / 2} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.ear}>
-        <Illustration slug="speaker" size={46} />
-      </Squishy>
+      </Pressable>
+      <MuteButton />
     </View>
   );
 }
 
-/** The "say it again" button: big enough for small fingers, never at the screen edge. */
+/** The sound switch: big enough for small fingers (with its lip and touch slop, over 88 dp), never at the screen edge. */
 const EAR = 80;
 
 const styles = StyleSheet.create({
-  round: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    borderWidth: 3,
-    borderColor: colors.border,
-  },
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -80,5 +83,4 @@ const styles = StyleSheet.create({
     ...shadows.card,
   },
   words: { flex: 1, gap: spacing.xs },
-  ear: { width: EAR, height: EAR },
 });

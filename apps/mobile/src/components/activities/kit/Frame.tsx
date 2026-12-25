@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Illustration } from '@tinytrails/art';
+import { MuteButton } from '@/features/level1/Controls';
 import { ParentStrip } from '@/features/player/ParentStrip';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
 
-/** Standard activity layout: a replay-the-instruction button, the grown-up caption, then the play area. */
+/**
+ * Standard activity layout: a hear-it-again button, the grown-up caption and the sound switch (the
+ * same one as in every activity), then the play area.
+ */
 export function Frame({
   caption,
   onReplay,
@@ -24,12 +28,13 @@ export function Frame({
             onPress={onReplay}
             style={styles.replay}
           >
-            <Illustration slug="speaker" size={48} />
+            <Illustration slug="replay" size={48} />
           </Pressable>
         ) : null}
         <View style={styles.caption}>
           <ParentStrip text={caption} />
         </View>
+        <MuteButton size={72} />
       </View>
       {children}
     </View>

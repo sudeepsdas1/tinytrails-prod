@@ -2,9 +2,11 @@ import { Illustration } from '@tinytrails/art';
 import type { StoryItem } from '@tinytrails/content';
 import { Image } from 'expo-image';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useMute } from '@/features/audio/mute';
 import { playSound } from '@/features/audio/sounds';
+import { MuteButton } from '@/features/level1/Controls';
 import { CornerBuddy, WinBurst } from '@/features/level1/game/Buddy';
 import { gameFeel, useGameFeel } from '@/features/level1/game/feel';
 import { Squishy } from '@/features/level1/game/Squishy';
@@ -130,7 +132,16 @@ function Caption({ line, seconds, paused }: { line: string; seconds: number; pau
 
 function RoundIcon({ icon, label, size, onPress, testID }: { icon: string; label: string; size: number; onPress: () => void; testID?: string }) {
   return (
-    <Squishy onPress={onPress} accessibilityLabel={label} rounded={size / 2} face="#FFF6E5" lip="#E8C79A" testID={testID} faceStyle={{ width: size, height: size }}>
+    <Squishy
+      onPress={onPress}
+      accessibilityLabel={label}
+      rounded={size / 2}
+      face="#FFF6E5"
+      lip="#E8C79A"
+      testID={testID}
+      faceStyle={{ width: size, height: size }}
+      slop={Math.max(6, Math.ceil((88 - size) / 2))}
+    >
       <Illustration slug={icon} size={size * 0.72} />
     </Squishy>
   );
@@ -178,12 +189,14 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
   }, []);
 
   // The tune plays under a rhyme while it is being said.
+  // Turning the sound back on mid-rhyme brings the tune back.
   const playing = phase.kind === 'play' && !paused;
+  const muted = useMute((s) => s.muted);
   useEffect(() => {
     if (!rhyme) return;
-    if (playing) playTune();
+    if (playing && !muted) playTune();
     else pauseTune();
-  }, [rhyme, playing]);
+  }, [rhyme, playing, muted]);
 
   // Say the current line; when it is over, move on (next line, next scene, then the question).
   useEffect(() => {
@@ -270,7 +283,7 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
       <Text style={styles.title} numberOfLines={2}>
         {item.title}
       </Text>
-      <View style={{ width: 64 }} />
+      <MuteButton size={64} />
     </View>
   );
 
@@ -284,10 +297,14 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
         {header}
         <View style={styles.ask}>
           <Image source={art.cover} style={[styles.askCover, { width: cover, height: cover }]} contentFit="cover" />
-          <View style={styles.prompt}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${item.question.prompt} Say it again`}
+            onPress={() => sayNow(item.question.prompt)}
+            style={styles.prompt}
+          >
             <Text style={styles.promptText}>{item.question.prompt}</Text>
-            <RoundIcon icon="speaker" label="Say it again" size={64} onPress={() => sayNow(item.question.prompt)} />
-          </View>
+          </Pressable>
           {phase.kind === 'won' ? (
             <View style={styles.party}>
               <WinBurst buddy={buddy} />
@@ -317,7 +334,7 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
             </View>
           )}
           <View style={styles.cornerHolder}>
-            <CornerBuddy buddy={buddy} size={88} />
+            <CornerBuddy buddy={buddy} size={88} onPress={() => sayNow(item.question.prompt)} />
           </View>
         </View>
       </View>
@@ -397,8 +414,8 @@ const styles = StyleSheet.create({
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', paddingTop: spacing.sm },
   ask: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, paddingHorizontal: spacing.lg },
   askCover: { borderRadius: radius.xl, borderWidth: 5, borderColor: colors.white },
-  prompt: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.white, borderRadius: radius.xl, paddingVertical: spacing.md, paddingLeft: spacing.xl, paddingRight: spacing.md, ...shadows.card },
-  promptText: { flex: 1, fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 34, color: colors.text },
+  prompt: { flexDirection: 'row', alignItems: 'center', minHeight: 88, backgroundColor: colors.white, borderRadius: radius.xl, paddingVertical: spacing.md, paddingHorizontal: spacing.xl, ...shadows.card },
+  promptText: { flexShrink: 1, textAlign: 'center', fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 34, color: colors.text },
   choices: { flexDirection: 'row', gap: spacing.lg },
   choiceText: { fontFamily: fonts.extrabold, fontSize: 22, color: colors.text, textAlign: 'center', padding: spacing.sm },
   party: { height: 260, width: '100%', alignItems: 'center', justifyContent: 'center' },

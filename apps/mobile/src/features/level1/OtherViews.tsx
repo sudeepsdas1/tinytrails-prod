@@ -1,6 +1,5 @@
-import { Illustration } from '@tinytrails/art';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { playSound } from '@/features/audio/sounds';
 import { colors, fonts, radius, spacing, touch } from '@/theme/tokens';
 import { gameFeel } from './game/feel';
@@ -185,9 +184,47 @@ export function CountView({
 }
 
 /**
- * The voice asks and the child answers out loud. The picture shows, the ear glows while the app
- * waits, then a cheer. Nothing is recorded: the microphone is never used.
+ * The voice asks and the child answers out loud. The picture shows, a speech bubble with three
+ * dots lights up while the app waits ("your turn"), then a cheer. Nothing is recorded: the
+ * microphone is never used.
  */
+/** A speech bubble whose three dots pulse in turn while it is the child's turn to talk. */
+function YourTurn({ on }: { on: boolean }) {
+  const [t] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    if (!on) return;
+    const loop = Animated.loop(Animated.timing(t, { toValue: 1, duration: 1200, easing: Easing.linear, useNativeDriver: true }));
+    loop.start();
+    return () => {
+      loop.stop();
+      t.setValue(0);
+    };
+  }, [on, t]);
+  return (
+    <View style={[styles.turn, on && styles.turnOn]} accessible accessibilityLabel={on ? 'Your turn to say it' : undefined}>
+      {[0, 1, 2].map((i) => (
+        <Animated.View
+          key={i}
+          style={[
+            styles.turnDot,
+            {
+              transform: [
+                {
+                  translateY: t.interpolate({
+                    inputRange: [0, i * 0.2, i * 0.2 + 0.15, i * 0.2 + 0.3, 1],
+                    outputRange: [0, 0, -8, 0, 0],
+                  }),
+                },
+              ],
+            },
+          ]}
+        />
+      ))}
+      <View style={[styles.turnTail, on && styles.turnTailOn]} />
+    </View>
+  );
+}
+
 export function SpeakView({
   option,
   waitMs,
@@ -220,9 +257,7 @@ export function SpeakView({
       <View style={styles.tile}>
         <Picture option={option} size={180} />
       </View>
-      <View style={[styles.ear, listening && styles.earOn]}>
-        <Illustration slug="speaker" size={56} />
-      </View>
+      <YourTurn on={listening} />
     </View>
   );
 }
@@ -251,6 +286,30 @@ const styles = StyleSheet.create({
   tenFace: { minHeight: touch.child, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, alignItems: 'center', gap: 2 },
   tenRow: { flexDirection: 'row', gap: 2 },
   tenLabel: { fontFamily: fonts.extrabold, fontSize: 20, color: colors.ink },
-  ear: { padding: spacing.sm, borderRadius: radius.pill, opacity: 0.35 },
-  earOn: { opacity: 1, backgroundColor: colors.primaryLight },
+  turn: {
+    flexDirection: 'row',
+    gap: 10,
+    paddingHorizontal: 22,
+    paddingVertical: 18,
+    borderRadius: radius.xl,
+    borderWidth: 4,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    opacity: 0.4,
+  },
+  turnOn: { opacity: 1, borderColor: colors.primary, backgroundColor: colors.primaryLight },
+  turnDot: { width: 16, height: 16, borderRadius: 8, backgroundColor: colors.primary },
+  turnTail: {
+    position: 'absolute',
+    left: 18,
+    bottom: -14,
+    width: 22,
+    height: 22,
+    transform: [{ rotate: '45deg' }],
+    backgroundColor: colors.surface,
+    borderRightWidth: 4,
+    borderBottomWidth: 4,
+    borderColor: colors.border,
+  },
+  turnTailOn: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
 });

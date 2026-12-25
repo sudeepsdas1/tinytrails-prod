@@ -79,7 +79,8 @@ export const FINISH_MS = SETTLE_MS + FLIGHT.pop + FLIGHT.hold + FLIGHT.fly + 700
 
 /**
  * Runs one activity: the header (day sign, the day's games as stepping stones, today's toffee jar), first the "How to play" card, then the
- * question on top (read aloud once, with the "how to play" line and an ear button to hear it again)
+ * question on top (read aloud once, with the "how to play" line and the sound switch; tapping the
+ * question or the buddy says it again)
  * and the game below. When the game ends, `onEarn` is called at once (so the toffee is saved even if
  * the child leaves straight away; it returns false for a replay, which earns nothing). A new toffee
  * pops out of the game, spins, flies into the jar and drops in, while the buddy dances in a burst
@@ -160,6 +161,10 @@ export function ActivityRunner({
   const play = () => {
     setStarted(true);
     sayNow(opening);
+  };
+  // Tapping the question or the buddy says it again.
+  const repeat = () => {
+    if (!finished) sayNow(fullPrompt(question, plan.howTo));
   };
   const done = () => {
     if (finished) return;
@@ -286,14 +291,8 @@ export function ActivityRunner({
         <GuideCard plan={plan} onPlay={play} />
       ) : (
         <>
-          <QuestionBar
-            question={question}
-            howTo={plan.howTo}
-            onRepeat={() => {
-              if (!finished) sayNow(fullPrompt(question, plan.howTo));
-            }}
-          />
-          <GameBoard corner={finished ? null : <CornerBuddy buddy={buddy} />}>
+          <QuestionBar question={question} howTo={plan.howTo} onRepeat={repeat} />
+          <GameBoard corner={finished ? null : <CornerBuddy buddy={buddy} onPress={repeat} />}>
             <View ref={bodyRef} collapsable={false} style={styles.body}>
               {body}
             </View>

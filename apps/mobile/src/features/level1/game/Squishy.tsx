@@ -91,6 +91,8 @@ export function Squishy({
   style,
   faceStyle,
   testID,
+  checked,
+  slop = 6,
 }: {
   children: ReactNode;
   onPress?: () => void;
@@ -108,6 +110,10 @@ export function Squishy({
   style?: StyleProp<ViewStyle>;
   faceStyle?: StyleProp<ViewStyle>;
   testID?: string;
+  /** For a switch: whether it is on. */
+  checked?: boolean;
+  /** Extra touch area around it, for small buttons (tap targets are at least 88 dp). */
+  slop?: number;
 }) {
   const [press] = useState(() => new Animated.Value(0));
   const [shake] = useState(() => new Animated.Value(0));
@@ -132,12 +138,12 @@ export function Squishy({
       testID={testID}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: !!disabled }}
+      accessibilityState={checked === undefined ? { disabled: !!disabled } : { disabled: !!disabled, checked }}
       disabled={disabled}
       onPressIn={down}
       onPressOut={up}
       onPress={onPress}
-      hitSlop={6}
+      hitSlop={slop}
       style={style}
     >
       <Animated.View
