@@ -13,6 +13,8 @@ import { SyllabusPreview, SyllabusView } from '@/features/syllabus/SyllabusView'
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush, back: jest.fn() }) }));
+// The syllabus screens render the whole year; with the full suite running, an old laptop needs room.
+jest.setTimeout(20000);
 
 const upTo = (n: number) => (d: number) => d <= n;
 const activityFor = (itemId: string) => Object.entries(level1Skills.practice).find(([, ids]) => ids.includes(itemId))![0];

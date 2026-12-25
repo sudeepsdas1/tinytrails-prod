@@ -18,9 +18,15 @@ import { colors, fonts, spacing } from '@/theme/tokens';
 import { TROPHIES, monthsFinished, type Trophy, type TrophyStats } from './trophies';
 
 const PER_SHELF = 3;
-/** Every gift and trophy is drawn this big: about 75% of the room above its shelf. */
-const ITEM = 90;
-const SLOT_H = 120;
+/**
+ * Every gift and trophy (and the outline of one still to win) is drawn this big. The pictures have
+ * see-through room round the toy, so a picture is a little wider than its slot and sits slightly
+ * into the space under it, which puts the toy itself close to the shelf.
+ */
+const ITEM = 126;
+const SLOT_W = 112;
+const SLOT_H = 150;
+const ITEM_SINK = 12;
 /** A thin shelf board: its top face, its front (where the labels sit) and its soft shadow. */
 const BOARD_TOP = 7;
 const BOARD_FRONT = 22;
@@ -423,9 +429,9 @@ const styles = StyleSheet.create({
   signText: { fontFamily: fonts.extrabold, fontSize: 18, lineHeight: 22, color: '#FFF6E5', textShadowColor: '#8A5527', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } },
   row: { height: ROW_H },
   slots: { height: SLOT_H, flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'flex-end', paddingHorizontal: spacing.sm },
-  slot: { width: 104, height: SLOT_H, alignItems: 'center', justifyContent: 'flex-end' },
-  item: { width: ITEM, height: ITEM },
-  dim: { opacity: 0.75 },
+  slot: { width: SLOT_W, height: SLOT_H, alignItems: 'center', justifyContent: 'flex-end' },
+  item: { width: ITEM, height: ITEM, marginBottom: -ITEM_SINK },
+  dim: { opacity: 0.9 },
   boardTop: { height: BOARD_TOP, marginHorizontal: spacing.sm, backgroundColor: '#EDB57C', borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   boardFront: {
     height: BOARD_FRONT,
@@ -439,7 +445,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: '#A0652F',
   },
-  label: { width: 104, textAlign: 'center', fontFamily: fonts.bold, fontSize: 12, lineHeight: 15, color: '#FFF6E5' },
+  label: { width: SLOT_W, textAlign: 'center', fontFamily: fonts.bold, fontSize: 12, lineHeight: 15, color: '#FFF6E5' },
   labelSoon: { color: '#F5D9B5' },
   boardShadow: { height: BOARD_SHADOW, marginHorizontal: spacing.md, backgroundColor: 'rgba(110, 62, 24, 0.16)', borderBottomLeftRadius: 6, borderBottomRightRadius: 6 },
 });

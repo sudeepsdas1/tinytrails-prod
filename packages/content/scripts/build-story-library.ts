@@ -23,8 +23,8 @@ const HOLD = 3; // seconds for a scene with no words (an instrumental moment)
 
 /**
  * Tempo and syllable stresses for the rhymes sung on a beat (tools/voice/rhyme_tune.py). The
- * words are the document's own; this only marks where the beats fall. Three rhymes are done as
- * samples first (polish round 6); the rest follow once a version is chosen.
+ * words are the document's own; this only marks where the beats fall. Every rhyme has one, for
+ * the sing-along music (tools/voice/rhyme_tune.py --sing-along; tunes in rhymes/melodies.json).
  */
 const RHYTHM: Record<string, { bpm: number; rhythm: string[] }> = {
   'rhyme-twinkle': {
@@ -56,6 +56,216 @@ const RHYTHM: Record<string, { bpm: number; rhythm: string[] }> = {
       "YES, i DID, i'm SOR-ry! THANK you, THAT'S BRAVE of YOU",
       'TELL-ing TRUTH is EA-sy, TELL-ing TRUTH is KIND',
       'a HAP-py HEART, a HAP-py SMILE, and PEACE in-SIDE your MIND',
+    ],
+  },
+  'rhyme-humpty': {
+    bpm: 108,
+    rhythm: [
+      'HUMP-ty DUMP-ty SAT on a WALL',
+      'HUMP-ty DUMP-ty HAD a great FALL',
+      "ALL the king's HOR-ses and ALL the king's MEN",
+      "COULD-n't put HUMP-ty to-GETH-er a-GAIN",
+    ],
+  },
+  'rhyme-jack-jill': {
+    bpm: 108,
+    rhythm: [
+      'JACK and JILL went UP the HILL',
+      'to FETCH a PAIL of WA-ter',
+      'JACK fell DOWN and BROKE his CROWN',
+      'and JILL came TUM-bling AF-ter',
+    ],
+  },
+  'rhyme-hickory': {
+    bpm: 112,
+    rhythm: [
+      'HICK-o-ry DICK-o-ry DOCK',
+      'the MOUSE ran UP the CLOCK',
+      'the CLOCK struck ONE',
+      'the MOUSE ran DOWN',
+      'HICK-o-ry DICK-o-ry DOCK',
+    ],
+  },
+  'rhyme-mary-lamb': {
+    bpm: 104,
+    rhythm: [
+      'MA-ry HAD a LIT-tle LAMB',
+      'its FLEECE was WHITE as SNOW',
+      'and EV-ery-WHERE that MA-ry WENT',
+      'the LAMB was SURE to GO',
+    ],
+  },
+  'rhyme-buckle-shoe': {
+    bpm: 100,
+    rhythm: [
+      'ONE, TWO, BUCK-le my SHOE',
+      'THREE, FOUR, KNOCK at the DOOR',
+      'FIVE, SIX, PICK up STICKS',
+      'SEV-en, EIGHT, LAY them STRAIGHT',
+      'NINE, TEN, a BIG fat HEN',
+    ],
+  },
+  'rhyme-row-boat': {
+    bpm: 60,
+    rhythm: [
+      'ROW, ROW, ROW your BOAT',
+      'GENT-ly DOWN the STREAM',
+      'MER-ri-ly, MER-ri-ly, MER-ri-ly, MER-ri-ly',
+      'LIFE is BUT a DREAM',
+    ],
+  },
+  'rhyme-pat-a-cake': {
+    bpm: 100,
+    rhythm: [
+      "PAT-a-CAKE, PAT-a-CAKE, BA-ker's MAN",
+      'BAKE me a CAKE as FAST as you CAN',
+      'PAT it and PRICK it and MARK it with B',
+      'PUT it in the OV-en for BA-by and ME',
+    ],
+  },
+  'rhyme-hot-cross-buns': {
+    bpm: 100,
+    rhythm: [
+      'HOT CROSS BUNS! HOT CROSS BUNS!',
+      'ONE a PEN-ny, TWO a PEN-ny',
+      'HOT CROSS BUNS!',
+      'IF you HAVE no DAUGH-ters',
+      'GIVE them TO your SONS',
+      'ONE a PEN-ny, TWO a PEN-ny',
+      'HOT CROSS BUNS!',
+    ],
+  },
+  'rhyme-old-macdonald': {
+    bpm: 116,
+    rhythm: [
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'AND on that FARM he HAD a COW, E-I-E-I-O',
+      'with a MOO-MOO HERE, and a MOO-MOO THERE',
+      'HERE a MOO, THERE a MOO, EV-ery-where a MOO-MOO',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'AND on that FARM he HAD a DUCK, E-I-E-I-O',
+      'with a QUACK-QUACK HERE, and a QUACK-QUACK THERE',
+      'HERE a QUACK, THERE a QUACK, EV-ery-where a QUACK-QUACK',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'AND on that FARM he HAD a SHEEP, E-I-E-I-O',
+      'with a BAA-BAA HERE, and a BAA-BAA THERE',
+      'HERE a BAA, THERE a BAA, EV-ery-where a BAA-BAA',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+      'AND on that FARM he HAD a DOG, E-I-E-I-O',
+      'with a WOOF-WOOF HERE, and a WOOF-WOOF THERE',
+      'HERE a WOOF, THERE a WOOF, EV-ery-where a WOOF-WOOF',
+      'OLD mac-DON-ald HAD a FARM, E-I-E-I-O',
+    ],
+  },
+  'rhyme-itsy-bitsy': {
+    bpm: 100,
+    rhythm: [
+      'the IT-sy BIT-sy SPI-der CLIMBED up the WA-ter SPOUT',
+      'DOWN came the RAIN and WASHED the SPI-der OUT',
+      'OUT came the SUN and DRIED up ALL the RAIN',
+      'and the IT-sy BIT-sy SPI-der CLIMBED up the SPOUT a-GAIN',
+    ],
+  },
+  'rhyme-little-piggy': {
+    bpm: 96,
+    rhythm: [
+      'THIS lit-tle PIG-gy WENT to MAR-ket',
+      'THIS lit-tle PIG-gy STAYED HOME',
+      'THIS lit-tle PIG-gy HAD ROAST BEEF',
+      'THIS lit-tle PIG-gy HAD NONE',
+      'and THIS lit-tle PIG-gy CRIED "WEE, WEE, WEE!" ALL the WAY HOME',
+    ],
+  },
+  'rhyme-hey-diddle': {
+    bpm: 108,
+    rhythm: [
+      'HEY DID-dle DID-dle, the CAT and the FID-dle',
+      'the COW jumped O-ver the MOON',
+      'the LIT-tle DOG LAUGHED to SEE such SPORT',
+      'and the DISH ran a-WAY with the SPOON',
+    ],
+  },
+  'rhyme-bo-peep': {
+    bpm: 104,
+    rhythm: [
+      'LIT-tle BO-PEEP has LOST her SHEEP',
+      "and DOES-n't KNOW where to FIND them",
+      "LEAVE them a-LONE, and THEY'LL come HOME",
+      'WAG-ging their TAILS be-HIND them',
+    ],
+  },
+  'rhyme-share-with-me': {
+    bpm: 100,
+    rhythm: [
+      'i have ONE, and YOU have NONE',
+      "LET'S SHARE it, NOW we BOTH have FUN",
+      'ONE for YOU and ONE for ME',
+      'SHAR-ing MAKES us HAP-py, SEE',
+    ],
+  },
+  'rhyme-magic-words': {
+    bpm: 104,
+    rhythm: [
+      'PLEASE is a MA-gic WORD, O-pen UP the DOOR',
+      'THANK you is a MA-gic WORD, it MAKES us SMILE some MORE',
+      "SOR-ry is a MA-gic WORD when SOME-one's FEEL-ing SAD",
+      'THREE lit-tle MA-gic WORDS to MAKE our FRIENDS feel GLAD',
+    ],
+  },
+  'rhyme-brush-teeth': {
+    bpm: 108,
+    rhythm: [
+      'BRUSH, BRUSH, BRUSH your TEETH, UP and DOWN and ROUND',
+      'BRUSH the TOP and BRUSH the BOT-tom, HEAR the BRUSH-ing SOUND',
+      'SCRUB a-WAY the SUG-ar BUGS, SHI-ny, CLEAN and WHITE',
+      'BRUSH them IN the MORN-ing AND a-GAIN be-FORE the NIGHT',
+    ],
+  },
+  'rhyme-tidy-up': {
+    bpm: 108,
+    rhythm: [
+      'TI-dy UP, TI-dy UP, TOYS go IN the BOX',
+      'BLOCKS and BALLS and TED-dy BEARS and ALL our LIT-tle SOCKS',
+      'TI-dy UP, TI-dy UP, EV-ery-thing IN its PLACE',
+      'NOW our ROOM is HAP-py, LOOK at its SMIL-ing FACE',
+    ],
+  },
+  'rhyme-thank-you-food': {
+    bpm: 96,
+    rhythm: [
+      'THANK you, SUN, for HELP-ing the GRAIN',
+      'THANK you, CLOUDS, for GIV-ing us RAIN',
+      'THANK you, FARM-ers, for ALL you DO',
+      'THANK you, MA-ma, i LOVE you TOO',
+    ],
+  },
+  'rhyme-i-can-be-brave': {
+    bpm: 92,
+    rhythm: [
+      'when the NIGHT is DARK and i feel SMALL',
+      'i TAKE a BIG BREATH, i STAND up TALL',
+      'i HOLD my TED-dy, i COUNT ONE, TWO, THREE',
+      'i CAN be BRAVE, BRAVE LIT-tle ME',
+    ],
+  },
+  'rhyme-five-fireflies': {
+    bpm: 96,
+    rhythm: [
+      'FIVE lit-tle FIRE-flies, GLOW-ing IN the NIGHT',
+      'ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT',
+      'FOUR lit-tle FIRE-flies, GLOW-ing IN the NIGHT',
+      'ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT',
+      'THREE lit-tle FIRE-flies, GLOW-ing IN the NIGHT',
+      'ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT',
+      'TWO lit-tle FIRE-flies, GLOW-ing IN the NIGHT',
+      'ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT',
+      'ONE lit-tle FIRE-fly, GLOW-ing IN the NIGHT',
+      'ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT',
+      'NO lit-tle FIRE-flies, the FOR-est GOES to SLEEP',
+      'CLOSE your EYES, LIT-tle ONE, the NIGHT is CALM and DEEP',
     ],
   },
 };

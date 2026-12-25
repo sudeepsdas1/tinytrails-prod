@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { BUDDY_ART, PLAY_ART, type BuddyPose } from './art.generated';
 
-const POSES: BuddyPose[] = ['idle', 'blink', 'waveA', 'waveB'];
-const FRAME = { idle: 0, blink: 1, waveA: 2, waveB: 3 } as const;
-/** One step of the hello wave, and the gap between blinks. */
-const WAVE_STEP_MS = 170;
+const POSES: BuddyPose[] = ['idle', 'blink'];
+const FRAME = { idle: 0, blink: 1 } as const;
+/** One tilt of the hello wiggle, and the gap between blinks. */
+const WIGGLE_MS = 160;
 const BLINK_EVERY_MS = 3600;
 const BLINK_MS = 140;
 const BOUNCE_MS = 1800;
@@ -13,45 +13,43 @@ const BOUNCE_MS = 1800;
 const show = (v: Animated.Value, frame: number, delay = 0) =>
   Animated.sequence([Animated.delay(delay), Animated.timing(v, { toValue: frame, duration: 0, useNativeDriver: true })]);
 
+const tilt = (v: Animated.Value, to: number) =>
+  Animated.timing(v, { toValue: to, duration: WIGGLE_MS, easing: Easing.inOut(Easing.sin), useNativeDriver: true });
+
 /**
- * The child's buddy in 3D (pre-rendered from the same figure that stands on the trail), standing on
- * a soft shadow. It waves hello when the screen opens, then breathes with a small bounce and
- * blinks now and then. The four pictures sit on top of each other and only one shows at a time;
- * every change runs on the native driver, so nothing is redrawn by JavaScript.
+ * The child's buddy, just its head, in 3D (pre-rendered from the same figure as the trail's
+ * buddy), resting on a soft shadow. It wiggles hello when the screen opens, then breathes with a
+ * small bounce and blinks now and then. Both pictures sit on top of each other and only one shows
+ * at a time; every change runs on the native driver, so nothing is redrawn by JavaScript.
  */
-export function Buddy3D({ buddy, size = 150, wave = true }: { buddy: string; size?: number; wave?: boolean }) {
+export function Buddy3D({ buddy, size = 130, wave = true }: { buddy: string; size?: number; wave?: boolean }) {
   const art = BUDDY_ART[buddy] ?? BUDDY_ART.bunny!;
   const [frame] = useState(() => new Animated.Value(0));
   const [bounce] = useState(() => new Animated.Value(0));
+  const [wiggle] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     const hello = wave
-      ? Animated.sequence([
-          show(frame, FRAME.waveA, 250),
-          show(frame, FRAME.waveB, WAVE_STEP_MS),
-          show(frame, FRAME.waveA, WAVE_STEP_MS),
-          show(frame, FRAME.waveB, WAVE_STEP_MS),
-          show(frame, FRAME.waveA, WAVE_STEP_MS),
-          show(frame, FRAME.idle, WAVE_STEP_MS),
-        ])
-      : show(frame, FRAME.idle);
+      ? Animated.sequence([Animated.delay(250), tilt(wiggle, 1), tilt(wiggle, -1), tilt(wiggle, 1), tilt(wiggle, -1), tilt(wiggle, 0)])
+      : Animated.delay(0);
     const blinking = Animated.loop(Animated.sequence([show(frame, FRAME.blink, BLINK_EVERY_MS), show(frame, FRAME.idle, BLINK_MS)]));
-    const run = Animated.sequence([hello, blinking]);
     const bob = Animated.loop(
       Animated.sequence([
         Animated.timing(bounce, { toValue: 1, duration: BOUNCE_MS / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
         Animated.timing(bounce, { toValue: 0, duration: BOUNCE_MS / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       ]),
     );
-    run.start();
+    hello.start();
+    blinking.start();
     bob.start();
     return () => {
-      run.stop();
+      hello.stop();
+      blinking.stop();
       bob.stop();
     };
-  }, [frame, bounce, wave]);
+  }, [frame, bounce, wiggle, wave]);
 
-  const shadowW = size * 0.62;
+  const shadowW = size * 0.66;
   return (
     <View style={{ width: size, height: size + 8 }} accessible accessibilityRole="image" accessibilityLabel={`Your buddy, the ${buddy}`}>
       <Animated.Image
@@ -77,6 +75,7 @@ export function Buddy3D({ buddy, size = 150, wave = true }: { buddy: string; siz
             transformOrigin: '50% 100%',
             transform: [
               { translateY: bounce.interpolate({ inputRange: [0, 1], outputRange: [0, -5] }) },
+              { rotate: wiggle.interpolate({ inputRange: [-1, 1], outputRange: ['-9deg', '9deg'] }) },
               { scaleY: bounce.interpolate({ inputRange: [0, 0.15, 1], outputRange: [1, 0.98, 1.015] }) },
             ],
           },

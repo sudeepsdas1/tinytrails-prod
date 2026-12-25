@@ -3,12 +3,12 @@ import { Text } from '@/components/ui';
 import { Play3D } from '@/features/ui3d/Play3D';
 import { colors, fonts } from '@/theme/tokens';
 
-/** Width of the button (well over the 88 dp a child's tap needs). */
-const WIDTH = 104;
+/** Width of the button; with the tag under it, the touch area is well over 88 dp. */
+const WIDTH = 86;
 
 /**
- * The big play button on the trail: one tap opens today's day. A glossy 3D button hovering over
- * its shadow, with the day's number on a tag underneath.
+ * The play button on the trail: one tap opens today's day. A glossy 3D button standing up and
+ * facing the child, hovering over its shadow, with the day's number on a tag underneath.
  */
 export function PlayTodayButton({ day, onPress }: { day: number; onPress: () => void }) {
   return (

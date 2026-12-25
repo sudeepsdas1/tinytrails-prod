@@ -121,10 +121,12 @@ describe('hosted recordings', () => {
   });
 });
 
-it('bundles no recorded audio in the app, only the sound effects', () => {
+// Voice clips stream from storage. Bundled: the sound effects and the rhymes' sing-along music
+// (the tune only, made in code, no voice).
+it('bundles no recorded voice in the app, only the sound effects and the sing-along music', () => {
   const assets = join(__dirname, '..', '..', 'assets');
   const audio = readdirSync(assets, { recursive: true })
     .map((f) => relative(assets, join(assets, String(f))).replace(/\\/g, '/'))
     .filter((f) => /\.(mp3|m4a|aac|ogg|opus|wav)$/i.test(f));
-  expect(audio.filter((f) => !/^sounds\/[^/]+\.wav$/.test(f))).toEqual([]);
+  expect(audio.filter((f) => !/^sounds\/[^/]+\.wav$/.test(f) && !/^rhymes\/rhyme-[a-z0-9-]+\.m4a$/.test(f))).toEqual([]);
 });

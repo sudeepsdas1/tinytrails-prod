@@ -10,6 +10,7 @@ import { StoryEntryButton } from '@/features/stories/TrailButtons';
 
 jest.mock('@/features/audio/sounds', () => ({ playSound: jest.fn(), instrumentSound: () => null }));
 jest.mock('@/features/stories/music', () => ({ playTune: jest.fn(), pauseTune: jest.fn(), stopTune: jest.fn() }));
+jest.mock('@/features/stories/song', () => ({ playSong: jest.fn(), pauseSong: jest.fn(), stopSong: jest.fn(), songTime: () => null }));
 const mockSay = jest.fn();
 const mockSayNow = jest.fn();
 jest.mock('@/features/voice/useVoice', () => ({ useVoice: () => ({ say: mockSay, sayNow: mockSayNow }) }));
@@ -94,7 +95,7 @@ describe('stories and rhymes: screens', () => {
     await render(<StoryPlayer item={item} art={STORY_ART[item.id]!} buddy="bunny" onBack={jest.fn()} onFinished={onFinished} onAnswered={onAnswered} />);
     expect(screen.getByLabelText('Picture 1 of 6')).toBeTruthy();
     expect(screen.getByTestId('story-buddy')).toBeTruthy();
-    expect(screen.getByText(/Do it together/)).toBeTruthy();
+    expect(screen.getByText(/Sing it together/)).toBeTruthy();
     // pausing holds the picture
     await fireEvent.press(screen.getByTestId('story-pause'));
     await act(async () => {

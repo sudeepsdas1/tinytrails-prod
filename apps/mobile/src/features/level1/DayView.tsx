@@ -96,10 +96,10 @@ function ActivityCard({ activity, done, onPress }: { activity: Level1Activity; d
 }
 
 /**
- * The start of a day, on the forest stage: the back button and the wooden day sign on the left,
- * the child's 3D buddy in the middle (it waves hello), today's toffee jar on the right, the day's
- * title, then one slim card per game (tap any, in any order). The big 3D Start button sits in the
- * screen's footer (see the day route).
+ * The start of a day, on the forest stage: the back button (top left) and the wooden day sign on
+ * the left, the child's buddy in the middle (its 3D head, which wiggles hello), today's toffee jar
+ * on the right, the day's title, then one slim card per game (tap any, in any order). The 3D play
+ * button sits in the screen's footer (see the day route).
  */
 export function DayView({
   day,
@@ -122,14 +122,14 @@ export function DayView({
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <View style={styles.side}>
+        <View style={[styles.side, styles.sideLeft]}>
           <Squishy accessibilityLabel="Back to the trail" onPress={onBack} rounded={30} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.back} slop={14}>
             <Illustration slug="back" size={34} />
           </Squishy>
           <DaySign day={day.journeyDay} />
         </View>
         <View style={styles.buddy}>
-          <Buddy3D buddy={buddy} size={150} />
+          <Buddy3D buddy={buddy} size={128} />
         </View>
         <View style={[styles.side, styles.sideRight]} accessible accessibilityLabel={`${toffees} toffees today`}>
           <ToffeeJar count={toffees} size={64} />
@@ -151,7 +151,9 @@ export function DayView({
 const styles = StyleSheet.create({
   root: { gap: spacing.md, paddingBottom: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  // The left column fills the row's height: the back button at the top, the day sign at the bottom.
   side: { width: 92, alignItems: 'flex-start', gap: spacing.sm },
+  sideLeft: { alignSelf: 'stretch', justifyContent: 'space-between' },
   sideRight: { alignItems: 'center', gap: 0 },
   back: { width: 60, height: 60 },
   buddy: { flex: 1, alignItems: 'center' },

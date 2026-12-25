@@ -151,7 +151,7 @@ export default function DayRoute() {
   if (celebrate) {
     const giftDue = !!gift && !useGiftStore.getState().opened[active.id]?.includes(gift.day);
     return (
-      <Screen footer={<Button label="Back to the trail" onPress={() => router.replace('/home')} />}>
+      <Screen footer={<Button label="Back to the trail" onPress={() => router.dismissTo('/home')} />}>
         <TopBar />
         <GoldenFinish
           toffees={toffees}
@@ -209,7 +209,7 @@ export default function DayRoute() {
     );
   }
 
-  // The day's games on the forest stage, with the big 3D Start button (the next game not done yet).
+  // The day's games on the forest stage, with the 3D play button (starts the next game not done yet).
   const startAt = nextOrder(activities, done);
   const allDone = activities.every((a) => done.includes(a.order));
   return (
@@ -219,17 +219,13 @@ export default function DayRoute() {
       footer={
         <View style={styles.startRow}>
           <Play3D
-            width={112}
+            width={92}
             testID="day-start"
             accessibilityLabel={allDone ? 'Play again' : done.length > 0 ? 'Keep going' : 'Start'}
             onPress={() => {
               if (startAt !== undefined) setRunning(startAt);
             }}
-          >
-            <View style={styles.startTag}>
-              <Text variant="bodyStrong">{allDone ? 'Play again' : done.length > 0 ? 'Keep going' : 'Start'}</Text>
-            </View>
-          </Play3D>
+          />
         </View>
       }
     >
@@ -240,7 +236,7 @@ export default function DayRoute() {
         done={done}
         toffees={toffees}
         onPick={setRunning}
-        onBack={() => router.replace('/home')}
+        onBack={() => router.dismissTo('/home')}
       />
     </Screen>
   );
@@ -252,5 +248,4 @@ const styles = StyleSheet.create({
   backRow: { flexDirection: 'row', paddingLeft: spacing.xs },
   back: { width: 72, height: 72 },
   startRow: { alignItems: 'center' },
-  startTag: { marginTop: -4, paddingHorizontal: spacing.lg, paddingVertical: 2, borderRadius: 14, backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: '#2B2D42' },
 });

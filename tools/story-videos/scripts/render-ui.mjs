@@ -1,7 +1,7 @@
 // Renders the polish-round 3D pieces (src/ui/UiArt.tsx) into the app as WebP, see-through:
 //   apps/mobile/assets/ui/play_button.webp     the trail's play button (+ play_shadow.webp, its soft ground shadow)
 //   apps/mobile/assets/ui/story_entry.webp     the trail's Stories and Rhymes entry, with a white and ink outline
-//   apps/mobile/assets/ui/buddy/<kind>_<pose>.webp   each buddy: idle, blink, waveA, waveB (same crop for all four)
+//   apps/mobile/assets/ui/buddy/<kind>_<pose>.webp   each buddy's head: idle and blink (same crop for both)
 //   apps/mobile/assets/blocks/block_<tone>.webp     blank 3D toy blocks for letters and numbers, with their soft shadow
 // and the app's lists: apps/mobile/src/features/ui3d/art.generated.ts (and blocks.generated.ts with --blocks)
 // Each picture is written at 1x, @2x and @3x.
@@ -10,6 +10,7 @@
 //   node scripts/render-ui.mjs --preview                 both play styles and both Stories entries side by side
 //                                                        on a forest background, and every buddy pose (out/ui-*.png)
 //   node scripts/render-ui.mjs --play gumdrop --entry tree [--buddies]   writes the chosen ones into the app
+//   node scripts/render-ui.mjs --front-preview          the standing play buttons and some buddy heads (out/ui-front.png)
 //   node scripts/render-ui.mjs --block-preview          both toy block styles in every colour (out/ui-blocks.png)
 //   node scripts/render-ui.mjs --blocks classic         writes the chosen block style into the app
 // Uses the Chrome already installed on this computer (nothing is downloaded).
@@ -32,16 +33,19 @@ const entry = flag('--entry');
 const buddies = args.includes('--buddies');
 const blocks = flag('--blocks');
 const blockPreview = args.includes('--block-preview');
+const frontPreview = args.includes('--front-preview');
 const browserExecutable = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const chromiumOptions = { gl: 'angle' };
 
 const KINDS = ['lion', 'bunny', 'panda', 'fox', 'owl', 'elephant', 'koala', 'tiger'];
-const POSES = ['idle', 'blink', 'waveA', 'waveB'];
+// The day screen's buddy is just its head (polish round 2): eyes open and a blink.
+const POSES = ['idle', 'blink'];
 const INK = [0x2b, 0x2d, 0x42];
 /** Sizes in dp (the app lays them out at these sizes). */
 const PLAY_DP = 96;
-/** The play button's picture is wider than tall: 96 x 80 dp. */
-const PLAY_H_DP = 80;
+/** The play button's picture: 96 x 80 dp lying down (gumdrop, jelly), 96 dp square standing up (front). */
+const isFront = (style) => style === 'front' || style === 'frontLean';
+const playHeight = (style) => (isFront(style) ? 96 : 80);
 const ENTRY_DP = 96;
 const BUDDY_DP = 150;
 /** Toy blocks: a square picture, the block standing on a soft shadow near the bottom. */
@@ -156,7 +160,15 @@ async function writeScaled(png, dir, name, wDp, hDp) {
 
 async function playButton(style) {
   const file = await still('PlayButton', { style });
-  return fit(file, await bbox([file], 4), PLAY_DP * 3, PLAY_H_DP * 3, true);
+  return fit(file, await bbox([file], 4), PLAY_DP * 3, playHeight(style) * 3, true);
+}
+
+/** The buddy's head pictures (every pose in the same crop), S x S, resting on the bottom edge. */
+async function buddyHeads(kind, S) {
+  const files = [];
+  for (const pose of POSES) files.push(await still('BuddyPose', { kind, pose, head: true }));
+  const box = await bbox(files, 6);
+  return Promise.all(files.map((f) => fit(f, box, S, S, true)));
 }
 
 async function storyEntry(kind) {
@@ -233,7 +245,24 @@ function glyphSvg(S, face, text, colour) {
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}"><text x="${cx}" y="${cy}" text-anchor="middle" font-family="Nunito, Arial Rounded MT Bold, Arial Black, Arial" font-weight="900" font-size="${fs}" fill="${colour}">${text}</text></svg>`);
 }
 
-if (blockPreview) {
+if (frontPreview) {
+  mkdirSync(path.join(root, 'out'), { recursive: true });
+  // the standing play buttons (two leans) and a few buddy heads, at 3x, on the forest
+  const cell = 330;
+  const comps = [];
+  const styles = ['front', 'frontLean'];
+  for (let i = 0; i < styles.length; i++) {
+    comps.push({ input: await shadow(PLAY_DP * 3, 72), left: i * cell + 20, top: 20 + 96 * 3 - 30 });
+    comps.push({ input: await playButton(styles[i]), left: i * cell + 20, top: 10 });
+  }
+  const kinds = ['bunny', 'lion', 'panda', 'owl'];
+  for (let i = 0; i < kinds.length; i++) {
+    const [idle] = await buddyHeads(kinds[i], 300);
+    comps.push({ input: idle, left: (i % 2) * cell + 15, top: cell + Math.floor(i / 2) * cell + 15 });
+  }
+  await sharp(forest(cell * 2, cell * 3)).composite(comps).png().toFile(path.join(root, 'out', 'ui-front.png'));
+  console.log(`  ${path.join(root, 'out', 'ui-front.png')}`);
+} else if (blockPreview) {
   mkdirSync(path.join(root, 'out'), { recursive: true });
   const S = BLOCK_DP * 3;
   const comps = [];
@@ -285,7 +314,7 @@ if (blockPreview) {
   const entries = [await storyEntry('tree'), await storyEntry('balloon')];
   const comps = [];
   plays.forEach(({ btn, s }, i) => {
-    comps.push({ input: s, left: i * cell + 26, top: 36 + PLAY_H_DP * 3 - 40 });
+    comps.push({ input: s, left: i * cell + 26, top: 36 + 80 * 3 - 40 });
     comps.push({ input: btn, left: i * cell + 26, top: 20 });
   });
   entries.forEach((e, i) => comps.push({ input: e, left: i * cell + 26, top: cell + 20 }));
@@ -310,7 +339,7 @@ if (blockPreview) {
   const dir = path.join(repo, 'apps/mobile/assets/ui');
   const lines = [];
   if (play) {
-    await writeScaled(await playButton(play), dir, 'play_button', PLAY_DP, PLAY_H_DP);
+    await writeScaled(await playButton(play), dir, 'play_button', PLAY_DP, playHeight(play));
     await writeScaled(await shadow(PLAY_DP * 3, 72), dir, 'play_shadow', PLAY_DP, 24);
     console.log(`play button: ${play}`);
   }
@@ -320,12 +349,9 @@ if (blockPreview) {
   }
   if (buddies) {
     for (const kind of KINDS) {
-      const files = [];
-      for (const pose of POSES) files.push(await still('BuddyPose', { kind, pose }));
-      const box = await bbox(files, 6);
-      for (let i = 0; i < POSES.length; i++)
-        await writeScaled(await fit(files[i], box, BUDDY_DP * 3, BUDDY_DP * 3, true), path.join(dir, 'buddy'), `${kind}_${POSES[i]}`, BUDDY_DP, BUDDY_DP);
-      console.log(`  buddy ${kind}`);
+      const pics = await buddyHeads(kind, BUDDY_DP * 3);
+      for (let i = 0; i < POSES.length; i++) await writeScaled(pics[i], path.join(dir, 'buddy'), `${kind}_${POSES[i]}`, BUDDY_DP, BUDDY_DP);
+      console.log(`  buddy head ${kind}`);
     }
   }
   // The list always names everything in assets/ui, so a partial run keeps the rest.
@@ -334,14 +360,17 @@ if (blockPreview) {
   lines.push('// A bundled picture (what require() gives in React Native).');
   lines.push('type Asset = number;');
   lines.push('');
-  lines.push(`/** The trail's 3D play button (${PLAY_DP} x ${PLAY_H_DP} dp, standing on its bottom edge) and its soft shadow (${PLAY_DP} x 24 dp). */`);
+  // The play button's size comes from the picture on disk, so a run without --play keeps it.
+  const playMeta = await sharp(path.join(dir, 'play_button.webp')).metadata();
+  lines.push(`/** The 3D play button (${playMeta.width} x ${playMeta.height} dp, resting on its bottom edge) and its soft shadow (${PLAY_DP} x 24 dp). */`);
   lines.push(`export const PLAY_ART: { button: Asset; shadow: Asset } = { button: ${req('play_button')}, shadow: ${req('play_shadow')} };`);
+  lines.push(`export const PLAY_SIZE = { width: ${playMeta.width}, height: ${playMeta.height} };`);
   lines.push('');
   lines.push(`/** The trail's Stories and Rhymes entry (${ENTRY_DP} dp square, outlined). */`);
   lines.push(`export const STORY_ENTRY_ART: Asset = ${req('story_entry')};`);
   lines.push('');
   lines.push(`export type BuddyPose = ${POSES.map((p) => `'${p}'`).join(' | ')};`);
-  lines.push(`/** Each buddy in 3D (${BUDDY_DP} dp square, standing on the bottom edge): idle, blink and two waving frames. */`);
+  lines.push(`/** Each buddy's head in 3D (${BUDDY_DP} dp square, resting on the bottom edge): eyes open, and a blink. */`);
   lines.push('export const BUDDY_ART: Record<string, Record<BuddyPose, Asset>> = {');
   for (const kind of KINDS) lines.push(`  ${kind}: { ${POSES.map((p) => `${p}: ${req(`buddy/${kind}_${p}`)}`).join(', ')} },`);
   lines.push('};');

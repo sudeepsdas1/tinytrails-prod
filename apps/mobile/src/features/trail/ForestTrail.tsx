@@ -1,6 +1,6 @@
 import { Illustration, hasIllustration } from '@tinytrails/art';
 import type { OutlineEntry } from '@tinytrails/content';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -14,7 +14,9 @@ import Svg, { Path } from 'react-native-svg';
 import { Text } from '@/components/ui';
 import { Play3D } from '@/features/ui3d/Play3D';
 import { colors, spacing, touch } from '@/theme/tokens';
-import { MONTH_SCENERY, propFor, surpriseAnimal } from './scenery';
+import { giftForDay } from '@/features/gifts/gifts';
+import { MONTH_SCENERY, propFor } from './scenery';
+import { TrailGift } from './TrailGift';
 import { useTrailWalk } from './walk';
 
 export const DAY_ROW = 128;
@@ -44,17 +46,30 @@ export function buildForestRows(
 
 const sway = (i: number) => Math.sin(i * 0.8);
 
-function Buddy({ buddy, dx, dy }: { buddy: string; dx: number; dy: number }) {
+/**
+ * The buddy beside the next day. After a day is finished it waits on that day (`dx`, `dy` away)
+ * until the trail is seen again (`go`), then walks to the next one.
+ */
+function Buddy({ buddy, dx, dy, go }: { buddy: string; dx: number; dy: number; go: boolean }) {
   const [walk] = useState(() => new Animated.Value(0));
   const [bob] = useState(() => new Animated.Value(0));
   useEffect(() => {
+    if (!dx && !dy) {
+      walk.setValue(0);
+      return;
+    }
     walk.setValue(1);
-    Animated.timing(walk, {
+    if (!go) return;
+    const anim = Animated.timing(walk, {
       toValue: 0,
       duration: 1400,
       easing: Easing.inOut(Easing.quad),
       useNativeDriver: true,
-    }).start();
+    });
+    anim.start();
+    return () => anim.stop();
+  }, [walk, dx, dy, go]);
+  useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(bob, { toValue: 1, duration: 500, useNativeDriver: true }),
@@ -63,7 +78,7 @@ function Buddy({ buddy, dx, dy }: { buddy: string; dx: number; dy: number }) {
     );
     loop.start();
     return () => loop.stop();
-  }, [walk, bob, dx, dy]);
+  }, [bob]);
   return (
     <Animated.View
       pointerEvents="none"
@@ -87,30 +102,10 @@ function Buddy({ buddy, dx, dy }: { buddy: string; dx: number; dy: number }) {
   );
 }
 
-function Animal({ slug }: { slug: string }) {
-  const [hop] = useState(() => new Animated.Value(0));
-  const go = () =>
-    Animated.sequence([
-      Animated.timing(hop, { toValue: -26, duration: 160, useNativeDriver: true }),
-      Animated.timing(hop, { toValue: 0, duration: 200, useNativeDriver: true }),
-      Animated.timing(hop, { toValue: -14, duration: 120, useNativeDriver: true }),
-      Animated.timing(hop, { toValue: 0, duration: 140, useNativeDriver: true }),
-    ]).start();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`A ${slug.replace(/_/g, ' ')} is waiting`}
-      onPress={go}
-      style={styles.animal}
-    >
-      <Animated.View style={{ transform: [{ translateY: hop }] }}>
-        <Illustration slug={hasIllustration(slug) ? slug : 'star'} size={76} />
-      </Animated.View>
-    </Pressable>
-  );
-}
+/** Size of the gift picture beside every 10th day. */
+const GIFT_SIZE = 100;
 
-/** The trail as a forest: a winding path, scenery that changes each month, an animal every 10th day. */
+/** The trail as a forest: a winding path, scenery that changes each month, a gift every 10th day. */
 export function ForestTrail({
   outline,
   themes,
@@ -121,6 +116,7 @@ export function ForestTrail({
   onOpen,
   onLocked,
   header,
+  paused = false,
 }: {
   outline: readonly OutlineEntry[];
   themes: Record<number, string>;
@@ -132,6 +128,8 @@ export function ForestTrail({
   onOpen: (day: number) => void;
   onLocked: (day: number) => void;
   header?: React.ReactElement;
+  /** Another screen is on top (a day): the buddy's walk waits until the trail is seen again. */
+  paused?: boolean;
 }) {
   const { width } = useWindowDimensions();
   const rows = useMemo(() => buildForestRows(outline, themes), [outline, themes]);
@@ -154,14 +152,12 @@ export function ForestTrail({
     0,
     rows.findIndex((r) => r.kind === 'day' && r.entry.day === nextDay) - 2,
   );
-  const cleared = useRef(false);
+  // The walk is over a moment after the trail is seen again.
   useEffect(() => {
-    if (walkFrom !== null && !cleared.current) {
-      cleared.current = true;
-      const id = setTimeout(clearWalk, 1600);
-      return () => clearTimeout(id);
-    }
-  }, [walkFrom, clearWalk]);
+    if (walkFrom === null || paused) return;
+    const id = setTimeout(clearWalk, 1600);
+    return () => clearTimeout(id);
+  }, [walkFrom, paused, clearWalk]);
 
   const renderItem = ({ item }: { item: Row }) => {
     if (item.kind === 'month') {
@@ -184,7 +180,12 @@ export function ForestTrail({
     const open = isOpen(entry.day);
     const isNext = entry.day === nextDay;
     const prop = propFor(entry.month, index);
-    const animal = surpriseAnimal(entry.day);
+    const gift = giftForDay(entry.day);
+    // The gift stands left of the stone (the buddy is on the right), or right past the buddy
+    // where the path is too near the left edge.
+    const giftLeft = width / 2 + x - touch.child / 2 - GIFT_SIZE * 0.82;
+    const giftAt =
+      giftLeft >= 0 ? giftLeft : width / 2 + x + touch.child / 2 + (isNext ? 84 : 0) - GIFT_SIZE * 0.12;
     const ground = MONTH_SCENERY[entry.month]?.ground;
     return (
       <View style={{ height: DAY_ROW, width, backgroundColor: ground }}>
@@ -205,9 +206,9 @@ export function ForestTrail({
         >
           <Illustration slug={hasIllustration(prop.slug) ? prop.slug : 'trail_bush'} size={80} />
         </View>
-        {animal ? (
-          <View style={[styles.animalWrap, { left: width / 2 + x - (x > 0 ? 150 : -80) }]}>
-            <Animal slug={animal} />
+        {gift ? (
+          <View style={[styles.giftWrap, { left: giftAt }]}>
+            <TrailGift day={entry.day} won={done} size={GIFT_SIZE} onPress={(d) => (open ? onOpen(d) : onLocked(d))} />
           </View>
         ) : null}
         <View style={[styles.nodeWrap, { left: width / 2 + x - touch.child / 2 }]}>
@@ -237,6 +238,7 @@ export function ForestTrail({
               buddy={buddy}
               dx={walkFrom !== null && walkFrom === entry.day - 1 ? xPrev - x : 0}
               dy={walkFrom !== null && walkFrom === entry.day - 1 ? -DAY_ROW : 0}
+              go={!paused}
             />
           </View>
         ) : null}
@@ -290,11 +292,5 @@ const styles = StyleSheet.create({
   nodeDone: { backgroundColor: '#FFF3C4', borderColor: '#E6A800' },
   buddyAnchor: { position: 'absolute', top: -8 },
   buddy: {},
-  animalWrap: { position: 'absolute', top: 30 },
-  animal: {
-    minWidth: touch.child,
-    minHeight: touch.child,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  giftWrap: { position: 'absolute', top: NODE_Y - GIFT_SIZE * 0.6 },
 });

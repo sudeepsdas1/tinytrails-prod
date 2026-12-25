@@ -42,11 +42,11 @@ describe('the day screen', () => {
     expect(nextOrder(activities, orders)).toBe(orders[0]);
   });
 
-  it('has a 3D buddy, with all four pictures, for every buddy a child can pick', async () => {
+  it('has a 3D buddy head, with both pictures, for every buddy a child can pick', async () => {
     for (const b of BUDDIES) {
       const art = BUDDY_ART[b];
       expect(art).toBeTruthy();
-      for (const pose of ['idle', 'blink', 'waveA', 'waveB'] as const) expect(art![pose]).toBeTruthy();
+      for (const pose of ['idle', 'blink'] as const) expect(art![pose]).toBeTruthy();
     }
     await render(<Buddy3D buddy="tiger" />);
     expect(screen.getByLabelText('Your buddy, the tiger')).toBeTruthy();

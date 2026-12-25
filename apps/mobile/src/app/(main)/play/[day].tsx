@@ -22,10 +22,10 @@ export default function PlayDay() {
 
   if (!day || !open) {
     return (
-      <Screen footer={<Button label="Back to the trail" onPress={() => router.replace('/home')} />}>
+      <Screen footer={<Button label="Back to the trail" onPress={() => router.dismissTo('/home')} />}>
         <Text variant="title">This chapter is not open yet.</Text>
       </Screen>
     );
   }
-  return <DayPlayer key={day.id} child={active} day={day} onExit={() => router.replace('/home')} />;
+  return <DayPlayer key={day.id} child={active} day={day} onExit={() => router.dismissTo('/home')} />;
 }

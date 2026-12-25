@@ -151,6 +151,13 @@
       "value": "being careful when climbing",
       "targetSeconds": 55,
       "tune": "traditional",
+      "bpm": 108,
+      "rhythm": [
+        "HUMP-ty DUMP-ty SAT on a WALL",
+        "HUMP-ty DUMP-ty HAD a great FALL",
+        "ALL the king's HOR-ses and ALL the king's MEN",
+        "COULD-n't put HUMP-ty to-GETH-er a-GAIN"
+      ],
       "lines": [
         "Humpty Dumpty sat on a wall,",
         "Humpty Dumpty had a great fall.",
@@ -206,6 +213,13 @@
       "value": "helping each other",
       "targetSeconds": 55,
       "tune": "traditional",
+      "bpm": 108,
+      "rhythm": [
+        "JACK and JILL went UP the HILL",
+        "to FETCH a PAIL of WA-ter",
+        "JACK fell DOWN and BROKE his CROWN",
+        "and JILL came TUM-bling AF-ter"
+      ],
       "lines": [
         "Jack and Jill went up the hill",
         "To fetch a pail of water;",
@@ -261,6 +275,14 @@
       "value": "counting and time",
       "targetSeconds": 50,
       "tune": "traditional",
+      "bpm": 112,
+      "rhythm": [
+        "HICK-o-ry DICK-o-ry DOCK",
+        "the MOUSE ran UP the CLOCK",
+        "the CLOCK struck ONE",
+        "the MOUSE ran DOWN",
+        "HICK-o-ry DICK-o-ry DOCK"
+      ],
       "lines": [
         "Hickory, dickory, dock,",
         "The mouse ran up the clock;",
@@ -318,6 +340,13 @@
       "value": "caring for animals, friendship",
       "targetSeconds": 60,
       "tune": "traditional",
+      "bpm": 104,
+      "rhythm": [
+        "MA-ry HAD a LIT-tle LAMB",
+        "its FLEECE was WHITE as SNOW",
+        "and EV-ery-WHERE that MA-ry WENT",
+        "the LAMB was SURE to GO"
+      ],
       "lines": [
         "Mary had a little lamb,",
         "Its fleece was white as snow;",
@@ -373,6 +402,14 @@
       "value": "counting to 10",
       "targetSeconds": 70,
       "tune": "chanted",
+      "bpm": 100,
+      "rhythm": [
+        "ONE, TWO, BUCK-le my SHOE",
+        "THREE, FOUR, KNOCK at the DOOR",
+        "FIVE, SIX, PICK up STICKS",
+        "SEV-en, EIGHT, LAY them STRAIGHT",
+        "NINE, TEN, a BIG fat HEN"
+      ],
       "lines": [
         "One, two, buckle my shoe;",
         "Three, four, knock at the door;",
@@ -436,6 +473,13 @@
       "value": "teamwork and rhythm",
       "targetSeconds": 50,
       "tune": "traditional",
+      "bpm": 60,
+      "rhythm": [
+        "ROW, ROW, ROW your BOAT",
+        "GENT-ly DOWN the STREAM",
+        "MER-ri-ly, MER-ri-ly, MER-ri-ly, MER-ri-ly",
+        "LIFE is BUT a DREAM"
+      ],
       "lines": [
         "Row, row, row your boat,",
         "Gently down the stream.",
@@ -485,6 +529,13 @@
       "value": "cooking together, letter B",
       "targetSeconds": 45,
       "tune": "chanted",
+      "bpm": 100,
+      "rhythm": [
+        "PAT-a-CAKE, PAT-a-CAKE, BA-ker's MAN",
+        "BAKE me a CAKE as FAST as you CAN",
+        "PAT it and PRICK it and MARK it with B",
+        "PUT it in the OV-en for BA-by and ME"
+      ],
       "lines": [
         "Pat-a-cake, pat-a-cake, baker's man,",
         "Bake me a cake as fast as you can;",
@@ -540,6 +591,16 @@
       "value": "sharing, counting 1 and 2",
       "targetSeconds": 45,
       "tune": "traditional",
+      "bpm": 100,
+      "rhythm": [
+        "HOT CROSS BUNS! HOT CROSS BUNS!",
+        "ONE a PEN-ny, TWO a PEN-ny",
+        "HOT CROSS BUNS!",
+        "IF you HAVE no DAUGH-ters",
+        "GIVE them TO your SONS",
+        "ONE a PEN-ny, TWO a PEN-ny",
+        "HOT CROSS BUNS!"
+      ],
       "lines": [
         "Hot cross buns! Hot cross buns!",
         "One a penny, two a penny,",
@@ -601,6 +662,29 @@
       "value": "animal names and sounds",
       "targetSeconds": 100,
       "tune": "traditional",
+      "bpm": 116,
+      "rhythm": [
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "AND on that FARM he HAD a COW, E-I-E-I-O",
+        "with a MOO-MOO HERE, and a MOO-MOO THERE",
+        "HERE a MOO, THERE a MOO, EV-ery-where a MOO-MOO",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "AND on that FARM he HAD a DUCK, E-I-E-I-O",
+        "with a QUACK-QUACK HERE, and a QUACK-QUACK THERE",
+        "HERE a QUACK, THERE a QUACK, EV-ery-where a QUACK-QUACK",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "AND on that FARM he HAD a SHEEP, E-I-E-I-O",
+        "with a BAA-BAA HERE, and a BAA-BAA THERE",
+        "HERE a BAA, THERE a BAA, EV-ery-where a BAA-BAA",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O",
+        "AND on that FARM he HAD a DOG, E-I-E-I-O",
+        "with a WOOF-WOOF HERE, and a WOOF-WOOF THERE",
+        "HERE a WOOF, THERE a WOOF, EV-ery-where a WOOF-WOOF",
+        "OLD mac-DON-ald HAD a FARM, E-I-E-I-O"
+      ],
       "lines": [
         "Old MacDonald had a farm, E-I-E-I-O!",
         "And on that farm he had a cow, E-I-E-I-O!",
@@ -700,6 +784,13 @@
       "value": "trying again",
       "targetSeconds": 50,
       "tune": "traditional",
+      "bpm": 100,
+      "rhythm": [
+        "the IT-sy BIT-sy SPI-der CLIMBED up the WA-ter SPOUT",
+        "DOWN came the RAIN and WASHED the SPI-der OUT",
+        "OUT came the SUN and DRIED up ALL the RAIN",
+        "and the IT-sy BIT-sy SPI-der CLIMBED up the SPOUT a-GAIN"
+      ],
       "lines": [
         "The itsy bitsy spider climbed up the water spout.",
         "Down came the rain and washed the spider out.",
@@ -755,6 +846,14 @@
       "value": "body words, counting to 5",
       "targetSeconds": 40,
       "tune": "chanted",
+      "bpm": 96,
+      "rhythm": [
+        "THIS lit-tle PIG-gy WENT to MAR-ket",
+        "THIS lit-tle PIG-gy STAYED HOME",
+        "THIS lit-tle PIG-gy HAD ROAST BEEF",
+        "THIS lit-tle PIG-gy HAD NONE",
+        "and THIS lit-tle PIG-gy CRIED \"WEE, WEE, WEE!\" ALL the WAY HOME"
+      ],
       "lines": [
         "This little piggy went to market,",
         "This little piggy stayed home,",
@@ -826,6 +925,13 @@
       "value": "imagination and silly fun",
       "targetSeconds": 45,
       "tune": "traditional",
+      "bpm": 108,
+      "rhythm": [
+        "HEY DID-dle DID-dle, the CAT and the FID-dle",
+        "the COW jumped O-ver the MOON",
+        "the LIT-tle DOG LAUGHED to SEE such SPORT",
+        "and the DISH ran a-WAY with the SPOON"
+      ],
       "lines": [
         "Hey diddle diddle, the cat and the fiddle,",
         "The cow jumped over the moon;",
@@ -881,6 +987,13 @@
       "value": "patience; things come back",
       "targetSeconds": 50,
       "tune": "traditional",
+      "bpm": 104,
+      "rhythm": [
+        "LIT-tle BO-PEEP has LOST her SHEEP",
+        "and DOES-n't KNOW where to FIND them",
+        "LEAVE them a-LONE, and THEY'LL come HOME",
+        "WAG-ging their TAILS be-HIND them"
+      ],
       "lines": [
         "Little Bo-Peep has lost her sheep,",
         "And doesn't know where to find them;",
@@ -1004,6 +1117,13 @@
       "value": "sharing",
       "targetSeconds": 45,
       "tune": "new",
+      "bpm": 100,
+      "rhythm": [
+        "i have ONE, and YOU have NONE",
+        "LET'S SHARE it, NOW we BOTH have FUN",
+        "ONE for YOU and ONE for ME",
+        "SHAR-ing MAKES us HAP-py, SEE"
+      ],
       "lines": [
         "I have one, and you have none,",
         "Let's share it, now we both have fun!",
@@ -1053,6 +1173,13 @@
       "value": "please, thank you, sorry",
       "targetSeconds": 50,
       "tune": "new",
+      "bpm": 104,
+      "rhythm": [
+        "PLEASE is a MA-gic WORD, O-pen UP the DOOR",
+        "THANK you is a MA-gic WORD, it MAKES us SMILE some MORE",
+        "SOR-ry is a MA-gic WORD when SOME-one's FEEL-ing SAD",
+        "THREE lit-tle MA-gic WORDS to MAKE our FRIENDS feel GLAD"
+      ],
       "lines": [
         "Please is a magic word, open up the door,",
         "Thank you is a magic word, it makes us smile some more,",
@@ -1102,6 +1229,13 @@
       "value": "brushing teeth",
       "targetSeconds": 60,
       "tune": "new",
+      "bpm": 108,
+      "rhythm": [
+        "BRUSH, BRUSH, BRUSH your TEETH, UP and DOWN and ROUND",
+        "BRUSH the TOP and BRUSH the BOT-tom, HEAR the BRUSH-ing SOUND",
+        "SCRUB a-WAY the SUG-ar BUGS, SHI-ny, CLEAN and WHITE",
+        "BRUSH them IN the MORN-ing AND a-GAIN be-FORE the NIGHT"
+      ],
       "lines": [
         "Brush, brush, brush your teeth, up and down and round,",
         "Brush the top and brush the bottom, hear the brushing sound!",
@@ -1151,6 +1285,13 @@
       "value": "tidying up",
       "targetSeconds": 45,
       "tune": "new",
+      "bpm": 108,
+      "rhythm": [
+        "TI-dy UP, TI-dy UP, TOYS go IN the BOX",
+        "BLOCKS and BALLS and TED-dy BEARS and ALL our LIT-tle SOCKS",
+        "TI-dy UP, TI-dy UP, EV-ery-thing IN its PLACE",
+        "NOW our ROOM is HAP-py, LOOK at its SMIL-ing FACE"
+      ],
       "lines": [
         "Tidy up, tidy up, toys go in the box,",
         "Blocks and balls and teddy bears and all our little socks!",
@@ -1194,6 +1335,13 @@
       "value": "gratitude",
       "targetSeconds": 40,
       "tune": "new",
+      "bpm": 96,
+      "rhythm": [
+        "THANK you, SUN, for HELP-ing the GRAIN",
+        "THANK you, CLOUDS, for GIV-ing us RAIN",
+        "THANK you, FARM-ers, for ALL you DO",
+        "THANK you, MA-ma, i LOVE you TOO"
+      ],
       "lines": [
         "Thank you, sun, for helping the grain,",
         "Thank you, clouds, for giving us rain,",
@@ -1249,6 +1397,13 @@
       "value": "courage",
       "targetSeconds": 45,
       "tune": "new",
+      "bpm": 92,
+      "rhythm": [
+        "when the NIGHT is DARK and i feel SMALL",
+        "i TAKE a BIG BREATH, i STAND up TALL",
+        "i HOLD my TED-dy, i COUNT ONE, TWO, THREE",
+        "i CAN be BRAVE, BRAVE LIT-tle ME"
+      ],
       "lines": [
         "When the night is dark and I feel small,",
         "I take a big breath, I stand up tall,",
@@ -1304,6 +1459,21 @@
       "value": "counting down from 5",
       "targetSeconds": 60,
       "tune": "new",
+      "bpm": 96,
+      "rhythm": [
+        "FIVE lit-tle FIRE-flies, GLOW-ing IN the NIGHT",
+        "ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT",
+        "FOUR lit-tle FIRE-flies, GLOW-ing IN the NIGHT",
+        "ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT",
+        "THREE lit-tle FIRE-flies, GLOW-ing IN the NIGHT",
+        "ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT",
+        "TWO lit-tle FIRE-flies, GLOW-ing IN the NIGHT",
+        "ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT",
+        "ONE lit-tle FIRE-fly, GLOW-ing IN the NIGHT",
+        "ONE flew HOME to SLEEP, good-NIGHT, LIT-tle LIGHT",
+        "NO lit-tle FIRE-flies, the FOR-est GOES to SLEEP",
+        "CLOSE your EYES, LIT-tle ONE, the NIGHT is CALM and DEEP"
+      ],
       "lines": [
         "Five little fireflies, glowing in the night,",
         "One flew home to sleep, goodnight, little light!",

@@ -7,9 +7,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  * frames, and also when the trail closes normally (another screen, app in the background), since
  * that was not a crash. Only if the app dies while 3D is starting (a native crash the error
  * boundary cannot catch) is `starting` still set at the next launch: then that launch uses the flat
- * trail, and 3D is tried once more on the launch after. Two crashes in a row turn 3D off.
+ * trail, and 3D is tried once more on the launch after. Two crashes in a row turn 3D off (three
+ * on a phone where 3D has already worked: there a closed app is more likely a parent swiping it
+ * away than a crash).
  *
- * A JavaScript error caught in the GL loop also turns 3D off. Every reason is saved and shown in
+ * A JavaScript error caught in the GL loop turns 3D off on a phone where it never worked. Where it
+ * has worked, the error is most likely a passing one (low memory), so only that visit falls back to
+ * the flat trail (home.tsx first starts 3D once more). Every reason is saved and shown in
  * Grown-ups > Testing tools ("3D trail"), which can also turn 3D back on.
  *
  * v2: phones that the first guard (v1) left on the flat trail try 3D again.
@@ -17,6 +21,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // v3: builds up to da84d07 recorded a false "off" (the lower-case JSX tag bug in home.tsx), so start fresh.
 const KEY = 'tinytrails-trail3d-v3';
 const CRASHES_BEFORE_OFF = 2;
+const CRASHES_BEFORE_OFF_IF_WORKED = 3;
 
 export interface Trail3dState {
   /** 3D was starting and has not drawn yet. Still set at launch = the app died while starting. */
@@ -61,7 +66,7 @@ export async function canTry3d(): Promise<boolean> {
   if (v.off) return false;
   if (!v.starting) return true;
   const crashes = v.crashes + 1;
-  const off = crashes >= CRASHES_BEFORE_OFF;
+  const off = crashes >= (v.worked ? CRASHES_BEFORE_OFF_IF_WORKED : CRASHES_BEFORE_OFF);
   await write({
     ...v,
     starting: false,
@@ -90,10 +95,13 @@ export async function markStopped(): Promise<void> {
   if (v.starting) await write({ ...v, starting: false });
 }
 
-/** Call when the 3D view failed in a way we caught: use the flat trail from now on. */
+/**
+ * Call when the 3D view failed in a way we caught. On a phone where 3D never worked it stays off
+ * from now on; where it has worked, the reason is only noted (the caller falls back for now).
+ */
 export async function markBroken(reason: string): Promise<void> {
   const v = await read3dState();
-  await write({ ...v, starting: false, off: true, reason });
+  await write({ ...v, starting: false, off: v.off || !v.worked, reason });
 }
 
 /** Testing tools: try the 3D trail again. */
@@ -102,7 +110,7 @@ export const reset3d = (): Promise<void> => write(EMPTY);
 /** One line for Testing tools. */
 export function describe3d(v: Trail3dState): string {
   if (v.off) return `Off: ${v.reason ?? 'unknown reason'}`;
-  if (v.worked) return 'On: the 3D trail works on this phone.';
+  if (v.worked) return v.reason ? `On: works on this phone. Last problem: ${v.reason}` : 'On: the 3D trail works on this phone.';
   if (v.reason) return `On, trying again. Last problem: ${v.reason}`;
   return 'On: not shown yet.';
 }

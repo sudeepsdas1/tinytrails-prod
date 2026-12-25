@@ -1,7 +1,16 @@
-"""Sings a rhyme on a beat with the recorded voice (polish round 6). See docs/voice-audio.md.
+"""Music for the rhymes, made here from sine waves and noise. See docs/voice-audio.md.
+
+  python -I rhyme_tune.py --sing-along [--ids ...] [--app]
+      The sing-along (what the app plays): the tune with no voice, for a grown-up and child to sing
+      to while the words light up on the beat. No voice model, nothing downloaded, no AI. Writes
+      out/rhymes/sing/<id>.m4a and <id>.json (when each line and word comes) for every rhyme, and an
+      index.html to listen. With --app it also copies the rhymes the app can play (those with
+      pictures) to apps/mobile/assets/rhymes and writes src/features/stories/singalong.generated.ts.
 
   python -I rhyme_tune.py --model-dir DIR [--ids rhyme-twinkle,rhyme-baa-baa,rhyme-sugar-secret]
                           [--out out/rhymes]
+      The earlier samples (polish round 6), sung by the Kokoro voice. Not used in the app: rhymes
+      use no AI voice.
 
 For each rhyme (it needs `bpm` and `rhythm` in packages/content/stories/library.json and a tune in
 rhymes/melodies.json) it writes two versions, <id>-slower.m4a and <id>-livelier.m4a, the same music
@@ -22,7 +31,6 @@ from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
-from kokoro_onnx import Kokoro
 
 SR = 24000
 HOP = 240  # 10 ms frames for the loudness curve
@@ -30,6 +38,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 LIBRARY = REPO / "packages" / "content" / "stories" / "library.json"
 MELODIES = HERE / "rhymes" / "melodies.json"
+APP = REPO / "apps" / "mobile"
+STORY_ART = APP / "src" / "features" / "stories" / "art.generated.ts"
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 #            tempo   voice speed  claps
@@ -43,6 +53,55 @@ def midi(name):
 
 def hz(m):
     return 440.0 * 2 ** ((m - 69) / 12)
+
+
+def auto_beats(syls):
+    """On the beat from the stresses: each stressed syllable starts a beat and shares it with the
+    unstressed ones after it; unstressed ones before the first stress are half-beat pickups; the
+    last stress of the line holds for two beats (three if that keeps the phrase an even length)."""
+    n = len(syls)
+    stressed = [k for k, s in enumerate(syls) if s["stressed"]]
+    if not stressed:
+        return [1.0] * n
+    out = [0.5] * n
+    for j, k in enumerate(stressed):
+        end = stressed[j + 1] if j + 1 < len(stressed) else n
+        last = j == len(stressed) - 1
+        foot = (2.0 if len(stressed) % 2 == 1 else 3.0) if last else 1.0
+        m = end - k
+        if m == 1:
+            out[k] = foot
+        elif m == 3 and not last:
+            out[k:end] = [1 / 3] * 3
+        else:
+            out[k] = foot - 0.5 * (m - 1) if foot - 0.5 * (m - 1) >= 0.5 else foot / 2
+            for u in range(k + 1, end):
+                out[u] = (foot - out[k]) / (m - 1)
+    return out
+
+
+def beats_of(tok):
+    """'1.5', '.5', '2/3' -> beats."""
+    if "/" in tok:
+        a, b = tok.split("/")
+        return float(a) / float(b)
+    return float(tok)
+
+
+def parse_line(line, syls):
+    """A melody line as [(note or 'r', beats)]: a list of [note, beats], or a string of notes
+    ('E5:1.5', 'r:1' for a rest, 1 beat if no colon); a string with no beats at all is put on the
+    beat from the stresses (auto_beats)."""
+    if isinstance(line, list):
+        return [(n, float(b)) for n, b in line]
+    toks = line.split()
+    if not any(":" in t for t in toks):
+        return list(zip(toks, auto_beats(syls)))
+    out = []
+    for t in toks:
+        name, _, b = t.partition(":")
+        out.append((name, beats_of(b) if b else 1.0))
+    return out
 
 
 def syllables(rhythm_line):
@@ -94,9 +153,9 @@ def stretch(x, start, end, target, lift=1.0):
     return np.pad(y, (0, target - len(y))) if len(y) < target else y
 
 
-def encode(samples, path):
+def encode(samples, path, rate="96k"):
     cmd = [FF, "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-           "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(path)]
+           "-c:a", "aac", "-b:a", rate, "-movflags", "+faststart", str(path)]
     subprocess.run(cmd, input=samples.astype("<f4").tobytes(), check=True)
 
 
@@ -280,7 +339,9 @@ def render(item, melody, kokoro, voice, version):
     tempo, speed, claps = VERSIONS[version]
     bpm = item["bpm"] * tempo
     spb = 60.0 / bpm
-    lines = melody["lines"]
+    lines = [parse_line(ln, syllables(r)) for ln, r in zip(melody["lines"], item["rhythm"])]
+    if any(n == "r" for ln in lines for n, _ in ln):
+        raise SystemExit(f"{item['id']}: the sung version cannot rest; use --sing-along")
     intro = 4
     total_beats = intro + sum(sum(b for _, b in ln) for ln in lines) + sum(b for _, b in melody.get("ending", [])) + 4
     n = int((total_beats * spb + 3) * SR)
@@ -344,6 +405,156 @@ def render(item, melody, kokoro, voice, version):
                           "seconds": round(end / SR, 2)}
 
 
+def sing_along(item, melody):
+    """The tune with no voice, at the calmer tempo, and when each line and word comes.
+
+    Returns (audio, info): info has `seconds` (the length) and, for each line, `start` and `end`
+    (its first note and the end of its last one) and `words` (when each word's first note comes),
+    in seconds from the start of the audio."""
+    spb = 60.0 / item["bpm"]
+    syls_by_line = [syllables(r) for r in item["rhythm"]]
+    lines = [parse_line(ln, s) for ln, s in zip(melody["lines"], syls_by_line)]
+    for li, (ln, syls) in enumerate(zip(lines, syls_by_line)):
+        notes = [n for n, _ in ln if n != "r"]
+        if len(notes) != len(syls):
+            raise SystemExit(f"{item['id']} line {li + 1}: {len(syls)} syllables but {len(notes)} notes")
+    # Auto lines: the next line's pickup comes out of this line's last note, so the beats stay even.
+    for li in range(len(lines) - 1):
+        nxt = lines[li + 1]
+        if isinstance(melody["lines"][li + 1], str) and ":" not in melody["lines"][li + 1]:
+            pick = 0.0
+            for (n, b), s in zip(nxt, syls_by_line[li + 1]):
+                if s["stressed"]:
+                    break
+                pick += b
+            name, b = lines[li][-1]
+            if pick and b - pick >= 1:
+                lines[li][-1] = (name, b - pick)
+    intro = 4
+    body = sum(b for ln in lines for _, b in ln)
+    n = int(((intro + body + 6) * spb + 3) * SR)
+    lead_t, bass_t, beat_t = (np.zeros(n, dtype=np.float32) for _ in range(3))
+    t0 = intro * spb
+    # A bar to count in: the key note and its fifth, so the singer hears where the tune starts.
+    tonic = midi("C5")
+    for b, m in [(0, tonic), (2, tonic + 7)]:
+        add(lead_t, b * spb, glock(hz(m), 0.7))
+        add(bass_t, b * spb, bass(hz(48), 0.8))
+    timeline = []
+    pos = 0.0
+    for ln, syls in zip(lines, syls_by_line):
+        start = None
+        words = {}
+        k = 0
+        for name, beats in ln:
+            if name != "r":
+                at = t0 + pos * spb
+                s = syls[k]
+                start = at if start is None else start
+                words.setdefault(s["word"], at)
+                m = midi(name)
+                add(lead_t, at, glock(hz(m), 1.0 if s["stressed"] else 0.75))
+                if abs(pos - round(pos / 2) * 2) < 1e-6:
+                    add(bass_t, at, bass(hz(chord_root(m))))
+                k += 1
+            pos += beats
+        timeline.append({"start": round(start, 3), "end": round(t0 + pos * spb, 3),
+                         "words": [round(words[w], 3) for w in sorted(words)]})
+    # A rising C chord to finish.
+    for k, m in enumerate([72, 76, 79, 84]):
+        add(lead_t, t0 + (pos + k * 0.5) * spb, glock(hz(m), 0.8))
+    add(bass_t, t0 + pos * spb, bass(hz(48)))
+    end_beats = pos + 4
+    b = 0.0
+    while b < intro + end_beats - 2:
+        on_beat = abs(b - round(b)) < 1e-6
+        add(beat_t, b * spb, shaker(1.0 if on_beat else 0.55))
+        b += 0.5
+    for t in (lead_t, bass_t, beat_t):
+        t /= np.abs(t).max() + 1e-9
+    end = int(((intro + end_beats) * spb + 1.5) * SR)
+    mix = 0.62 * lead_t + 0.28 * bass_t + 0.16 * beat_t
+    mix = np.tanh(1.2 * mix[:end]) / np.tanh(1.2)
+    mix *= 0.89 / (np.abs(mix).max() + 1e-9)
+    return mix, {"id": item["id"], "bpm": item["bpm"], "seconds": round(end / SR, 2), "lines": timeline}
+
+
+SING_PAGE = """<!doctype html><meta charset="utf-8"><title>Tiny Trails sing-along rhymes</title>
+<style>body{{font:16px system-ui;margin:2rem;max-width:760px}}td{{padding:.4rem .8rem}}audio{{width:300px}}</style>
+<h1>Sing-along rhymes</h1><p>The tune of each rhyme with no voice, as the app plays it (the words
+light up on the beat). Made from sine waves and noise; local files only.</p>
+<table>{rows}</table>"""
+
+TS_HEAD = """// Written by tools/voice/rhyme_tune.py --sing-along --app. Do not edit.
+// A bundled sound (what require() gives in React Native).
+type Asset = number;
+
+export interface SingLine {
+  /** When the line's first note comes, and when its last note ends (seconds into the music). */
+  start: number;
+  end: number;
+  /** When each word's first note comes. */
+  words: number[];
+}
+
+export interface SingTrack {
+  audio: Asset;
+  /** Length of the music, with its count-in and ending. */
+  seconds: number;
+  lines: SingLine[];
+}
+
+/** The sing-along music of each rhyme the app can play: the tune, no voice (see docs/voice-audio.md). */
+export const SING_TRACKS: Record<string, SingTrack> = {
+"""
+
+
+def app_rhymes():
+    """The rhymes the app can play: those with bundled pictures."""
+    text = STORY_ART.read_text(encoding="utf8")
+    return sorted(set(re.findall(r'^\s+"(rhyme-[a-z0-9-]+)": \{', text, flags=re.M)))
+
+
+def main_sing(args, library, melodies):
+    ids = args.ids.split(",") if args.ids else [i for i in library if i.startswith("rhyme-")]
+    out = args.out / "sing"
+    out.mkdir(parents=True, exist_ok=True)
+    rows, infos = [], {}
+    for rid in ids:
+        item = library[rid]
+        if not item.get("rhythm") or not item.get("bpm") or rid not in melodies:
+            raise SystemExit(f"{rid}: needs bpm and rhythm in library.json and a tune in melodies.json")
+        audio, info = sing_along(item, melodies[rid])
+        encode(audio, out / f"{rid}.m4a", "64k")
+        (out / f"{rid}.json").write_text(json.dumps(info, indent=1), encoding="utf8")
+        infos[rid] = info
+        print(f"  {rid}.m4a  {info['bpm']} bpm  {info['seconds']} s")
+        rows.append(f'<tr><td>{item["title"]}</td><td><audio controls src="{rid}.m4a"></audio></td>'
+                    f'<td>{info["seconds"]:.0f} s</td></tr>')
+    (out / "index.html").write_text(SING_PAGE.format(rows="".join(rows)), encoding="utf8")
+    print(f"open {out / 'index.html'}")
+    if not args.app:
+        return
+    assets = APP / "assets" / "rhymes"
+    assets.mkdir(parents=True, exist_ok=True)
+    keep = [r for r in app_rhymes() if r in infos]
+    for old in assets.glob("*.m4a"):
+        if old.stem not in keep:
+            old.unlink()
+    body = []
+    for rid in keep:
+        (assets / f"{rid}.m4a").write_bytes((out / f"{rid}.m4a").read_bytes())
+        info = infos[rid]
+        lines = ",\n".join(
+            f"      {{ start: {ln['start']}, end: {ln['end']}, words: [{', '.join(str(w) for w in ln['words'])}] }}"
+            for ln in info["lines"])
+        body.append(f"  '{rid}': {{\n    audio: require('../../../assets/rhymes/{rid}.m4a'),\n"
+                    f"    seconds: {info['seconds']},\n    lines: [\n{lines},\n    ],\n  }},\n")
+    ts = APP / "src" / "features" / "stories" / "singalong.generated.ts"
+    ts.write_text(TS_HEAD + "".join(body) + "};\n", encoding="utf8", newline="\n")
+    print(f"wrote {len(keep)} rhymes into the app: {', '.join(keep)}")
+
+
 PAGE = """<!doctype html><meta charset="utf-8"><title>Tiny Trails rhymes on a beat</title>
 <style>body{{font:16px system-ui;margin:2rem;max-width:760px}}td{{padding:.4rem .8rem}}audio{{width:260px}}</style>
 <h1>Rhymes on a beat: samples</h1><p>Two versions of each. "Music only" is the same tune with no
@@ -353,13 +564,21 @@ voice and a one-bar count-in, for a person to sing along to. Local files only.</
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--model-dir", required=True, type=Path)
-    p.add_argument("--ids", default="rhyme-twinkle,rhyme-baa-baa,rhyme-sugar-secret")
+    p.add_argument("--sing-along", action="store_true", help="the music only, for every rhyme (no voice)")
+    p.add_argument("--app", action="store_true", help="with --sing-along: copy the playable rhymes into the app")
+    p.add_argument("--model-dir", type=Path)
+    p.add_argument("--ids", default=None)
     p.add_argument("--out", default=HERE / "out" / "rhymes", type=Path)
     p.add_argument("--voice", default="af_heart")
     args = p.parse_args()
     library = {i["id"]: i for i in json.loads(LIBRARY.read_text(encoding="utf8"))["items"]}
     melodies = json.loads(MELODIES.read_text(encoding="utf8"))
+    if args.sing_along:
+        return main_sing(args, library, melodies)
+    if not args.model_dir:
+        raise SystemExit("--model-dir is needed for the sung samples (or use --sing-along)")
+    args.ids = args.ids or "rhyme-twinkle,rhyme-baa-baa,rhyme-sugar-secret"
+    from kokoro_onnx import Kokoro
     kokoro = Kokoro(str(args.model_dir / "kokoro-v1.0.onnx"), str(args.model_dir / "voices-v1.0.bin"))
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []

@@ -122,6 +122,9 @@ export function validateStoryLibrary(raw: unknown): string[] {
       item.rhythm.forEach((r, k) => {
         const line = item.lines[k];
         if (line !== undefined && letters(r) !== letters(line)) at(`rhythm line ${k + 1} does not match the words`);
+        // Word for word too, so each word on screen lights up on its own beat.
+        const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+        if (line !== undefined && words(r) !== words(line)) at(`rhythm line ${k + 1} has a different number of words`);
       });
     }
     for (const o of item.lineOptions ?? [])

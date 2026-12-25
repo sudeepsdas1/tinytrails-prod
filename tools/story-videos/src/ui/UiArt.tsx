@@ -1,7 +1,7 @@
 // Pre-rendered 3D pieces for the app's screens (polish round):
-//   PlayButtonArt   the trail's play button, two styles to choose from (gumdrop, jelly)
+//   PlayButtonArt   the play button: lying down (gumdrop, jelly) or standing up facing the child (front, frontLean)
 //   StoryEntryArt   the trail's Stories and Rhymes entry, two options (tree, balloon)
-//   BuddyPoseArt    the child's buddy for the day screen: idle, blink and two waving frames
+//   BuddyPoseArt    the child's buddy for the day screen (with `head`, just its head): idle, blink, waving frames
 //   ToyBlockArt     a blank toy block for letters and numbers in the games, five colours, two styles
 //                   (classic: a cream panel on the front; candy: one puffy colour). The app writes the
 //                   letter on the front face in its own font; `mask` paints only that face, so the
@@ -97,9 +97,50 @@ function buildPlay(style: 'gumdrop' | 'jelly'): Obj {
   return g as unknown as Obj;
 }
 
-export const PlayButtonArt: React.FC<{ style: 'gumdrop' | 'jelly' }> = ({ style }) => {
+/**
+ * The gumdrop standing up and facing the child (polish round 2): the same glossy blue puck and
+ * white triangle, turned so its top looks at the camera, leaning back by `lean` radians so a
+ * little of the thick blue side shows underneath.
+ */
+function buildPlayFront(lean: number): Obj {
+  const k = new Kit(T, 'render');
+  const inner = k.group();
+  const add = (o: Obj, pos: [number, number, number], rot: [number, number, number] = [0, 0, 0]) => {
+    o.position.set(...pos);
+    o.rotation.set(...rot);
+    inner.add(o as never);
+  };
+  add(puck(1.0, 0.62, 0.26, BLUE.side, k), [0, 0, 0]);
+  k.put(inner, k.sphere(1, BLUE.face, { gloss: 1 }), [0, 0.6, 0], [0, 0, 0], [0.86, 0.16, 0.86]);
+  k.put(inner, k.sphere(1, '#FFFFFF', { gloss: 0, opacity: 0.35 }), [-0.36, 0.74, -0.36], [0, 0.6, 0], [0.32, 0.03, 0.16]);
+  // The triangle lies flat on the dome, nudged right so it looks centred (as play signs do).
+  add(playTriangle(1.0, 0.1, '#FFFFFF', 0.6), [0.09, 0.8, 0], [-Math.PI / 2, 0, 0]);
+  // Centre the puck on the origin, then stand it up: its top (+y) turns to face the camera (+z).
+  (inner as unknown as THREE.Object3D).position.y = -0.4;
+  const g = new THREE.Group();
+  g.add(inner as unknown as THREE.Object3D);
+  g.rotation.x = Math.PI / 2 - lean;
+  return g;
+}
+
+export type PlayStyle = 'gumdrop' | 'jelly' | 'front' | 'frontLean';
+
+export const PlayButtonArt: React.FC<{ style: PlayStyle }> = ({ style }) => {
   const { width, height } = useVideoConfig();
-  const obj = useMemo(() => buildPlay(style), [style]);
+  const front = style === 'front' || style === 'frontLean';
+  const obj = useMemo(
+    () => (style === 'front' ? buildPlayFront(0.22) : style === 'frontLean' ? buildPlayFront(0.42) : buildPlay(style)),
+    [style],
+  );
+  if (front)
+    return (
+      <AbsoluteFill>
+        <ThreeCanvas width={width} height={height} camera={{ position: [0, 0.35, 6.4], fov: 24 }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+          <Lights />
+          <primitive object={obj} />
+        </ThreeCanvas>
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill>
       <ThreeCanvas width={width} height={height} camera={{ position: [0, 3.4, 5.6], fov: 26 }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} onCreated={({ camera }) => camera.lookAt(0, 0.38, 0)}>
@@ -279,14 +320,14 @@ const ARMS: Record<BuddyPose, [number, number]> = {
 
 let detailed = false;
 
-export const BuddyPoseArt: React.FC<{ kind: string; pose: BuddyPose }> = ({ kind, pose }) => {
+export const BuddyPoseArt: React.FC<{ kind: string; pose: BuddyPose; head?: boolean }> = ({ kind, pose, head = false }) => {
   const { width, height } = useVideoConfig();
   const obj = useMemo(() => {
     if (!detailed) {
       setRenderDetail();
       detailed = true;
     }
-    const m = createMascot(isMascotKind(kind) ? kind : 'bunny', { wave: false, blink: pose === 'blink' });
+    const m = createMascot(isMascotKind(kind) ? kind : 'bunny', { wave: false, blink: pose === 'blink', headOnly: head });
     m.update(0, 0, 0, 0, 0, 0);
     m.setArms(...ARMS[pose]);
     // Richer material than the phone's: a soft sheen like the other pre-rendered toys.
@@ -301,12 +342,12 @@ export const BuddyPoseArt: React.FC<{ kind: string; pose: BuddyPose }> = ({ kind
       mesh.material = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.4 });
     });
     return m.group as unknown as Obj;
-  }, [kind, pose]);
+  }, [kind, pose, head]);
   return (
     <AbsoluteFill>
-      <ThreeCanvas width={width} height={height} camera={{ position: [0, 1.25, 6.4], fov: 24 }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} onCreated={({ camera }) => camera.lookAt(0, 1.0, 0)}>
+      <ThreeCanvas width={width} height={height} camera={{ position: head ? [0, 1.1, 6.4] : [0, 1.25, 6.4], fov: 24 }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} onCreated={({ camera }) => camera.lookAt(0, head ? 0.9 : 1.0, 0)}>
         <Lights />
-        <group rotation={[0.2, -0.2, 0]}>
+        <group rotation={head ? [0.14, -0.18, 0] : [0.2, -0.2, 0]}>
           <primitive object={obj} />
         </group>
       </ThreeCanvas>

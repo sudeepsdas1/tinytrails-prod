@@ -29,7 +29,7 @@ export default function AddChild() {
         buddy: values.buddy,
         level: age.level,
       },
-      { onSuccess: () => router.replace('/home'), onError: (e) => setError(friendlyError(e)) },
+      { onSuccess: () => router.dismissTo('/home'), onError: (e) => setError(friendlyError(e)) },
     );
   }
 

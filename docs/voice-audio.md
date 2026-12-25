@@ -137,9 +137,37 @@ Model card: <https://huggingface.co/hexgrad/Kokoro-82M>
   mixed a little above the music.
 - Measured, not heard: in the slower versions about 3 in 4 notes have a vowel starting on them
   (111 of 150). The check undercounts small words such as "the" and "a".
-- Not in the app yet: the app still plays a rhyme line by line over the lullaby. Once a version is
-  chosen, every rhyme gets a rhythm and a tune and the player switches to the full track, with
-  captions timed from the `.json`.
+- Not used in the app: rhymes use no AI voice (decided 2026-12-25). The app plays the sing-along
+  below instead.
+
+## Sing-along rhymes (what the app plays)
+
+- No voice and no AI: the tune on the glockenspiel, the soft bass and the shaker, all made in the
+  script from sine waves and noise, at the calmer tempo, with a one-bar count-in. A grown-up and
+  child sing along while each word lights up on its note.
+- Run from `tools/voice`: `<venv>/Scripts/python -I rhyme_tune.py --sing-along --app` (numpy and the
+  pinned ffmpeg only; no model). It writes `out/rhymes/sing/<id>.m4a` and `<id>.json` for every
+  rhyme, with `out/rhymes/sing/index.html` to listen. `--app` copies the rhymes the app can play
+  (those with bundled pictures in `src/features/stories/art.generated.ts`) to
+  `apps/mobile/assets/rhymes/` (64 kbps AAC, about 330 KB each) and writes
+  `src/features/stories/singalong.generated.ts`: each line's start and end and each word's first
+  note, in seconds. Run it again when a rhyme gets its pictures.
+- Tunes (`rhymes/melodies.json`, one note per syllable): Twinkle and Baa Baa (one tune), Mary Had a
+  Little Lamb, Row Your Boat, Hot Cross Buns, Old MacDonald and Itsy Bitsy use their well-known
+  public-domain tunes. Humpty Dumpty, Jack and Jill, Hickory Dickory Dock, Hey Diddle Diddle and
+  Little Bo-Peep use simple tunes in the traditional style written here. The three chanted rhymes
+  (Buckle My Shoe, Pat-a-cake, This Little Piggy) are a two- or three-note chant. Tiny Trails' own
+  eight rhymes have new tunes. A line with no beats written is put on the beat from its stresses.
+- Free recordings were checked first (2026-12-25): only 4 of the 15 traditional rhymes have one,
+  each with a catch. LibriVox's Baby's Songbook (Walter Crane) has Baa Baa, Dickory Dock and Hot
+  Cross Buns, sung, public domain in the USA only, with Victorian words that differ from ours.
+  Wikimedia Commons has Edison cylinder clips from 1889 and 1890 (Hickory, Jack and Jill: very
+  short, very worn, unclear source) and a 7-second Hot Cross Buns tune (CC BY-SA). None covers
+  Tiny Trails' own rhymes. Sources: librivox.org/the-babys-songbook-by-walter-crane,
+  librivox.org/our-old-nursery-rhymes-by-alfred-moffat, commons.wikimedia.org
+  Category:Nursery_rhymes_audio.
+- A person singing can be added later without changing the app's timing: sing along to
+  `out/rhymes/sing/<id>.m4a` through earphones and mix the voice over the same track.
 
 ## Story narration
 

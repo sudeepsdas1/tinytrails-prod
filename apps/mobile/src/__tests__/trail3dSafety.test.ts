@@ -58,4 +58,25 @@ describe('3D trail guard', () => {
     await reset3d();
     expect(await canTry3d()).toBe(true);
   });
+
+  it('keeps 3D on after a caught failure on a phone where it has worked', async () => {
+    await markStarting();
+    await markWorking();
+    await markBroken('Drawing failed: low memory');
+    expect(await canTry3d()).toBe(true);
+    expect(describe3d(await read3dState())).toBe('On: works on this phone. Last problem: Drawing failed: low memory');
+  });
+
+  it('allows three interrupted starts before turning 3D off where it has worked', async () => {
+    await markStarting();
+    await markWorking();
+    for (let k = 0; k < 2; k += 1) {
+      await markStarting(); // the app is closed while 3D starts
+      expect(await canTry3d()).toBe(false);
+      expect((await read3dState()).off).toBe(false);
+    }
+    await markStarting();
+    expect(await canTry3d()).toBe(false);
+    expect((await read3dState()).off).toBe(true);
+  });
 });

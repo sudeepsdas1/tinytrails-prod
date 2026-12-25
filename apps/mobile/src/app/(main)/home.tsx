@@ -12,7 +12,6 @@ import { BottomBar } from '@/features/nav/BottomBar';
 import { PlayTodayButton } from '@/features/nav/PlayTodayButton';
 import { TOP_BAR_HEIGHT, TopBar } from '@/features/nav/TopBar';
 import { ForestTrail } from '@/features/trail/ForestTrail';
-import { toyModelFor, type ToyModel } from '@/features/trail3d/presents';
 import { canTry3d, markBroken, markStarting } from '@/features/trail3d/safety';
 import { StoryEntryButton } from '@/features/stories/TrailButtons';
 import { SafeArea } from '@/components/SafeArea';
@@ -42,14 +41,8 @@ function loadTrail3D(): Trail3DType | null {
 }
 
 const THEMES = Object.fromEntries(level1Months.map((m) => [m.month, m.theme]));
-/**
- * The month toys (the same ones as in Memories) wait on the trail as 3D presents on the last day
- * of each month: day 30, 60, ...
- */
-const PRESENTS = new Map<number, ToyModel>(
-  level1Months.map((m) => [m.month * 30 - 1, toyModelFor(m.toy)]),
-);
-const presentAt = (index: number) => PRESENTS.get(index) ?? null;
+/** Fresh starts of the 3D trail after it failed while open, before the flat trail is used. */
+const RETRIES = 1;
 /** With the weekly rule on, days 1 to 7 open on course day 1, 8 to 14 on day 8, and so on. */
 const opensOnDay = (day: number) => Math.floor((day - 1) / 7) * 7 + 1;
 
@@ -63,9 +56,17 @@ export default function Home() {
   // The flat trail is used until this phone is known to draw the 3D one safely (see safety.ts).
   const [mode, setMode] = useState<'checking' | '3d' | 'flat'>('checking');
   const flat = mode !== '3d';
+  // The 3D trail failed while open (the reason is saved by markBroken, which turns 3D off for good
+  // only on a phone where it never worked). A passing problem such as low memory often clears, so
+  // it is started once more; after that the flat trail is used until the app restarts.
+  const [attempt, setAttempt] = useState(0);
+  const failed = () => {
+    if (attempt < RETRIES) setAttempt((a) => a + 1);
+    else setMode('flat');
+  };
   const goFlat = (reason: string) => {
     void markBroken(reason);
-    setMode('flat');
+    failed();
   };
   // The 3D trail stops drawing while a day or another screen is open on top of home.
   const focused = useIsFocused();
@@ -135,15 +136,16 @@ export default function Home() {
             header={<View style={{ height: headerBottom }} />}
             onOpen={open}
             onLocked={locked}
+            paused={!focused}
           />
         ) : (
           <SafeArea
+            key={`${active.id}-${attempt}`}
             name="trail3d"
             fallback={null}
             onError={(e) => goFlat(`Screen error: ${e.message}`.slice(0, 200))}
           >
             <Trail3DView
-              key={active.id}
               outline={level1Outline}
               themes={THEMES}
               buddy={active.buddy}
@@ -152,11 +154,10 @@ export default function Home() {
               isDone={done}
               isOpen={isOpen}
               topInset={headerBottom}
-              presentAt={presentAt}
               onOpen={open}
               onLocked={locked}
               paused={!focused}
-              onFail={() => setMode('flat')}
+              onFail={failed}
             />
           </SafeArea>
         )}

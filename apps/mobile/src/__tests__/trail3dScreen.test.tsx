@@ -37,3 +37,26 @@ it('renders the 3D trail screen: bold numbers on the stones, taps open a day', a
   await fireEvent.press(screen.getByLabelText('Day 5'));
   expect(onOpen).toHaveBeenCalledWith(5);
 });
+
+it('shows the gift beside every 10th stone (its outline until won), and a tap on it opens that day once', async () => {
+  const onOpen = jest.fn();
+  const props = {
+    outline: level1Outline,
+    themes: { 1: 'My body' },
+    buddy: 'fox',
+    childId: 'kid',
+    nextDay: 4,
+    isOpen: () => true,
+    onOpen,
+    onLocked: jest.fn(),
+    onFail: jest.fn(),
+  };
+  const { rerender } = await render(<Trail3D {...props} isDone={(d) => d < 4} />);
+  await fireEvent.press(screen.getByLabelText('A gift waits on day 10'));
+  expect(onOpen).toHaveBeenCalledWith(10);
+  // A second tap while the day opens is ignored.
+  await fireEvent.press(screen.getByLabelText('Day 5'));
+  expect(onOpen).toHaveBeenCalledTimes(1);
+  await rerender(<Trail3D {...props} isDone={(d) => d <= 10} nextDay={11} />);
+  expect(screen.getByLabelText(/your gift from day 10$/)).toBeTruthy();
+});

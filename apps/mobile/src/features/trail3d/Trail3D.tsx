@@ -5,13 +5,15 @@ import { Animated, AppState, PanResponder, Pressable, StyleSheet, View } from 'r
 import * as THREE from 'three';
 import { Text } from '@/components/ui';
 import { recordError } from '@/features/analytics/analytics';
+import { GIFT_EVERY } from '@/features/gifts/gifts';
+import { GIFT_BASE, TrailGift } from '@/features/trail/TrailGift';
 import { useTrailWalk } from '@/features/trail/walk';
+import type { ViewHandle } from '@/features/rewards/measure';
 import { colors, fonts } from '@/theme/tokens';
 import { createMascot, isMascotKind, type Mascot } from './mascot';
-import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, pathX } from './path';
-import type { ToyModel } from './presents';
+import { PIXELS_PER_DAY, cameraFor, clamp, dayZ, labelSide, pathX } from './path';
 import { recordFrame, recordStartup, setTrailLite, trailLite } from './perf';
-import { markBroken, markStopped, markWorking } from './safety';
+import { markBroken, markStarting, markStopped, markWorking } from './safety';
 import { MONTH_PALETTES, createWorld, type StopStatus } from './world';
 
 /**
@@ -35,6 +37,15 @@ const STONE_TOP = 0.34;
 const STONE_RADIUS = 1.1;
 /** Average drawing time (ms) above which the trail switches to light mode. */
 const LITE_ABOVE_MS = 12;
+/** Gift pictures beside every 10th stone: slots reused as the view moves, and their size. */
+const GIFT_SLOTS = 3;
+const GIFT_BOX = 120;
+/** How far from the middle of the path a gift stands (world units, on the open side). */
+const GIFT_SIDE = 2.4;
+/** A touch that moves less than this (dp) is a tap, not a drag (a drag starts past 8). */
+const TAP_SLOP = 8;
+/** Smallest tap area round a stone (dp), so far-away stones can still be tapped. */
+const MIN_HIT = 30;
 
 /**
  * expo-gl's bufferSubData ignores the "part of the source" arguments three.js passes for a
@@ -67,8 +78,6 @@ interface Props {
   nextDay: number;
   isDone: (day: number) => boolean;
   isOpen: (day: number) => boolean;
-  /** The month present waiting at a stop (index, 0 = day 1), if any. */
-  presentAt?: (index: number) => ToyModel | null;
   header?: ReactNode;
   /** Pixels at the top covered by the header: no day numbers are drawn there. */
   topInset?: number;
@@ -185,6 +194,39 @@ const StopNumber = memo(function StopNumber({
   );
 });
 
+/** The gift beside a 10th stone, placed and sized by the GL loop like the numbers. */
+const GiftSlot = memo(function GiftSlot({
+  slot,
+  day,
+  won,
+  onPick,
+}: {
+  slot: Slot;
+  day: number;
+  won: boolean;
+  onPick: (day: number) => void;
+}) {
+  return (
+    <Animated.View
+      style={[
+        styles.gift,
+        { transform: [{ translateX: slot.x }, { translateY: slot.y }, { scaleX: slot.sx }, { scaleY: slot.sy }] },
+      ]}
+    >
+      <TrailGift day={day} won={won} size={GIFT_BOX} onPress={onPick} />
+    </Animated.View>
+  );
+});
+
+/** A place on screen that opens a day when tapped (a stone or a gift), as an ellipse. */
+interface Hit {
+  day: number;
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+}
+
 /**
  * Stands the 3D buddy at `at` (a stop index; fractions while walking). On a stop it stands on the
  * back half of the stone, so the day number in front stays readable; between stops it hops along
@@ -211,13 +253,28 @@ class Motion {
   movedAt = 0;
   /** The buddy's walk from a finished day to the next one. */
   walk: { from: number; to: number; began: number } | null = null;
+  /** A walk to start when the trail is drawn again (the day was finished on another screen). */
+  pendingWalk: number | null = null;
   buddyAt = 0;
-  /** Layout size of the view, in screen points. */
+  /** Where the view is gliding to by itself (following the buddy), if anywhere. */
+  aim: number | null = null;
+  /** A day was just opened: draw nothing until then, so the day screen opens quickly. */
+  holdUntil = 0;
+  /** Where the stones and gifts are on screen, for taps that miss their buttons. */
+  hits: Hit[] = [];
+  /** Layout size of the view, and its place in the window, in screen points. */
   w = 0;
   h = 0;
+  ox = 0;
+  oy = 0;
   resize(w: number, h: number) {
     this.w = w;
     this.h = h;
+  }
+  /** The buddy waits on the finished day and walks on when the trail is drawn again. */
+  queueWalk(from: number) {
+    this.pendingWalk = from;
+    this.buddyAt = from;
   }
 }
 
@@ -235,15 +292,19 @@ export function Trail3D(props: Props) {
   const [motion] = useState(() => {
     const m = new Motion();
     m.t = Math.max(0, nextIndex - 1.2);
-    const from = walkFrom ? outline.findIndex((e) => e.day === walkFrom) : -1;
     m.buddyAt = nextIndex;
-    if (from >= 0 && from < nextIndex) {
-      m.buddyAt = from;
-      m.walk = { from, to: nextIndex, began: Date.now() + 600 };
-    }
     return m;
   });
+  // A day was just finished: the buddy walks from it to the next one when the trail is seen
+  // again (the trail stays open under the day screen, so this can happen after it is built).
+  useEffect(() => {
+    if (walkFrom === null) return;
+    const from = outline.findIndex((e) => e.day === walkFrom);
+    if (from < 0) return;
+    motion.queueWalk(from);
+  }, [walkFrom, outline, motion]);
   const [slots] = useState(() => Array.from({ length: SLOT_COUNT }, () => new Slot()));
+  const [giftSlots] = useState(() => Array.from({ length: GIFT_SLOTS }, () => new Slot()));
   // The first numbered stop; the numbered window moves when the view passes a stone.
   const [first, setFirst] = useState(() => Math.max(0, Math.floor(motion.t) - BEHIND));
 
@@ -253,9 +314,11 @@ export function Trail3D(props: Props) {
     live.current = { ...live.current, props, nextIndex, first };
   });
   const world = useRef<ReturnType<typeof createWorld> | null>(null);
+  const root = useRef<ViewHandle>(null);
   useEffect(() => {
     slots.forEach((s) => s.makeNative());
-  }, [slots]);
+    giftSlots.forEach((s) => s.makeNative());
+  }, [slots, giftSlots]);
 
   // Recolour the stones when progress changes.
   const doneKey = useMemo(
@@ -269,13 +332,44 @@ export function Trail3D(props: Props) {
 
   // Dragging walks along the trail, with a gentle glide after letting go. Pulling down brings
   // the path towards the child (forward, to later days); pushing up goes back towards day 1.
+  // One tap handler for every stone and gift, so their props stay the same between renders.
+  // A second tap while a day is opening is ignored (it would open the day twice).
+  const [onPick] = useState(() => (day: number) => {
+    const p = live.current.props;
+    if (!p.isOpen(day)) {
+      p.onLocked(day);
+      return;
+    }
+    if (Date.now() < motion.holdUntil) return;
+    motion.holdUntil = Date.now() + 1500;
+    p.onOpen(day);
+  });
+
+  // A touch that no button took (between stones, the side of a stone, a far-away stone) is
+  // caught here too: if it hardly moves it is a tap, and opens the nearest stone or gift under it.
   const [pan] = useState(() => {
     let startT = 0;
+    const tapAt = (px: number, py: number) => {
+      const x = px - motion.ox;
+      const y = py - motion.oy;
+      let best: Hit | null = null;
+      let bestD = 1;
+      for (const h of motion.hits) {
+        const d = ((x - h.x) / h.rx) ** 2 + ((y - h.y) / h.ry) ** 2;
+        if (d <= bestD) {
+          best = h;
+          bestD = d;
+        }
+      }
+      if (best) onPick(best.day);
+    };
     return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: (_e, g) => Math.abs(g.dy) > 8 && Math.abs(g.dy) > Math.abs(g.dx),
       onPanResponderGrant: () => {
         motion.dragging = true;
         motion.v = 0;
+        motion.aim = null;
         startT = motion.t;
       },
       onPanResponderMove: (_e, g) => {
@@ -284,6 +378,11 @@ export function Trail3D(props: Props) {
       },
       onPanResponderRelease: (_e, g) => {
         motion.dragging = false;
+        if (Math.abs(g.dx) < TAP_SLOP && Math.abs(g.dy) < TAP_SLOP) {
+          motion.t = startT;
+          tapAt(g.x0, g.y0);
+          return;
+        }
         motion.v = (g.vy * 1000) / PIXELS_PER_DAY;
       },
       onPanResponderTerminate: () => {
@@ -310,6 +409,9 @@ export function Trail3D(props: Props) {
   useEffect(() => {
     live.current.sleeping = sleeping;
     if (!sleeping) wake.current();
+    // A day opened before 3D had drawn is not a crash either: if the app is closed from that day,
+    // the next launch must not count it against 3D. Starting again counts again.
+    if (!drew.current) void (sleeping ? markStopped() : markStarting());
   }, [sleeping]);
   useEffect(
     () => () => {
@@ -368,7 +470,6 @@ export function Trail3D(props: Props) {
         monthAt: (i) => live.current.props.outline[i]?.month ?? 1,
         statusOf: (i) => statusFor(live.current.props, i),
         nextIndex: () => live.current.nextIndex,
-        presentAt: (i) => live.current.props.presentAt?.(i) ?? null,
         partialUploads: partial,
       });
       world.current = w;
@@ -384,7 +485,7 @@ export function Trail3D(props: Props) {
       const addMascot = () => {
         mascotTried = true;
         try {
-          mascot = createMascot(isMascotKind(buddy) ? buddy : 'bunny');
+          mascot = createMascot(isMascotKind(buddy) ? buddy : 'bunny', { headOnly: true });
           w.scene.add(mascot.group);
         } catch (e) {
           // The trail still works without the 3D buddy.
@@ -403,32 +504,58 @@ export function Trail3D(props: Props) {
         v.set(x, y, z).project(camera);
         return { x: ((v.x + 1) / 2) * motion.w, y: ((1 - v.y) / 2) * motion.h, front: v.z < 1 };
       };
-      /** Moves every number onto its stone for the current camera. */
+      /**
+       * Moves every number onto its stone, and every gift beside its stone, for the current
+       * camera; and notes where they all are, for taps.
+       */
       const placeNumbers = () => {
         const { first: from, props: p } = live.current;
         const top = (p.topInset ?? 0) + 12;
         const to = Math.min(total - 1, from + BEHIND + AHEAD);
         const shown = new Set<number>();
+        const giftsShown = new Set<number>();
+        const hits: Hit[] = [];
         for (let i = from; i <= to; i += 1) {
-          const slot = slots[i % SLOT_COUNT]!;
+          const day = p.outline[i]?.day ?? i + 1;
           const z = dayZ(i);
           const x = pathX(z);
           const c = project(x, STONE_TOP, z + 0.2);
           const r = Math.abs(project(x + STONE_RADIUS, STONE_TOP, z + 0.2).x - c.x);
-          // Off screen, under the header, or too far away to read.
-          if (!c.front || c.y < top || c.y > motion.h + 60 || r < 14) continue;
+          // Off screen or under the header.
+          if (!c.front || c.y < top || c.y > motion.h + 60) continue;
           const squash = clamp(
             Math.abs(project(x, STONE_TOP, z + STONE_RADIUS).y - project(x, STONE_TOP, z - STONE_RADIUS).y) / (2 * r),
             0.35,
             1,
           );
-          const s = (r * (String(i + 1).length >= 3 ? 0.82 : 1.05)) / FONT;
-          slot.set(c.x - BOX / 2, c.y - BOX / 2, s, s * squash);
+          // The whole stone, its side and a little round it open the day.
+          hits.push({ day, x: c.x, y: c.y + r * squash * 0.3, rx: Math.max(r * 1.35, MIN_HIT), ry: Math.max(r * squash * 1.9, MIN_HIT) });
+          // The gift on every 10th day, on the open side of the stone.
+          if (day % GIFT_EVERY === 0) {
+            const g = project(x + labelSide(i) * GIFT_SIDE, 0, z + 0.3);
+            const gs = clamp((r * 3) / GIFT_BOX, 0.3, 1.25);
+            if (g.front && g.y > top + 20 && r >= 8) {
+              const k = (day / GIFT_EVERY) % GIFT_SLOTS;
+              // Centred on the ground point, then raised so the toy's base stands on it.
+              const cy = g.y - (GIFT_BASE - 0.5) * GIFT_BOX * gs;
+              giftSlots[k]!.set(g.x - GIFT_BOX / 2, cy - GIFT_BOX / 2, gs, gs);
+              giftsShown.add(k);
+              hits.push({ day, x: g.x, y: cy, rx: Math.max(GIFT_BOX * gs * 0.32, MIN_HIT), ry: Math.max(GIFT_BOX * gs * 0.32, MIN_HIT) });
+            }
+          }
+          // Too far away to read: no number, but the stone can still be tapped.
+          if (r < 14) continue;
+          const s = (r * (String(day).length >= 3 ? 0.82 : 1.05)) / FONT;
+          slots[i % SLOT_COUNT]!.set(c.x - BOX / 2, c.y - BOX / 2, s, s * squash);
           shown.add(i % SLOT_COUNT);
         }
         slots.forEach((slot, k) => {
           if (!shown.has(k)) slot.hide();
         });
+        giftSlots.forEach((slot, k) => {
+          if (!giftsShown.has(k)) slot.hide();
+        });
+        motion.hits = hits;
       };
 
       let raf = 0;
@@ -526,7 +653,26 @@ export function Trail3D(props: Props) {
             }
             return;
           }
+          // A day is opening: leave the phone free for it.
+          if (Date.now() < motion.holdUntil) return;
           frame += 1;
+          // A day finished on another screen: walk the buddy on, and follow it.
+          if (motion.pendingWalk !== null) {
+            const from = motion.pendingWalk;
+            const to = live.current.nextIndex;
+            motion.pendingWalk = null;
+            if (from < to) {
+              motion.walk = { from, to, began: Date.now() + 500 };
+              motion.aim = Math.max(0, to - 1.2);
+            } else useTrailWalk.getState().clear();
+          }
+          // Gliding by itself towards the buddy.
+          if (motion.aim !== null && !motion.dragging) {
+            const d = motion.aim - motion.t;
+            motion.t = Math.abs(d) < 0.01 ? motion.aim : motion.t + d * Math.min(1, dt * 3);
+            if (motion.t === motion.aim) motion.aim = null;
+            motion.movedAt = Date.now();
+          }
           // Glide after a fling.
           if (!motion.dragging && Math.abs(motion.v) > 0.05) {
             motion.t = clamp(motion.t + motion.v * dt, 0, total - 1);
@@ -591,13 +737,6 @@ export function Trail3D(props: Props) {
     }
   };
 
-  // One tap handler for every number, so the numbers' props stay the same between renders.
-  const [pick] = useState(() => (day: number) => {
-    const p = live.current.props;
-    if (p.isOpen(day)) p.onOpen(day);
-    else p.onLocked(day);
-  });
-
   // The numbered stones: one slot each, reused as the view moves.
   const numbers: ReactNode[] = [];
   for (let i = first; i <= Math.min(total - 1, first + BEHIND + AHEAD); i += 1) {
@@ -609,20 +748,36 @@ export function Trail3D(props: Props) {
         slot={slots[i % SLOT_COUNT]!}
         day={entry.day}
         status={statusFor(props, i)}
-        onPick={pick}
+        onPick={onPick}
       />,
     );
+  }
+  // The gifts beside every 10th stone in view.
+  const gifts: ReactNode[] = [];
+  for (let i = first; i <= Math.min(total - 1, first + BEHIND + AHEAD); i += 1) {
+    const day = outline[i]?.day;
+    if (!day || day % GIFT_EVERY !== 0) continue;
+    const k = (day / GIFT_EVERY) % GIFT_SLOTS;
+    gifts.push(<GiftSlot key={`gift${k}`} slot={giftSlots[k]!} day={day} won={props.isDone(day)} onPick={onPick} />);
   }
 
   return (
     <View
+      ref={root}
       testID="trail3d"
       style={styles.root}
-      onLayout={(e) => motion.resize(e.nativeEvent.layout.width, e.nativeEvent.layout.height)}
+      onLayout={(e) => {
+        motion.resize(e.nativeEvent.layout.width, e.nativeEvent.layout.height);
+        root.current?.measureInWindow((x, y) => {
+          motion.ox = x;
+          motion.oy = y;
+        });
+      }}
       {...pan.panHandlers}
     >
       <GLView style={StyleSheet.absoluteFill} onContextCreate={onContextCreate} />
       <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+        {gifts}
         {numbers}
       </View>
       {covered ? (
@@ -644,6 +799,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
   header: { position: 'absolute', left: 0, right: 0, top: 0 },
   slot: { position: 'absolute', left: 0, top: 0, width: BOX, height: BOX },
+  gift: { position: 'absolute', left: 0, top: 0, width: GIFT_BOX, height: GIFT_BOX },
   slotPress: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   number: {
     fontFamily: fonts.extrabold,

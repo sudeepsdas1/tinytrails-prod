@@ -1,19 +1,19 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Easing, Image, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { PLAY_ART } from './art.generated';
+import { PLAY_ART, PLAY_SIZE } from './art.generated';
 
-/** The picture's own shape: 96 x 80 (button) and 96 x 24 (shadow). */
-const RATIO = 80 / 96;
+/** The picture's own shape (the button standing up, facing the child), and the shadow's (96 x 24). */
+const RATIO = PLAY_SIZE.height / PLAY_SIZE.width;
 const SHADOW_RATIO = 24 / 96;
 /** How far it floats up, and how long one float takes. */
 export const FLOAT_DP = 6;
 export const FLOAT_MS = 1600;
 
 /**
- * The 3D play button (pre-rendered: a glossy blue gumdrop with a lighter top, a darker side and a
+ * The 3D play button (pre-rendered: a glossy blue gumdrop standing up and facing the child, with a
  * white triangle) hovering over its soft shadow. With `float`, it drifts up and down about 6 dp
- * every 1.6 s while the shadow shrinks and grows to match. On press it squashes down into its
- * shadow, then pops back. Every motion runs on the native driver: nothing is redrawn by JavaScript.
+ * every 1.6 s while the shadow shrinks and grows to match. On press it pushes in a little, then
+ * pops back. Every motion runs on the native driver: nothing is redrawn by JavaScript.
  *
  * `width` is the button's width in dp; the touch area is at least 88 dp square.
  */
@@ -95,9 +95,9 @@ export function Play3D({
               top: 0,
               transformOrigin: '50% 100%',
               transform: [
-                { translateY: Animated.add(hover.interpolate({ inputRange: [0, 1], outputRange: [0, -FLOAT_DP] }), press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [0, 0, lift - 1] })) },
-                { scaleX: press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [0.95, 1, 1.1] }) },
-                { scaleY: press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [1.07, 1, 0.82] }) },
+                { translateY: Animated.add(hover.interpolate({ inputRange: [0, 1], outputRange: [0, -FLOAT_DP] }), press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [0, 0, lift / 2] })) },
+                { scaleX: press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [0.97, 1, 0.92] }) },
+                { scaleY: press.interpolate({ inputRange: [-0.4, 0, 1], outputRange: [1.05, 1, 0.88] }) },
               ],
             },
           ]}

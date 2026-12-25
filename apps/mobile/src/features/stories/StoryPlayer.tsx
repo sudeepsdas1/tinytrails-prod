@@ -17,7 +17,9 @@ import { colors, fonts, radius, shadows, spacing } from '@/theme/tokens';
 import type { StoryArt } from './art.generated';
 import { SceneEffects } from './Effects';
 import { pauseTune, playTune, stopTune } from './music';
-import { lineLength, narrate } from './narrator';
+import { lineLength, narrate, readingSeconds } from './narrator';
+import { SingClock, sceneLengths, singSteps, singTrackFor, stepAt } from './singalong';
+import { pauseSong, playSong, songTime, stopSong } from './song';
 import { buddyInScene, sceneEffect, sceneLines } from './staging';
 
 type Phase =
@@ -108,16 +110,48 @@ function BuddyPop({ buddy, size }: { buddy: string; size: number }) {
   );
 }
 
-/** The line being said, with the words lighting up as they are spoken (read-along for grown-ups). */
-function Caption({ line, seconds, paused }: { line: string; seconds: number; paused: boolean }) {
+/**
+ * The line being said or sung, with the words lighting up as they come (read-along for grown-ups).
+ * Sung lines light each word on its note (`times`, seconds of music on `clock`); spoken ones at an
+ * even pace over `seconds`.
+ */
+function Caption({
+  line,
+  seconds,
+  paused,
+  times,
+  clock,
+}: {
+  line: string;
+  seconds: number;
+  paused: boolean;
+  times?: readonly number[];
+  clock?: SingClock;
+}) {
+  const timed = Boolean(times && clock);
   const words = useMemo(() => line.split(/\s+/).filter(Boolean), [line]);
   const [lit, setLit] = useState(0);
   useEffect(() => {
-    if (paused || lit >= words.length) return;
+    if (timed || paused || lit >= words.length) return;
     const step = (seconds * 900) / Math.max(1, words.length);
     const id = setTimeout(() => setLit((n) => n + 1), step);
     return () => clearTimeout(id);
-  }, [lit, paused, seconds, words.length]);
+  }, [lit, paused, seconds, words.length, timed]);
+  useEffect(() => {
+    if (!times || !clock || paused) return;
+    let id: ReturnType<typeof setTimeout> | null = null;
+    const tick = () => {
+      const t = clock.now();
+      const n = times.filter((w) => w <= t + 0.03).length;
+      setLit(n);
+      const next = times[n];
+      if (next !== undefined) id = setTimeout(tick, Math.max(16, (next - t) * 1000 + 10));
+    };
+    id = setTimeout(tick, 0);
+    return () => {
+      if (id) clearTimeout(id);
+    };
+  }, [times, clock, paused]);
   return (
     <Text style={styles.caption} accessibilityLiveRegion="polite" testID="story-caption">
       {words.map((w, i) => (
@@ -161,7 +195,8 @@ export interface StoryPlayerProps {
 /**
  * A rhyme or story as an animated picture book: each scene's picture drifts gently while its
  * lines are spoken and lit up word by word, then a two-picture question, then a little party.
- * Rhymes play over a soft music-box tune. Pause and play again at any time; nothing is ever wrong.
+ * Rhymes are sung along instead: their music plays (no voice) and each word lights up on its note
+ * (singalong.ts). Pause and play again at any time; nothing is ever wrong.
  */
 export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }: StoryPlayerProps) {
   const { width, height } = useWindowDimensions();
@@ -177,6 +212,10 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
   const [toffee, setToffee] = useState(false);
   const [picked, setPicked] = useState(false);
   const rhyme = item.kind === 'rhyme';
+  // A rhyme's sing-along music, and when each of its lines comes in it.
+  const song = rhyme ? singTrackFor(item.id) : undefined;
+  const steps = useMemo(() => (song ? singSteps(item, song) : []), [item, song]);
+  const [clock] = useState(() => new SingClock());
   // The parent's callbacks, kept current without restarting the line being said.
   const finished = useRef(onFinished);
   useEffect(() => {
@@ -185,23 +224,59 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
 
   useEffect(() => {
     useGameFeel.getState().reset();
-    return () => stopTune();
+    return () => {
+      stopTune();
+      stopSong();
+    };
   }, []);
 
-  // The tune plays under a rhyme while it is being said.
-  // Turning the sound back on mid-rhyme brings the tune back.
+  // A rhyme's music plays while it is on; the words keep time on the clock even with the sound
+  // off, and turning the sound back on picks the music up where the words are. (A rhyme with no
+  // music yet has the soft music-box tune under it.)
   const playing = phase.kind === 'play' && !paused;
   const muted = useMute((s) => s.muted);
   useEffect(() => {
     if (!rhyme) return;
+    if (song) {
+      if (!playing) {
+        clock.pause();
+        pauseSong();
+        return;
+      }
+      clock.start();
+      if (muted) pauseSong();
+      else playSong(song.audio, clock.now());
+      return;
+    }
     if (playing && !muted) playTune();
     else pauseTune();
-  }, [rhyme, playing, muted]);
+  }, [rhyme, song, clock, playing, muted]);
 
   // Say the current line; when it is over, move on (next line, next scene, then the question).
+  // A sung rhyme moves on with its music instead.
   useEffect(() => {
     if (phase.kind !== 'play' || paused) return;
     const { scene, line } = phase;
+    if (song) {
+      const here = steps.findIndex((s) => s.scene === scene && s.line === line);
+      const nextAt = steps[here + 1]?.at ?? song.seconds;
+      const id = setTimeout(
+        () => {
+          const heard = songTime();
+          if (heard !== null) clock.sync(heard);
+          const t = clock.now();
+          if (t >= song.seconds - 0.05) {
+            finished.current();
+            setPhase({ kind: 'question' });
+            return;
+          }
+          const step = stepAt(steps, t);
+          setPhase({ kind: 'play', scene: step.scene, line: step.line });
+        },
+        Math.max(30, (nextAt - clock.now()) * 1000 + 20),
+      );
+      return () => clearTimeout(id);
+    }
     const sceneLinesNow = lines[scene] ?? [];
     const advance = () => {
       if (line + 1 < sceneLinesNow.length) setPhase({ kind: 'play', scene, line: line + 1 });
@@ -216,17 +291,24 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
       const id = setTimeout(advance, (item.scenes[scene]?.holdSeconds ?? 2) * 1000);
       return () => clearTimeout(id);
     }
-    // A short breath before the very first line, so the first picture is seen first.
+    // A short breath before the very first line, so the first picture is seen first. Rhymes are
+    // never read out by the recorded (AI) voice: one with no music yet keeps its reading time.
     let stop: (() => void) | null = null;
     const first = scene === 0 && line === 0;
-    const id = setTimeout(() => {
-      stop = narrate(text, advance);
-    }, first ? 900 : 0);
+    const id = setTimeout(
+      () => {
+        if (rhyme) {
+          const quiet = setTimeout(advance, readingSeconds(text) * 1000);
+          stop = () => clearTimeout(quiet);
+        } else stop = narrate(text, advance);
+      },
+      first ? 900 : 0,
+    );
     return () => {
       clearTimeout(id);
       stop?.();
     };
-  }, [phase, paused, lines, item]);
+  }, [phase, paused, lines, item, song, steps, clock, rhyme]);
 
   // Ask the question when it comes up.
   useEffect(() => {
@@ -241,6 +323,11 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
   }, [phase.kind]);
 
   const replay = () => {
+    clock.reset();
+    if (song && phase.kind === 'play') {
+      clock.start();
+      if (!muted) playSong(song.audio, 0);
+    }
     setRound((r) => r + 1);
     setMisses(0);
     setToffee(false);
@@ -359,7 +446,11 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
   const scene = phase.scene;
   const sceneText = lines[scene] ?? [];
   const current = sceneText[phase.line] ?? '';
-  const seconds = sceneSeconds(sceneText, item.scenes[scene]?.holdSeconds);
+  const seconds = song
+    ? (sceneLengths(steps, song.seconds, lines.length)[scene] ?? 3)
+    : sceneSeconds(sceneText, item.scenes[scene]?.holdSeconds);
+  const lineNo = item.scenes[scene]?.lines[phase.line];
+  const wordTimes = song && lineNo !== undefined ? song.lines[lineNo - 1]?.words : undefined;
   return (
     <View style={styles.root}>
       {header}
@@ -377,11 +468,20 @@ export function StoryPlayer({ item, art, buddy, onBack, onFinished, onAnswered }
           ))}
         </View>
         <View style={styles.captionBox}>
-          {current ? <Caption key={`${round}-${scene}-${phase.line}`} line={current} seconds={lineLength(current)} paused={paused} /> : null}
+          {current ? (
+            <Caption
+              key={`${round}-${scene}-${phase.line}`}
+              line={current}
+              seconds={rhyme ? readingSeconds(current) : lineLength(current)}
+              paused={paused}
+              times={wordTimes}
+              clock={song ? clock : undefined}
+            />
+          ) : null}
         </View>
         {rhyme && item.actions ? (
           <Text style={styles.together} numberOfLines={2}>
-            Do it together: {item.actions}
+            {song ? 'Sing it together' : 'Do it together'}: {item.actions}
           </Text>
         ) : null}
       </View>

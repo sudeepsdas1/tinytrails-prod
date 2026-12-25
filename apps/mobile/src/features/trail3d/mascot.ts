@@ -68,8 +68,15 @@ export interface Mascot {
   dispose: () => void;
 }
 
-export function createMascot(kind: MascotKind, options: { wave?: boolean; blink?: boolean } = {}): Mascot {
-  const wave = options.wave ?? true;
+/** How much bigger the head-only buddy is than the head on the whole figure, so it reads on the trail. */
+const HEAD_ONLY_SCALE = 1.45;
+
+export function createMascot(
+  kind: MascotKind,
+  options: { wave?: boolean; blink?: boolean; headOnly?: boolean } = {},
+): Mascot {
+  const headOnly = options.headOnly ?? false;
+  const wave = (options.wave ?? true) && !headOnly;
   const look = LOOKS[kind];
   const { ball, cone, tube, box, disc } = unitShapes();
   const material = figureMaterial();
@@ -94,20 +101,23 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean; blink?
   shadow.scale.set(0.62, 0.5, 1);
   group.add(shadow);
 
-  // Body, belly and feet.
-  const body = new Piece()
-    .add(ball, look.main, [0, 0.62, 0], [0.5, 0.52, 0.46])
-    .add(ball, look.light, [0, 0.58, 0.3], [0.34, 0.38, 0.2])
-    .pair(ball, look.feet, [0.24, 0.12, 0.1], [0.17, 0.12, 0.23]);
-  if (kind === 'tiger') body.pair(box, INK, [0.45, 0.66, -0.05], [0.04, 0.05, 0.18], [0, 0.6, 0]);
-  figure.add(mesh(body));
+  // Body, belly and feet (not drawn for the head-only buddy).
+  if (!headOnly) {
+    const body = new Piece()
+      .add(ball, look.main, [0, 0.62, 0], [0.5, 0.52, 0.46])
+      .add(ball, look.light, [0, 0.58, 0.3], [0.34, 0.38, 0.2])
+      .pair(ball, look.feet, [0.24, 0.12, 0.1], [0.17, 0.12, 0.23]);
+    if (kind === 'tiger') body.pair(box, INK, [0.45, 0.66, -0.05], [0.04, 0.05, 0.18], [0, 0.6, 0]);
+    figure.add(mesh(body));
+  }
 
-  // Arms (wings for the owl): each its own mesh so it can wave. Pivot at the shoulder.
+  // Arms (wings for the owl): each its own mesh so it can wave. Pivot at the shoulder. The
+  // head-only buddy keeps empty pivots, so the rest of the code stays the same.
   const armScale: [number, number, number] = kind === 'owl' ? [0.12, 0.34, 0.22] : [0.13, 0.24, 0.13];
   const arm = (side: 1 | -1) => {
     const pivot = new THREE.Group();
     pivot.position.set(side * 0.4, 0.86, 0.05);
-    pivot.add(mesh(new Piece().add(ball, look.arms, [side * 0.06, -0.16, 0], armScale)));
+    if (!headOnly) pivot.add(mesh(new Piece().add(ball, look.arms, [side * 0.06, -0.16, 0], armScale)));
     figure.add(pivot);
     return pivot;
   };
@@ -210,13 +220,16 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean; blink?
   }
 
   const head = new THREE.Group();
-  head.position.y = 1.42;
+  // The head-only buddy sits on the ground: its chin just above the stone.
+  head.position.y = headOnly ? 0.56 * HEAD_ONLY_SCALE : 1.42;
+  if (headOnly) head.scale.setScalar(HEAD_ONLY_SCALE);
   head.add(mesh(headPiece));
   figure.add(head);
   const tail = new THREE.Group();
   tail.position.set(0, 0.45, -0.42);
-  if (!tailPiece.empty) tail.add(mesh(tailPiece));
+  if (!tailPiece.empty && !headOnly) tail.add(mesh(tailPiece));
   figure.add(tail);
+  if (headOnly) shadow.scale.set(0.8, 0.6, 1);
   const update = (timeMs: number, x: number, y: number, z: number, walking: number, facing: number) => {
     const t = timeMs / 1000;
     // Hopping while walking; a slow breath and a little sway when standing.
@@ -232,7 +245,8 @@ export function createMascot(kind: MascotKind, options: { wave?: boolean; blink?
     armL.rotation.z = 0.5 + waving * 1.9 + Math.sin(t * 10) * 0.25 * waving;
     armR.rotation.z = -0.5 - Math.sin(t * 7) * 0.4 * walking;
     tail.rotation.y = Math.sin(t * 4) * 0.3;
-    shadow.scale.set(0.62 - hop * 0.4, 0.5 - hop * 0.3, 1);
+    const base = headOnly ? [0.8, 0.6] : [0.62, 0.5];
+    shadow.scale.set(base[0]! - hop * 0.4, base[1]! - hop * 0.3, 1);
   };
 
   return {
