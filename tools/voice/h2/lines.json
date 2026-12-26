@@ -1165,7 +1165,7 @@
   ]
  },
  {
-  "text": "Draw over the big letter with your finger.",
+  "text": "Put your finger on the green dot and follow the letter.",
   "months": [
    0,
    1,
@@ -1460,7 +1460,9 @@
  {
   "text": "Caw caw!",
   "months": [
-   0
+   0,
+   4,
+   6
   ]
  },
  {
@@ -4514,19 +4516,19 @@
   ]
  },
  {
-  "text": "This is a mummy!",
+  "text": "This is Mummy!",
   "months": [
    1
   ]
  },
  {
-  "text": "This is a papa.",
+  "text": "This is Papa.",
   "months": [
    1
   ]
  },
  {
-  "text": "This is a dadi.",
+  "text": "This is Dadi.",
   "months": [
    1
   ]
@@ -8352,13 +8354,7 @@
   ]
  },
  {
-  "text": "X says 'ks (as in box)'.",
-  "months": [
-   3
-  ]
- },
- {
-  "text": "Can you say ks (as in box)?",
+  "text": "Repeat after me: X!",
   "months": [
    3
   ]
@@ -8367,14 +8363,14 @@
   "text": "X for box!",
   "months": [
    3,
+   7,
    10
   ]
  },
  {
-  "text": "ks (as in box)-box.",
+  "text": "Box ends with X.",
   "months": [
    3,
-   7,
    10
   ]
  },
@@ -8738,14 +8734,7 @@
   ]
  },
  {
-  "text": "Cawcaw!",
-  "months": [
-   4,
-   6
-  ]
- },
- {
-  "text": "Who says cawcaw?",
+  "text": "Who says caw caw?",
   "months": [
    4,
    6
@@ -9761,14 +9750,14 @@
   ]
  },
  {
-  "text": "Beepbeep!",
+  "text": "Beep beep!",
   "months": [
    5,
    7
   ]
  },
  {
-  "text": "Who says beepbeep?",
+  "text": "Who says beep beep?",
   "months": [
    5,
    7
@@ -10120,13 +10109,13 @@
   ]
  },
  {
-  "text": "Choochoo!",
+  "text": "Choo choo!",
   "months": [
    5
   ]
  },
  {
-  "text": "Who says choochoo?",
+  "text": "Who says choo choo?",
   "months": [
    5
   ]
@@ -11173,13 +11162,13 @@
   ]
  },
  {
-  "text": "Listen to its sound: ks (as in box), ks (as in box), ks (as in box)!",
+  "text": "Say it with me: X, X, X!",
   "months": [
    7
   ]
  },
  {
-  "text": "X says ks, like in box!",
+  "text": "X is at the end of box!",
   "months": [
    7
   ]
@@ -11479,13 +11468,13 @@
   ]
  },
  {
-  "text": "Chirpchirp!",
+  "text": "Chirp chirp!",
   "months": [
    7
   ]
  },
  {
-  "text": "Who says chirpchirp?",
+  "text": "Who says chirp chirp?",
   "months": [
    7
   ]
@@ -11734,6 +11723,12 @@
   "months": [
    8,
    9
+  ]
+ },
+ {
+  "text": "Start at the green dot.",
+  "months": [
+   8
   ]
  },
  {
@@ -12582,14 +12577,14 @@
   ]
  },
  {
-  "text": "Dingdong!",
+  "text": "Ding dong!",
   "months": [
    9,
    10
   ]
  },
  {
-  "text": "Who says dingdong?",
+  "text": "Who says ding dong?",
   "months": [
    9,
    10
@@ -12966,13 +12961,13 @@
   ]
  },
  {
-  "text": "Ringring!",
+  "text": "Ring ring!",
   "months": [
    9
   ]
  },
  {
-  "text": "Who says ringring?",
+  "text": "Who says ring ring?",
   "months": [
    9
   ]
@@ -13315,13 +13310,13 @@
   ]
  },
  {
-  "text": "Where is the other happy?",
+  "text": "Where is the other happy face?",
   "months": [
    10
   ]
  },
  {
-  "text": "Same happy!",
+  "text": "Same happy face!",
   "months": [
    10
   ]
@@ -13448,7 +13443,7 @@
   ]
  },
  {
-  "text": "They both say 'ks (as in box)'.",
+  "text": "They are both X!",
   "months": [
    10
   ]
@@ -13604,13 +13599,13 @@
   ]
  },
  {
-  "text": "Where is the other sad?",
+  "text": "Where is the other sad face?",
   "months": [
    10
   ]
  },
  {
-  "text": "Same sad!",
+  "text": "Same sad face!",
   "months": [
    10
   ]
@@ -13706,13 +13701,13 @@
   ]
  },
  {
-  "text": "Where is the other eating fruit?",
+  "text": "Where is the other eating fruit picture?",
   "months": [
    11
   ]
  },
  {
-  "text": "Same eating fruit!",
+  "text": "Same eating fruit picture!",
   "months": [
    11
   ]
@@ -13815,13 +13810,13 @@
   ]
  },
  {
-  "text": "Where is the other sleeping?",
+  "text": "Where is the other sleeping picture?",
   "months": [
    11
   ]
  },
  {
-  "text": "Same sleeping!",
+  "text": "Same sleeping picture!",
   "months": [
    11
   ]

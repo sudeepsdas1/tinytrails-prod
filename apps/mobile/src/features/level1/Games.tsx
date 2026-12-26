@@ -1,4 +1,4 @@
-import { Illustration } from '@tinytrails/art';
+import { Illustration, hasIllustration } from '@tinytrails/art';
 import { useEffect, useMemo, useState } from 'react';
 import {
   Animated,
@@ -9,17 +9,19 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import Svg, { Path, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Path, Text as SvgText } from 'react-native-svg';
 import { Text } from '@/components/ui';
 import { playSound, type SoundName } from '@/features/audio/sounds';
 import { colors, radius, spacing, touch } from '@/theme/tokens';
-import type { Option, PositionWord } from './derive';
+import { animalCall } from './animalCalls';
+import { artSlugFor, type Option, type PositionWord } from './derive';
 import { gameFeel } from './game/feel';
 import { RoundDots } from './game/GameStage';
 import { PointerHand } from './game/PointerHand';
 import { Squishy } from './game/Squishy';
 import { useHandCue } from './game/useHandCue';
 import { LOOK_AGAIN, NUMBER_WORDS, PRAISE } from './howto';
+import { firstMove, letterLength, strokePath, strokesFor } from './letters';
 import { Picture } from './Picture';
 import { pauseAfter, useTimers } from './RoundsView';
 
@@ -116,6 +118,10 @@ export function SortView({
   const next = items.findIndex((_, i) => !placed.includes(i));
   const finished = placed.length >= items.length;
   const cue = useHandCue(touches, finished);
+  // Three (or five or more) pictures sit three to a row, so they are drawn a little smaller; four
+  // stay big, two to a row. Three baskets get smaller too. Tiles stay at least 88 dp.
+  const itemSize = items.length === 3 || items.length >= 5 ? 66 : 78;
+  const binSize = bins.length >= 3 ? 72 : 84;
 
   const tapItem = (i: number): Outcome => {
     setTouches((n) => n + 1);
@@ -123,6 +129,9 @@ export function SortView({
     setPicked(i);
     playSound('plink');
     say(`${nameOf(items[i]!.option)}.`);
+    // an animal also says its call ("Moo!")
+    const call = animalCall(items[i]!.option.word);
+    if (call) say(call);
   };
   const tapBin = (bin: Option): Outcome => {
     setTouches((n) => n + 1);
@@ -164,7 +173,7 @@ export function SortView({
               hand={cue.show && picked === null && i === next}
               onHandDone={cue.done}
             >
-              <Picture option={{ ...it.option, label: undefined }} size={78} />
+              <Picture option={{ ...it.option, label: undefined }} size={itemSize} />
             </Tile>
           ),
         )}
@@ -179,8 +188,8 @@ export function SortView({
             onHandDone={cue.done}
             glow={wrongs >= GLOW_AFTER && picked !== null && items[picked]?.bin === b.id}
           >
-            <View style={styles.bin}>
-              <Picture option={b} size={84} />
+            <View style={[styles.bin, bins.length >= 3 && styles.binSmall]}>
+              <Picture option={b} size={binSize} />
               <View style={styles.binItems}>
                 {items.map((it, i) =>
                   placed.includes(i) && it.bin === b.id ? (
@@ -223,6 +232,7 @@ export function PaintView({
   const later = useTimers();
   const cue = useHandCue(touches, won);
   const rightPot = pots.find((p) => p.word === answer) ?? pots[0];
+  const page = artSlugFor(picture, hasIllustration);
 
   const tapPicture = (): Outcome => {
     setTouches((n) => n + 1);
@@ -268,8 +278,12 @@ export function PaintView({
         ))}
       </View>
       <Tile label={picture} onPress={tapPicture} hand={cue.show && !!pot && !won} onHandDone={cue.done}>
-        {won ? (
+        {/* A colouring page: white with its outline, then the paint the child chose. The right
+            colour turns into the real picture; when any colour will do, the child's colour stays. */}
+        {won && answer ? (
           <Picture option={{ id: 'done', word: picture }} size={200} />
+        ) : page ? (
+          <Illustration slug={page} size={200} colouring={painted ?? '#FFFFFF'} />
         ) : (
           <Picture option={{ id: 'p', word: picture, tint: painted ?? '#D9DCE1' }} size={200} />
         )}
@@ -345,7 +359,7 @@ export function FeedView({
 const FIELD_W = 300;
 const FIELD_H = 270;
 const SPOT: Record<PositionWord, { x: number; y: number; behind?: boolean }> = {
-  in: { x: 150, y: 160 },
+  in: { x: 150, y: 128 }, // over the open top of the box (the only place used with in)
   out: { x: 40, y: 230 },
   on: { x: 150, y: 70 },
   under: { x: 150, y: 245 },
@@ -432,8 +446,7 @@ export function PositionView({
               tap(w);
             }}
             rounded={touch.child / 2}
-            face="#FFF4E0"
-            lip="#F2C98E"
+            bare
             glow={wrongs >= GLOW_AFTER && !busy && w === round.word}
             faceStyle={styles.spot}
           >
@@ -453,7 +466,9 @@ export function PositionView({
 }
 
 // --------------------------------------------------------------------------------------------
+/** The smallest cup (three cups on a narrow phone); the glow ring is sized from it. */
 const CUP = 96;
+const CUP_GAP = 16;
 
 /** The ball hides under a cup, the cups swap slowly, the child taps the cup with the ball. */
 export function CupsView({ cupsPerRound, say, onDone }: { cupsPerRound: number[]; say: Say; onDone: () => void }) {
@@ -472,23 +487,42 @@ export function CupsView({ cupsPerRound, say, onDone }: { cupsPerRound: number[]
   );
 }
 
-/** One round of the cups game: show the ball, cover it, swap, then the child picks. */
+/**
+ * One round of the cups game: the cups lift to show the ball, come down over it, swap slowly
+ * (one passing over the other, so a child can follow it), then the child taps a cup and it lifts.
+ */
 function CupsRound({ count, round, say, onWin }: { count: number; round: number; say: Say; onWin: () => void }) {
   const n = count;
+  const { width } = useWindowDimensions();
+  // As big as the row allows: two cups get much bigger than three.
+  const size = Math.max(CUP, Math.min(140, Math.floor((width - 72) / n) - CUP_GAP));
+  const step = size + CUP_GAP;
+  const ball = Math.round(size * 0.5);
+  const rise = size * 0.62;
   // slots[cup] = where that cup is now; the ball is under cup 0.
   const [slots, setSlots] = useState<number[]>(() => Array.from({ length: n }, (_, i) => i));
-  const [phase, setPhase] = useState<'show' | 'mix' | 'pick' | 'lift'>('show');
+  const [phase, setPhase] = useState<'show' | 'cover' | 'mix' | 'pick' | 'lift'>('show');
   const [lifted, setLifted] = useState<number | null>(null);
   const [wrongs, setWrongs] = useState(0);
-  const [x] = useState(() => Array.from({ length: n }, (_, i) => new Animated.Value(i * (CUP + 16))));
+  const [x] = useState(() => Array.from({ length: n }, (_, i) => new Animated.Value(i * step)));
+  // 1 = up (ball showing), 0 = down on the table.
+  const [lift] = useState(() => Array.from({ length: n }, () => new Animated.Value(1)));
+  // A little hop while swapping: one cup goes over, the other under.
+  const [hop] = useState(() => Array.from({ length: n }, () => new Animated.Value(0)));
   const later = useTimers();
 
+  const move = (v: Animated.Value, toValue: number, duration: number) =>
+    Animated.timing(v, { toValue, duration, easing: Easing.inOut(Easing.quad), useNativeDriver: true });
+
   useEffect(() => {
-    const start = Array.from({ length: count }, (_, i) => i);
     if (round > 0) say('Watch the ball!');
-    // Show the ball, cover it, then swap cups a few times.
-    let current = start;
-    later(() => setPhase('mix'), 1800);
+    // Show the ball, bring the cups down over it, then swap a few times.
+    let current = Array.from({ length: count }, (_, i) => i);
+    later(() => {
+      setPhase('cover');
+      Animated.parallel(lift.map((v) => move(v, 0, 450))).start();
+    }, 2200);
+    later(() => setPhase('mix'), 2750);
     const swaps = 2 + round;
     for (let k = 0; k < swaps; k += 1)
       later(() => {
@@ -497,61 +531,62 @@ function CupsRound({ count, round, say, onWin }: { count: number; round: number;
         const nextSlots = current.map((s) => (s === a ? b : s === b ? a : s));
         current = nextSlots;
         setSlots(nextSlots);
-        Animated.parallel(
-          nextSlots.map((s, i) =>
-            Animated.timing(x[i]!, { toValue: s * (CUP + 16), duration: 700, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-          ),
-        ).start();
-      }, 2300 + k * 900);
+        const over = nextSlots.indexOf(b); // the cup now heading to slot b goes over the top
+        const under = nextSlots.indexOf(a);
+        Animated.parallel([
+          ...nextSlots.map((s, i) => move(x[i]!, s * step, 800)),
+          Animated.sequence([move(hop[over]!, -size * 0.35, 400), move(hop[over]!, 0, 400)]),
+          Animated.sequence([move(hop[under]!, size * 0.18, 400), move(hop[under]!, 0, 400)]),
+        ]).start();
+      }, 3000 + k * 1050);
     later(() => {
       setPhase('pick');
       say('Which cup has the ball? Tap it!');
-    }, 2300 + swaps * 900 + 200);
+    }, 3000 + swaps * 1050 + 100);
     // once per round
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round]);
 
   const tap = (cup: number) => {
-    if (phase !== 'pick') return;
+    if (phase !== 'pick' || lifted !== null) return;
     setLifted(cup);
+    move(lift[cup]!, 1, 320).start();
     if (cup === 0) {
       setPhase('lift');
       cheer('chime');
       const line = PRAISE[round % PRAISE.length]!;
       say(line);
-      later(onWin, pauseAfter(line) + 400);
+      later(onWin, pauseAfter(line) + 600);
     } else {
       miss();
       setWrongs((k) => k + 1);
       say(LOOK_AGAIN);
-      later(() => setLifted(null), 900);
+      later(() => move(lift[cup]!, 0, 320).start(() => setLifted(null)), 1000);
     }
   };
 
+  // The ball is there only while the cups show it, come down over it, or the right cup lifts.
+  const ballOut = phase === 'show' || phase === 'cover' || lifted === 0;
   return (
-    <View style={{ width: n * (CUP + 16), height: CUP * 2 }}>
-      {Array.from({ length: n }, (_, cup) => {
-        const up = phase === 'show' || lifted === cup;
-        return (
-          <Animated.View key={cup} style={[styles.abs, { top: CUP * 0.6, transform: [{ translateX: x[cup]! }] }]}>
-            {/* The ball exists only while its cup is up: no peeking through or under the cup. */}
-            {cup === 0 && up ? (
-              <View style={[styles.abs, { left: CUP / 2 - 26, top: CUP - 50 }]}>
-                <Illustration slug="ball" size={52} />
-              </View>
-            ) : null}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`cup ${slots[cup]! + 1}`}
-              onPress={() => tap(cup)}
-              style={{ transform: [{ translateY: up ? -CUP * 0.6 : 0 }] }}
-            >
-              {phase === 'pick' && wrongs >= GLOW_AFTER && cup === 0 ? <View style={styles.cupGlow} /> : null}
-              <Illustration slug="magic_cup" size={CUP} />
+    <View style={{ width: n * step, height: size * 1.9 }}>
+      {Array.from({ length: n }, (_, cup) => (
+        <Animated.View
+          key={cup}
+          style={[styles.abs, { top: size * 0.7, transform: [{ translateX: x[cup]! }, { translateY: hop[cup]! }] }]}
+        >
+          {cup === 0 && ballOut ? (
+            <View style={[styles.abs, { left: (size - ball) / 2, top: size * 0.9 - ball }]}>
+              <Illustration slug="ball" size={ball} />
+            </View>
+          ) : null}
+          <Animated.View style={{ transform: [{ translateY: lift[cup]!.interpolate({ inputRange: [0, 1], outputRange: [0, -rise] }) }] }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={`cup ${slots[cup]! + 1}`} onPress={() => tap(cup)}>
+              {phase === 'pick' && wrongs >= GLOW_AFTER && cup === 0 ? <View style={[styles.cupGlow, { borderRadius: size }]} /> : null}
+              <Illustration slug="magic_cup" size={size} />
             </Pressable>
           </Animated.View>
-        );
-      })}
+        </Animated.View>
+      ))}
     </View>
   );
 }
@@ -619,7 +654,8 @@ export function MemoryView({ items, say, onDone }: { items: string[]; say: Say; 
           onHandDone={cue.done}
           glow={wrongs >= GLOW_AFTER && !!picked && c.id === hintId}
         >
-          <Picture option={{ id: c.id, word: c.word }} size={86} />
+          {/* one card is one sock: the twin makes the pair */}
+          <Picture option={{ id: c.id, word: c.word, one: true }} size={86} />
         </Tile>
       ))}
     </View>
@@ -814,7 +850,12 @@ export function DrawView({ glyph, say, onDone }: { glyph?: string; say: Say; onD
   const [pen] = useState(() => ({ ink: INKS[0]! }));
   const [length, setLength] = useState(0);
   const [live, setLive] = useState<string>('');
-  const enough = length > S * (glyph ? 1.4 : 0.8);
+  const strokes = strokesFor(glyph);
+  const k = S / 100;
+  // A traced letter is done once about two thirds of its length has been drawn (at least half the
+  // canvas, so a short letter like l still needs a real line); free painting needs a bit of colour.
+  const enough = length > (strokes ? Math.max(S * 0.5, letterLength(strokes) * k * 0.7) : S * (glyph ? 1.4 : 0.8));
+  const hand = strokes ? firstMove(strokes) : undefined;
   const cue = useHandCue(paths.length, paths.length > 0);
   const [pan] = useState(() => {
     let d = '';
@@ -862,10 +903,31 @@ export function DrawView({ glyph, say, onDone }: { glyph?: string; say: Say; onD
     <View style={styles.column}>
       <View style={[styles.canvas, { width: S, height: S }]} {...pan.panHandlers}>
         <Svg width={S} height={S}>
-          {glyph ? (
-            <SvgText x={S / 2} y={S * 0.8} fontSize={S * 0.85} fontWeight="bold" fill="#E6E8EC" stroke="#C9CDD3" strokeWidth={3} textAnchor="middle">
-              {glyph}
-            </SvgText>
+          {strokes ? (
+            <G scale={k}>
+              {/* A wide grey path with an edge, a dashed centre line, and a green dot where to start. */}
+              {strokes.map((s, i) => (
+                <Path key={`e${i}`} d={strokePath(s)} stroke="#C9CDD3" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              ))}
+              {strokes.map((s, i) => (
+                <Path key={`f${i}`} d={strokePath(s)} stroke="#EEF0F3" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              ))}
+              {strokes.map((s, i) => (
+                <Path key={`c${i}`} d={strokePath(s)} stroke="#AEB4BC" strokeWidth={1.2} strokeDasharray="2.5 3.5" strokeLinecap="round" fill="none" />
+              ))}
+              <Circle cx={strokes[0]![0]![0]} cy={strokes[0]![0]![1]} r={8.5} fill="#7BD389" opacity={0.35} />
+              <Circle cx={strokes[0]![0]![0]} cy={strokes[0]![0]![1]} r={5.5} fill="#7BD389" stroke="#FFFFFF" strokeWidth={1.5} />
+            </G>
+          ) : glyph ? (
+            <>
+              {/* Any other sign: the outline is drawn under the fill, so the font's inner overlaps stay hidden. */}
+              <SvgText x={S / 2} y={S * 0.8} fontSize={S * 0.85} fontWeight="bold" fill="#C9CDD3" stroke="#C9CDD3" strokeWidth={6} textAnchor="middle">
+                {glyph}
+              </SvgText>
+              <SvgText x={S / 2} y={S * 0.8} fontSize={S * 0.85} fontWeight="bold" fill="#E6E8EC" textAnchor="middle">
+                {glyph}
+              </SvgText>
+            </>
           ) : null}
           {paths.map((p, i) => (
             <Path key={i} d={p.d} stroke={p.color} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -873,8 +935,11 @@ export function DrawView({ glyph, say, onDone }: { glyph?: string; say: Say; onD
           {live ? <Path d={live} stroke={ink} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null}
         </Svg>
         {cue.show ? (
-          <View pointerEvents="none" style={[styles.abs, { left: S / 2, top: S * 0.22, width: 0, height: 0 }]}>
-            <PointerHand drag={{ dx: 0, dy: S * 0.5 }} onDone={cue.done} />
+          <View
+            pointerEvents="none"
+            style={[styles.abs, hand ? { left: hand.start[0] * k, top: hand.start[1] * k } : { left: S / 2, top: S * 0.22 }, { width: 0, height: 0 }]}
+          >
+            <PointerHand drag={hand ? { dx: hand.move[0] * k, dy: hand.move[1] * k } : { dx: 0, dy: S * 0.5 }} onDone={cue.done} />
           </View>
         ) : null}
       </View>
@@ -918,9 +983,18 @@ const styles = StyleSheet.create({
   tile: { minWidth: touch.child, minHeight: touch.child, padding: spacing.sm },
   selected: { borderColor: colors.primary, borderWidth: 4 },
   bin: { alignItems: 'center', minWidth: 120 },
+  binSmall: { minWidth: 96 },
   binItems: { flexDirection: 'row', flexWrap: 'wrap', gap: 2, maxWidth: 130, justifyContent: 'center' },
   field: { alignSelf: 'center' },
-  spot: { width: touch.child, height: touch.child, borderWidth: 4, borderStyle: 'dashed', borderColor: colors.primary },
+  // A see-through dashed ring: the box, bed or table under it stays visible.
+  spot: {
+    width: touch.child,
+    height: touch.child,
+    borderWidth: 4,
+    borderStyle: 'dashed',
+    borderColor: colors.primary,
+    backgroundColor: 'rgba(255, 201, 60, 0.16)',
+  },
   board: { borderWidth: 3, borderColor: colors.border, borderRadius: radius.md, backgroundColor: '#F4F5F7' },
   slot: { borderWidth: 1, borderColor: '#D9DCE1', borderStyle: 'dashed', overflow: 'hidden' },
   track: { width: 240, height: 18, borderRadius: 9, backgroundColor: '#ECEEF1', overflow: 'hidden' },

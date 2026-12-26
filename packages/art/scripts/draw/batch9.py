@@ -48,12 +48,15 @@ def write(category, slug, body):
 SINGLES = {}
 
 # ---------- food ----------
+# a fat C-shaped banana (stem at the top, dark tip at the bottom): the earlier wide, flat
+# crescent read as a smile at tile size
 SINGLES[("food", "banana")] = f"""
-<path d="M104 232 C128 424 384 440 430 200 L452 206 C420 300 200 300 122 230 Z" fill="#FFC93C"/>
-{shadow("M134 300 C196 410 360 420 426 240 C390 400 200 400 134 300 Z", "#E6A800")}
-<path d="M430 200 L440 154 L466 160 L452 206 Z" fill="#A9714B"/>
-<circle cx="112" cy="232" r="12" fill="#7F5233"/>
-{shine("M180 288 Q256 318 340 296", 12)}
+<path d="M372 104 C220 120 96 260 160 370 C200 430 330 440 430 400 C340 400 250 360 230 290 C210 220 260 150 372 104 Z" fill="#FFC93C"/>
+{shadow("M372 104 C270 150 214 230 236 300 C256 364 340 402 430 400 C330 398 262 352 246 292 C230 230 280 160 372 104 Z", "#E6A800")}
+<path d="M352 122 C214 172 158 282 208 350 C246 400 330 414 410 404" fill="none" stroke="#E6A800" stroke-width="8"/>
+<path d="M362 108 L378 68 L402 76 L386 114 Z" fill="#A9714B"/>
+<circle cx="432" cy="400" r="11" fill="#7F5233"/>
+{shine("M292 146 C214 190 164 256 172 322", 12)}
 """
 
 SINGLES[("food", "mango")] = f"""

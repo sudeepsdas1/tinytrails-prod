@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(130 260) rotate(-12)">
-<path d="M-70 -110 C-70 -150 -30 -160 -10 -130 C0 -170 50 -170 56 -130 L60 30 L84 -20 C100 -50 136 -30 124 0 L84 90 C70 120 50 140 20 140 L-40 140 C-60 140 -70 120 -70 100 Z" fill="#FF6B6B"/>
-<rect x="-80" y="130" width="148" height="56" rx="20" fill="#FFF8E7"/>
-<path d="M-70 -40 L56 -40" fill="none" stroke="#FFFFFF" stroke-width="12"/>
-<path d="M-70 10 L56 10" fill="none" stroke="#D94F4F" stroke-width="12"/>
+<g transform="translate(132 262) rotate(-10)">
+<path d="M-70 122 L-70 -76 C-70 -168 60 -168 60 -76 L60 -2 L70 -18 C86 -48 128 -38 120 -6 L92 84 C82 114 64 128 40 128 L-50 128 C-62 128 -70 128 -70 122 Z" fill="#FF6B6B"/>
+<path d="M-70 -30 L58 -30" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+<path d="M-70 18 L58 18" fill="none" stroke="#D94F4F" stroke-width="12"/>
+<path d="M-48 -110 C-40 -130 -24 -138 -10 -138" fill="none" stroke="#FFFFFF" stroke-width="9"/>
+<rect x="-82" y="120" width="152" height="56" rx="20" fill="#FFF8E7"/>
 </g>
-<g transform="translate(382 260) rotate(12) scale(-1 1)">
-<path d="M-70 -110 C-70 -150 -30 -160 -10 -130 C0 -170 50 -170 56 -130 L60 30 L84 -20 C100 -50 136 -30 124 0 L84 90 C70 120 50 140 20 140 L-40 140 C-60 140 -70 120 -70 100 Z" fill="#FF6B6B"/>
-<rect x="-80" y="130" width="148" height="56" rx="20" fill="#FFF8E7"/>
-<path d="M-70 -40 L56 -40" fill="none" stroke="#FFFFFF" stroke-width="12"/>
-<path d="M-70 10 L56 10" fill="none" stroke="#D94F4F" stroke-width="12"/>
+<g transform="translate(380 262) rotate(10) scale(-1 1)">
+<path d="M-70 122 L-70 -76 C-70 -168 60 -168 60 -76 L60 -2 L70 -18 C86 -48 128 -38 120 -6 L92 84 C82 114 64 128 40 128 L-50 128 C-62 128 -70 128 -70 122 Z" fill="#FF6B6B"/>
+<path d="M-70 -30 L58 -30" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+<path d="M-70 18 L58 18" fill="none" stroke="#D94F4F" stroke-width="12"/>
+<path d="M-48 -110 C-40 -130 -24 -138 -10 -138" fill="none" stroke="#FFFFFF" stroke-width="9"/>
+<rect x="-82" y="120" width="152" height="56" rx="20" fill="#FFF8E7"/>
 </g>
 </g>
 </svg>

@@ -148,12 +148,16 @@ ART["shoe"] = f"""
 <circle cx="110" cy="300" r="14" fill="#FFC93C" stroke-width="4"/>
 """
 
+# an open box (flaps out, dark inside), so "put the ball IN the box" is easy to see (activity upgrade)
 ART["box"] = f"""
-<path d="M60 170 L256 100 L452 170 L256 240 Z" fill="#A9714B"/>
-<path d="M60 170 L256 240 L256 460 L60 380 Z" fill="#7F5233"/>
-<path d="M452 170 L256 240 L256 460 L452 380 Z" fill="#A9714B"/>
-<path d="M256 240 L256 460" fill="none"/>
-<path d="M156 135 L350 205" fill="none" stroke="#F6D3B3" stroke-width="22"/>
+<path d="M60 176 L256 106 L222 44 L28 112 Z" fill="#B9764E"/>
+<path d="M256 106 L452 176 L484 112 L290 44 Z" fill="#D9B08C"/>
+<path d="M60 176 L256 106 L452 176 L256 246 Z" fill="#5C3A21"/>
+<path d="M60 176 L256 106 L452 176 L420 188 L256 130 L92 188 Z" fill="#3F2814" stroke="none"/>
+<path d="M60 176 L256 246 L256 462 L60 384 Z" fill="#7F5233"/>
+<path d="M452 176 L256 246 L256 462 L452 384 Z" fill="#A9714B"/>
+<path d="M60 176 L256 246 L204 302 L12 232 Z" fill="#D9B08C"/>
+<path d="M256 246 L452 176 L500 232 L308 302 Z" fill="#B9764E"/>
 """
 
 ART["teeth"] = f"""

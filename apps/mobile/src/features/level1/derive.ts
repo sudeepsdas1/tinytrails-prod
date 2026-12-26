@@ -298,6 +298,8 @@ const FEELING_WORDS = new Set(['happy', 'sad', 'angry', 'scared', 'sleepy', 'exc
 const MASS_NOUNS = new Set(['milk', 'water', 'rice', 'bread', 'dal', 'curd', 'soap', 'grass', 'sand', 'snow', 'rain', 'soup', 'juice', 'food', 'fruit', 'corn', 'wheat', 'air', 'mud', 'toast', 'cheese']);
 const ALWAYS_PLURAL = new Set(['pyjamas', 'glasses', 'scissors', 'trousers', 'pants', 'jeans', 'shorts', 'teeth', 'feet', 'mice', 'people', 'children']);
 const ING_NOUNS = /^(ring|king|swing|string|wing|spring|thing|ceiling|building|pudding|earring|morning|evening|ping)s?$/;
+/** Family members are named, not counted: "This is Mummy!", never "This is a mummy!". */
+const FAMILY_NAMES = new Set(['mummy', 'mumma', 'mama', 'papa', 'daddy', 'dadi', 'dada', 'nani', 'nana', 'didi', 'bhaiya', 'grandma', 'grandpa', 'granny', 'chacha', 'chachi', 'mausi', 'bua']);
 const IRREGULAR: Record<string, string> = { fish: 'fish', sheep: 'sheep', deer: 'deer', mouse: 'mice', tooth: 'teeth', foot: 'feet', child: 'children', person: 'people' };
 
 /** The word that decides grammar: "bunch of grapes" -> "bunch", "red balls" -> "balls". */
@@ -341,6 +343,7 @@ export function thisIs(w: string): string {
   const s = w.trim();
   const low = s.toLowerCase();
   if (FEELING_WORDS.has(low)) return `This face is ${low}`;
+  if (FAMILY_NAMES.has(low)) return `This is ${cap(low)}`;
   if (low.split(/\s+/).some((x) => /ing$/.test(x) && !ING_NOUNS.test(x))) return `Look! ${cap(s)}`;
   if (MASS_NOUNS.has(low)) return `This is ${s}`;
   if (isPlural(s)) return `These are ${s}`;
@@ -379,6 +382,15 @@ const L = (x: string) => x.toUpperCase();
  */
 export function letterNames(text: string): string {
   return text
+    // X is written as its sound with a note for grown-ups ("ks (as in box)"); said aloud, the note
+    // reads as words. X gets its name like every other letter.
+    .replace(/X says 'ks \(as in box\)'\. Can you say ks \(as in box\)\?/g, 'Repeat after me: X!')
+    .replace(/They both say 'ks \(as in box\)'\./g, 'They are both X!')
+    .replace(/Listen to its sound: ks \(as in box\), ks \(as in box\), ks \(as in box\)!/g, 'Say it with me: X, X, X!')
+    .replace(/X for box! ks \(as in box\)-box\./g, 'X for box! Box ends with X.')
+    .replace(/ks \(as in box\)(?:\u2026|\.\.\.|,)\s*box\b/g, 'X for box')
+    .replace(/'?ks \(as in box\)'?/g, 'X')
+    .replace(/X says ks, like in box!/g, 'X is at the end of box!')
     .replace(/This is ([A-Z])! \1 says '([a-z])-\2'\. Can you say \2-\2\?/g, 'This is $1! Repeat after me: $1!')
     .replace(/They both say '([a-z])-\1'\./g, (_m, x: string) => `They are both ${L(x)}!`)
     .replace(/Listen to its sound: ([a-z])-\1, \1-\1, \1-\1!/g, (_m, x: string) => `Say it with me: ${L(x)}, ${L(x)}, ${L(x)}!`)
@@ -438,7 +450,7 @@ const GUIDE = {
   jigsaw: ['Tap each piece.', 'It jumps into its place in the picture.', 'Finish the picture for a toffee.'],
   timer: ['Stand up and do what the voice says.', 'The ring shows how long to keep going.', 'Then a toffee drops in the jar.'],
   clap: ['Tap the big button along with the beat.', 'Clap your hands too!', 'Then a toffee drops in the jar.'],
-  trace: ['Put a finger on the big letter.', 'Draw over it, top to bottom.', 'Fill it in, then tap the tick.'],
+  trace: ['Put a finger on the green dot.', 'Follow the grey path along the dashed line.', 'Draw the whole letter, then tap the tick.'],
   draw: ['Pick a colour.', 'Draw with a finger. No rules!', 'Tap the tick when finished.'],
   order: ['Look at all the pictures.', 'Tap them in the right order.', 'Then a toffee drops in the jar.'],
   any: ['Listen to the question.', 'Every answer here is a kind one: tap any.', 'Then a toffee drops in the jar.'],
@@ -461,7 +473,7 @@ const HOW = {
   jigsaw: 'Tap each piece to put it in the picture.',
   timer: 'Stand up and do it with me!',
   clap: 'Tap the big button and clap along.',
-  trace: 'Draw over the big letter with your finger.',
+  trace: 'Put your finger on the green dot and follow the letter.',
   draw: 'Draw anything you like. Then tap the green tick.',
   order: 'Tap them in the right order.',
   any: 'Tap the one you like.',
@@ -778,8 +790,11 @@ function audioChoice(a: Level1Activity, p: P): Plan {
     rightWord = choices.find((c) => c.toLowerCase().startsWith(sound));
     ask = `Which one starts with ${sound.toUpperCase()}?`;
   } else if (kind === 'animal-sound') {
-    const sound = (str(p, 'sound') ?? '').toLowerCase().replace(/[^a-z]/g, '');
-    rightWord = choices.find((c) => ANIMAL_SOUNDS[sound] === c.toLowerCase()) ?? choices[0];
+    // "choo-choo" is looked up as "choochoo" but said and shown as "choo choo".
+    const raw = (str(p, 'sound') ?? '').toLowerCase();
+    const key = raw.replace(/[^a-z]/g, '');
+    const sound = raw.replace(/[^a-z]+/g, ' ').trim();
+    rightWord = choices.find((c) => ANIMAL_SOUNDS[key] === c.toLowerCase()) ?? choices[0];
     ask = /^listen/i.test(fixLine(a.voice)) ? `${cap(sound)}! Who says ${sound}?` : `Listen! ${cap(sound)}! Who says ${sound}?`;
   } else if (kind === 'special-sound') {
     rightWord = choices.find((c) => /x$/i.test(c)) ?? choices[0];
@@ -918,7 +933,8 @@ function dragSort(a: Level1Activity, p: P): Plan {
   const baskets = list(p, 'baskets');
   const shuffle = shuffler(a.id);
   if (kind === 'colours') {
-    const bins = baskets.map((c, i) => ({ ...swatch(c.toLowerCase(), i), id: `bin-${c}` }));
+    // Real baskets painted in each colour (a red basket for the red balls), not flat colour discs.
+    const bins = baskets.map((c): Option => ({ id: `bin-${c}`, word: `${c.toLowerCase()} basket`, label: c.toLowerCase() }));
     const items = shuffle(
       baskets.flatMap((c, i) => [0, 1].map((k) => ({ option: pic(`${c.toLowerCase()} ball`, i * 10 + k), bin: `bin-${c}` }))),
     );
@@ -1018,6 +1034,8 @@ function dragMatch(a: Level1Activity, p: P): Plan {
   }
   if (kind === 'same-picture') {
     const subject = str(p, 'subject') ?? 'ball';
+    // "the other happy face", "the other sleeping picture" (never "the other happy")
+    const name = paintName(subject);
     const cards = Math.min(num(p, 'cards') ?? 2, 4);
     const n = Math.min(num(p, 'rounds') ?? 3, 3);
     return rounds(
@@ -1025,11 +1043,11 @@ function dragMatch(a: Level1Activity, p: P): Plan {
       repeat(n, (i) => {
         const opts = shuffle([pic(subject, i), ...others([subject], cards - 1, shuffle).map((w, j) => pic(w, 10 * (j + 1) + i))]);
         return {
-          say: `Find the same one! Where ${isPlural(subject) ? 'are' : 'is'} the other ${subject}?`,
+          say: `Find the same one! Where ${isPlural(name) ? 'are' : 'is'} the other ${name}?`,
           show: [pic(subject, 99)],
           options: opts,
           right: opts.filter((o) => o.word === subject).map((o) => o.id),
-          after: `Same ${subject}!`,
+          after: `Same ${name}!`,
         };
       }),
       HOW.same,
@@ -1245,7 +1263,9 @@ function planFor(a: Level1Activity): Plan {
       };
     case 'trace': {
       const g = str(p, 'glyph') ?? a.title.replace(/^.*trace the (letter |number )?/i, '');
-      return { mode: 'draw', glyph: g, question: `Let's draw ${g}! Start at the top.`, howTo: HOW.trace, guide: [...GUIDE.trace] };
+      // Every letter starts at its top except e, which starts in the middle (at the green dot).
+      const where = g === 'e' ? 'Start at the green dot.' : 'Start at the top.';
+      return { mode: 'draw', glyph: g, question: `Let's draw ${g}! ${where}`, howTo: HOW.trace, guide: [...GUIDE.trace] };
     }
     case 'free_draw':
       return { mode: 'draw', question: "Let's paint! Draw anything you like.", howTo: HOW.draw, guide: [...GUIDE.draw] };

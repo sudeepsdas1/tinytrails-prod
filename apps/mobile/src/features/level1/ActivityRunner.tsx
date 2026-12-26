@@ -12,6 +12,7 @@ import { ActivityHeader } from './ActivityHeader';
 import { QuestionBar } from './Controls';
 import { CornerBuddy, WinBurst } from './game/Buddy';
 import { useGameFeel } from './game/feel';
+import { FitBox } from './game/FitBox';
 import { GameBoard } from './game/GameStage';
 import { derivePlan, type Plan } from './derive';
 import {
@@ -30,6 +31,9 @@ import { TOFFEE_LINE, rightLine, wrongLine } from './howto';
 import { ToffeeJar } from './ToffeeJar';
 import { CountView, SpeakView } from './OtherViews';
 import { RoundsView, fullPrompt, pauseAfter } from './RoundsView';
+
+/** Room kept clear at the bottom of the board for the buddy peeking over its corner. */
+const BUDDY_ROOM = 40;
 
 /**
  * The "How to play" card shown before each activity: the question and the numbered steps for the
@@ -284,6 +288,10 @@ export function ActivityRunner({
         break;
     }
 
+  // Question rounds, counting and speaking shrink themselves to fit; every other game is fitted
+  // here, so a big one (three partners and three baskets) never spills off the board.
+  const selfFit = plan.mode === 'rounds' || plan.mode === 'count' || plan.mode === 'speak';
+
   return (
     <View ref={rootRef} collapsable={false} style={styles.root}>
       <ActivityHeader
@@ -300,8 +308,8 @@ export function ActivityRunner({
         <>
           <QuestionBar question={question} howTo={plan.howTo} onRepeat={repeat} />
           <GameBoard corner={finished ? null : <CornerBuddy buddy={buddy} onPress={repeat} />}>
-            <View ref={bodyRef} collapsable={false} style={styles.body}>
-              {body}
+            <View ref={bodyRef} collapsable={false} style={[styles.body, !finished && styles.buddyRoom]}>
+              {selfFit || finished ? body : <FitBox>{body}</FitBox>}
             </View>
           </GameBoard>
         </>
@@ -323,6 +331,8 @@ export function ActivityRunner({
 const styles = StyleSheet.create({
   root: { flex: 1, gap: spacing.sm },
   body: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  /** Keeps the last row of a game clear of the buddy peeking over the board's corner. */
+  buddyRoom: { paddingBottom: BUDDY_ROOM },
   guideWrap: { alignItems: 'center' },
   guide: {
     width: '88%',

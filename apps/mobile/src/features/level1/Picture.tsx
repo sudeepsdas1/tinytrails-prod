@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, Path, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Text } from '@/components/ui';
 import { ToyBlock } from '@/features/ui3d/ToyBlock';
-import { colors } from '@/theme/tokens';
 import { artSlugFor, COLOR_HEX, colourOf, type Option } from './derive';
 
 const INK = '#2B2D42';
@@ -76,6 +75,7 @@ const TINTABLE: Record<string, { slug: string; base: string; shade: string }> = 
   balloon: { slug: 'balloon', base: '#F15BB5', shade: '#CC3F93' },
   cap: { slug: 'cap', base: '#FF6B6B', shade: '#D94F4F' },
   umbrella: { slug: 'umbrella', base: '#FF6B6B', shade: '#D94F4F' },
+  basket: { slug: 'basket', base: '#A9714B', shade: '#7F5233' },
 };
 /** Body and darker side for each paint colour. */
 const PAINT: Record<string, [string, string]> = {
@@ -116,11 +116,8 @@ export const Picture = memo(function Picture({ option, size }: { option: Option;
   // A plain colour: a paint pot, a balloon, or just the word "yellow".
   const plain = option.color ?? (option.word ? COLOR_HEX[option.word.trim().toLowerCase()] : undefined);
   if (plain && !option.word?.trim().includes(' ')) {
-    body = (
-      <View
-        style={[styles.dot, { width: s * 0.8, height: s * 0.8, borderRadius: s, backgroundColor: plain }]}
-      />
-    );
+    // a round 3D blob of paint, lit like the shapes and pictures
+    body = <ShapeArt shape="circle" size={s} fill={plain} />;
   } else if (option.glyph) {
     // letters and numbers are chunky 3D toy blocks
     body = <ToyBlock glyph={option.glyph} size={s} />;
@@ -160,6 +157,5 @@ export const Picture = memo(function Picture({ option, size }: { option: Option;
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', gap: 4 },
-  dot: { borderWidth: 4, borderColor: colors.ink },
   faded: { opacity: 0.25 },
 });

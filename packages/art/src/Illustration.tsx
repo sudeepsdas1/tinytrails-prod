@@ -1,7 +1,7 @@
 import { SvgAst, parse } from 'react-native-svg';
 import { SOURCES } from './generated/sources';
 import { Placeholder } from './Placeholder';
-import { toSilhouette } from './silhouette';
+import { toColouring, toSilhouette } from './silhouette';
 import { recolour, shade3d } from './style';
 
 export interface IllustrationProps {
@@ -17,6 +17,8 @@ export interface IllustrationProps {
   colours?: Record<string, string>;
   /** Without the soft 3D light (it is on by default). */
   flat?: boolean;
+  /** Colouring-book version in this colour, with its outline kept (white = not painted yet). */
+  colouring?: string;
 }
 
 /**
@@ -46,6 +48,7 @@ export function Illustration({
   label,
   colours,
   flat = false,
+  colouring,
 }: IllustrationProps) {
   const entry = SOURCES[slug];
   if (!entry) {
@@ -53,9 +56,18 @@ export function Illustration({
     return <Placeholder size={size} label={label ?? slug} />;
   }
   const swaps = colours ? Object.entries(colours).map(([a, b]) => `${a}>${b}`).join(',') : '';
-  const key = silhouette ? `${slug}|s|${silhouetteColor ?? ''}` : `${slug}|${swaps}|${flat ? 'f' : '3d'}`;
+  const key = silhouette
+    ? `${slug}|s|${silhouetteColor ?? ''}`
+    : colouring
+      ? `${slug}|c|${colouring}`
+      : `${slug}|${swaps}|${flat ? 'f' : '3d'}`;
   const ast = astFor(key, () => {
     if (silhouette) return toSilhouette(entry.xml, silhouetteColor);
+    if (colouring) {
+      // a white page stays flat; paint gets the same soft 3D light as every picture
+      const page = toColouring(entry.xml, colouring);
+      return colouring.toUpperCase() === '#FFFFFF' ? page : shade3d(page);
+    }
     const xml = colours ? recolour(entry.xml, colours) : entry.xml;
     return flat ? xml : shade3d(xml);
   });

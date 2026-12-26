@@ -12,10 +12,11 @@ def svg(body):
             f'<g stroke="{INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">\n'
             + body + '</g>\n</svg>\n')
 
-def glow(cx, cy, r, rays=True):
-    """A see-through yellow ring drawn over the part, so it is never hidden."""
-    out = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFC93C" opacity=".35" stroke="none"/>\n'
-           f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#FFC93C" stroke-width="10"/>\n')
+def glow(cx, cy, r, rays=True, tint=True):
+    """A see-through yellow ring drawn over the part, so it is never hidden. Without `tint` the
+    inside stays clear, so the part keeps its own colour (the nose)."""
+    out = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFC93C" opacity=".35" stroke="none"/>\n' if tint else '')
+    out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#FFC93C" stroke-width="10"/>\n'
     if rays:
         for dx, dy in ((0, -1), (0.8, -0.6), (-0.8, -0.6)):
             x1, y1 = cx + dx * (r + 14), cy + dy * (r + 14)
@@ -39,16 +40,20 @@ def face(highlight=None):
     b += f'<circle cx="160" cy="318" r="24" fill="{CHEEK}" opacity=".6" stroke="none"/>\n'
     b += f'<circle cx="352" cy="318" r="24" fill="{CHEEK}" opacity=".6" stroke="none"/>\n'
     if highlight == 'nose':
-        b += (f'<path d="M256 258 C238 258 226 296 222 316 C220 336 238 346 256 346 C274 346 292 336 290 316 '
-              f'C286 296 274 258 256 258 Z" fill="{SKIN_D}"/>\n')
-        b += f'<ellipse cx="241" cy="332" rx="7" ry="5" fill="{INK}" stroke="none"/>\n'
-        b += f'<ellipse cx="271" cy="332" rx="7" ry="5" fill="{INK}" stroke="none"/>\n'
-        b += '<path d="M242 280 Q236 296 238 306" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".7"/>\n'
+        # a real cartoon nose in the face's own skin colour: a soft bridge line, two little
+        # wings, a round tip with a shine, and two small nostrils underneath
+        b += f'<path d="M250 272 Q245 290 240 302" fill="none" stroke="{SKIN_D}" stroke-width="8"/>\n'
+        b += f'<ellipse cx="228" cy="326" rx="17" ry="14" fill="{SKIN}"/>\n'
+        b += f'<ellipse cx="284" cy="326" rx="17" ry="14" fill="{SKIN}"/>\n'
+        b += f'<ellipse cx="256" cy="316" rx="28" ry="25" fill="{SKIN}"/>\n'
+        b += f'<path d="M234 334 Q240 340 246 336" fill="none" stroke="{INK}" stroke-width="7"/>\n'
+        b += f'<path d="M266 336 Q272 340 278 334" fill="none" stroke="{INK}" stroke-width="7"/>\n'
+        b += '<ellipse cx="246" cy="306" rx="8" ry="6" fill="#FFFFFF" opacity=".8" stroke="none"/>\n'
     else:
         b += f'<path d="M244 290 Q238 318 256 322 Q274 318 268 290" fill="none" stroke="{SKIN_D}" stroke-width="8"/>\n'
     b += f'<path d="M204 370 Q256 420 308 370 Q256 392 204 370 Z" fill="#D94F4F"/>\n'
     if highlight == 'nose':
-        b += glow(256, 304, 64, rays=False)
+        b += glow(256, 314, 54, rays=False, tint=False)
     if highlight == 'ears':
         b += glow(92, 270, 60, rays=False) + glow(420, 270, 60, rays=False)
     return b

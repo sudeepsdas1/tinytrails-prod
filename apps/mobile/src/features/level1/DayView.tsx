@@ -10,13 +10,27 @@ import { Squishy } from './game/Squishy';
 import { Picture } from './Picture';
 import { ToffeeJar } from './ToffeeJar';
 
-/** The picture on an activity's card: the first thing the child will tap, when there is one. */
+/** The picture on an activity's card: the first thing the child will tap, when there is one. No
+ * text under it: the card's title is right beside it ("hands" under a sort card's picture spilled out). */
 export function cardPicture(a: Level1Activity): Option | null {
+  const pic = cardOption(a);
+  return pic ? { ...pic, label: undefined } : null;
+}
+
+function cardOption(a: Level1Activity): Option | null {
+  // "Meet the number 1", "Find the letter A and B": the card shows that number or letter.
+  const sign = /\b(?:letter|number)s?\s+([A-Za-z]|\d{1,2})\b/i.exec(a.title)?.[1];
+  if (sign) return { id: 'g', glyph: sign };
   const plan = derivePlan(a);
   switch (plan.mode) {
     case 'rounds': {
+      // What the round shows (the apples to count), else its right answer: never a shuffled wrong
+      // answer (a "C" on "Find A and B") or a dark shadow or hole.
       const r = plan.rounds[0];
-      return r?.show?.[0] ?? r?.options[0] ?? null;
+      if (!r) return null;
+      const shown = r.show?.find((o) => !o.silhouette && !o.faded && !o.tint);
+      const right = r.options.find((o) => r.right.includes(o.id));
+      return shown ?? right ?? r.options[0] ?? null;
     }
     case 'count':
       return { id: 'c', word: plan.word };
@@ -162,7 +176,7 @@ export function DayView({
         </View>
       </View>
       <Text style={styles.dayTitle} accessibilityRole="header" numberOfLines={2}>
-        {day.title}
+        {day.title.charAt(0).toUpperCase() + day.title.slice(1)}
       </Text>
       <View style={styles.cards}>
         {activities.map((a) => (

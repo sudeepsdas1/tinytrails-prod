@@ -40,8 +40,9 @@ voice when leaving an activity, fix the cup game and oversized activities.
 - [x] F9 3D look for every illustration (`shade3d`, applied when drawn)
 - [~] F10 animal calls on tap, said by the recorded voice. Real recordings: none usable found without an account (Commons has almost no PD/CC0 farm-animal calls; Freesound CC0 needs a login to download). Human step: download CC0 calls, then wire them in `animalCalls.ts`.
 - [x] F11 partner matching (`packages/content/level1/partners.json`; app-filled partners wait for a content review)
-- [ ] F12 every game type fits the screen (emulator check)
+- [x] F12 every game type fits the screen: games other than questions, counting and speaking sit in the shared `FitBox` (shrinks to fit), with room kept at the bottom for the buddy; the partner, sorting and colour games use smaller tiles when there are many
 - [x] New and changed voice lines recorded (upload batch 9 for the grown-up)
+- [x] Second pass on the emulator and over every line (round 2, below); new lines in upload batch 10
 
 ## Also fixed on the way
 - Instrument game: xylophone instead of a piano (all 13 cards name a drum, bells and a xylophone).
@@ -50,3 +51,24 @@ voice when leaving an activity, fix the cup game and oversized activities.
   "Find the things shaped like a circle!", no double "Listen!" in animal-sound games.
 - Stand-in pictures from `plurals.py` (chairs as boxes, corn cobs as carrots, wheels as balls,
   doctor's bags as boxes, birthday cake as three cakes, "X and Y" as three X) replaced.
+
+## Round 2 (emulator walk-through and a check of every spoken line)
+- Tracing: letters are drawn as a grey track with a dashed centre line and a green start dot; the
+  hand slides from the dot along the first stroke. All 52 letters (`letters.ts`) were checked on a
+  contact sheet. "Start at the top." ("Start at the green dot." for e, which starts in the middle).
+- Cup game: bigger cups that drop over the ball, swap with a hop (one over, one under), and lift
+  when tapped; the ball is drawn only while it is visible.
+- Colour sort: the baskets are baskets painted each colour (were flat discs); plain colour discs are 3D.
+- Colouring: the page is the picture's own outline, coloured in when a paint pot is used (was a grey
+  silhouette).
+- Position: the tap spots are see-through; the box is an open box, "in" goes over its opening.
+- Day list icons: the right letter or number (was a shuffled wrong option), no silhouettes or
+  covered pictures, a letter block for "Meet the number 10", titles start with a capital.
+- Pairs: each card is one sock, one shoe or one glove; the twin makes the pair (cards showed three
+  socks). New `glove` drawing; `gloves` redrawn as the same mittens.
+- Drawings: nose, banana, open box, clapping hands and "hands" (both now one child's two hands,
+  mirrored, thumbs attached; they were two different left hands).
+- Lines: X is named like the other letters (the note "ks (as in box)" was read aloud);
+  "This is Mummy!" (no "a"); "Where is the other happy face / sleeping picture?" (was "the other
+  happy"); two-part sounds keep their space ("Beep beep!", was "Beepbeep!").
+- Animal calls also play when an animal is picked up in a sorting game.
