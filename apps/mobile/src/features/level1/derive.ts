@@ -1,4 +1,4 @@
-import { level1Skills, type Level1Activity } from '@tinytrails/content';
+import { getLevel1Day, level1Partners, level1Skills, type Level1Activity } from '@tinytrails/content';
 
 /**
  * Turns one curriculum activity into a game the app can play, using only what the activity's own
@@ -53,6 +53,12 @@ export interface Round {
   after?: string;
   /** Pictures shown big above the choices: the thing the question is about. */
   show?: Option[];
+  /**
+   * Pictures to look at first (a memory game: every toy, before one goes). They show alone for a
+   * few seconds with `beforeSay`; then `show`, the choices and the question take their place.
+   */
+  before?: Option[];
+  beforeSay?: string;
 }
 
 export type PositionWord =
@@ -71,7 +77,7 @@ export type Game =
   | { mode: 'rounds'; rounds: Round[] }
   | { mode: 'count'; word: string; total: number; ask: Round | null }
   | { mode: 'speak'; word?: string; glyph?: string; pauseMs: number }
-  | { mode: 'sort'; items: { option: Option; bin: string }[]; bins: Option[] }
+  | { mode: 'sort'; items: { option: Option; bin: string; after?: string }[]; bins: Option[] }
   | { mode: 'paint'; picture: string; pots: Option[]; answer: string | null; yes: string; no: string }
   | { mode: 'feed'; animal: string; food: string; total: number; target: number; full: string }
   | {
@@ -88,6 +94,8 @@ export type Game =
   | { mode: 'draw'; glyph?: string };
 
 export type Plan = Game & {
+  /** Said once before the question at the start (a replay's "Let's play it again!"). */
+  intro?: string;
   /** Shown on top and read aloud first. */
   question: string;
   /** One short line under the question: what to do. Read after the question. */
@@ -459,6 +467,8 @@ const HOW = {
   any: 'Tap the one you like.',
   pop: 'Pop the right balloons.',
   same: 'Tap the one that is the same.',
+  fits: 'Tap the shape that fits the hole.',
+  shadow: 'Tap the picture that makes the shadow.',
 } as const;
 
 export const HOW_TO_LINES: readonly string[] = Object.values(HOW);
@@ -675,8 +685,9 @@ function choiceManners(a: Level1Activity): Plan {
       {
         say: 'A friend gives you a toy. What do you say?',
         show: [pic('gift', 9)],
-        options: [pic('friend', 0, { label: 'Thank you' })],
-        right: 'any',
+        // two cards, so the child really picks the words (the curriculum's answer is "Thank you")
+        options: shuffler(a.id)([pic('thank_you', 0, { label: 'Thank you' }), pic('sorry', 1, { label: 'Sorry' })]),
+        right: ['thank_you-0'],
         after: 'Thank you! Well done!',
       },
     ],
@@ -726,7 +737,7 @@ function choiceShapeInScene(a: Level1Activity, p: P): Plan {
     a,
     [
       {
-        say: `Find the ${shape} things! Tap them.`,
+        say: `Find the things shaped like a ${shape}! Tap them all.`,
         show: [pic(shape, 99)],
         options: opts,
         right: opts.filter((o) => items.includes(o.word ?? '')).map((o) => o.id),
@@ -769,7 +780,7 @@ function audioChoice(a: Level1Activity, p: P): Plan {
   } else if (kind === 'animal-sound') {
     const sound = (str(p, 'sound') ?? '').toLowerCase().replace(/[^a-z]/g, '');
     rightWord = choices.find((c) => ANIMAL_SOUNDS[sound] === c.toLowerCase()) ?? choices[0];
-    ask = `Listen! ${cap(sound)}! Who says ${sound}?`;
+    ask = /^listen/i.test(fixLine(a.voice)) ? `${cap(sound)}! Who says ${sound}?` : `Listen! ${cap(sound)}! Who says ${sound}?`;
   } else if (kind === 'special-sound') {
     rightWord = choices.find((c) => /x$/i.test(c)) ?? choices[0];
     ask = 'Which one ends with X, like box?';
@@ -821,7 +832,9 @@ function countTap(a: Level1Activity, p: P): Plan {
       right: [opts.find((o) => o.glyph === String(total))!.id],
       after: `Yes! ${total} ${nounFor(object, total !== 1)}!`,
     },
-    question: questionOf(a, 'Tap and count with me!'),
+    // "Tap and count with me! One… two…": the counting words are left out, as the voice counts each
+    // tap anyway (and a row of 1 duck would hear "one, two").
+    question: questionOf(a, 'Tap and count with me!').replace(/\s*One\s*[…,.]+\s*two\s*[…,.!]*\s*$/i, '').trim(),
     howTo: HOW.count,
     guide: [...GUIDE.count],
   };
@@ -872,6 +885,34 @@ function dragBuild(a: Level1Activity, p: P): Plan {
   };
 }
 
+/** The picture on each sorting basket, by the basket's name in the cards. */
+export const SORT_SIGNS: Record<string, string> = {
+  'things on my face': 'face',
+  'things on my body': 'body',
+  fruits: 'fruit',
+  vegetables: 'vegetables',
+  'birds that fly': 'sky',
+  'birds that swim': 'water',
+  'things we eat': 'plate',
+  'things we wear': 'scarf',
+  'party things': 'gifts',
+  'everyday things': 'house',
+  'on the road': 'road_sign',
+  'in the sky': 'clouds',
+  kitchen: 'stove',
+  bedroom: 'bed',
+  jungle: 'tree',
+  water: 'water',
+  'healthy food': 'fruit',
+  'sometimes food': 'birthday_cake',
+  'happy faces': 'happy',
+  'sad faces': 'sad',
+  farm: 'farmer',
+  home: 'house',
+  'can fly': 'clouds',
+  'can crawl': 'grass',
+};
+
 function dragSort(a: Level1Activity, p: P): Plan {
   const kind = str(p, 'kind');
   const baskets = list(p, 'baskets');
@@ -893,7 +934,8 @@ function dragSort(a: Level1Activity, p: P): Plan {
   // Categories: the cards list the first basket's things first, then the second basket's.
   const items = list(p, 'items');
   const half = Math.ceil(items.length / 2);
-  const bins = baskets.slice(0, 2).map((b, i) => ({ id: `bin-${i}`, word: 'basket', label: b }));
+  // Each basket shows a picture sign (a 2-year-old cannot read "things on my face"), never one of the things to sort.
+  const bins = baskets.slice(0, 2).map((b, i) => ({ id: `bin-${i}`, word: SORT_SIGNS[b.toLowerCase()] ?? 'basket', label: b }));
   return {
     mode: 'sort',
     items: shuffle(items.map((w, i) => ({ option: pic(w, i, { label: w }), bin: `bin-${i < half ? 0 : 1}` }))),
@@ -1005,10 +1047,11 @@ function dragMatch(a: Level1Activity, p: P): Plan {
           show: [pic(it, 99, { silhouette: true })],
           options: opts,
           right: opts.filter((o) => o.word === it).map((o) => o.id),
-          after: `Yes! It is the ${it}.`,
+          // "Yes! The cow!", but "Yes! Happy!" and "Yes! Brushing teeth!" for feelings and actions
+          after: /ing\b|\btime$|^(happy|sad|angry|scared|sleepy|excited|surprised|tired)$/i.test(it) ? `Yes! ${cap(it)}!` : `Yes! The ${it}!`,
         };
       }),
-      HOW.same,
+      HOW.shadow,
       ['Look at the dark shadow.', 'Tap the picture that makes that shadow.', 'Match them all for a toffee.'],
       'Can you find its shadow?',
     );
@@ -1027,13 +1070,29 @@ function dragMatch(a: Level1Activity, p: P): Plan {
           after: `${cap(s)} fits!`,
         };
       }),
-      HOW.same,
+      HOW.fits,
       ['Look at the hole.', 'Tap the shape that fits it.', 'Fill every hole for a toffee.'],
       'Put the shapes in their homes!',
     );
   }
-  // Pairs: the cards name only one partner, so this is played as "find the same picture".
   const items = list(p, 'items').concat(list(p, 'shapes'));
+  // Pairs: each picture goes with its partner (eyes and see, cow and calf). See level1/partners.json.
+  const partners = level1Partners(items);
+  if (partners) {
+    const bins = partners.map((m, i): Option => {
+      const base = m.colour ? swatch(m.colour, 50 + i) : pic(m.picture ?? m.partner, 50 + i, m.scale ? { scale: m.scale } : {});
+      return { ...base, id: `bin-${i}`, label: m.partner };
+    });
+    return {
+      mode: 'sort',
+      items: shuffle(items.map((w, i) => ({ option: pic(w, i), bin: `bin-${i}`, after: partners[i]!.say }))),
+      bins: shuffle(bins),
+      question: questionOf(a, 'Find the partner!'),
+      howTo: 'Tap a picture, then tap its partner below.',
+      guide: ['Tap a picture at the top to pick it up.', 'Then tap the picture below that goes with it.', 'Match them all for a toffee.'],
+    };
+  }
+  // No partners known: played as "find the same picture".
   const bins = items.map((w, i) => ({ ...pic(w, 50 + i), id: `bin-${i}` }));
   return {
     mode: 'sort',
@@ -1119,6 +1178,9 @@ function brainGame(a: Level1Activity, p: P): Plan {
       const opts = shuffle([pic(missing, 10 + i), ...shuffle(TOYS.filter((t) => !toys.includes(t))).slice(0, 1).map((w) => pic(w, 20 + i))]);
       return {
         say: "Look! One toy is gone. What's missing?",
+        // First every toy, to remember; then one is gone.
+        before: toys.map((t, j) => pic(t, 40 + j)),
+        beforeSay: 'Look carefully!',
         show: toys.filter((t) => t !== missing).map((t, j) => pic(t, 30 + j)),
         options: opts,
         right: opts.filter((o) => o.word === missing).map((o) => o.id),
@@ -1126,12 +1188,32 @@ function brainGame(a: Level1Activity, p: P): Plan {
       };
     }),
     HOW.pick,
-    ['Look at the toys that are left.', 'Which toy is missing? Tap it below.', 'Three rounds, then a toffee.'],
+    ['Look at all the toys.', 'One toy goes away. Which toy is missing? Tap it below.', 'Three rounds, then a toffee.'],
     "What's missing? Let's think!",
   );
 }
 
+/** The activity a "Quick replay" card replays (its own words: question, cheers, hints). */
+export function replayed(a: Level1Activity): Level1Activity | undefined {
+  if (!a.replayOf) return undefined;
+  return getLevel1Day(a.replayOf.journeyDay)?.activities.find((x) => x.id === a.replayOf?.activityId);
+}
+
+/**
+ * The game for one activity. A "Quick replay" card plays the original game in its short form: its
+ * own voice line is only "Do you remember this one? Let's play it again!", so the questions and
+ * cheers come from the original activity and "Let's play it again!" is said before the question.
+ */
 export function derivePlan(a: Level1Activity): Plan {
+  const original = replayed(a);
+  if (!original) return planFor(a);
+  const plan = planFor({ ...a, voice: original.voice, quotes: original.quotes, wrongHint: original.wrongHint });
+  return { ...plan, intro: REPLAY_INTRO };
+}
+
+export const REPLAY_INTRO = "Let's play it again!";
+
+function planFor(a: Level1Activity): Plan {
   const p = a.params as P;
   const kind = str(p, 'kind');
   switch (a.component) {
@@ -1261,7 +1343,8 @@ export function derivePlan(a: Level1Activity): Plan {
       const pads = [
         pic('drum', 0, { sound: 'drum', label: 'drum' }),
         pic('bell', 1, { sound: 'bell', label: 'bell' }),
-        pic('piano', 2, { sound: 'piano', label: 'piano' }),
+        // the curriculum names a drum, bells and a xylophone for every "Play the drum" activity
+        pic('xylophone', 2, { sound: 'xylophone', label: 'xylophone' }),
       ];
       return rounds(
         a,
@@ -1322,10 +1405,11 @@ export function spokenLines(plan: Plan): string[] {
   const out = [plan.question, plan.howTo, `${plan.question} ${plan.howTo}`];
   const add = (...xs: (string | undefined)[]) => xs.forEach((x) => x && out.push(x));
   const nameOf = (o: Option) => o.label ?? o.glyph ?? o.word;
+  add(plan.intro);
   switch (plan.mode) {
     case 'rounds':
       for (const r of plan.rounds) {
-        add(r.say, r.after, `${r.say} ${plan.howTo}`);
+        add(r.say, r.after, r.beforeSay, `${r.say} ${plan.howTo}`);
         for (const o of r.options) if (o.glyph) add(o.glyph.toUpperCase());
       }
       break;
@@ -1333,8 +1417,9 @@ export function spokenLines(plan: Plan): string[] {
       add(plan.ask?.say, plan.ask?.after, `${plan.ask?.say ?? ''} ${plan.howTo}`.trim());
       break;
     case 'sort':
-      plan.items.forEach((i) => add(`${nameOf(i.option) ?? ''}.`));
-      plan.bins.forEach((b) => add(b.label ? `${b.label}!` : undefined));
+      plan.items.forEach((i) => add(`${nameOf(i.option) ?? ''}.`, i.after));
+      // a matched pair says its own line ("Eyes and see!"); otherwise the basket's name
+      if (!plan.items.some((i) => i.after)) plan.bins.forEach((b) => add(b.label ? `${b.label}!` : undefined));
       break;
     case 'paint':
       add(plan.yes, plan.no);

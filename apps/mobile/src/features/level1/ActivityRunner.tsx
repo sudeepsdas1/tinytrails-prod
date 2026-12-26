@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { colors, radius, spacing } from '@/theme/tokens';
+import { hush } from '@/features/voice/speak';
 import { randomToffeeColour, type ToffeeColour } from '@/features/rewards/art';
 import { centreWithin, type ViewHandle } from '@/features/rewards/measure';
 import { FLIGHT, ToffeeFlight, type Point } from '@/features/rewards/ToffeeFlight';
@@ -119,7 +120,7 @@ export function ActivityRunner({
   onClose: (won: boolean) => void;
 }) {
   const plan = useMemo(() => derivePlan(activity), [activity]);
-  const opening = fullPrompt(plan.question, plan.howTo);
+  const opening = fullPrompt(plan.intro ? `${plan.intro} ${plan.question}` : plan.question, plan.howTo);
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
   const [question, setQuestion] = useState(plan.question);
@@ -130,6 +131,12 @@ export function ActivityRunner({
   // A replay keeps its star; a new game earns it when its toffee lands in the jar.
   const [already] = useState(() => doneOrders.includes(activity.order));
   useEffect(() => useGameFeel.getState().reset(), []);
+  // A new game starts quiet, and leaving it (the next game, back to the day) cuts its voice at once:
+  // the day screen stays open underneath, so its lines would otherwise carry on into the next game.
+  useEffect(() => {
+    hush();
+    return hush;
+  }, []);
   const rootRef = useRef<ViewHandle>(null);
   const bodyRef = useRef<ViewHandle>(null);
   const jarRef = useRef<ViewHandle>(null);

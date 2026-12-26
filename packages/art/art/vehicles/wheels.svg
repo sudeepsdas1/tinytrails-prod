@@ -1,25 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(0 30) scale(0.5)" stroke-width="12">
-<circle cx="256" cy="256" r="196" fill="#FF6B6B"/>
-<path d="M66 206 Q256 292 446 206 L452 304 Q256 400 60 304 Z" fill="#FFC93C"/>
-<path d="M310 92 C410 130 470 240 440 350 C470 260 420 150 310 92 Z" fill="#D94F4F" stroke="none"/>
-<path d="M120 170 Q140 126 190 100" fill="none" stroke="#FFFFFF" stroke-width="14"/>
-<circle cx="256" cy="256" r="30" fill="#5BC0EB"/>
+<circle cx="256" cy="256" r="200" fill="#2B2D42"/>
+<g fill="none" stroke="#7B8087" stroke-width="12">
+<path d="M256 62 L256 92 M256 420 L256 450 M62 256 L92 256 M420 256 L450 256 M119 119 L140 140 M372 372 L393 393 M393 119 L372 140 M119 393 L140 372"/>
+</g>
+<circle cx="256" cy="256" r="128" fill="#9AA0A6"/>
+<g fill="none" stroke="#7B8087" stroke-width="16">
+<path d="M256 140 L256 220 M256 292 L256 372 M140 256 L220 256 M292 256 L372 256"/>
+</g>
+<circle cx="256" cy="256" r="40" fill="#7B8087"/>
+<circle cx="256" cy="256" r="12" fill="#2B2D42" stroke="none"/>
+<path d="M140 150 Q170 104 226 92" fill="none" stroke="#FFFFFF" stroke-width="12"/>
 </g>
 <g transform="translate(256 30) scale(0.5)" stroke-width="12">
-<circle cx="256" cy="256" r="196" fill="#FF6B6B"/>
-<path d="M66 206 Q256 292 446 206 L452 304 Q256 400 60 304 Z" fill="#FFC93C"/>
-<path d="M310 92 C410 130 470 240 440 350 C470 260 420 150 310 92 Z" fill="#D94F4F" stroke="none"/>
-<path d="M120 170 Q140 126 190 100" fill="none" stroke="#FFFFFF" stroke-width="14"/>
-<circle cx="256" cy="256" r="30" fill="#5BC0EB"/>
+<circle cx="256" cy="256" r="200" fill="#2B2D42"/>
+<g fill="none" stroke="#7B8087" stroke-width="12">
+<path d="M256 62 L256 92 M256 420 L256 450 M62 256 L92 256 M420 256 L450 256 M119 119 L140 140 M372 372 L393 393 M393 119 L372 140 M119 393 L140 372"/>
+</g>
+<circle cx="256" cy="256" r="128" fill="#9AA0A6"/>
+<g fill="none" stroke="#7B8087" stroke-width="16">
+<path d="M256 140 L256 220 M256 292 L256 372 M140 256 L220 256 M292 256 L372 256"/>
+</g>
+<circle cx="256" cy="256" r="40" fill="#7B8087"/>
+<circle cx="256" cy="256" r="12" fill="#2B2D42" stroke="none"/>
+<path d="M140 150 Q170 104 226 92" fill="none" stroke="#FFFFFF" stroke-width="12"/>
 </g>
 <g transform="translate(128 240) scale(0.5)" stroke-width="12">
-<circle cx="256" cy="256" r="196" fill="#FF6B6B"/>
-<path d="M66 206 Q256 292 446 206 L452 304 Q256 400 60 304 Z" fill="#FFC93C"/>
-<path d="M310 92 C410 130 470 240 440 350 C470 260 420 150 310 92 Z" fill="#D94F4F" stroke="none"/>
-<path d="M120 170 Q140 126 190 100" fill="none" stroke="#FFFFFF" stroke-width="14"/>
-<circle cx="256" cy="256" r="30" fill="#5BC0EB"/>
+<circle cx="256" cy="256" r="200" fill="#2B2D42"/>
+<g fill="none" stroke="#7B8087" stroke-width="12">
+<path d="M256 62 L256 92 M256 420 L256 450 M62 256 L92 256 M420 256 L450 256 M119 119 L140 140 M372 372 L393 393 M393 119 L372 140 M119 393 L140 372"/>
+</g>
+<circle cx="256" cy="256" r="128" fill="#9AA0A6"/>
+<g fill="none" stroke="#7B8087" stroke-width="16">
+<path d="M256 140 L256 220 M256 292 L256 372 M140 256 L220 256 M292 256 L372 256"/>
+</g>
+<circle cx="256" cy="256" r="40" fill="#7B8087"/>
+<circle cx="256" cy="256" r="12" fill="#2B2D42" stroke="none"/>
+<path d="M140 150 Q170 104 226 92" fill="none" stroke="#FFFFFF" stroke-width="12"/>
 </g>
 </g>
 </svg>

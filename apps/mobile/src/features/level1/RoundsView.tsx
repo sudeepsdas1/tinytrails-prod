@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { lineSeconds } from '@/features/audio/voice';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
+import { animalCall } from './animalCalls';
 import { radius, spacing, touch } from '@/theme/tokens';
 import { gameFeel } from './game/feel';
 import { FitBox } from './game/FitBox';
@@ -18,6 +19,8 @@ export const HAND_IDLE_MS = 5000;
 const HAND_FIRST_MS = 900;
 /** After this many wrong taps in a round, the right answer glows. */
 const GLOW_AFTER = 2;
+/** How long the "look first" pictures of a memory round stay before one goes. */
+export const PEEK_MS = 4000;
 
 /** How long to wait for a spoken line to end before moving on. */
 export const pauseAfter = (line: string): number =>
@@ -131,6 +134,8 @@ export function RoundsView({
   fit?: boolean;
 }) {
   const [index, setIndex] = useState(0);
+  // A memory round shows its "look first" pictures alone for a moment.
+  const [peeking, setPeeking] = useState(() => Boolean(rounds[0]?.before?.length));
   const [hits, setHits] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   // Every touch bumps `touches`; the spoken reminder waits for a quiet spell after the last bump.
@@ -149,24 +154,33 @@ export function RoundsView({
   useEffect(() => {
     if (!round) return;
     onPrompt?.(round.say);
+    if (round.before?.length) {
+      // `peeking` is already on: set with the first round, and again when a round starts below
+      if (round.beforeSay) say(round.beforeSay);
+      later(() => {
+        setPeeking(false);
+        say(round.say);
+      }, PEEK_MS);
+      return;
+    }
     if (index > 0 || round.say !== firstSaid) say(round.say);
     // spoken once per round
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
   useEffect(() => {
-    if (busy) return;
+    if (busy || peeking) return;
     const id = setTimeout(() => say(reminder), idleMs);
     return () => clearTimeout(id);
-  }, [touches, index, idleMs, reminder, say, busy]);
+  }, [touches, index, idleMs, reminder, say, busy, peeking]);
 
   useEffect(() => {
-    if (busy) return;
+    if (busy || peeking) return;
     // Straight away only in the first round (to show how to play); later rounds get a try first.
     const first = index === 0 && touches === roundStart && cycle === 0;
     const id = setTimeout(() => setHandFor(handKey), first ? HAND_FIRST_MS : HAND_IDLE_MS);
     return () => clearTimeout(id);
-  }, [handKey, busy, touches, roundStart, cycle, index]);
+  }, [handKey, busy, peeking, touches, roundStart, cycle, index]);
 
   if (!round) return null;
   const need = round.need ?? 1;
@@ -179,7 +193,7 @@ export function RoundsView({
         : round.right.find((r) => !hits.includes(r));
 
   const tap = (o: Option): boolean => {
-    if (busy) return true;
+    if (busy || peeking) return true;
     setTouches((n) => n + 1);
     if (hits.includes(o.id)) return true;
     const ok =
@@ -188,6 +202,9 @@ export function RoundsView({
     const reply = ok ? (round.after ?? rightLine(index)) : wrongLine(index);
     // A letter or number says its own name ("B") first, unless the next line already says it.
     if (o.glyph && !saysGlyph(reply, o.glyph)) say(o.glyph.toUpperCase());
+    // An animal says its call first ("Moo!"), unless the next line already has it.
+    const call = o.glyph || o.silhouette ? undefined : animalCall(o.word);
+    if (call && !reply.toLowerCase().includes(call.toLowerCase().replace(/[!,].*$/, ''))) say(call);
     if (!ok) {
       playSound('boop');
       gameFeel.hmm();
@@ -211,6 +228,7 @@ export function RoundsView({
       if (index + 1 >= rounds.length) onAllDone();
       else {
         setIndex(index + 1);
+        setPeeking(Boolean(rounds[index + 1]?.before?.length));
         setHits([]);
         setWrongs(0);
         setCycle(0);
@@ -223,14 +241,20 @@ export function RoundsView({
   const column = (
     <View style={styles.column} onTouchStart={() => setTouches((n) => n + 1)}>
       <RoundDots total={rounds.length} current={index} />
-      {round.show && round.show.length > 0 ? (
+      {peeking && round.before ? (
+        <View style={[styles.field, styles.show]} testID="look-first">
+          {round.before.map((o) => (
+            <Picture key={o.id} option={o} size={round.before!.length > 2 ? 84 : 130} />
+          ))}
+        </View>
+      ) : round.show && round.show.length > 0 ? (
         <View style={[styles.field, styles.show]}>
           {round.show.map((o) => (
             <Picture key={o.id} option={o} size={round.show!.length > 2 ? 84 : 130} />
           ))}
         </View>
       ) : null}
-      <View style={styles.field}>
+      <View style={[styles.field, peeking && styles.hidden]} pointerEvents={peeking ? 'none' : 'auto'}>
         {round.options.map((o) => (
           <Tile
             key={o.id}
@@ -260,4 +284,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   tile: { padding: spacing.sm },
+  hidden: { opacity: 0 },
 });

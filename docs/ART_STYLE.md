@@ -6,7 +6,9 @@ Every picture in the app is a hand-written SVG in this style. No emoji, no pixel
 - **Flat, friendly, rounded.** Simple shapes, soft rounded corners, chunky proportions (big heads on animals and people, short limbs).
 - **Recognisable at a glance by a 2-year-old:** the defining features exaggerated (trunk, stripes, long neck, wheels), nothing fussy.
 - **Outline:** 6 px stroke in Ink `#2B2D42`, round caps and joins, on a 512 × 512 viewBox. Inner detail lines 4 px.
-- **Shading:** one flat shadow tone per shape (same hue, darker) at most. No gradients except an optional soft background circle.
+- **Shading in the file:** one flat shadow tone per shape (same hue, darker) at most. No gradients in the SVG files.
+- **3D look in the app (since 2026-12-26):** the app adds a soft round light to every filled shape when it draws a picture (`shade3d` in `packages/art/src/style.ts`): lighter at the top left, the colour itself in the middle, darker at the bottom right. Ink, near-white and near-black fills stay flat. Write files flat; do not add gradients by hand. A file can opt out with a `data-flat` attribute on the `<svg>`. Silhouettes stay flat.
+- **Coloured toys:** a "blue ball" or "green car" is the one-colour toy recoloured in code (`colours` prop of `Illustration`, used by `Picture.tsx`): body `#FF6B6B` and darker side `#D94F4F` become the asked colour and its darker side. Draw tintable toys in those two reds.
 - **Faces:** two dot eyes with a small white highlight, small smile. Friendly, never scary (lions and crocodiles smile too).
 - **No text inside illustrations** (labels are added by the app so they can be translated).
 - **Real-world colours** where colour is the lesson (a banana is yellow, a frog is green). Never recolour an object in a way that would teach the wrong colour.
@@ -27,6 +29,9 @@ Every picture in the app is a hand-written SVG in this style. No emoji, no pixel
 | Ink | #2B2D42 | outlines, eyes |
 | Skin tones | #F6D3B3, #E0A982, #B9764E, #8A5232, #5C3A21 | people: rotate across the set so every family sees itself |
 
+## Body parts
+- A body part is shown on a person: a child's face (nose, ears) or a whole child (knee, elbow, tummy) with the part inside a yellow ring (`scripts/draw/body_parts.py`). A part drawn on its own (a brown teardrop for a nose) does not read for a 2-year-old.
+
 ## People and diversity
 - Families, helpers and children appear in a mix of skin tones, hair types, ages and clothing, including head coverings and glasses. Avoid stereotypes in jobs (women firefighters, men nurses, etc.).
 - Family words ("mummy", "daddy", "grandma") use different families across the set.
@@ -44,4 +49,5 @@ Every picture in the app is a hand-written SVG in this style. No emoji, no pixel
 2. Correct real-world colour?
 3. Outline weight and palette consistent with the rest of the set?
 4. Reads as a solid silhouette?
-5. No text, no emoji, no gradients beyond the allowed background circle?
+5. No text, no emoji, no gradients in the file (the app adds the 3D light)?
+6. Two different things ("dog and puppy", "bee and hive") are drawn as those two things, never three copies of one.

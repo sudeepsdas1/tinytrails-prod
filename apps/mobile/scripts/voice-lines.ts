@@ -28,6 +28,7 @@ import {
   wrongLine,
 } from '../src/features/level1/howto';
 import { GIFTS, giftLine } from '../../../packages/models/src/gifts';
+import { ANIMAL_CALL_LINES } from '../src/features/level1/animalCalls';
 import { GIFT_LINES } from '../src/features/gifts/lines';
 import { TROPHIES } from '../src/features/memories/trophies';
 
@@ -76,6 +77,8 @@ for (const l of [
   TOFFEE_LINE,
   ...HOW_TO_LINES,
   ...GAME_LINES,
+  // A tapped animal says its call ("Moo!").
+  ...ANIMAL_CALL_LINES,
   ...NUMBER_WORDS.map((w) => `${w}!`),
   ...NUMBER_WORDS,
   // A tapped letter or number says its own name.

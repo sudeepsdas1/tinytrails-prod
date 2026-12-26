@@ -75,6 +75,14 @@ export default function DayRoute() {
     };
   }, [day, running]);
 
+  // The cheer for a finished day, said once the last game has closed (closing a game hushes the voice).
+  const cheered = useRef(false);
+  useEffect(() => {
+    if (!celebrate || cheered.current) return;
+    cheered.current = true;
+    say(ALL_DONE);
+  }, [celebrate, say]);
+
   if (!active || !day) return <Redirect href="/home" />;
   const activities = playable(day);
   const rec = days[dayNo];
@@ -123,7 +131,6 @@ export default function DayRoute() {
       setRunning(null);
       setCelebrate({ streak: saveDay() });
       useTrailWalk.getState().start(dayNo);
-      say(ALL_DONE);
       return;
     }
     const left = activities.filter((a) => !now?.done.includes(a.order));

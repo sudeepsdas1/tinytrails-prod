@@ -1,0 +1,65 @@
+{
+  "note": "Partners for the twelve 'Match the partners' sets (drag_match, kind pairs). The curriculum lists the three pictures, says 'their partners on the right', and names the first partner in its spoken line (source: curriculum). The other two follow the same idea and were filled in by the app (source: app); they wait for a content review. See docs/decisions.md, 2026-12-26.",
+  "sets": {
+    "eyes|ears|nose": [
+      { "item": "eyes", "partner": "see", "picture": "eyes_see", "say": "Eyes and see!", "source": "curriculum" },
+      { "item": "ears", "partner": "hear", "picture": "ears_hear", "say": "Ears and hear!", "source": "app" },
+      { "item": "nose", "partner": "smell", "picture": "flower", "say": "Nose and smell!", "source": "app" }
+    ],
+    "cow|dog|cat": [
+      { "item": "cow", "partner": "calf", "picture": "cow", "scale": 0.7, "say": "Cow and calf!", "source": "curriculum" },
+      { "item": "dog", "partner": "puppy", "picture": "puppy", "scale": 0.7, "say": "Dog and puppy!", "source": "app" },
+      { "item": "cat", "partner": "kitten", "picture": "kitten", "scale": 0.7, "say": "Cat and kitten!", "source": "app" }
+    ],
+    "banana|apple|carrot": [
+      { "item": "banana", "partner": "yellow", "colour": "yellow", "say": "Banana and yellow!", "source": "curriculum" },
+      { "item": "apple", "partner": "red", "colour": "red", "say": "Apple and red!", "source": "app" },
+      { "item": "carrot", "partner": "orange", "colour": "orange", "say": "Carrot and orange!", "source": "app" }
+    ],
+    "bird|hen|parrot": [
+      { "item": "bird", "partner": "nest", "picture": "nest", "say": "Bird and nest!", "source": "curriculum" },
+      { "item": "hen", "partner": "egg", "picture": "egg", "say": "Hen and egg!", "source": "app" },
+      { "item": "parrot", "partner": "tree", "picture": "tree", "say": "Parrot and tree!", "source": "app" }
+    ],
+    "car|train|boat": [
+      { "item": "car", "partner": "road", "picture": "road", "say": "Car and road!", "source": "curriculum" },
+      { "item": "train", "partner": "track", "picture": "train_track", "say": "Train and track!", "source": "app" },
+      { "item": "boat", "partner": "water", "picture": "sea", "say": "Boat and water!", "source": "app" }
+    ],
+    "lion|elephant|monkey": [
+      { "item": "lion", "partner": "cub", "picture": "lion", "scale": 0.65, "say": "Lion and cub!", "source": "curriculum" },
+      { "item": "elephant", "partner": "baby elephant", "picture": "elephant", "scale": 0.65, "say": "Elephant and baby elephant!", "source": "app" },
+      { "item": "monkey", "partner": "baby monkey", "picture": "monkey", "scale": 0.65, "say": "Monkey and baby monkey!", "source": "app" }
+    ],
+    "bee|caterpillar|ant": [
+      { "item": "bee", "partner": "flower", "picture": "flower", "say": "Bee and flower!", "source": "curriculum" },
+      { "item": "caterpillar", "partner": "leaf", "picture": "leaf", "say": "Caterpillar and leaf!", "source": "app" },
+      { "item": "ant", "partner": "sweets", "picture": "sweets", "say": "Ant and sweets!", "source": "app" }
+    ],
+    "socks|cup|cap": [
+      { "item": "socks", "partner": "shoes", "picture": "shoe", "say": "Socks and shoes!", "source": "curriculum" },
+      { "item": "cup", "partner": "saucer", "picture": "saucer", "say": "Cup and saucer!", "source": "app" },
+      { "item": "cap", "partner": "head", "picture": "face", "say": "Cap and head!", "source": "app" }
+    ],
+    "toothbrush|spoon|comb": [
+      { "item": "toothbrush", "partner": "toothpaste", "picture": "toothpaste", "say": "Toothbrush and toothpaste!", "source": "curriculum" },
+      { "item": "spoon", "partner": "plate", "picture": "plate", "say": "Spoon and plate!", "source": "app" },
+      { "item": "comb", "partner": "hair", "picture": "hair", "say": "Comb and hair!", "source": "app" }
+    ],
+    "gift|bump|asking": [
+      { "item": "gift", "partner": "thank you", "picture": "thank_you", "say": "Gift and thank you!", "source": "curriculum" },
+      { "item": "bump", "partner": "sorry", "picture": "sorry", "say": "Bump and sorry!", "source": "app" },
+      { "item": "asking", "partner": "please", "picture": "please", "say": "Asking and please!", "source": "app" }
+    ],
+    "toothbrush|soap|pillow": [
+      { "item": "toothbrush", "partner": "teeth", "picture": "teeth", "say": "Toothbrush and teeth!", "source": "curriculum" },
+      { "item": "soap", "partner": "hands", "picture": "hands", "say": "Soap and hands!", "source": "app" },
+      { "item": "pillow", "partner": "bed", "picture": "bed", "say": "Pillow and bed!", "source": "app" }
+    ],
+    "cake|gift|balloon": [
+      { "item": "cake", "partner": "candles", "picture": "candles", "say": "Cake and candles!", "source": "curriculum" },
+      { "item": "gift", "partner": "ribbon", "picture": "ribbon", "say": "Gift and ribbon!", "source": "app" },
+      { "item": "balloon", "partner": "sky", "picture": "sky", "say": "Balloon and sky!", "source": "app" }
+    ]
+  }
+}

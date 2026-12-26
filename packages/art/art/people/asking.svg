@@ -11,8 +11,15 @@
 <path d="M234 284 Q256 306 278 284" fill="none" stroke-width="5"/>
 <circle cx="188" cy="270" r="12" fill="#FF6B6B" stroke="none"/><circle cx="324" cy="270" r="12" fill="#FF6B6B" stroke="none"/>
 
-<path d="M110 500 L96 360 L80 200" fill="none" stroke="#2B2D42" stroke-width="42"/><path d="M110 500 L96 360 L80 200" fill="none" stroke="#5C3A21" stroke-width="30"/>
-<circle cx="78" cy="180" r="36" fill="#5C3A21"/>
+<path d="M132 430 L92 330 L98 220" fill="none" stroke="#2B2D42" stroke-width="50"/>
+<path d="M132 430 L92 330" fill="none" stroke="#FF6B6B" stroke-width="38"/>
+<path d="M92 330 L98 220" fill="none" stroke="#5C3A21" stroke-width="34"/>
+<g fill="#5C3A21">
+<rect x="62" y="104" width="20" height="70" rx="10"/><rect x="84" y="90" width="20" height="80" rx="10"/>
+<rect x="106" y="94" width="20" height="78" rx="10"/><rect x="128" y="108" width="20" height="66" rx="10"/>
+<path d="M140 190 L168 160 Q180 150 186 164 L160 206 Z"/>
+<ellipse cx="104" cy="186" rx="44" ry="40"/>
+</g>
 <path d="M390 40 Q470 40 470 100 Q470 160 400 160 L380 190 L376 154 Q330 140 330 100 Q330 40 390 40 Z" fill="#FFFFFF"/>
 <path d="M378 82 Q380 62 400 62 Q422 62 422 82 Q422 98 400 106 L400 122" fill="none" stroke-width="10"/>
 <circle cx="400" cy="142" r="7" fill="#2B2D42"/>

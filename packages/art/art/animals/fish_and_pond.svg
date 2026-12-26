@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(0 30) scale(0.5)" stroke-width="12">
+<ellipse cx="256" cy="380" rx="224" ry="96" fill="#5BC0EB"/>
+<path d="M40 390 Q256 500 472 390 Q460 470 256 476 Q60 470 40 390 Z" fill="#3A9BC9" stroke="none"/>
+<path d="M120 380 Q150 368 180 380 M300 420 Q330 408 360 420" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+<ellipse cx="380" cy="360" rx="44" ry="18" fill="#7BD389"/>
+<g transform="translate(120 90) scale(0.5) rotate(-20 256 256)" stroke-width="12">
 <path d="M380 256 L470 180 Q490 256 470 332 Z" fill="#FF9F1C"/>
 <ellipse cx="240" cy="256" rx="170" ry="120" fill="#FF9F1C"/>
 <path d="M240 336 Q380 330 408 250 Q400 360 240 376 Z" fill="#D98400" stroke="none"/>
@@ -10,25 +14,6 @@
 <path d="M102 285 Q120 303 138 285" fill="none" stroke-width="5"/>
 <path d="M160 170 Q200 140 250 150" fill="none" stroke="#FFFFFF" stroke-width="12"/>
 </g>
-<g transform="translate(256 30) scale(0.5)" stroke-width="12">
-<path d="M380 256 L470 180 Q490 256 470 332 Z" fill="#FF9F1C"/>
-<ellipse cx="240" cy="256" rx="170" ry="120" fill="#FF9F1C"/>
-<path d="M240 336 Q380 330 408 250 Q400 360 240 376 Z" fill="#D98400" stroke="none"/>
-<path d="M220 140 Q250 80 300 100 Q290 130 300 150 Z" fill="#FFC93C"/>
-<path d="M240 250 Q290 300 250 340" fill="none" stroke-width="5"/>
-<circle cx="140" cy="230" r="14" fill="#2B2D42" stroke="none"/><circle cx="145" cy="225" r="5" fill="#FFFFFF" stroke="none"/>
-<path d="M102 285 Q120 303 138 285" fill="none" stroke-width="5"/>
-<path d="M160 170 Q200 140 250 150" fill="none" stroke="#FFFFFF" stroke-width="12"/>
-</g>
-<g transform="translate(128 240) scale(0.5)" stroke-width="12">
-<path d="M380 256 L470 180 Q490 256 470 332 Z" fill="#FF9F1C"/>
-<ellipse cx="240" cy="256" rx="170" ry="120" fill="#FF9F1C"/>
-<path d="M240 336 Q380 330 408 250 Q400 360 240 376 Z" fill="#D98400" stroke="none"/>
-<path d="M220 140 Q250 80 300 100 Q290 130 300 150 Z" fill="#FFC93C"/>
-<path d="M240 250 Q290 300 250 340" fill="none" stroke-width="5"/>
-<circle cx="140" cy="230" r="14" fill="#2B2D42" stroke="none"/><circle cx="145" cy="225" r="5" fill="#FFFFFF" stroke="none"/>
-<path d="M102 285 Q120 303 138 285" fill="none" stroke-width="5"/>
-<path d="M160 170 Q200 140 250 150" fill="none" stroke="#FFFFFF" stroke-width="12"/>
-</g>
+<path d="M180 320 q12 -18 24 0 M300 330 q12 -18 24 0" fill="none" stroke="#FFFFFF" stroke-width="6"/>
 </g>
 </svg>

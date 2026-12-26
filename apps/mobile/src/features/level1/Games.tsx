@@ -103,7 +103,7 @@ export function SortView({
   say,
   onDone,
 }: {
-  items: { option: Option; bin: string }[];
+  items: { option: Option; bin: string; after?: string }[];
   bins: Option[];
   say: Say;
   onDone: () => void;
@@ -139,13 +139,15 @@ export function SortView({
     }
     cheer();
     const now = [...placed, picked];
+    const pair = items[picked]!.after;
     setPlaced(now);
     setPicked(null);
     setWrongs(0);
     if (now.length >= items.length) {
-      say(PRAISE[2]!);
-      later(onDone, pauseAfter(PRAISE[2]!));
-    } else say(bin.label ? `${bin.label}!` : PRAISE[0]!);
+      const last = pair ? `${pair} ${PRAISE[2]!}` : PRAISE[2]!;
+      say(last);
+      later(onDone, pauseAfter(last));
+    } else say(pair ?? (bin.label ? `${bin.label}!` : PRAISE[0]!));
     return 'right';
   };
 
@@ -532,7 +534,8 @@ function CupsRound({ count, round, say, onWin }: { count: number; round: number;
         const up = phase === 'show' || lifted === cup;
         return (
           <Animated.View key={cup} style={[styles.abs, { top: CUP * 0.6, transform: [{ translateX: x[cup]! }] }]}>
-            {cup === 0 ? (
+            {/* The ball exists only while its cup is up: no peeking through or under the cup. */}
+            {cup === 0 && up ? (
               <View style={[styles.abs, { left: CUP / 2 - 26, top: CUP - 50 }]}>
                 <Illustration slug="ball" size={52} />
               </View>
@@ -544,9 +547,7 @@ function CupsRound({ count, round, say, onWin }: { count: number; round: number;
               style={{ transform: [{ translateY: up ? -CUP * 0.6 : 0 }] }}
             >
               {phase === 'pick' && wrongs >= GLOW_AFTER && cup === 0 ? <View style={styles.cupGlow} /> : null}
-              <View style={styles.upsideDown}>
-                <Illustration slug="cup" size={CUP} />
-              </View>
+              <Illustration slug="magic_cup" size={CUP} />
             </Pressable>
           </Animated.View>
         );
@@ -942,5 +943,4 @@ const styles = StyleSheet.create({
     borderColor: '#FFD23F',
   },
   dim: { opacity: 0.35 },
-  upsideDown: { transform: [{ scaleY: -1 }] },
 });

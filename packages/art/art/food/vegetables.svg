@@ -1,9 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <g stroke="#2B2D42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="170" cy="330" r="110" fill="#FF6B6B"/>
-<path d="M170 220 Q150 180 120 170 M170 220 Q190 170 230 170" fill="none" stroke="#55B368" stroke-width="16"/>
-<path d="M350 120 C420 150 450 250 430 330 C400 420 340 440 330 440 C300 400 300 220 350 120 Z" fill="#FF9F1C"/>
-<path d="M350 120 Q340 70 370 40 M350 120 Q380 80 420 90" fill="none" stroke="#55B368" stroke-width="14"/>
-<ellipse cx="300" cy="440" rx="100" ry="40" fill="#7BD389"/>
+<g transform="translate(10 6) scale(0.5)" stroke-width="12">
+<path d="M170 150 C60 230 120 450 230 450 C360 450 420 260 340 150 Z" fill="#9B5DE5"/>
+<path d="M300 160 C400 260 350 430 230 450 C330 400 360 250 300 160 Z" fill="#7A3FC2" stroke="none"/>
+<path d="M170 150 L340 150 L300 90 L250 130 L210 90 Z" fill="#7BD389"/>
+<path d="M256 90 Q256 50 290 30" fill="none" stroke="#55B368" stroke-width="14"/>
+<path d="M150 270 Q150 330 190 380" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+</g>
+<g transform="translate(250 0) scale(0.5)" stroke-width="12">
+<path d="M300 110 C230 90 180 120 160 140 C130 170 130 190 150 200 L60 440 C60 470 90 470 100 450 L350 290 C380 270 370 220 340 190 Z" fill="#FF9F1C" transform="rotate(0)"/>
+<path d="M240 220 L100 450 C90 470 60 470 60 440 L120 280 Z" fill="#D98400" stroke="none"/>
+<path d="M120 300 L170 290 M160 360 L210 340 M210 260 L260 250" fill="none" stroke="#D98400" stroke-width="6"/>
+<path d="M330 120 C340 60 380 30 410 40 C410 80 380 110 330 120 Z M350 150 C400 110 450 120 470 150 C440 180 390 180 350 150 Z M310 100 C290 50 300 20 330 10 C350 40 340 80 310 100 Z" fill="#7BD389"/>
+</g>
+<g transform="translate(14 250) scale(0.48)" stroke-width="12">
+<path d="M256 140 C390 130 460 210 450 300 C440 400 360 450 256 450 C152 450 72 400 62 300 C52 210 122 130 256 140 Z" fill="#FF6B6B"/>
+<path d="M380 160 C440 210 470 300 420 380 C380 440 300 452 256 450 C380 420 430 330 410 250 C402 210 396 180 380 160 Z" fill="#D94F4F" stroke="none"/>
+<path d="M256 150 L200 110 L236 160 L176 170 L240 176 L224 220 L262 180 L300 214 L282 172 L340 166 L280 156 L310 110 Z" fill="#7BD389"/>
+<path d="M256 150 L262 90" fill="none" stroke="#55B368" stroke-width="12"/>
+<path d="M140 240 Q150 200 190 186" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+</g>
+<g transform="translate(252 254) scale(0.48)" stroke-width="12">
+<path d="M60 300 Q256 120 452 300 Q256 440 60 300 Z" fill="#7BD389"/>
+<circle cx="150" cy="310" r="42" fill="#55B368"/><circle cx="256" cy="320" r="46" fill="#55B368"/><circle cx="362" cy="310" r="42" fill="#55B368"/>
+<path d="M90 280 Q256 170 420 280" fill="none" stroke="#55B368" stroke-width="8"/>
+</g>
 </g>
 </svg>

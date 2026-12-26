@@ -11,3 +11,5 @@ export { level1Outline, level1Months, loadLevel1Month, getLevel1Day } from './le
 export type { OutlineEntry } from './level1/data';
 export { level1Skills } from './level1/skills';
 export type { SkillArea, SkillItem, SkillsFile } from './level1/skills';
+export { level1Partners } from './level1/partners';
+export type { Partner } from './level1/partners';
