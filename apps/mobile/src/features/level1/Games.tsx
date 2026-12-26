@@ -178,7 +178,8 @@ export function SortView({
           ),
         )}
       </View>
-      <View style={styles.row}>
+      {/* baskets keep one line free for what goes in, and line up at the top as they fill */}
+      <View style={[styles.row, styles.binRow]}>
         {bins.map((b) => (
           <Tile
             key={b.id}
@@ -232,7 +233,9 @@ export function PaintView({
   const later = useTimers();
   const cue = useHandCue(touches, won);
   const rightPot = pots.find((p) => p.word === answer) ?? pots[0];
-  const page = artSlugFor(picture, hasIllustration);
+  // A colouring page keeps dark parts, so a black thing (a crow) would arrive already black: it
+  // keeps the pale picture to paint instead.
+  const page = answer?.toLowerCase() === 'black' ? undefined : artSlugFor(picture, hasIllustration);
 
   const tapPicture = (): Outcome => {
     setTouches((n) => n + 1);
@@ -984,7 +987,8 @@ const styles = StyleSheet.create({
   selected: { borderColor: colors.primary, borderWidth: 4 },
   bin: { alignItems: 'center', minWidth: 120 },
   binSmall: { minWidth: 96 },
-  binItems: { flexDirection: 'row', flexWrap: 'wrap', gap: 2, maxWidth: 130, justifyContent: 'center' },
+  binItems: { flexDirection: 'row', flexWrap: 'wrap', gap: 2, maxWidth: 130, minHeight: 36, justifyContent: 'center' },
+  binRow: { alignItems: 'flex-start' },
   field: { alignSelf: 'center' },
   // A see-through dashed ring: the box, bed or table under it stays visible.
   spot: {

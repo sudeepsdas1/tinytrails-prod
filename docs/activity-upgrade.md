@@ -72,3 +72,8 @@ voice when leaving an activity, fix the cup game and oversized activities.
   "This is Mummy!" (no "a"); "Where is the other happy face / sleeping picture?" (was "the other
   happy"); two-part sounds keep their space ("Beep beep!", was "Beepbeep!").
 - Animal calls also play when an animal is picked up in a sorting game.
+- Second emulator pass after the update: two answer choices sit side by side (they stacked, and the
+  board then shrank everything); sorting baskets stay the same height and line up as they fill;
+  colouring pages keep line details (an apple's stem) and drop outline-less shading that cut into
+  the outline; a black thing to colour (the crow) keeps the pale picture; the pairs and cups cards
+  on the day list show one sock and the magic cup.

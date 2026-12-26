@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { lineSeconds } from '@/features/audio/voice';
 import { instrumentSound, playSound } from '@/features/audio/sounds';
 import { animalCall } from './animalCalls';
@@ -181,10 +181,14 @@ export function RoundsView({
     const id = setTimeout(() => setHandFor(handKey), first ? HAND_FIRST_MS : HAND_IDLE_MS);
     return () => clearTimeout(id);
   }, [handKey, busy, peeking, touches, roundStart, cycle, index]);
+  // Two choices sit side by side (easier to compare than one above the other): each gets half the
+  // board, less the tile's padding and the gap.
+  const { width } = useWindowDimensions();
+  const pairSize = Math.max(96, Math.min(150, Math.floor((width - 120) / 2) - 28));
 
   if (!round) return null;
   const need = round.need ?? 1;
-  const size = round.options.length > 4 ? 96 : round.options.length > 2 ? 120 : 150;
+  const size = round.options.length > 4 ? 96 : round.options.length > 2 ? 120 : round.options.length === 2 ? pairSize : 150;
   const targetId =
     round.right === 'any'
       ? round.options.find((o) => !hits.includes(o.id))?.id

@@ -45,9 +45,9 @@ function cardOption(a: Level1Activity): Option | null {
     case 'position':
       return { id: 'm', word: plan.mover };
     case 'cups':
-      return { id: 'c', word: 'cup' };
+      return { id: 'c', word: 'magic_cup' }; // the game's own cup, not a mug
     case 'memory':
-      return plan.items[0] ? { id: 'm', word: plan.items[0] } : null;
+      return plan.items[0] ? { id: 'm', word: plan.items[0], one: true } : null;
     case 'jigsaw':
       return { id: 'j', word: plan.picture };
     case 'timer':

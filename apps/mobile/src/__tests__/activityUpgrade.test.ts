@@ -112,10 +112,18 @@ describe('activity upgrade', () => {
     expect(tracing(212)?.question).toBe("Let's draw e! Start at the green dot.");
   });
 
-  it('makes a colouring page that keeps the outline and the eyes', () => {
-    const xml = '<path fill="#FF6B6B" stroke="#2B2D42"/><circle fill="#2B2D42"/><path stroke="#7F5233"/><path stroke="#FFFFFF"/>';
-    expect(toColouring(xml)).toBe('<path fill="#FFFFFF" stroke="#2B2D42"/><circle fill="#2B2D42"/><path stroke="#FFFFFF"/><path stroke="#FFFFFF"/>');
-    expect(toColouring(xml, '#5BC0EB')).toContain('<path fill="#5BC0EB" stroke="#2B2D42"/><circle fill="#2B2D42"/><path stroke="#5BC0EB"/>');
+  it('makes a colouring page: outline and eyes stay, overlays go, body lines take the paint, other lines keep their colour', () => {
+    const xml =
+      '<path fill="#FF6B6B" stroke="#2B2D42"/><path fill="#FF6B6B" stroke="#2B2D42"/><path fill="#D94F4F" stroke="none"/>' +
+      '<circle fill="#2B2D42"/><path stroke="#7F5233"/><path stroke="#FF6B6B"/><path stroke="#FFFFFF"/>';
+    expect(toColouring(xml)).toBe(
+      '<path fill="#FFFFFF" stroke="#2B2D42"/><path fill="#FFFFFF" stroke="#2B2D42"/>' +
+        '<circle fill="#2B2D42"/><path stroke="#7F5233"/><path stroke="#FFFFFF"/><path stroke="#FFFFFF"/>',
+    );
+    expect(toColouring(xml, '#5BC0EB')).toBe(
+      '<path fill="#5BC0EB" stroke="#2B2D42"/><path fill="#5BC0EB" stroke="#2B2D42"/>' +
+        '<circle fill="#2B2D42"/><path stroke="#7F5233"/><path stroke="#5BC0EB"/><path stroke="#FFFFFF"/>',
+    );
   });
 });
 

@@ -591,3 +591,5 @@ The star lands on the current stone when its toffee reaches the jar. The sound b
 - **Family members are named** ("This is Mummy!"), feelings and actions in "find the same" are called a face or a picture, and two-part sounds keep their space ("Beep beep!").
 - **Clapping hands and "hands"** are one child's two hands, mirrored and in one skin tone. They were two left hands in two tones, which read as two people.
 - **New voice sentences** (18 clips) are in upload batch 10 for the grown-up.
+- **Colouring pages, refined after the device check.** Light shapes with no outline (shading, shine, cheeks) are left out, because filled white they covered part of the outline. Lines keep their own colour (an apple's stem, a sock's stripes) unless they are in the picture's main colour, which makes them part of the body (an elephant's trunk) so they take the paint. A black answer (the crow) keeps the pale painted picture: a colouring page keeps dark parts, so the crow would arrive already black.
+- **Two answer choices sit side by side**, each sized to half the board (96 to 150 dp). At 150 dp they wrapped into a column and the board shrank everything to fit.
