@@ -37,7 +37,7 @@ export default function RewardsPreview() {
     return (
       <Screen footer={<Button label="Back to the preview" onPress={() => setGolden(0)} />}>
         <TopBar />
-        <GoldenFinish key={golden} toffees={8} summary="Preview of the end of a day." />
+        <GoldenFinish key={golden} toffees={8} />
       </Screen>
     );
 

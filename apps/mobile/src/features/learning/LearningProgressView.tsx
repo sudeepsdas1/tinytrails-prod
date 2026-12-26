@@ -161,24 +161,26 @@ export function LearningProgressView({
   );
 }
 
-/** A small card for the end of a day: what has been met so far, with a way to the full page. */
-export function LearningSummaryCard({ childId, isDone, onOpen }: { childId: string; isDone: (day: number) => boolean; onOpen: () => void }) {
+/**
+ * A short card for the end of a day: four counts (letters, numbers, colours, shapes met so far) in
+ * one row. The full page is in the grown-ups area, behind the gate, so this card has no link.
+ */
+export function LearningSummaryCard({ childId, isDone }: { childId: string; isDone: (day: number) => boolean }) {
   const p = useLearningProgress(childId, isDone);
   const pick = p.areas.filter((a) => ['letters', 'numbers', 'colours', 'shapes'].includes(a.area.id));
   return (
-    <Card style={styles.card} testID="learning-summary">
-      <Text variant="bodyStrong">Learning so far</Text>
+    <Card style={styles.summaryCard} testID="learning-summary">
+      <Text style={styles.summaryTitle}>Learning so far</Text>
       <View style={styles.summaryRow}>
         {pick.map((a) => (
           <View key={a.area.id} style={styles.summaryItem}>
-            <Text style={styles.totalNum}>
+            <Text style={styles.summaryNum}>
               {a.learned.length}/{a.area.items.length}
             </Text>
-            <Text style={styles.small}>{a.area.id === 'numbers' ? 'Numbers' : a.area.label}</Text>
+            <Text style={styles.summaryLabel}>{a.area.id === 'numbers' ? 'Numbers' : a.area.label}</Text>
           </View>
         ))}
       </View>
-      <Button label="Learning progress (grown-ups)" variant="ghost" onPress={onOpen} />
     </Card>
   );
 }
@@ -204,6 +206,10 @@ const styles = StyleSheet.create({
   totals: { flexDirection: 'row', gap: spacing.lg, paddingVertical: spacing.xs },
   total: { flex: 1 },
   totalNum: { fontFamily: fonts.extrabold, fontSize: 22, color: colors.text },
-  summaryRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  summaryCard: { gap: spacing.xs, paddingVertical: spacing.sm },
+  summaryTitle: { fontFamily: fonts.bold, fontSize: 14, color: colors.textSecondary, textAlign: 'center' },
+  summaryRow: { flexDirection: 'row', justifyContent: 'space-around' },
   summaryItem: { alignItems: 'center' },
+  summaryNum: { fontFamily: fonts.extrabold, fontSize: 18, lineHeight: 22, color: colors.text },
+  summaryLabel: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16, color: colors.textSecondary },
 });

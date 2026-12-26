@@ -9,7 +9,7 @@ import { track } from '@/features/analytics/analytics';
 import { warmSounds } from '@/features/audio/sounds';
 import { prefetchMonth, stopPrefetch } from '@/features/audio/voice';
 import { ActivityRunner } from '@/features/level1/ActivityRunner';
-import { DayView, nextOrder } from '@/features/level1/DayView';
+import { DayFooter, DayView, nextOrder } from '@/features/level1/DayView';
 import { giftForDay } from '@/features/gifts/gifts';
 import { useGiftStore } from '@/features/gifts/store';
 import { Unboxing } from '@/features/gifts/Unboxing';
@@ -153,13 +153,8 @@ export default function DayRoute() {
     return (
       <Screen footer={<Button label="Back to the trail" onPress={() => router.dismissTo('/home')} />}>
         <TopBar />
-        <GoldenFinish
-          toffees={toffees}
-          summary={day.dayComplete.replace(/\*\*/g, '')}
-          played={stage === 'after'}
-          onFinished={giftDue ? () => setStage('gift') : undefined}
-        />
-        <LearningSummaryCard childId={active.id} isDone={isDayDone} onOpen={() => router.push('/grownups/progress')} />
+        <GoldenFinish toffees={toffees} played={stage === 'after'} onFinished={giftDue ? () => setStage('gift') : undefined} />
+        <LearningSummaryCard childId={active.id} isDone={isDayDone} />
       </Screen>
     );
   }
@@ -217,7 +212,7 @@ export default function DayRoute() {
       backdrop={<StageBackdrop />}
       background={STAGE_MID}
       footer={
-        <View style={styles.startRow}>
+        <DayFooter onBack={() => router.dismissTo('/home')}>
           <Play3D
             width={92}
             testID="day-start"
@@ -226,7 +221,7 @@ export default function DayRoute() {
               if (startAt !== undefined) setRunning(startAt);
             }}
           />
-        </View>
+        </DayFooter>
       }
     >
       <DayView
@@ -236,7 +231,6 @@ export default function DayRoute() {
         done={done}
         toffees={toffees}
         onPick={setRunning}
-        onBack={() => router.dismissTo('/home')}
       />
     </Screen>
   );
@@ -247,5 +241,4 @@ const styles = StyleSheet.create({
   gift: { flex: 1, justifyContent: 'center' },
   backRow: { flexDirection: 'row', paddingLeft: spacing.xs },
   back: { width: 72, height: 72 },
-  startRow: { alignItems: 'center' },
 });

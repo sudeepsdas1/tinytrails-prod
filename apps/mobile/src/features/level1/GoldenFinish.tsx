@@ -3,11 +3,13 @@ import { Animated, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui';
 import { centreWithin, type ViewHandle } from '@/features/rewards/measure';
 import { ToffeeFlight, type Point } from '@/features/rewards/ToffeeFlight';
-import { colors, spacing } from '@/theme/tokens';
+import { spacing } from '@/theme/tokens';
 import { ALL_DONE } from './howto';
 import { ToffeeJar } from './ToffeeJar';
 
 const GOLD_SIZE = 200;
+/** Today's jar, alone in the middle of the screen (its own badge shows the count). */
+const JAR_SIZE = 150;
 /** How long the screen settles before the golden toffee pops up. */
 const SETTLE_MS = 450;
 
@@ -16,17 +18,15 @@ const AFTER_LANDING_MS = 1800;
 
 /**
  * The end of a day: the big golden toffee pops up spinning, then flies into today's jar with a
- * trail of sparkles and a happy sound. The jar wobbles and counts it; then the day's summary shows.
+ * trail of sparkles and a happy sound. The jar, centred on its own, wobbles and counts it.
  * `played` shows the finished state straight away (coming back after opening a gift).
  */
 export function GoldenFinish({
   toffees,
-  summary,
   played = false,
   onFinished,
 }: {
   toffees: number;
-  summary: string;
   played?: boolean;
   onFinished?: () => void;
 }) {
@@ -78,13 +78,9 @@ export function GoldenFinish({
           </Text>
         </Animated.View>
       </View>
-      <View style={styles.row} accessibilityLabel={`${count} toffees today`}>
-        <ToffeeJar ref={jarRef} count={count} size={120} />
-        <Text variant="heading">{`+${count}`}</Text>
+      <View style={styles.jar} accessible accessibilityLabel={`${count} toffees today`}>
+        <ToffeeJar ref={jarRef} count={count} size={JAR_SIZE} />
       </View>
-      <Text variant="body" color={colors.textSecondary} center>
-        {summary}
-      </Text>
       {flight ? (
         <ToffeeFlight
           from={flight.from}
@@ -103,5 +99,5 @@ export function GoldenFinish({
 const styles = StyleSheet.create({
   root: { alignItems: 'center', gap: spacing.lg, paddingTop: spacing.lg },
   start: { height: GOLD_SIZE, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  jar: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
 });

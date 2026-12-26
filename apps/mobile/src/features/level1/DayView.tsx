@@ -1,5 +1,6 @@
 import { Illustration } from '@tinytrails/art';
 import type { Level1Activity, Level1Day } from '@tinytrails/content';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Buddy3D } from '@/features/ui3d/Buddy3D';
 import { colors, fonts, shadows, spacing, touch } from '@/theme/tokens';
@@ -95,11 +96,40 @@ function ActivityCard({ activity, done, onPress }: { activity: Level1Activity; d
   );
 }
 
+/** The back button's visible size; `slop` brings its touch area to 88 dp. */
+const BACK_SIZE = 64;
+
 /**
- * The start of a day, on the forest stage: the back button (top left) and the wooden day sign on
- * the left, the child's buddy in the middle (its 3D head, which wiggles hello), today's toffee jar
- * on the right, the day's title, then one slim card per game (tap any, in any order). The 3D play
- * button sits in the screen's footer (see the day route).
+ * The day screen's footer: the back button in the bottom-left corner and the 3D play button
+ * (passed as `children`) in the middle. An empty column on the right keeps the play button centred.
+ */
+export function DayFooter({ onBack, children }: { onBack: () => void; children: ReactNode }) {
+  return (
+    <View style={styles.footer}>
+      <View style={styles.footerSide}>
+        <Squishy
+          accessibilityLabel="Back to the trail"
+          onPress={onBack}
+          rounded={BACK_SIZE / 2}
+          face="#FFF6E5"
+          lip="#E8C79A"
+          faceStyle={styles.back}
+          slop={(touch.child - BACK_SIZE) / 2}
+        >
+          <Illustration slug="back" size={36} />
+        </Squishy>
+      </View>
+      {children}
+      <View style={styles.footerSide} />
+    </View>
+  );
+}
+
+/**
+ * The start of a day, on the forest stage: the wooden day sign on the left, the child's buddy in
+ * the middle (its 3D head, which wiggles hello), today's toffee jar on the right, the day's title,
+ * then one slim card per game (tap any, in any order). The back button and the 3D play button sit
+ * in the screen's footer (`DayFooter`, see the day route).
  */
 export function DayView({
   day,
@@ -108,7 +138,6 @@ export function DayView({
   done,
   toffees,
   onPick,
-  onBack,
 }: {
   day: Level1Day;
   activities: Level1Activity[];
@@ -117,15 +146,11 @@ export function DayView({
   /** Toffees in this day's jar (the trail shows the total of every day). */
   toffees: number;
   onPick: (order: number) => void;
-  onBack: () => void;
 }) {
   return (
     <View style={styles.root}>
       <View style={styles.header}>
-        <View style={[styles.side, styles.sideLeft]}>
-          <Squishy accessibilityLabel="Back to the trail" onPress={onBack} rounded={30} face="#FFF6E5" lip="#E8C79A" faceStyle={styles.back} slop={14}>
-            <Illustration slug="back" size={34} />
-          </Squishy>
+        <View style={styles.side}>
           <DaySign day={day.journeyDay} />
         </View>
         <View style={styles.buddy}>
@@ -151,11 +176,11 @@ export function DayView({
 const styles = StyleSheet.create({
   root: { gap: spacing.md, paddingBottom: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  // The left column fills the row's height: the back button at the top, the day sign at the bottom.
   side: { width: 92, alignItems: 'flex-start', gap: spacing.sm },
-  sideLeft: { alignSelf: 'stretch', justifyContent: 'space-between' },
   sideRight: { alignItems: 'center', gap: 0 },
-  back: { width: 60, height: 60 },
+  footer: { flexDirection: 'row', alignItems: 'center' },
+  footerSide: { flex: 1, alignItems: 'flex-start', paddingLeft: spacing.xs },
+  back: { width: BACK_SIZE, height: BACK_SIZE },
   buddy: { flex: 1, alignItems: 'center' },
   today: { fontFamily: fonts.bold, fontSize: 13, color: colors.text },
   dayTitle: { fontFamily: fonts.extrabold, fontSize: 22, lineHeight: 28, color: colors.text, textAlign: 'center' },

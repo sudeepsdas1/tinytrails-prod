@@ -104,13 +104,11 @@ describe('learning progress', () => {
     expect(onSyllabus).toHaveBeenCalled();
   });
 
-  it('puts a small summary on the end of a day', async () => {
-    const onOpen = jest.fn();
-    await render(<LearningSummaryCard childId="kid1" isDone={upTo(10)} onOpen={onOpen} />);
+  it('puts a short summary on the end of a day, with no link to the grown-ups page', async () => {
+    await render(<LearningSummaryCard childId="kid1" isDone={upTo(10)} />);
     expect(screen.getByTestId('learning-summary')).toBeTruthy();
     expect(screen.getByText('2/11')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Learning progress (grown-ups)'));
-    expect(onOpen).toHaveBeenCalled();
+    expect(screen.queryByText(/grown-ups/i)).toBeNull();
   });
 });
 

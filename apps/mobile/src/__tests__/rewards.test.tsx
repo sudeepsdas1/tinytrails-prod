@@ -1,4 +1,6 @@
 import { act, render, screen } from '@testing-library/react-native';
+import { GoldenFinish } from '@/features/level1/GoldenFinish';
+import { ALL_DONE } from '@/features/level1/howto';
 import { ToffeeJar } from '@/features/level1/ToffeeJar';
 import { EVERYDAY_COLOURS, JAR_MAX, TOFFEE_SPIN, TOFFEE_STILL, jarArt, randomToffeeColour } from '@/features/rewards/art';
 import { FLIGHT, ToffeeFlight, arcPoints } from '@/features/rewards/ToffeeFlight';
@@ -48,5 +50,13 @@ describe('3D toffee rewards', () => {
     });
     expect(onLanded).toHaveBeenCalledTimes(1);
     jest.useRealTimers();
+  });
+
+  it('ends the day with the jar on its own in the middle: no "+N" and no extra line under it', async () => {
+    await render(<GoldenFinish toffees={7} played />);
+    expect(screen.getByText(ALL_DONE)).toBeTruthy();
+    expect(screen.getByLabelText('8 toffees today')).toBeTruthy();
+    expect(screen.queryByText('+8')).toBeNull();
+    expect(screen.queryByText(/golden toffee/i)).toBeNull();
   });
 });
